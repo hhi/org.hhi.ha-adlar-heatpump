@@ -1,0 +1,550 @@
+get_registers:
+  fields:
+    config_entry_id: &entry
+      selector:
+        config_entry:
+          integration: adlar_heatpump
+read_register:
+  fields:
+    config_entry_id: *entry
+    address: &address
+      required: true
+      example: "0x0811"
+      selector:
+        text:
+    is_coil: &coil
+      default: false
+      selector:
+        boolean:
+    multiply:
+      selector:
+        number:
+          mode: box
+          step: any
+    include_parameter_range:
+      default: true
+      selector:
+        boolean:
+    is_input:
+      default: false
+      selector:
+        boolean:
+write_register:
+  fields:
+    config_entry_id: *entry
+    address: *address
+    raw_value:
+      required: true
+      selector:
+        number:
+          mode: box
+          min: -32768
+          max: 65535
+    is_coil: *coil
+get_parameter_ranges:
+  fields:
+    config_entry_id: *entry
+read_parameter_ranges:
+  fields:
+    config_entry_id: *entry
+    addresses:
+      required: true
+      example: "[2065, 2066]"
+      selector:
+        object:
+    refresh:
+      default: false
+      selector:
+        boolean:
+read_parameter_bank_block:
+  fields:
+    config_entry_id: *entry
+    start:
+      required: true
+      example: "0x0840"
+      selector:
+        text:
+    count:
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 32
+get_register_changelog:
+  fields:
+    config_entry_id: *entry
+    mode:
+      default: poll
+      selector:
+        select:
+          options:
+            - poll
+            - cache
+          translation_key: changelog_mode
+get_register_cache:
+  fields:
+    config_entry_id: *entry
+get_modbus_stats:
+  fields:
+    config_entry_id: *entry
+set_diy_heating_curve:
+  fields:
+    config_entry_id: *entry
+    slope:
+      required: true
+      selector:
+        number:
+          min: -5
+          max: 0
+          step: 0.1
+          mode: box
+    intercept:
+      required: true
+      selector:
+        number:
+          min: 30
+          max: 80
+          step: 1
+          mode: box
+
+tuya_get_capabilities:
+  fields:
+    config_entry_id: *entry
+tuya_get_datapoints:
+  fields:
+    config_entry_id: *entry
+tuya_get_changes:
+  fields:
+    config_entry_id: *entry
+tuya_get_events:
+  fields:
+    config_entry_id: *entry
+tuya_get_heating_curve:
+  fields:
+    config_entry_id: *entry
+tuya_send_command:
+  fields:
+    config_entry_id: *entry
+    capability:
+      required: true
+      example: "target_temperature"
+      selector:
+        text:
+    value:
+      required: true
+      example: 45
+      selector:
+        object:
+tuya_get_command:
+  fields:
+    config_entry_id: *entry
+    command_id:
+      required: true
+      selector:
+        text:
+
+# >>> invoeracties: GEGENEREERD door tools/generate_actions.py — niet met de hand wijzigen
+receive_external_power_data:
+  fields:
+    config_entry_id: *entry
+    power_value:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 50000
+          step: 0.1
+          mode: box
+receive_external_flow_data:
+  fields:
+    config_entry_id: *entry
+    flow_value:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 200
+          step: 0.1
+          mode: box
+receive_external_ambient_data:
+  fields:
+    config_entry_id: *entry
+    temperature_value:
+      required: true
+      selector:
+        number:
+          min: -50
+          max: 50
+          step: 0.1
+          mode: box
+receive_external_indoor_temperature:
+  fields:
+    config_entry_id: *entry
+    temperature_value:
+      required: true
+      selector:
+        text:
+          multiline: false
+receive_external_energy_prices:
+  fields:
+    config_entry_id: *entry
+    prices_json:
+      required: true
+      selector:
+        text:
+          multiline: true
+receive_external_wind_data:
+  fields:
+    config_entry_id: *entry
+    wind_speed:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 200
+          step: 0.1
+          mode: box
+receive_external_solar_power:
+  fields:
+    config_entry_id: *entry
+    power_value:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 50000
+          step: 1
+          mode: box
+receive_external_solar_radiation:
+  fields:
+    config_entry_id: *entry
+    radiation_value:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 1500
+          step: 1
+          mode: box
+set_desired_indoor_temperature:
+  fields:
+    config_entry_id: *entry
+    temperature:
+      required: true
+      selector:
+        number:
+          min: 15
+          max: 25
+          step: 0.5
+          mode: box
+# <<< invoeracties
+
+# >>> flowacties: GEGENEREERD door tools/generate_flow_cards.py — niet met de hand wijzigen
+calculate_curve_value:
+  fields:
+    config_entry_id: *entry
+    input_value:
+      required: true
+      selector:
+        text:
+          multiline: false
+    curve:
+      required: true
+      selector:
+        text:
+          multiline: true
+calculate_linear_heating_curve:
+  fields:
+    config_entry_id: *entry
+    outdoor_temp:
+      required: true
+      selector:
+        text:
+          multiline: false
+    reference_temp:
+      required: true
+      selector:
+        number:
+          mode: box
+    slope_grade:
+      required: true
+      selector:
+        number:
+          mode: box
+calculate_preheat_time:
+  fields:
+    config_entry_id: *entry
+    target_indoor_temp:
+      required: true
+      selector:
+        number:
+          min: 16
+          max: 28
+          step: 0.5
+          mode: box
+    target_clock_time:
+      required: true
+      selector:
+        text:
+          multiline: false
+calculate_time_based_value:
+  fields:
+    config_entry_id: *entry
+    schedule:
+      required: true
+      selector:
+        text:
+          multiline: true
+force_insight_analysis:
+  fields:
+    config_entry_id: *entry
+generate_performance_report:
+  fields:
+    config_entry_id: *entry
+get_seasonal_mode:
+  fields:
+    config_entry_id: *entry
+set_capacity:
+  fields:
+    config_entry_id: *entry
+    capacity:
+      required: true
+      selector:
+        select:
+          translation_key: set_capacity_capacity
+          options:
+            - "off"
+            - "h1"
+            - "h2"
+            - "h3"
+            - "h4"
+set_curve_for_mode:
+  fields:
+    config_entry_id: *entry
+    target:
+      required: true
+      selector:
+        select:
+          translation_key: set_curve_for_mode_target
+          options:
+            - "auto"
+            - "heating"
+            - "cooling"
+            - "floor"
+            - "hot_water"
+    curve:
+      required: true
+      selector:
+        select:
+          translation_key: set_curve_for_mode_curve
+          options:
+            - "off"
+            - "h1"
+            - "h2"
+            - "h3"
+            - "h4"
+            - "h5"
+            - "h6"
+            - "h7"
+            - "h8"
+            - "l1"
+            - "l2"
+            - "l3"
+            - "l4"
+            - "l5"
+            - "l6"
+            - "l7"
+            - "l8"
+set_device_onoff:
+  fields:
+    config_entry_id: *entry
+    state:
+      required: true
+      selector:
+        select:
+          translation_key: set_device_onoff_state
+          options:
+            - "on"
+            - "off"
+set_heating_curve:
+  fields:
+    config_entry_id: *entry
+    curve:
+      required: true
+      selector:
+        select:
+          translation_key: set_heating_curve_curve
+          options:
+            - "off"
+            - "h1"
+            - "h2"
+            - "h3"
+            - "h4"
+            - "h5"
+            - "h6"
+            - "h7"
+            - "h8"
+            - "l1"
+            - "l2"
+            - "l3"
+            - "l4"
+            - "l5"
+            - "l6"
+            - "l7"
+            - "l8"
+set_heating_mode:
+  fields:
+    config_entry_id: *entry
+    mode:
+      required: true
+      selector:
+        select:
+          translation_key: set_heating_mode_mode
+          options:
+            - "cold"
+            - "heating"
+            - "floor_heating"
+            - "hot_water"
+            - "cold_and_hotwater"
+            - "heating_and_hot_water"
+            - "floor_heatign_and_hot_water"
+set_hotwater_temperature:
+  fields:
+    config_entry_id: *entry
+    temperature:
+      required: true
+      selector:
+        number:
+          min: 20
+          max: 75
+          step: 1
+          mode: slider
+set_setpoint_for_mode:
+  fields:
+    config_entry_id: *entry
+    temperature:
+      required: true
+      selector:
+        number:
+          min: 7
+          max: 60
+          step: 1
+          mode: slider
+    target:
+      required: true
+      selector:
+        select:
+          translation_key: set_setpoint_for_mode_target
+          options:
+            - "auto"
+            - "heating"
+            - "cooling"
+            - "floor"
+    decimal_handling:
+      required: true
+      selector:
+        select:
+          translation_key: set_setpoint_for_mode_decimal_handling
+          options:
+            - "round"
+            - "error"
+set_target_temperature:
+  fields:
+    config_entry_id: *entry
+    temperature:
+      required: true
+      selector:
+        number:
+          min: 5
+          max: 75
+          step: 1
+          mode: slider
+    decimal_handling:
+      required: true
+      selector:
+        select:
+          translation_key: set_target_temperature_decimal_handling
+          options:
+            - "round"
+            - "error"
+set_work_mode:
+  fields:
+    config_entry_id: *entry
+    mode:
+      required: true
+      selector:
+        select:
+          translation_key: set_work_mode_mode
+          options:
+            - "eco"
+            - "normal"
+            - "boost"
+set_volume:
+  fields:
+    config_entry_id: *entry
+    volume:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 2
+          step: 1
+          mode: slider
+set_water_mode:
+  fields:
+    config_entry_id: *entry
+    mode:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 1
+          step: 1
+          mode: slider
+set_backup_heater:
+  fields:
+    config_entry_id: *entry
+    state:
+      required: true
+      selector:
+        select:
+          translation_key: set_backup_heater_state
+          options:
+            - "on"
+            - "off"
+set_dhw_function:
+  fields:
+    config_entry_id: *entry
+    state:
+      required: true
+      selector:
+        select:
+          translation_key: set_dhw_function_state
+          options:
+            - "on"
+            - "off"
+set_heating_mode_aurora3:
+  fields:
+    config_entry_id: *entry
+    mode:
+      required: true
+      selector:
+        select:
+          translation_key: set_heating_mode_aurora3_mode
+          options:
+            - "cool"
+            - "heat"
+            - "auto"
+set_silent_mode:
+  fields:
+    config_entry_id: *entry
+    level:
+      required: true
+      selector:
+        select:
+          translation_key: set_silent_mode_level
+          options:
+            - "0"
+            - "1"
+            - "2"
+# <<< flowacties

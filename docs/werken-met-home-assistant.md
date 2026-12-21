@@ -1,0 +1,117 @@
+# Werken met de integratie in Home Assistant
+
+De integratie is een port van de Homey-app
+[Adlar Castra Warmtepomp](https://github.com/hhi/org.hhi.adlar-heatpump): dezelfde capabilities, instellingen,
+flowkaarten en rekenlogica. Deze pagina beschrijft waar die onderdelen in Home Assistant terechtkomen en wat anders
+werkt dan in Homey. Wat een onderdeel doet, staat in de documentatie van de Homey-app:
+[gebruikershandleidingen](https://github.com/hhi/org.hhi.adlar-heatpump/blob/main/docs/README.nl.md).
+
+Installeren en koppelen staan in de [README](../README.md). Zie verder:
+
+- [Flowkaarten in Home Assistant](flowkaarten.md): triggers, voorwaarden en acties van de Homey-app in
+  automatiseringen
+- [Externe gegevens doorgeven](externe-gegevens.md): binnentemperatuur, vermogen, prijzen en meer
+
+## Homey en Home Assistant naast elkaar
+
+| Homey | Home Assistant |
+| --- | --- |
+| Apparaat van een driver | Apparaat van de integratie, met de driver in de naam: *Aurora I/II via Modbus*, *Aurora III via Modbus* of *Aurora I/II via Tuya* |
+| Capability | Entiteit (sensor, binaire sensor, nummer, keuzelijst of schakelaar) |
+| Apparaatinstellingen | *Configureren* bij de integratie |
+| Flows | Automatiseringen, zie [Flowkaarten in Home Assistant](flowkaarten.md) |
+| Insights | Geschiedenis en statistieken van Home Assistant |
+| Meldingen van de app | *Meldingen* van Home Assistant |
+| Lokaal dashboard en expertfuncties | Dashboards van Home Assistant; de expertfuncties zijn acties (zie de [README](../README.md#acties)) |
+| Widgets | Niet overgenomen; gebruik kaarten op een dashboard van Home Assistant |
+
+## Entiteiten
+
+Elke capability van de Homey-app is een entiteit. De naam bestaat uit de integratie, de driver en de capability:
+
+```text
+<platform>.adlar_heatpump_<driver>_<capability>
+```
+
+met als driver `modbus` (Aurora I/II via Modbus), `aurora3` (Aurora III) of `tuya`, en een punt in de capability als
+underscore. Zo wordt `measure_temperature.outlet` van een Aurora I/II via Modbus
+`sensor.adlar_heatpump_modbus_measure_temperature_outlet`. Zo staan meer warmtepompen naast elkaar zonder `_2`.
+
+- **Metingen** zijn sensoren en binaire sensoren, met de eenheden van de Homey-app.
+- **Bediening** (de capabilities die je in Homey kunt instellen) zijn nummers, keuzelijsten en schakelaars, zoals
+  het setpoint, de stooklijn, de bedrijfsmodus en *Binnentemperatuur gewenst*.
+- **Energie**: de kWh-sensoren lopen alleen op en kun je kiezen in het energiedashboard van Home Assistant.
+- Capabilities die de Homey-app pas toevoegt als een functie aan staat, verschijnen in Home Assistant op dezelfde
+  manier pas later.
+
+Welke capabilities er per driver zijn, staat in de
+[flowkaartcatalogus](https://github.com/hhi/org.hhi.adlar-heatpump/blob/main/docs/setup/guide/FLOW_CARDS_CATALOG.nl.md)
+en de [instellingencatalogus](https://github.com/hhi/org.hhi.adlar-heatpump/blob/main/docs/setup/guide/SETTINGS_CATALOG.nl.md)
+van de Homey-app.
+
+## Instellingen
+
+Alle instellingen van de Homey-app staan in *Instellingen → Apparaten & diensten → Adlar Castra Heatpump →
+Configureren*, in stappen per groep van de app: verbinding, pollen, COP, adaptieve regeling, gebouwmodel, prijzen,
+enzovoort. Uitleg per instelling:
+[instellingencatalogus](https://github.com/hhi/org.hhi.adlar-heatpump/blob/main/docs/setup/guide/SETTINGS_CATALOG.nl.md)
+en [configuratiehandleiding](https://github.com/hhi/org.hhi.adlar-heatpump/blob/main/docs/setup/advanced-settings/CONFIGURATION_GUIDE.nl.md).
+
+- Een gewijzigde instelling werkt direct, zoals in Homey. Alleen de groepen *verbinding* en *pollen* starten de
+  verbinding opnieuw.
+- Weigert de app een waarde, dan blijft de oude staan en staat de reden in het logboek.
+- *Adaptieve regeling aan* en *Regelmodus* zijn daarnaast een schakelaar en een keuzelijst op het apparaat
+  (`switch.adlar_heatpump_<driver>_adaptive_control_enabled` en
+  `select.adlar_heatpump_<driver>_adaptive_control_mode`), zodat je ze op een dashboard of in een automatisering
+  kunt gebruiken.
+
+## Wat de integratie zelf schrijft
+
+Met de standaardinstellingen schrijft de integratie niets naar de warmtepomp. Ook de adaptieve regeling zet het
+setpoint niet zelf: ze berekent een advies, en alleen een eigen automatisering voert dat uit (zie het
+[recept](flowkaarten.md#recept-het-advies-van-de-adaptieve-regeling-uitvoeren)). Schrijven begint dus altijd bij
+iemand: een bediening op het dashboard, een automatisering, een actie of een gewijzigde instelling.
+
+## Meldingen
+
+Meldingen die de Homey-app in de tijdlijn van Homey zet, komen in Home Assistant onder *Meldingen*, met de naam van
+de warmtepomp als titel. Een voorbeeld is de melding dat de binnentemperatuur al 12 uur niet verandert.
+
+Meldingen op je telefoon maak je zelf, met een automatisering op een apparaattrigger of een entiteit en een actie
+als `notify.…`.
+
+## Herstart en update
+
+Wat de app leert (gebouwmodel, COP-metingen, de recente regelgeschiedenis, energietotalen) bewaart de integratie
+bij het stoppen van Home Assistant, en zet ze terug bij het starten. Een herstart van Home Assistant of een update
+van de integratie kost dus geen geleerde gegevens.
+
+Na een herstart duurt het even tot de verbinding met de warmtepomp terug is. Een actie in die tijd geeft de melding
+dat de warmtepomp nog start; probeer het dan zo opnieuw.
+
+## Overstappen van Homey
+
+Een Tuya-warmtepomp neemt maar één lokale verbinding tegelijk aan, en een Modbus-gateway bedient er meestal ook maar
+één goed. Laat Homey en Home Assistant dus niet tegelijk met dezelfde warmtepomp verbinden.
+
+1. Zet de Homey-app, of het apparaat in Homey, uit. Zet ook je flows uit die de warmtepomp aansturen.
+2. Koppel de warmtepomp in Home Assistant (zie de [README](../README.md#koppelen)).
+3. Neem je instellingen over in *Configureren*. Ze worden niet uit Homey overgenomen, en de integratie begint
+   opnieuw met leren.
+4. Bouw de flows die je nodig hebt na als automatiseringen, zie [Flowkaarten in Home Assistant](flowkaarten.md).
+
+## Problemen zoeken
+
+- Zet de logging van `custom_components.adlar_heatpump` op `debug`, bijvoorbeeld met *Debuglogboek inschakelen* op
+  de pagina van de integratie.
+- De trace van een automatisering toont de tags van een apparaattrigger en de antwoorden van acties.
+- Met de acties `get_modbus_stats` (Modbus) en `tuya_get_events` (Tuya) zie je hoe de verbinding loopt.
+- Meld een probleem bij de [issues van deze repository](https://github.com/hhi/org.hhi.ha-adlar-heatpump/issues),
+  met de verbinding, de versie van de integratie en wat je deed.
+
+## Niet overgenomen uit de Homey-app
+
+- Widgets en de pagina's van het lokale dashboard van de app. De lees- en schrijffuncties ervan zijn acties
+  geworden; de rest toont Home Assistant zelf.
+- Het zelfherstel van flowkaarten (een kaart die na veel fouten tijdelijk uit gaat).
+- De nachtstand en de fasebewaking.

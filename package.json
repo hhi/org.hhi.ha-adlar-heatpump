@@ -1,0 +1,8 @@
+{
+  "name": "org.hhi.ha-adlar-heatpump-tools",
+  "private": true,
+  "description": "Alleen voor de tools: TypeScript van de hoofdrepo draaien voor golden tests.",
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,792 @@
+{
+ "input": {
+  "cache": [
+   [
+    768,
+    65531
+   ],
+   [
+    787,
+    4
+   ],
+   [
+    79,
+    385
+   ],
+   [
+    2065,
+    65521
+   ],
+   [
+    4097,
+    1
+   ],
+   [
+    64,
+    50
+   ],
+   [
+    28672,
+    9
+   ]
+  ],
+  "ranges": [
+   {
+    "address": 2065,
+    "status": "available",
+    "min": -15,
+    "max": 15
+   }
+  ],
+  "logs": {
+   "poll": [
+    [
+     787,
+     {
+      "firstSeen": 1000,
+      "lastChanged": 5000,
+      "changeCount": 2,
+      "pollChangeCount": 1,
+      "actionChangeCount": 1,
+      "cacheChangeCount": 0,
+      "intervals": [
+       4000,
+       9000,
+       20000
+      ],
+      "lastValue": 4,
+      "previousValue": 3,
+      "previousChangedAt": 1500,
+      "lastSource": "expert-write",
+      "lastWriter": "flow",
+      "lastOrigin": "pump-adjusted"
+     }
+    ],
+    [
+     768,
+     {
+      "firstSeen": 1000,
+      "lastChanged": 5000,
+      "changeCount": 1,
+      "pollChangeCount": 1,
+      "actionChangeCount": 0,
+      "cacheChangeCount": 0,
+      "intervals": [
+       400000
+      ],
+      "lastValue": 65531,
+      "previousValue": 10,
+      "previousChangedAt": null,
+      "lastSource": "poll",
+      "lastWriter": "capability",
+      "lastOrigin": "external"
+     }
+    ],
+    [
+     79,
+     {
+      "firstSeen": 1000,
+      "lastChanged": 5000,
+      "changeCount": 3,
+      "pollChangeCount": 0,
+      "actionChangeCount": 0,
+      "cacheChangeCount": 0,
+      "intervals": [
+       5000,
+       6001
+      ],
+      "lastValue": 385,
+      "previousValue": 380,
+      "previousChangedAt": null,
+      "lastSource": "poll"
+     }
+    ],
+    [
+     28672,
+     {
+      "firstSeen": 1000,
+      "lastChanged": 5000,
+      "changeCount": 0,
+      "pollChangeCount": 0,
+      "actionChangeCount": 0,
+      "cacheChangeCount": 0,
+      "intervals": [],
+      "lastValue": 9,
+      "previousValue": null,
+      "previousChangedAt": null,
+      "lastSource": "poll"
+     }
+    ],
+    [
+     92,
+     {
+      "firstSeen": 1000,
+      "lastChanged": 5000,
+      "changeCount": 2,
+      "pollChangeCount": 0,
+      "actionChangeCount": 0,
+      "cacheChangeCount": 0,
+      "intervals": [
+       5000
+      ],
+      "lastValue": 1234,
+      "previousValue": 1200,
+      "previousChangedAt": null,
+      "lastSource": "poll"
+     }
+    ]
+   ],
+   "cache": [
+    [
+     2065,
+     {
+      "firstSeen": 1000,
+      "lastChanged": 5000,
+      "changeCount": 1,
+      "pollChangeCount": 0,
+      "actionChangeCount": 0,
+      "cacheChangeCount": 1,
+      "intervals": [
+       2000000
+      ],
+      "lastValue": 65521,
+      "previousValue": 0,
+      "previousChangedAt": null,
+      "lastSource": "cache"
+     }
+    ]
+   ]
+  },
+  "stats": {
+   "mismatches": 2,
+   "lastMismatch": {
+    "at": 7000,
+    "fc": 3,
+    "start": 2064,
+    "kind": "length",
+    "expected": 3,
+    "received": 19
+   },
+   "unconfirmed": 1,
+   "lastUnconfirmed": null
+  }
+ },
+ "routes": [
+  {
+   "scale": "x1",
+   "url": "/api/register-changelog",
+   "result": [
+    {
+     "address": 79,
+     "addressHex": "0x004F",
+     "name": "Water Inlet Temp (T6)",
+     "unit": "°C",
+     "pollGroup": "superfast",
+     "mode": "poll",
+     "writable": false,
+     "firstSeen": 1000,
+     "lastChanged": 5000,
+     "previousChangedAt": null,
+     "changeCount": 3,
+     "pollChangeCount": 0,
+     "actionChangeCount": 0,
+     "cacheChangeCount": 0,
+     "lastSource": "poll",
+     "lastWriter": null,
+     "watched": false,
+     "lastOrigin": null,
+     "avgInterval": 5501,
+     "minInterval": 5000,
+     "maxInterval": 6001,
+     "recommendedGroup": "superfast",
+     "lastValue": 385,
+     "previousValue": 380,
+     "lastValueDecoded": 385,
+     "previousValueDecoded": 380
+    },
+    {
+     "address": 92,
+     "addressHex": "0x005C",
+     "name": "Unit Input Power",
+     "unit": "kW",
+     "pollGroup": "superfast",
+     "mode": "poll",
+     "writable": false,
+     "firstSeen": 1000,
+     "lastChanged": 5000,
+     "previousChangedAt": null,
+     "changeCount": 2,
+     "pollChangeCount": 0,
+     "actionChangeCount": 0,
+     "cacheChangeCount": 0,
+     "lastSource": "poll",
+     "lastWriter": null,
+     "watched": false,
+     "lastOrigin": null,
+     "avgInterval": 5000,
+     "minInterval": 5000,
+     "maxInterval": 5000,
+     "recommendedGroup": "superfast",
+     "lastValue": 1234,
+     "previousValue": 1200,
+     "lastValueDecoded": 12.34,
+     "previousValueDecoded": 12
+    },
+    {
+     "address": 768,
+     "addressHex": "0x0300",
+     "name": "Cooling Set Temperature",
+     "unit": "°C",
+     "pollGroup": "medium",
+     "mode": "poll",
+     "writable": true,
+     "firstSeen": 1000,
+     "lastChanged": 5000,
+     "previousChangedAt": null,
+     "changeCount": 1,
+     "pollChangeCount": 1,
+     "actionChangeCount": 0,
+     "cacheChangeCount": 0,
+     "lastSource": "poll",
+     "lastWriter": "capability",
+     "watched": false,
+     "lastOrigin": null,
+     "avgInterval": 400000,
+     "minInterval": 400000,
+     "maxInterval": 400000,
+     "recommendedGroup": "slow",
+     "lastValue": 65531,
+     "previousValue": 10,
+     "lastValueDecoded": -5,
+     "previousValueDecoded": 10
+    },
+    {
+     "address": 787,
+     "addressHex": "0x0313",
+     "name": "Cooling Curve Setting",
+     "unit": "",
+     "pollGroup": "medium",
+     "mode": "poll",
+     "writable": true,
+     "firstSeen": 1000,
+     "lastChanged": 5000,
+     "previousChangedAt": 1500,
+     "changeCount": 2,
+     "pollChangeCount": 1,
+     "actionChangeCount": 1,
+     "cacheChangeCount": 0,
+     "lastSource": "expert-write",
+     "lastWriter": "flow",
+     "watched": true,
+     "lastOrigin": "pump-adjusted",
+     "avgInterval": 11000,
+     "minInterval": 4000,
+     "maxInterval": 20000,
+     "recommendedGroup": "fast",
+     "lastValue": 4,
+     "previousValue": 3,
+     "lastValueDecoded": 4,
+     "previousValueDecoded": 3
+    },
+    {
+     "address": 28672,
+     "addressHex": "0x7000",
+     "name": "",
+     "unit": "",
+     "pollGroup": "manual",
+     "mode": "poll",
+     "writable": false,
+     "firstSeen": 1000,
+     "lastChanged": 5000,
+     "previousChangedAt": null,
+     "changeCount": 0,
+     "pollChangeCount": 0,
+     "actionChangeCount": 0,
+     "cacheChangeCount": 0,
+     "lastSource": "poll",
+     "lastWriter": null,
+     "watched": false,
+     "lastOrigin": null,
+     "avgInterval": null,
+     "minInterval": null,
+     "maxInterval": null,
+     "recommendedGroup": "?",
+     "lastValue": 9,
+     "previousValue": null,
+     "lastValueDecoded": 9,
+     "previousValueDecoded": null
+    }
+   ]
+  },
+  {
+   "scale": "x1",
+   "url": "/api/register-changelog?mode=cache",
+   "result": [
+    {
+     "address": 2065,
+     "addressHex": "0x0811",
+     "name": "Heating low temp curve coefficient k",
+     "unit": "",
+     "pollGroup": "medium",
+     "mode": "cache",
+     "writable": true,
+     "firstSeen": 1000,
+     "lastChanged": 5000,
+     "previousChangedAt": null,
+     "changeCount": 1,
+     "pollChangeCount": 0,
+     "actionChangeCount": 0,
+     "cacheChangeCount": 1,
+     "lastSource": "cache",
+     "lastWriter": null,
+     "watched": true,
+     "lastOrigin": null,
+     "avgInterval": 2000000,
+     "minInterval": 2000000,
+     "maxInterval": 2000000,
+     "recommendedGroup": "once",
+     "lastValue": 65521,
+     "previousValue": 0,
+     "lastValueDecoded": -15,
+     "previousValueDecoded": 0
+    }
+   ]
+  },
+  {
+   "scale": "x1",
+   "url": "/api/register-cache",
+   "result": [
+    {
+     "address": 64,
+     "wireRawValue": 50,
+     "rawValue": 50,
+     "scaledValue": 50,
+     "isCoil": false,
+     "unit": "Hz",
+     "lastChanged": null,
+     "firstSeen": null,
+     "changeCount": null,
+     "watched": false,
+     "lastOrigin": null,
+     "previousRawValue": null,
+     "source": "cache"
+    },
+    {
+     "address": 79,
+     "wireRawValue": 385,
+     "rawValue": 385,
+     "scaledValue": 385,
+     "isCoil": false,
+     "unit": "°C",
+     "lastChanged": 5000,
+     "firstSeen": 1000,
+     "changeCount": 3,
+     "watched": false,
+     "lastOrigin": null,
+     "previousRawValue": 380,
+     "source": "cache"
+    },
+    {
+     "address": 768,
+     "wireRawValue": 65531,
+     "rawValue": -5,
+     "scaledValue": -5,
+     "isCoil": false,
+     "unit": "°C",
+     "lastChanged": 5000,
+     "firstSeen": 1000,
+     "changeCount": 1,
+     "watched": false,
+     "lastOrigin": null,
+     "previousRawValue": 10,
+     "source": "cache"
+    },
+    {
+     "address": 787,
+     "wireRawValue": 4,
+     "rawValue": 4,
+     "scaledValue": 4,
+     "isCoil": false,
+     "unit": "",
+     "lastChanged": 5000,
+     "firstSeen": 1000,
+     "changeCount": 2,
+     "watched": true,
+     "lastOrigin": "pump-adjusted",
+     "previousRawValue": 3,
+     "source": "cache"
+    },
+    {
+     "address": 2065,
+     "wireRawValue": 65521,
+     "rawValue": -15,
+     "scaledValue": -15,
+     "isCoil": false,
+     "unit": "",
+     "lastChanged": null,
+     "firstSeen": null,
+     "changeCount": null,
+     "watched": true,
+     "lastOrigin": null,
+     "previousRawValue": null,
+     "source": "cache"
+    },
+    {
+     "address": 4097,
+     "wireRawValue": 1,
+     "rawValue": 1,
+     "scaledValue": null,
+     "isCoil": true,
+     "unit": "",
+     "lastChanged": null,
+     "firstSeen": null,
+     "changeCount": null,
+     "watched": false,
+     "lastOrigin": null,
+     "previousRawValue": null,
+     "source": "cache"
+    },
+    {
+     "address": 28672,
+     "wireRawValue": 9,
+     "rawValue": 9,
+     "scaledValue": 9,
+     "isCoil": false,
+     "unit": "",
+     "lastChanged": 5000,
+     "firstSeen": 1000,
+     "changeCount": 0,
+     "watched": false,
+     "lastOrigin": null,
+     "previousRawValue": null,
+     "source": "cache"
+    }
+   ]
+  },
+  {
+   "scale": "x1",
+   "url": "/api/modbus-stats",
+   "result": {
+    "mismatches": 2,
+    "lastMismatch": {
+     "at": 7000,
+     "fc": 3,
+     "start": 2064,
+     "kind": "length",
+     "expected": 3,
+     "received": 19
+    },
+    "unconfirmed": 1,
+    "lastUnconfirmed": null
+   }
+  },
+  {
+   "scale": "x10",
+   "url": "/api/register-changelog",
+   "result": [
+    {
+     "address": 79,
+     "addressHex": "0x004F",
+     "name": "Water Inlet Temp (T6)",
+     "unit": "°C",
+     "pollGroup": "superfast",
+     "mode": "poll",
+     "writable": false,
+     "firstSeen": 1000,
+     "lastChanged": 5000,
+     "previousChangedAt": null,
+     "changeCount": 3,
+     "pollChangeCount": 0,
+     "actionChangeCount": 0,
+     "cacheChangeCount": 0,
+     "lastSource": "poll",
+     "lastWriter": null,
+     "watched": false,
+     "lastOrigin": null,
+     "avgInterval": 5501,
+     "minInterval": 5000,
+     "maxInterval": 6001,
+     "recommendedGroup": "superfast",
+     "lastValue": 385,
+     "previousValue": 380,
+     "lastValueDecoded": 38.5,
+     "previousValueDecoded": 38
+    },
+    {
+     "address": 92,
+     "addressHex": "0x005C",
+     "name": "Unit Input Power",
+     "unit": "kW",
+     "pollGroup": "superfast",
+     "mode": "poll",
+     "writable": false,
+     "firstSeen": 1000,
+     "lastChanged": 5000,
+     "previousChangedAt": null,
+     "changeCount": 2,
+     "pollChangeCount": 0,
+     "actionChangeCount": 0,
+     "cacheChangeCount": 0,
+     "lastSource": "poll",
+     "lastWriter": null,
+     "watched": false,
+     "lastOrigin": null,
+     "avgInterval": 5000,
+     "minInterval": 5000,
+     "maxInterval": 5000,
+     "recommendedGroup": "superfast",
+     "lastValue": 1234,
+     "previousValue": 1200,
+     "lastValueDecoded": 12.34,
+     "previousValueDecoded": 12
+    },
+    {
+     "address": 768,
+     "addressHex": "0x0300",
+     "name": "Cooling Set Temperature",
+     "unit": "°C",
+     "pollGroup": "medium",
+     "mode": "poll",
+     "writable": true,
+     "firstSeen": 1000,
+     "lastChanged": 5000,
+     "previousChangedAt": null,
+     "changeCount": 1,
+     "pollChangeCount": 1,
+     "actionChangeCount": 0,
+     "cacheChangeCount": 0,
+     "lastSource": "poll",
+     "lastWriter": "capability",
+     "watched": false,
+     "lastOrigin": null,
+     "avgInterval": 400000,
+     "minInterval": 400000,
+     "maxInterval": 400000,
+     "recommendedGroup": "slow",
+     "lastValue": 65531,
+     "previousValue": 10,
+     "lastValueDecoded": -0.5,
+     "previousValueDecoded": 1
+    },
+    {
+     "address": 787,
+     "addressHex": "0x0313",
+     "name": "Cooling Curve Setting",
+     "unit": "",
+     "pollGroup": "medium",
+     "mode": "poll",
+     "writable": true,
+     "firstSeen": 1000,
+     "lastChanged": 5000,
+     "previousChangedAt": 1500,
+     "changeCount": 2,
+     "pollChangeCount": 1,
+     "actionChangeCount": 1,
+     "cacheChangeCount": 0,
+     "lastSource": "expert-write",
+     "lastWriter": "flow",
+     "watched": true,
+     "lastOrigin": "pump-adjusted",
+     "avgInterval": 11000,
+     "minInterval": 4000,
+     "maxInterval": 20000,
+     "recommendedGroup": "fast",
+     "lastValue": 4,
+     "previousValue": 3,
+     "lastValueDecoded": 4,
+     "previousValueDecoded": 3
+    },
+    {
+     "address": 28672,
+     "addressHex": "0x7000",
+     "name": "",
+     "unit": "",
+     "pollGroup": "manual",
+     "mode": "poll",
+     "writable": false,
+     "firstSeen": 1000,
+     "lastChanged": 5000,
+     "previousChangedAt": null,
+     "changeCount": 0,
+     "pollChangeCount": 0,
+     "actionChangeCount": 0,
+     "cacheChangeCount": 0,
+     "lastSource": "poll",
+     "lastWriter": null,
+     "watched": false,
+     "lastOrigin": null,
+     "avgInterval": null,
+     "minInterval": null,
+     "maxInterval": null,
+     "recommendedGroup": "?",
+     "lastValue": 9,
+     "previousValue": null,
+     "lastValueDecoded": 9,
+     "previousValueDecoded": null
+    }
+   ]
+  },
+  {
+   "scale": "x10",
+   "url": "/api/register-changelog?mode=cache",
+   "result": [
+    {
+     "address": 2065,
+     "addressHex": "0x0811",
+     "name": "Heating low temp curve coefficient k",
+     "unit": "",
+     "pollGroup": "medium",
+     "mode": "cache",
+     "writable": true,
+     "firstSeen": 1000,
+     "lastChanged": 5000,
+     "previousChangedAt": null,
+     "changeCount": 1,
+     "pollChangeCount": 0,
+     "actionChangeCount": 0,
+     "cacheChangeCount": 1,
+     "lastSource": "cache",
+     "lastWriter": null,
+     "watched": true,
+     "lastOrigin": null,
+     "avgInterval": 2000000,
+     "minInterval": 2000000,
+     "maxInterval": 2000000,
+     "recommendedGroup": "once",
+     "lastValue": 65521,
+     "previousValue": 0,
+     "lastValueDecoded": -15,
+     "previousValueDecoded": 0
+    }
+   ]
+  },
+  {
+   "scale": "x10",
+   "url": "/api/register-cache",
+   "result": [
+    {
+     "address": 64,
+     "wireRawValue": 50,
+     "rawValue": 50,
+     "scaledValue": 50,
+     "isCoil": false,
+     "unit": "Hz",
+     "lastChanged": null,
+     "firstSeen": null,
+     "changeCount": null,
+     "watched": false,
+     "lastOrigin": null,
+     "previousRawValue": null,
+     "source": "cache"
+    },
+    {
+     "address": 79,
+     "wireRawValue": 385,
+     "rawValue": 385,
+     "scaledValue": 38.5,
+     "isCoil": false,
+     "unit": "°C",
+     "lastChanged": 5000,
+     "firstSeen": 1000,
+     "changeCount": 3,
+     "watched": false,
+     "lastOrigin": null,
+     "previousRawValue": 380,
+     "source": "cache"
+    },
+    {
+     "address": 768,
+     "wireRawValue": 65531,
+     "rawValue": -5,
+     "scaledValue": -0.5,
+     "isCoil": false,
+     "unit": "°C",
+     "lastChanged": 5000,
+     "firstSeen": 1000,
+     "changeCount": 1,
+     "watched": false,
+     "lastOrigin": null,
+     "previousRawValue": 10,
+     "source": "cache"
+    },
+    {
+     "address": 787,
+     "wireRawValue": 4,
+     "rawValue": 4,
+     "scaledValue": 4,
+     "isCoil": false,
+     "unit": "",
+     "lastChanged": 5000,
+     "firstSeen": 1000,
+     "changeCount": 2,
+     "watched": true,
+     "lastOrigin": "pump-adjusted",
+     "previousRawValue": 3,
+     "source": "cache"
+    },
+    {
+     "address": 2065,
+     "wireRawValue": 65521,
+     "rawValue": -15,
+     "scaledValue": -15,
+     "isCoil": false,
+     "unit": "",
+     "lastChanged": null,
+     "firstSeen": null,
+     "changeCount": null,
+     "watched": true,
+     "lastOrigin": null,
+     "previousRawValue": null,
+     "source": "cache"
+    },
+    {
+     "address": 4097,
+     "wireRawValue": 1,
+     "rawValue": 1,
+     "scaledValue": null,
+     "isCoil": true,
+     "unit": "",
+     "lastChanged": null,
+     "firstSeen": null,
+     "changeCount": null,
+     "watched": false,
+     "lastOrigin": null,
+     "previousRawValue": null,
+     "source": "cache"
+    },
+    {
+     "address": 28672,
+     "wireRawValue": 9,
+     "rawValue": 9,
+     "scaledValue": 9,
+     "isCoil": false,
+     "unit": "",
+     "lastChanged": 5000,
+     "firstSeen": 1000,
+     "changeCount": 0,
+     "watched": false,
+     "lastOrigin": null,
+     "previousRawValue": null,
+     "source": "cache"
+    }
+   ]
+  },
+  {
+   "scale": "x10",
+   "url": "/api/modbus-stats",
+   "result": {
+    "mismatches": 2,
+    "lastMismatch": {
+     "at": 7000,
+     "fc": 3,
+     "start": 2064,
+     "kind": "length",
+     "expected": 3,
+     "received": 19
+    },
+    "unconfirmed": 1,
+    "lastUnconfirmed": null
+   }
+  }
+ ]
+}

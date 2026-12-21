@@ -1,0 +1,2789 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adlar Castra Wärmepumpe",
+        "description": "Wählen Sie, wie die Wärmepumpe angeschlossen ist.",
+        "menu_options": {
+          "modbus": "Aurora I/II über Modbus",
+          "aurora3": "Aurora III über Modbus",
+          "tuya": "Aurora I/II über Tuya"
+        }
+      },
+      "modbus": {
+        "title": "Aurora I/II über Modbus",
+        "description": "Verbindungsdaten des Modbus-Gateways.",
+        "data": {
+          "modbus_host": "IP-Adresse (Elfin EW11A oder Modbus Gateway)",
+          "modbus_port": "TCP-Port",
+          "modbus_unit_id": "Modbus Einheits-ID"
+        }
+      },
+      "aurora3": {
+        "title": "Aurora III über Modbus",
+        "description": "Verbindungsdaten des Modbus-Gateways.",
+        "data": {
+          "modbus_host": "IP-Adresse (Elfin EW11A oder Modbus Gateway)",
+          "modbus_port": "TCP-Port",
+          "modbus_unit_id": "Modbus Einheits-ID"
+        }
+      },
+      "tuya": {
+        "title": "Aurora I/II über Tuya",
+        "description": "Bitte geben Sie Ihre Tuya-Gerätedaten ein",
+        "data": {
+          "device_id": "Geräte-ID",
+          "local_key": "Lokaler Schlüssel",
+          "ip_address": "Lokale IP-Adresse",
+          "protocol_version": "Protokollversion"
+        },
+        "data_description": {
+          "device_id": "Geben Sie die eindeutige ID des Geräts ein.",
+          "local_key": "Geben Sie den lokalen Schlüssel für sichere Kommunikation ein.",
+          "ip_address": "Geben Sie nur die lokale IP-Adresse des Geräts ein. Verwenden Sie keine öffentlich zugewiesenen IP-Adressen.",
+          "protocol_version": "Tuya-Protokollversion (3.3, 3.4 oder 3.5). Standard ist 3.3. Das Gerät verbindet sich automatisch neu nach Änderung der Anmeldedaten."
+        }
+      }
+    },
+    "error": {
+      "host_required": "IP-Adresse ist erforderlich",
+      "credentials_required": "Bitte Geräte-ID, lokalen Schlüssel und IP-Adresse eingeben."
+    },
+    "abort": {
+      "already_configured": "Diese Wärmepumpe ist bereits eingerichtet"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Einstellungen",
+        "menu_options": {
+          "modbus_connection": "Modbus Verbindung",
+          "polling": "Abfrageintervalle",
+          "cop_efficiency": "COP (Leistungszahl) Einstellungen",
+          "features": "Funktionseinstellungen (App-Neustart erforderlich)",
+          "adaptive_control": "Adaptive Regelung",
+          "adaptive_curve": "Adaptive Regelung: Heizkurve (Positionell)",
+          "adaptive_tuning_positional": "Adaptive Regelung: Feineinstellung (Positionell – Manuell)",
+          "adaptive_tuning_classic": "Adaptive Regelung: Feineinstellung (Klassisch)",
+          "adaptive_coast": "Adaptive Regelung: Coast (Klassisch, Positionell – Manuell)",
+          "priority_weights": "Adaptive Regelung: Gewichtungsfaktoren",
+          "building_model": "Gebäudemodell-Lernen",
+          "building_insights": "Gebäudeerkenntnisse & Empfehlungen",
+          "weather_forecast": "Wettervorhersage",
+          "price_optimizer": "Energiepreis-Optimierung",
+          "cop_optimizer": "COP-Optimierung",
+          "wind_solar": "Wind- & Solarkorrektur",
+          "tuya_connection": "Tuya-Verbindung",
+          "tuya_cop_efficiency": "COP (Leistungszahl) Einstellungen",
+          "tuya_features": "Funktionseinstellungen (App-Neustart erforderlich)",
+          "tuya_flow_cards": "Flow-Karten-Steuerung (Neustart empfohlen)",
+          "tuya_adaptive_control": "Adaptive Regelung (neue Sensoren, App neu starten)",
+          "tuya_adaptive_curve": "Adaptive Regelung: Heizkurve (Positionell)",
+          "tuya_adaptive_tuning_positional": "Adaptive Regelung: Feineinstellung (Positionell – Manuell)",
+          "tuya_adaptive_tuning_classic": "Adaptive Regelung: Feineinstellung (Klassisch)",
+          "tuya_adaptive_coast": "Adaptive Regelung: Coast (Klassisch, Positionell – Manuell)",
+          "tuya_priority_weights": "Adaptive Regelung: Gewichtungsfaktoren",
+          "tuya_building_model": "Gebäudemodell-Lernen (neue Sensoren, App neu starten)",
+          "tuya_building_insights": "Gebäudeerkenntnisse & Empfehlungen (neue Sensoren, App neu starten)",
+          "tuya_weather_forecast": "Wettervorhersage (neue Sensoren, App neu starten)",
+          "tuya_price_optimizer": "Energiepreis-Optimierung (neue Sensoren, App neu starten)",
+          "tuya_cop_optimizer": "COP-Optimierung",
+          "tuya_wind_correction": "Windkorrektur",
+          "tuya_solar_radiation": "Sonnenstrahlungsquelle",
+          "tuya_diagnostics": "Diagnose",
+          "tuya_energy_management": "Energieverwaltung",
+          "aurora3_modbus_connection": "Modbus Verbindung",
+          "aurora3_polling": "Abfrageintervalle",
+          "aurora3_cop_efficiency": "COP (Leistungszahl) Einstellungen",
+          "aurora3_features": "Funktionseinstellungen (App-Neustart erforderlich)",
+          "aurora3_adaptive_control": "Adaptive Regelung",
+          "aurora3_adaptive_curve": "Adaptive Regelung: Heizkurve (Positionell)",
+          "aurora3_adaptive_tuning_positional": "Adaptive Regelung: Feineinstellung (Positionell – Manuell)",
+          "aurora3_adaptive_tuning_classic": "Adaptive Regelung: Feineinstellung (Klassisch)",
+          "aurora3_adaptive_coast": "Adaptive Regelung: Coast (Klassisch, Positionell – Manuell)",
+          "aurora3_priority_weights": "Adaptive Regelung: Gewichtungsfaktoren",
+          "aurora3_building_model": "Gebäudemodell-Lernen",
+          "aurora3_building_insights": "Gebäudeerkenntnisse & Empfehlungen",
+          "aurora3_weather_forecast": "Wettervorhersage",
+          "aurora3_price_optimizer": "Energiepreis-Optimierung",
+          "aurora3_cop_optimizer": "COP-Optimierung",
+          "aurora3_wind_solar": "Wind- & Solarkorrektur",
+          "aurora3_experimental": "Experimentelle Funktionen"
+        }
+      },
+      "modbus_connection": {
+        "title": "Modbus Verbindung",
+        "data": {
+          "modbus_host": "IP-Adresse (Elfin EW11A oder Modbus Gateway)",
+          "modbus_port": "TCP-Port",
+          "modbus_unit_id": "Modbus Einheits-ID"
+        }
+      },
+      "polling": {
+        "title": "Abfrageintervalle",
+        "data": {
+          "poll_superfast_s": "Superschnelles Abfrageintervall (Sekunden)",
+          "poll_superfast_adaptive": "Adaptive superschnelle Abfrage",
+          "poll_fast_s": "Schnelles Abfrageintervall (Sekunden)",
+          "poll_medium_s": "Mittleres Abfrageintervall (Sekunden)",
+          "poll_slow_s": "Langsames Abfrageintervall (Sekunden)"
+        },
+        "data_description": {
+          "poll_superfast_adaptive": "Wenn sich ein superschnelles Register aendert, wird der naechste Lesevorgang nach 2 Sekunden geplant. Bei stabilen Werten gilt wieder das superschnelle Intervall."
+        }
+      },
+      "cop_efficiency": {
+        "title": "COP (Leistungszahl) Einstellungen",
+        "data": {
+          "cop_calculation_enabled": "COP-Berechnung aktivieren",
+          "cop_max_threshold": "Maximaler gültiger COP"
+        },
+        "data_description": {
+          "cop_calculation_enabled": "Aktivieren Sie die automatische COP (Effizienz) Berechnung unter Verwendung verfügbarer Datenquellen.",
+          "cop_max_threshold": "COP-Werte über diesem Schwellenwert werden als Ausreißer markiert"
+        }
+      },
+      "features": {
+        "title": "Funktionseinstellungen (App-Neustart erforderlich)",
+        "data": {
+          "enable_power_measurements": "Interne Leistungsmessfunktionen aktivieren"
+        },
+        "data_description": {
+          "enable_power_measurements": "Zeigen/Verbergen Sie Leistungsmessfunktionen (Stromverbrauch). Deaktivieren für eine übersichtlichere Oberfläche, wenn Ihr Gerät keine Leistungsüberwachung hat."
+        }
+      },
+      "adaptive_control": {
+        "title": "Adaptive Regelung",
+        "data": {
+          "adaptive_control_enabled": "Adaptive Regelung ein",
+          "adaptive_control_mode": "Regelmodus",
+          "adaptive_min_setpoint": "Niedrigste Wassertemperatur in der Empfehlung (°C)",
+          "adaptive_max_setpoint": "Höchste Wassertemperatur in der Empfehlung (°C)"
+        },
+        "data_description": {
+          "adaptive_control_enabled": "Berechnet alle 5 Minuten eine Empfehlung für die Wassertemperatur (Simulierte Zieltemperatur) und startet bei einer neuen Empfehlung die Karte 'Adaptive Regelung empfiehlt Temperaturanpassung'. Die App ändert den Sollwert nicht selbst: Nur ein Flow mit dieser Karte setzt die Empfehlung um. Erforderlich: die Raumtemperatur über die Karte 'Raumtemperatur an Wärmepumpe senden' und ein Wert bei 'Gewünschte Innentemperatur'; ohne diesen Wert wird jeder Zyklus übersprungen. COP-, Preis- und Windkorrektur wirken nur über diese Empfehlung. Das Gebäudemodell hat einen eigenen Schalter. Standard: aus.",
+          "adaptive_control_mode": "Wie die Empfehlung berechnet wird. Klassisch: alle 5 Minuten ein kleiner Schritt nach oben oder unten; die Schritte addieren sich. Positionell: Die Empfehlung folgt einer Heizkurve, korrigiert um die Raumtemperatur, und bleibt dadurch ruhig. Heizkörper und Fußbodenheizung haben feste Einstellungen und kein Coast; Manuell verwendet die Gruppen 'Feineinstellung (Positionell – Manuell)' und 'Coast'. Wählen Sie Positionell, wenn ein Flow die Empfehlung umsetzt und der Sollwert bei Klassisch wegdriftet oder schwankt. Aurora I/II: Die Wärmepumpe hält einen neuen Sollwert nur, wenn die Heizkurvenauswahl auf OFF steht. Standard: Klassisch.",
+          "adaptive_min_setpoint": "Die Empfehlung liegt nie unter diesem Wert. Stimmen Sie ihn auf P111 der Wärmepumpe ab (Werkseinstellung 18 °C). Bereich 15–30 °C. Standard: 18 °C.",
+          "adaptive_max_setpoint": "Die Empfehlung liegt nie über diesem Wert. Mindestens 2 °C über dem niedrigsten Wert. Bei Fußbodenheizung: 3 °C Spielraum über dem höchsten Wert Ihrer Heizkurve lassen, für kaltes Wetter. Bereich 25–60 °C. Standard: 60 °C."
+        }
+      },
+      "adaptive_curve": {
+        "title": "Adaptive Regelung: Heizkurve (Positionell)",
+        "data": {
+          "adaptive_curve_source": "Grundlage der Empfehlung",
+          "adaptive_curve_fixed": "Einmalig in die App-Kurve übernehmen",
+          "adaptive_curve_at_minus15": "App-Kurve: Wasser bei −15 °C außen (°C)",
+          "adaptive_curve_at_plus15": "App-Kurve: Wasser bei +15 °C außen (°C)"
+        },
+        "data_description": {
+          "adaptive_curve_source": "App-Kurve: die zwei Werte unten, bei der Außentemperatur, die die App verwendet (Flow-Karte unter 1 Stunde alt, sonst Open-Meteo, sonst der Sensor der Wärmepumpe). Heizkurve der Wärmepumpe: Die App folgt laufend der DIY-Heizkurve (L28/L29) bei der Außentemperatur, die die Wärmepumpe selbst misst, auch nach einer Änderung an der Wärmepumpe. Ist DIY nicht aktiv, gilt die App-Kurve. Standard: App-Kurve.",
+          "adaptive_curve_fixed": "Übernimmt einmalig eine Heizkurve in die zwei Werte unten. Nach dem Speichern springt diese Liste auf '—' zurück; öffnen Sie die Einstellungen erneut, um die neuen Werte zu sehen. Eine spätere Änderung an der Wärmepumpe übernimmt die App nicht; wenn Sie das möchten, wählen Sie bei 'Grundlage der Empfehlung' die Heizkurve der Wärmepumpe.",
+          "adaptive_curve_at_minus15": "Die App-Kurve ist eine Gerade durch diesen Wert und den bei +15 °C. Wird bei der Wahl Heizkörper (50) oder Fußbodenheizung (35) ausgefüllt, solange Sie den Wert nicht selbst geändert haben. Zu kalt bei Frost: 1–2 °C höher. Bereich 20–65 °C. Standard: 45 °C.",
+          "adaptive_curve_at_plus15": "Wird bei der Wahl Heizkörper (35) oder Fußbodenheizung (27) ausgefüllt, solange Sie den Wert nicht selbst geändert haben. Zu kalt bei mildem Wetter: 1–2 °C höher. Bereich 15–50 °C. Standard: 30 °C."
+        }
+      },
+      "adaptive_tuning_positional": {
+        "title": "Adaptive Regelung: Feineinstellung (Positionell – Manuell)",
+        "data": {
+          "adaptive_pos_kp": "Kp: Grad Wasser pro Grad innen (K/K)",
+          "adaptive_pos_ti": "Ti: Nachstellzeit (Stunden)"
+        },
+        "data_description": {
+          "adaptive_pos_kp": "Um so viele Grad steigt die Empfehlung pro Grad, das es innen zu kalt ist. Höher reagiert schneller, aber unruhiger. Heizkörper und Fußbodenheizung verwenden fest 3. Bereich 1–8. Standard: 3.",
+          "adaptive_pos_ti": "Wie schnell eine bleibende Abweichung innen ausgeglichen wird; kürzer ist schneller. Heizkörper verwenden 3 Stunden, Fußbodenheizung 6 Stunden. Bereich 1–12. Standard: 3."
+        }
+      },
+      "adaptive_tuning_classic": {
+        "title": "Adaptive Regelung: Feineinstellung (Klassisch)",
+        "data": {
+          "adaptive_pi_kp": "Kp: Proportionalverstärkung",
+          "adaptive_pi_ki": "Ki: Integralverstärkung",
+          "adaptive_pi_deadband": "Totzone ohne Gebäudemodell (°C)"
+        },
+        "data_description": {
+          "adaptive_pi_kp": "Wie stark die Empfehlung auf eine Abweichung innen reagiert. Höher reagiert schneller, mit dem Risiko des Überschwingens. Nur ändern, wenn Sie PI-Regelung kennen. Bereich 0,5–10. Standard: 5,0.",
+          "adaptive_pi_ki": "Wie stark eine bleibende Abweichung innen nachgeregelt wird. Nur ändern, wenn Sie PI-Regelung kennen. Bereich 0,1–5. Standard: 1,5.",
+          "adaptive_pi_deadband": "Innerhalb dieser Abweichung von der gewünschten Raumtemperatur ändert sich die Empfehlung nicht. Zählt nur, wenn 'Gebäudemodell-Lernen aktivieren' aus ist; mit eingeschaltetem Gebäudemodell berechnet die App die Totzone aus dem Wärmeverlust (0,3–0,8 °C). Bereich 0,1–1,0 °C. Standard: 0,3 °C."
+        }
+      },
+      "adaptive_coast": {
+        "title": "Adaptive Regelung: Coast (Klassisch, Positionell – Manuell)",
+        "data": {
+          "adaptive_coast_enabled": "Coast ein",
+          "adaptive_cooldown_offset": "Coast: Empfehlung unter der Wassertemperatur (°C)",
+          "adaptive_cooldown_hysteresis": "Coast: Startschwelle über der Wunschtemperatur (°C)",
+          "adaptive_cooldown_strength": "Coast: Anteil an der Empfehlung (0,60–0,95)",
+          "adaptive_cooldown_max_cycles": "Coast: maximale Dauer (5-Min.-Zyklen)"
+        },
+        "data_description": {
+          "adaptive_coast_enabled": "Ist es innen zu warm, setzt Coast die Empfehlung unter die aktuelle Wassertemperatur, sodass der Kompressor aus bleibt und das Haus von selbst abkühlt. Gilt für Klassisch und Positionell – Manuell; Heizkörper und Fußbodenheizung verwenden kein Coast. Standard: ein.",
+          "adaptive_cooldown_offset": "Während Coast liegt die Empfehlung so viele Grad unter der aktuellen Wassertemperatur. Bereich 0,5–5 °C. Standard: 1 °C.",
+          "adaptive_cooldown_hysteresis": "Coast startet, wenn es innen so viele Grad wärmer ist als gewünscht, zwei Zyklen nacheinander und nicht fallend. Coast endet, wenn der Unterschied unter die Hälfte dieses Werts fällt, oder früher, wenn der Raum abkühlt und Coast kaum noch wirkt. Bereich 0,1–1,0 °C. Standard: 0,3 °C.",
+          "adaptive_cooldown_strength": "Wie stark Coast gegenüber den anderen Teilen der Empfehlung gewichtet wird. Höher: Coast überwiegt. Standard: 0,80.",
+          "adaptive_cooldown_max_cycles": "Coast endet spätestens nach dieser Anzahl Zyklen, auch wenn es innen noch zu warm ist. 24 = 2 Stunden. Bereich 6–48. Standard: 24."
+        }
+      },
+      "priority_weights": {
+        "title": "Adaptive Regelung: Gewichtungsfaktoren",
+        "data": {
+          "priority_comfort": "Komfort (%)",
+          "priority_efficiency": "Effizienz (%)",
+          "priority_cost": "Kosten (%)",
+          "priority_thermal": "Gebäudemodell (%) — nur Klassisch"
+        },
+        "data_description": {
+          "priority_comfort": "Wie stark die Regelung auf die Raumtemperatur gewichtet wird. Positionell regelt immer auf die Raumtemperatur; dort bestimmt dieser Wert, wie viel Spielraum Effizienz und Kosten erhalten, um die gewünschte Raumtemperatur zu verschieben: Ein niedrigerer Wert gibt ihnen mehr Spielraum. Die vier Werte werden zusammen auf 100% umgerechnet. Standard: 50%.",
+          "priority_efficiency": "Wie stark ein höherer COP gewichtet wird. Bei Positionell verschiebt dies nur die gewünschte Raumtemperatur, zusammen mit Kosten höchstens 1,5 °C. Standard: 15%.",
+          "priority_cost": "Wie stark ein niedriger Strompreis gewichtet wird. Bei hohen Preisen vorübergehend stärker (15% → 45%). Bei Positionell verschiebt dies nur die gewünschte Raumtemperatur, zusammen mit Effizienz höchstens 1,5 °C. Standard: 15%.",
+          "priority_thermal": "Wie stark die Vorhersage des Gebäudemodells gewichtet wird. Zählt erst ab einer Zuverlässigkeit von 50%. 0 = aus. Bereich 0–50%. Standard: 20%."
+        }
+      },
+      "building_model": {
+        "title": "Gebäudemodell-Lernen",
+        "data": {
+          "building_model_enabled": "Gebäudemodell-Lernen aktivieren",
+          "building_model_forgetting_factor": "Lernen: Vergissfaktor (λ)",
+          "building_profile": "Gebäudetyp",
+          "building_model_emitter_type": "Wärmeabgabesystem",
+          "building_model_buffer_volume": "Pufferspeicher",
+          "reset_building_model": "Gebäudemodell-Lernen zurücksetzen",
+          "enable_dynamic_pint": "Dynamische interne Gewinne"
+        },
+        "data_description": {
+          "building_model_enabled": "Lernen Sie thermische Eigenschaften Ihres Hauses (thermische Masse, Wärmeverlust, Solargewinn). Ermöglicht Temperaturvorhersagen und verbessert die Regelgenauigkeit im Laufe der Zeit.",
+          "building_model_forgetting_factor": "⚠️ Erweitert: Wie schnell sich das Modell an Änderungen anpasst. Höher = stabiler, besseres Vertrauen. NICHT ändern, außer bei spezifischen Lernproblemen. Bereich 0.9985–0.9995. Standard: 0.999. Wirkt sofort; das gelernte Modell bleibt erhalten.",
+          "building_profile": "C = Wärmespeicher (kWh/°C), UA = Wärmeverlust (kW/°C), τ = Zeitkonstante (Stunden). Wählen nach Konstruktion. Modell passt sich an.",
+          "building_model_emitter_type": "Startwert für die Wärmeabgabe-Verzögerung: die Zeit zwischen der von der Wärmepumpe gelieferten Wärme und der Wärme, die den Raum erreicht. Heizkörper 30 min, Fußbodenheizung 180 min. Automatisch nutzt den Regelmodus (Positionell – Heizkörper/Fußbodenheizung), sonst den Modus der Wärmepumpe, wenn dieser Fußboden und Heizkörper unterscheidet. Das Gebäudemodell lernt die tatsächliche Verzögerung danach selbst (nach etwa 3 Tagen).",
+          "building_model_buffer_volume": "Inhalt eines Pufferspeichers zwischen Wärmepumpe und Wärmeabgabe, in Litern. 0 = kein Pufferspeicher. Jeder Liter addiert 1 Minute zum Startwert der Wärmeabgabe-Verzögerung. Das Gebäudemodell lernt die tatsächliche Verzögerung danach selbst.",
+          "reset_building_model": "Aktivieren zum Zurücksetzen aller gelernten Gebäudeparameter (C, UA, τ, g, P_int) und Neustart des Lernens mit ausgewähltem Gebäudeprofil. Deaktiviert sich automatisch nach Reset. Verwenden wenn Diagnose korrupten Zustand zeigt (negative Werte, 0% Konfidenz mit vielen Samples).",
+          "enable_dynamic_pint": "Berücksichtigt Wärme von Menschen, Kochen, Geräten je nach Zeit. Nacht (23–06h): 40% (schlafen), Tag (06–18h): 100% (normal), Abend (18–23h): 180% (kochen, TV). Verbessert Vorhersage ~10–15%. Wirkt erst nach 'Gebäudemodell-Lernen zurücksetzen'."
+        }
+      },
+      "building_insights": {
+        "title": "Gebäudeerkenntnisse & Empfehlungen",
+        "data": {
+          "building_insights_enabled": "Gebäudeerkenntnisse Aktivieren",
+          "insights_min_confidence": "Mindestvertrauen (%)"
+        },
+        "data_description": {
+          "building_insights_enabled": "Analysieren Sie das thermische Gebäudemodell und geben Sie Energiespartipps mit ROI-Schätzungen. Erkenntnisse erscheinen nach 24–48 Stunden Lernen. ⚠️ Voraussetzung: Gebäudemodell-Lernen muss aktiviert sein.",
+          "insights_min_confidence": "Zeigen Sie nur Erkenntnisse an, wenn das Gebäudemodellvertrauen diesen Schwellenwert überschreitet. 70% = ~24–48 Stunden Lernen. Niedrigere Werte zeigen frühere Erkenntnisse mit geringerer Genauigkeit."
+        }
+      },
+      "weather_forecast": {
+        "title": "Wettervorhersage",
+        "data": {
+          "enable_weather_forecast": "Wettervorhersage-Integration aktivieren",
+          "forecast_location_lat": "Standort: Breitengrad",
+          "forecast_location_lon": "Standort: Längengrad"
+        },
+        "data_description": {
+          "enable_weather_forecast": "Wettervorhersage-Sensoren anzeigen (Prognoseberatung, optimale Verzögerung, COP-Korrektur). Open-Meteo-Daten werden im Hintergrund als Fallback für Wind, Temperatur und Solarstrahlung abgerufen. Voraussetzung: Adaptive Steuerung muss aktiviert sein. Kostenlose API, kein Konto erforderlich.",
+          "forecast_location_lat": "Breitengrad für Wettervorhersage (z.B. Amsterdam = 52.37). Finden Sie Ihre Koordinaten auf maps.google.com. Solange der Standardort (Amsterdam) eingestellt ist, verwendet die adaptive Steuerung den Außenfühler der Wärmepumpe statt der Vorhersage.",
+          "forecast_location_lon": "Längengrad für Wettervorhersage (z.B. Amsterdam = 4.90). Finden Sie Ihre Koordinaten auf maps.google.com."
+        }
+      },
+      "price_optimizer": {
+        "title": "Energiepreis-Optimierung",
+        "data": {
+          "price_optimizer_enabled": "Preisoptimierung aktivieren",
+          "price_calculation_mode": "Preisberechnungsmodus",
+          "supplier_fee_inc_vat": "Lieferantengebühr (€/kWh inkl. MwSt)",
+          "electricity_tax_inc_vat": "Energiesteuer (€/kWh inkl. MwSt)",
+          "vat_percentage": "MwSt-Prozentsatz (%)",
+          "price_threshold_mode": "Preisschwellen",
+          "price_threshold_very_low": "Sehr Niedriger Preisschwellenwert (€/kWh)",
+          "price_threshold_low": "Niedriger Preisschwellenwert (€/kWh)",
+          "price_threshold_normal": "Normaler Preisschwellenwert (€/kWh)",
+          "price_threshold_high": "Hoher Preisschwellenwert (€/kWh)",
+          "price_max_preheat_offset": "Maximale Vorheiz-Offset (°C)",
+          "adaptive_price_block_hours": "Preisblock-Größe (Stunden)",
+          "adaptive_price_warning_hours": "Teurer Block Warnzeit (Stunden)",
+          "adaptive_price_trend_hours": "Preistrend-Analysefenster (Stunden)"
+        },
+        "data_description": {
+          "price_optimizer_enabled": "Optimieren Sie die Heizung basierend auf Day-Ahead-Energiepreisen (empfangen über die Flow-Karte 'Energiepreise an Wärmepumpe senden'). Vorheizen während niedriger Preisperioden, Reduzierung während hoher Preisperioden. Erfordert dynamischen Energievertrag. Geschätzte Einsparungen: €400–600/Jahr. ⚠️ Voraussetzung: 'Adaptive Regelung ein' (Gruppe 'Adaptive Regelung').",
+          "price_calculation_mode": "Markt: Spotpreis + MwSt. Markt+: plus Lieferantengebühr. All-in: plus Energiesteuer (Gesamtkosten).",
+          "supplier_fee_inc_vat": "Lieferantengebühr pro kWh, inklusive MwSt. Überprüfen Sie Ihren Energievertrag auf diesen Wert.",
+          "electricity_tax_inc_vat": "Energiesteuer pro kWh, inklusive MwSt. Niederlande 2024: ~€0.11085. Überprüfen Sie Ihre Rechnung für aktuelle Rate.",
+          "vat_percentage": "MwSt-Prozentsatz auf Marktpreis. Niederlande: 21% (Standard), 9% (ermäßigter Satz für einige Situationen).",
+          "price_threshold_mode": "Automatisch: Von den Stunden 12 Stunden zurück bis 12 Stunden voraus gelten die günstigsten 10% als 'sehr niedrig', die nächsten 20% als 'niedrig', die teuersten 10% als 'sehr hoch' und die 20% darunter als 'hoch'. Mit weniger als 12 bekannten Preisen gelten die festen Beträge; bei weniger als €0,03/kWh Unterschied gilt jede Stunde als 'normal'. Fest: die vier Beträge unten.",
+          "price_threshold_very_low": "Maximaler Preis als 'sehr niedrig' für maximales Vorheizen (+1.5°C). Marktpreis ohne MwSt. und Aufschläge, nur bei 'Fest' verwendet. Standard: €0.04/kWh",
+          "price_threshold_low": "Maximaler Preis als 'niedrig' für mäßiges Vorheizen (+0.75°C). Marktpreis ohne MwSt. und Aufschläge, nur bei 'Fest' verwendet. Standard: €0.06/kWh",
+          "price_threshold_normal": "Maximaler Preis als 'normal' für Temperaturerhaltung (0°C Anpassung). Marktpreis ohne MwSt. und Aufschläge, nur bei 'Fest' verwendet. Standard: €0.10/kWh",
+          "price_threshold_high": "Maximaler Preis als 'hoch' vor 'sehr hoch' Reduzierung (-1.0°C). Marktpreis ohne MwSt. und Aufschläge, nur bei 'Fest' verwendet. Standard: €0.12/kWh",
+          "price_max_preheat_offset": "Maximale Temperaturerhöhung während sehr niedriger Preisperioden. Standard: 1.5°C",
+          "adaptive_price_block_hours": "Größe der günstigsten/teuersten Blöcke für Day-Ahead-Planung. Verwendet von 'günstigster Block gestartet' Trigger und Block-Erkennung. Standard: 4 Stunden",
+          "adaptive_price_warning_hours": "Löst 'teure Periode naht' Flow N Stunden vor Start des teuren Blocks aus. Zum Vorheizen des Gebäudes verwenden. Standard: 2 Stunden",
+          "adaptive_price_trend_hours": "Anzahl zukünftiger Stunden für Preistrend-Erkennung (steigend/fallend/stabil). Verwendet von 'Preistrend geändert' Trigger. Standard: 6 Stunden"
+        }
+      },
+      "cop_optimizer": {
+        "title": "COP-Optimierung",
+        "data": {
+          "cop_optimizer_enabled": "COP-Optimierung aktivieren",
+          "cop_min_acceptable": "Minimal Akzeptabler COP",
+          "cop_target": "Ziel-COP",
+          "cop_strategy": "Optimierungsstrategie"
+        },
+        "data_description": {
+          "cop_optimizer_enabled": "Optimieren Sie die Vorlauftemperatur für maximale Effizienz basierend auf historischen COP-Daten. Lernt optimale Einstellungen für jede Außentemperatur. Geschätzte Einsparungen: €200–300/Jahr. ⚠️ Voraussetzung: COP-Berechnung muss aktiviert sein.",
+          "cop_min_acceptable": "Optimierung starten, wenn COP unter diesen Wert fällt. Standard: 2.5",
+          "cop_target": "Zieleffizienz anzustreben. System versucht COP auf diesen Wert zu verbessern. Standard: 3.5",
+          "cop_strategy": "Wie aggressiv zu optimieren. Konservativ = langsame sichere Anpassungen, Ausgewogen = moderat (empfohlen), Aggressiv = schnelle experimentelle Anpassungen."
+        }
+      },
+      "wind_solar": {
+        "title": "Wind- & Solarkorrektur",
+        "data": {
+          "wind_correction_enabled": "Windkorrektur aktivieren",
+          "wind_sensitivity": "Windempfindlichkeit des Hauses",
+          "wind_max_correction": "Maximale Temperaturkorrektur (°C)",
+          "solar_panel_wp": "Solarmodulsystemgröße (Wp)",
+          "solar_panel_efficiency": "Solarmodule Effizienzfaktor"
+        },
+        "data_description": {
+          "wind_correction_enabled": "Nur im positionellen Regelmodus mit Heizkurve: erhöht die Vorlauftemperatur, wenn es stärker als üblich weht, und senkt sie bei weniger Wind. Keine Wirkung im klassischen Modus.",
+          "wind_sensitivity": "Wie viel mehr Wärme das Haus verliert, wenn es stärker als üblich weht. Geschützt: Reihenmittelhaus, luftdicht oder Neubau. Mittel: gewöhnliches Haus. Exponiert: freistehend, offene Lage oder zugig.",
+          "wind_max_correction": "Größte Änderung der Vorlauftemperatur durch Wind, nach oben und unten.",
+          "solar_panel_wp": "Gesamte Spitzenleistung Ihres Solarmodulsystems in Wp. Z.B. 6000 für ein 6 kWp System. Auf 0 setzen wenn keine Panels vorhanden.",
+          "solar_panel_efficiency": "Reale Effizienz im Vergleich zu STC-Bedingungen. Standard 0.85 berücksichtigt Temperatur, Beschattung und Wechselrichterverluste."
+        }
+      },
+      "tuya_connection": {
+        "title": "Tuya-Verbindung",
+        "data": {
+          "device_id": "Geräte-ID",
+          "local_key": "Lokaler Schlüssel",
+          "ip_address": "Lokale IP-Adresse",
+          "protocol_version": "Protokollversion"
+        },
+        "data_description": {
+          "device_id": "Geben Sie die eindeutige ID des Geräts ein.",
+          "local_key": "Geben Sie den lokalen Schlüssel für sichere Kommunikation ein.",
+          "ip_address": "Geben Sie nur die lokale IP-Adresse des Geräts ein. Verwenden Sie keine öffentlich zugewiesenen IP-Adressen.",
+          "protocol_version": "Tuya-Protokollversion (3.3, 3.4 oder 3.5). Standard ist 3.3. Das Gerät verbindet sich automatisch neu nach Änderung der Anmeldedaten."
+        }
+      },
+      "tuya_cop_efficiency": {
+        "title": "COP (Leistungszahl) Einstellungen",
+        "data": {
+          "cop_calculation_enabled": "COP-Berechnung aktivieren",
+          "cop_calculation_method": "COP-Berechnungsmethode",
+          "cop_outlier_detection_enabled": "COP-Ausreißererkennung aktivieren",
+          "cop_min_threshold": "Minimaler gültiger COP",
+          "cop_max_threshold": "Maximaler gültiger COP"
+        },
+        "data_description": {
+          "cop_calculation_enabled": "Aktivieren Sie die automatische COP (Effizienz) Berechnung unter Verwendung verfügbarer Datenquellen",
+          "cop_calculation_method": "Berechnungsmethode überschreiben (Auto verwendet beste verfügbare Daten). Alle 6 Methoden: Direkt thermisch (±5%), Leistungsmodul (±8%), Kältemittelkreislauf (±12%), Carnot-Schätzung (±15%), Ventilkorrelation (±20%), Temperaturdifferenz (±30%)",
+          "cop_outlier_detection_enabled": "Erkennen und markieren Sie unrealistische COP-Werte, die auf Sensorstörungen hinweisen können",
+          "cop_min_threshold": "COP-Werte unter diesem Schwellenwert werden als Ausreißer markiert",
+          "cop_max_threshold": "COP-Werte über diesem Schwellenwert werden als Ausreißer markiert"
+        }
+      },
+      "tuya_features": {
+        "title": "Funktionseinstellungen (App-Neustart erforderlich)",
+        "data": {
+          "enable_curve_controls": "Kurvensteuerung in Geräte-UI anzeigen",
+          "enable_power_measurements": "Interne Leistungsmessfunktionen aktivieren",
+          "enable_slider_controls": "Schieberegler-Steuerung aktivieren"
+        },
+        "data_description": {
+          "enable_curve_controls": "Zeigen Sie Auswahlsteuerungen für Heizungs- und Warmwasserkurven in der Geräte-UI an. Wenn deaktiviert, sind nur Sensoranzeigen sichtbar (schreibgeschützt). Flow-Karten funktionieren immer unabhängig von dieser Einstellung. Erfordert App-Neustart zur Aktivierung.",
+          "enable_power_measurements": "Zeigen/Verbergen Sie 9 DPS Leistungsmessfunktionen (Stromverbrauch, Spannung, Strom). Deaktivieren Sie für eine übersichtlichere Oberfläche, wenn Ihr Gerät keine Leistungsüberwachung hat. Erfordert App-Neustart zur Aktivierung.",
+          "enable_slider_controls": "Zeigen/Verbergen Sie 3 Schieberegler-Steuerungen (Warmwassertemperatur, Wassermodus, Volumeneinstellungen). Deaktivieren Sie für eine übersichtlichere Oberfläche, wenn Sie keine manuellen Schieberegler benötigen. Erfordert App-Neustart zur Aktivierung."
+        }
+      },
+      "tuya_flow_cards": {
+        "title": "Flow-Karten-Steuerung (Neustart empfohlen)",
+        "data": {
+          "flow_temperature_alerts": "Temperaturbezogene Alarme",
+          "flow_voltage_alerts": "Spannungsbezogene Alarme",
+          "flow_current_alerts": "Strombezogene Alarme",
+          "flow_power_alerts": "Leistungsbezogene Alarme",
+          "flow_pulse_steps_alerts": "Impulsschrittbezogene Alarme",
+          "flow_state_alerts": "Statusänderungsbezogene Alarme",
+          "flow_efficiency_alerts": "Effizienz (S)COP-bezogene Alarme",
+          "flow_expert_mode": "HVAC Expertenfunktionskarten aktivieren",
+          "show_disconnect_diagnostic": "Verbindungsdiagnose anzeigen"
+        },
+        "data_description": {
+          "flow_temperature_alerts": "Steuern Sie die Sichtbarkeit von Temperaturalarm-Flow-Karten",
+          "flow_voltage_alerts": "Steuern Sie die Sichtbarkeit von Spannungsalarm-Flow-Karten",
+          "flow_current_alerts": "Steuern Sie die Sichtbarkeit von Stromalarm-Flow-Karten",
+          "flow_power_alerts": "Steuern Sie die Sichtbarkeit von Leistungsalarm-Flow-Karten",
+          "flow_pulse_steps_alerts": "Steuern Sie die Sichtbarkeit von Impulsschritt-Alarm-Flow-Karten",
+          "flow_state_alerts": "Steuern Sie die Sichtbarkeit von Statusänderungs-Alarm-Flow-Karten",
+          "flow_efficiency_alerts": "Steuern Sie die Sichtbarkeit von COP- und SCOP-Effizienz-Alarm-Flow-Karten",
+          "flow_expert_mode": "Aktivieren Sie Diagnose- und Systemanalyse-Flow-Karten (Kompressor/Lüftermotor/Wasser Alarm-flows) für HVAC-Experten. Diese Einstellung betrifft nur die Verfügbarkeit von Flow-Karten, NICHT die adaptive Steuerung oder Gebäudemodellparameter.",
+          "show_disconnect_diagnostic": "Fügt drei Diagnosesensoren hinzu: tägliche Verbindungsabbrüche, tägliche Zombie-Erkennungen (Verbindung offen, aber stumm) und die Rohtelemetrie. Nur zur Diagnose der Verbindungsstabilität nützlich."
+        }
+      },
+      "tuya_adaptive_control": {
+        "title": "Adaptive Regelung (neue Sensoren, App neu starten)",
+        "data": {
+          "adaptive_control_enabled": "Adaptive Regelung ein",
+          "adaptive_control_mode": "Regelmodus",
+          "adaptive_min_setpoint": "Niedrigste Wassertemperatur in der Empfehlung",
+          "adaptive_max_setpoint": "Höchste Wassertemperatur in der Empfehlung"
+        },
+        "data_description": {
+          "adaptive_control_enabled": "Berechnet alle 5 Minuten eine Empfehlung für die Wassertemperatur (Simulierte Zieltemperatur) und startet bei einer neuen Empfehlung die Karte 'Adaptive Regelung empfiehlt Temperaturanpassung'. Die App ändert den Sollwert nicht selbst: Nur ein Flow mit dieser Karte setzt die Empfehlung um. Erforderlich: die Raumtemperatur über die Karte 'Raumtemperatur an Wärmepumpe senden' und ein Wert bei 'Gewünschte Innentemperatur'; ohne diesen Wert wird jeder Zyklus übersprungen. COP-, Preis- und Windkorrektur wirken nur über diese Empfehlung. Das Gebäudemodell hat einen eigenen Schalter. Standard: aus.",
+          "adaptive_control_mode": "Wie die Empfehlung berechnet wird. Klassisch: alle 5 Minuten ein kleiner Schritt nach oben oder unten; die Schritte addieren sich. Positionell: Die Empfehlung folgt einer Heizkurve, korrigiert um die Raumtemperatur, und bleibt dadurch ruhig. Heizkörper und Fußbodenheizung haben feste Einstellungen und kein Coast; Manuell verwendet die Gruppen 'Feineinstellung (Positionell – Manuell)' und 'Coast'. Wählen Sie Positionell, wenn ein Flow die Empfehlung umsetzt und der Sollwert bei Klassisch wegdriftet oder schwankt. Tuya: Die Wärmepumpe hält einen neuen Sollwert nur, wenn die Heizkurve auf OFF steht. Standard: Klassisch.",
+          "adaptive_min_setpoint": "Die Empfehlung liegt nie unter diesem Wert. Stimmen Sie ihn auf P111 der Wärmepumpe ab (Werkseinstellung 18 °C). Bereich 15–30 °C. Standard: 18 °C.",
+          "adaptive_max_setpoint": "Die Empfehlung liegt nie über diesem Wert. Mindestens 2 °C über dem niedrigsten Wert. Bei Fußbodenheizung: 3 °C Spielraum über dem höchsten Wert Ihrer Heizkurve lassen, für kaltes Wetter. Bereich 25–65 °C. Standard: 65 °C."
+        }
+      },
+      "tuya_adaptive_curve": {
+        "title": "Adaptive Regelung: Heizkurve (Positionell)",
+        "data": {
+          "adaptive_curve_fixed": "Einmalig in die App-Kurve übernehmen",
+          "adaptive_curve_at_minus15": "App-Kurve: Wasser bei −15 °C außen",
+          "adaptive_curve_at_plus15": "App-Kurve: Wasser bei +15 °C außen"
+        },
+        "data_description": {
+          "adaptive_curve_fixed": "Übernimmt einmalig eine feste Heizkurve der Wärmepumpe (H1–H8, L1–L8) in die zwei Werte unten. Nach dem Speichern springt diese Liste auf '—' zurück; öffnen Sie die Einstellungen erneut, um die neuen Werte zu sehen. Stellen Sie danach die Heizkurve der Wärmepumpe auf OFF.",
+          "adaptive_curve_at_minus15": "Die App-Kurve ist eine Gerade durch diesen Wert und den bei +15 °C. Wird bei der Wahl Heizkörper (50) oder Fußbodenheizung (35) ausgefüllt, solange Sie den Wert nicht selbst geändert haben. Zu kalt bei Frost: 1–2 °C höher. Bereich 20–65 °C. Standard: 45 °C.",
+          "adaptive_curve_at_plus15": "Wird bei der Wahl Heizkörper (35) oder Fußbodenheizung (27) ausgefüllt, solange Sie den Wert nicht selbst geändert haben. Zu kalt bei mildem Wetter: 1–2 °C höher. Bereich 15–50 °C. Standard: 30 °C."
+        }
+      },
+      "tuya_adaptive_tuning_positional": {
+        "title": "Adaptive Regelung: Feineinstellung (Positionell – Manuell)",
+        "data": {
+          "adaptive_pos_kp": "Kp: Grad Wasser pro Grad innen (K/K)",
+          "adaptive_pos_ti": "Ti: Nachstellzeit (Stunden)"
+        },
+        "data_description": {
+          "adaptive_pos_kp": "Um so viele Grad steigt die Empfehlung pro Grad, das es innen zu kalt ist. Höher reagiert schneller, aber unruhiger. Heizkörper und Fußbodenheizung verwenden fest 3. Bereich 1–8. Standard: 3.",
+          "adaptive_pos_ti": "Wie schnell eine bleibende Abweichung innen ausgeglichen wird; kürzer ist schneller. Heizkörper verwenden 3 Stunden, Fußbodenheizung 6 Stunden. Bereich 1–12. Standard: 3."
+        }
+      },
+      "tuya_adaptive_tuning_classic": {
+        "title": "Adaptive Regelung: Feineinstellung (Klassisch)",
+        "data": {
+          "adaptive_pi_kp": "Kp: Proportionalverstärkung",
+          "adaptive_pi_ki": "Ki: Integralverstärkung",
+          "adaptive_pi_deadband": "Totzone ohne Gebäudemodell (°C)"
+        },
+        "data_description": {
+          "adaptive_pi_kp": "Wie stark die Empfehlung auf eine Abweichung innen reagiert. Höher reagiert schneller, mit dem Risiko des Überschwingens. Nur ändern, wenn Sie PI-Regelung kennen. Bereich 0,5–10. Standard: 5,0.",
+          "adaptive_pi_ki": "Wie stark eine bleibende Abweichung innen nachgeregelt wird. Nur ändern, wenn Sie PI-Regelung kennen. Bereich 0,1–5. Standard: 1,5.",
+          "adaptive_pi_deadband": "Innerhalb dieser Abweichung von der gewünschten Raumtemperatur ändert sich die Empfehlung nicht. Zählt nur, wenn 'Gebäudemodell-Lernen aktivieren' aus ist; mit eingeschaltetem Gebäudemodell berechnet die App die Totzone aus dem Wärmeverlust (0,3–0,8 °C). Bereich 0,1–1,0 °C. Standard: 0,3 °C."
+        }
+      },
+      "tuya_adaptive_coast": {
+        "title": "Adaptive Regelung: Coast (Klassisch, Positionell – Manuell)",
+        "data": {
+          "adaptive_coast_enabled": "Coast ein",
+          "adaptive_cooldown_offset": "Coast: Empfehlung unter der Wassertemperatur",
+          "adaptive_cooldown_hysteresis": "Coast: Startschwelle über der Wunschtemperatur",
+          "adaptive_cooldown_strength": "Coast: Anteil an der Empfehlung (0,60–0,95)"
+        },
+        "data_description": {
+          "adaptive_coast_enabled": "Ist es innen zu warm, setzt Coast die Empfehlung unter die aktuelle Wassertemperatur, sodass der Kompressor aus bleibt und das Haus von selbst abkühlt. Gilt für Klassisch und Positionell – Manuell; Heizkörper und Fußbodenheizung verwenden kein Coast. Standard: ein.",
+          "adaptive_cooldown_offset": "Während Coast liegt die Empfehlung so viele Grad unter der aktuellen Wassertemperatur. Bereich 0,5–5 °C. Standard: 1 °C.",
+          "adaptive_cooldown_hysteresis": "Coast startet, wenn es innen so viele Grad wärmer ist als gewünscht, zwei Zyklen nacheinander und nicht fallend. Coast endet, wenn der Unterschied unter die Hälfte dieses Werts fällt, oder früher, wenn der Raum abkühlt und Coast kaum noch wirkt. Bereich 0,1–1,0 °C. Standard: 0,3 °C.",
+          "adaptive_cooldown_strength": "Wie stark Coast gegenüber den anderen Teilen der Empfehlung gewichtet wird. Höher: Coast überwiegt. Standard: 0,80."
+        }
+      },
+      "tuya_priority_weights": {
+        "title": "Adaptive Regelung: Gewichtungsfaktoren",
+        "data": {
+          "priority_comfort": "Komfort",
+          "priority_efficiency": "Effizienz",
+          "priority_cost": "Kosten",
+          "priority_thermal": "Gebäudemodell — nur Klassisch"
+        },
+        "data_description": {
+          "priority_comfort": "Wie stark die Regelung auf die Raumtemperatur gewichtet wird. Positionell regelt immer auf die Raumtemperatur; dort bestimmt dieser Wert, wie viel Spielraum Effizienz und Kosten erhalten, um die gewünschte Raumtemperatur zu verschieben: Ein niedrigerer Wert gibt ihnen mehr Spielraum. Die vier Werte werden zusammen auf 100% umgerechnet. Standard: 50%.",
+          "priority_efficiency": "Wie stark ein höherer COP gewichtet wird. Bei Positionell verschiebt dies nur die gewünschte Raumtemperatur, zusammen mit Kosten höchstens 1,5 °C. Standard: 15%.",
+          "priority_cost": "Wie stark ein niedriger Strompreis gewichtet wird. Bei hohen Preisen vorübergehend stärker (15% → 45%). Bei Positionell verschiebt dies nur die gewünschte Raumtemperatur, zusammen mit Effizienz höchstens 1,5 °C. Standard: 15%.",
+          "priority_thermal": "Wie stark die Vorhersage des Gebäudemodells gewichtet wird. Zählt erst ab einer Zuverlässigkeit von 50%. 0 = aus. Bereich 0–50%. Standard: 20%."
+        }
+      },
+      "tuya_building_model": {
+        "title": "Gebäudemodell-Lernen (neue Sensoren, App neu starten)",
+        "data": {
+          "building_model_enabled": "Gebäudemodell-Lernen aktivieren",
+          "building_model_forgetting_factor": "Lernen: Vergissfaktor",
+          "building_profile": "Gebäudetyp",
+          "building_model_emitter_type": "Wärmeabgabesystem",
+          "building_model_buffer_volume": "Pufferspeicher",
+          "reset_building_model": "Gebäudemodell-Lernen zurücksetzen",
+          "enable_dynamic_pint": "Dynamische interne Gewinne"
+        },
+        "data_description": {
+          "building_model_enabled": "Lernen Sie thermische Eigenschaften Ihres Hauses (thermische Masse, Wärmeverlust, Solargewinn). Ermöglicht Temperaturvorhersagen und verbessert die Regelgenauigkeit im Laufe der Zeit.",
+          "building_model_forgetting_factor": "⚠️ Erweitert: Wie schnell sich das Modell an Änderungen anpasst. Höher = stabiler, besseres Vertrauen. NICHT ändern, außer bei spezifischen Lernproblemen. Bereich 0.9985–0.9995. Standard: 0.999. Wirkt sofort; das gelernte Modell bleibt erhalten.",
+          "building_profile": "C = Wärmespeicher (kWh/°C), UA = Wärmeverlust (kW/°C), τ = Zeitkonstante (Stunden). Wählen nach Konstruktion. Modell passt sich an.",
+          "building_model_emitter_type": "Startwert für die Wärmeabgabe-Verzögerung: die Zeit zwischen der von der Wärmepumpe gelieferten Wärme und der Wärme, die den Raum erreicht. Heizkörper 30 min, Fußbodenheizung 180 min. Automatisch nutzt den Regelmodus (Positionell – Heizkörper/Fußbodenheizung), sonst den Modus der Wärmepumpe, wenn dieser Fußboden und Heizkörper unterscheidet. Das Gebäudemodell lernt die tatsächliche Verzögerung danach selbst (nach etwa 3 Tagen).",
+          "building_model_buffer_volume": "Inhalt eines Pufferspeichers zwischen Wärmepumpe und Wärmeabgabe, in Litern. 0 = kein Pufferspeicher. Jeder Liter addiert 1 Minute zum Startwert der Wärmeabgabe-Verzögerung. Das Gebäudemodell lernt die tatsächliche Verzögerung danach selbst.",
+          "reset_building_model": "Aktivieren zum Zurücksetzen aller gelernten Gebäudeparameter (C, UA, τ, g, P_int) und Neustart des Lernens mit ausgewähltem Gebäudeprofil. Deaktiviert sich automatisch nach Reset. Verwenden wenn Diagnose korrupten Zustand zeigt (negative Werte, 0% Konfidenz mit vielen Samples).",
+          "enable_dynamic_pint": "Berücksichtigt Wärme von Menschen, Kochen, Geräten je nach Zeit. Nacht (23-06h): 40% (schlafen), Tag (06-18h): 100% (normal), Abend (18-23h): 180% (kochen, TV). Verbessert Vorhersage ~10-15%. Wirkt erst nach 'Gebäudemodell-Lernen zurücksetzen'."
+        }
+      },
+      "tuya_building_insights": {
+        "title": "Gebäudeerkenntnisse & Empfehlungen (neue Sensoren, App neu starten)",
+        "data": {
+          "building_insights_enabled": "Gebäudeerkenntnisse Aktivieren",
+          "insights_min_confidence": "Mindestvertrauen"
+        },
+        "data_description": {
+          "building_insights_enabled": "Analysieren Sie das thermische Gebäudemodell und geben Sie Energiespartipps mit ROI-Schätzungen. Erkenntnisse erscheinen nach 24-48 Stunden Lernen. ⚠️ Voraussetzung: Gebäudemodell-Lernen muss aktiviert sein.",
+          "insights_min_confidence": "Zeigen Sie nur Erkenntnisse an, wenn das Gebäudemodellvertrauen diesen Schwellenwert überschreitet. 70% = ~24-48 Stunden Lernen. Niedrigere Werte zeigen frühere Erkenntnisse mit geringerer Genauigkeit."
+        }
+      },
+      "tuya_weather_forecast": {
+        "title": "Wettervorhersage (neue Sensoren, App neu starten)",
+        "data": {
+          "enable_weather_forecast": "Wettervorhersage aktivieren neben der regulären Datenerfassung",
+          "forecast_location_lat": "Standort: Breitengrad",
+          "forecast_location_lon": "Standort: Längengrad"
+        },
+        "data_description": {
+          "enable_weather_forecast": "Wettervorhersage-Sensoren anzeigen (Prognoseberatung, optimale Verzögerung, COP-Korrektur). Open-Meteo-Daten werden im Hintergrund als Fallback für Wind, Temperatur und Solarstrahlung abgerufen. Voraussetzung: Adaptive Steuerung muss aktiviert sein. Kostenlose API, kein Konto erforderlich.",
+          "forecast_location_lat": "Breitengrad für Wettervorhersage (z.B. Amsterdam = 52.37). Finden Sie Ihre Koordinaten auf maps.google.com. Solange der Standardort (Amsterdam) eingestellt ist, verwendet die adaptive Steuerung den Außenfühler der Wärmepumpe statt der Vorhersage.",
+          "forecast_location_lon": "Längengrad für Wettervorhersage (z.B. Amsterdam = 4.90). Finden Sie Ihre Koordinaten auf maps.google.com."
+        }
+      },
+      "tuya_price_optimizer": {
+        "title": "Energiepreis-Optimierung (neue Sensoren, App neu starten)",
+        "data": {
+          "price_optimizer_enabled": "Preisoptimierung aktivieren",
+          "price_calculation_mode": "Preisberechnungsmodus",
+          "supplier_fee_inc_vat": "Lieferantengebühr (€/kWh inkl. MwSt)",
+          "electricity_tax_inc_vat": "Energiesteuer (€/kWh inkl. MwSt)",
+          "vat_percentage": "MwSt-Prozentsatz (%)",
+          "price_threshold_mode": "Preisschwellen",
+          "price_threshold_very_low": "Sehr Niedriger Preisschwellenwert",
+          "price_threshold_low": "Niedriger Preisschwellenwert",
+          "price_threshold_normal": "Normaler Preisschwellenwert",
+          "price_threshold_high": "Hoher Preisschwellenwert",
+          "price_max_preheat_offset": "Maximale Vorheiz-Offset",
+          "adaptive_price_block_hours": "Preisblock-Größe",
+          "adaptive_price_warning_hours": "Teurer Block Warnzeit",
+          "adaptive_price_trend_hours": "Preistrend-Analysefenster"
+        },
+        "data_description": {
+          "price_optimizer_enabled": "Optimieren Sie die Heizung basierend auf Day-Ahead-Energiepreisen (empfangen über die Flow-Karte 'Energiepreise an Wärmepumpe senden'). Vorheizen während niedriger Preisperioden, Reduzierung während hoher Preisperioden. Erfordert dynamischen Energievertrag. Geschätzte Einsparungen: €400-600/Jahr. ⚠️ Voraussetzung: 'Adaptive Regelung ein' (Gruppe 'Adaptive Regelung').",
+          "price_calculation_mode": "Markt: Spotpreis + MwSt. Markt+: plus Lieferantengebühr. All-in: plus Energiesteuer (Gesamtkosten).",
+          "supplier_fee_inc_vat": "Lieferantengebühr pro kWh, inklusive MwSt. Überprüfen Sie Ihren Energievertrag auf diesen Wert.",
+          "electricity_tax_inc_vat": "Energiesteuer pro kWh, inklusive MwSt. Niederlande 2024: ~€0.11085. Überprüfen Sie Ihre Rechnung für aktuelle Rate.",
+          "vat_percentage": "MwSt-Prozentsatz auf Marktpreis. Niederlande: 21% (Standard), 9% (ermäßigter Satz für einige Situationen).",
+          "price_threshold_mode": "Automatisch: Von den Stunden 12 Stunden zurück bis 12 Stunden voraus gelten die günstigsten 10% als 'sehr niedrig', die nächsten 20% als 'niedrig', die teuersten 10% als 'sehr hoch' und die 20% darunter als 'hoch'. Mit weniger als 12 bekannten Preisen gelten die festen Beträge; bei weniger als €0,03/kWh Unterschied gilt jede Stunde als 'normal'. Fest: die vier Beträge unten.",
+          "price_threshold_very_low": "Maximaler Preis als 'sehr niedrig' für maximales Vorheizen (+1.5°C). Marktpreis ohne MwSt. und Aufschläge, nur bei 'Fest' verwendet. Standard: €0.04/kWh",
+          "price_threshold_low": "Maximaler Preis als 'niedrig' für mäßiges Vorheizen (+0.75°C). Marktpreis ohne MwSt. und Aufschläge, nur bei 'Fest' verwendet. Standard: €0.06/kWh",
+          "price_threshold_normal": "Maximaler Preis als 'normal' für Temperaturerhaltung (0°C Anpassung). Marktpreis ohne MwSt. und Aufschläge, nur bei 'Fest' verwendet. Standard: €0.10/kWh",
+          "price_threshold_high": "Maximaler Preis als 'hoch' vor 'sehr hoch' Reduzierung (-1.0°C). Marktpreis ohne MwSt. und Aufschläge, nur bei 'Fest' verwendet. Standard: €0.12/kWh",
+          "price_max_preheat_offset": "Maximale Temperaturerhöhung während sehr niedriger Preisperioden. Standard: 1.5°C",
+          "adaptive_price_block_hours": "Größe der günstigsten/teuersten Blöcke für Day-Ahead-Planung. Verwendet von 'günstigster Block gestartet' Trigger und Block-Erkennung. Standard: 4 Stunden",
+          "adaptive_price_warning_hours": "Löst 'teure Periode naht' Flow N Stunden vor Start des teuren Blocks aus. Zum Vorheizen des Gebäudes verwenden. Standard: 2 Stunden",
+          "adaptive_price_trend_hours": "Anzahl zukünftiger Stunden für Preistrend-Erkennung (steigend/fallend/stabil). Verwendet von 'Preistrend geändert' Trigger. Standard: 6 Stunden"
+        }
+      },
+      "tuya_cop_optimizer": {
+        "title": "COP-Optimierung",
+        "data": {
+          "cop_optimizer_enabled": "COP-Optimierung aktivieren",
+          "cop_min_acceptable": "Minimal Akzeptabler COP",
+          "cop_target": "Ziel-COP",
+          "cop_strategy": "Optimierungsstrategie"
+        },
+        "data_description": {
+          "cop_optimizer_enabled": "Optimieren Sie die Vorlauftemperatur für maximale Effizienz basierend auf historischen COP-Daten. Lernt optimale Einstellungen für jede Außentemperatur. Geschätzte Einsparungen: €200-300/Jahr. ⚠️ Voraussetzung: COP-Berechnung muss aktiviert sein.",
+          "cop_min_acceptable": "Optimierung starten, wenn COP unter diesen Wert fällt. Standard: 2.5",
+          "cop_target": "Zieleffizienz anzustreben. System versucht COP auf diesen Wert zu verbessern. Standard: 3.5",
+          "cop_strategy": "Wie aggressiv zu optimieren. Konservativ = langsame sichere Anpassungen, Ausgewogen = moderat (empfohlen), Aggressiv = schnelle experimentelle Anpassungen."
+        }
+      },
+      "tuya_wind_correction": {
+        "title": "Windkorrektur",
+        "data": {
+          "wind_correction_enabled": "Windkorrektur aktivieren",
+          "wind_sensitivity": "Windempfindlichkeit des Hauses",
+          "wind_max_correction": "Maximale Temperaturkorrektur (°C)"
+        },
+        "data_description": {
+          "wind_correction_enabled": "Nur im positionellen Regelmodus mit Heizkurve: erhöht die Vorlauftemperatur, wenn es stärker als üblich weht, und senkt sie bei weniger Wind. Keine Wirkung im klassischen Modus.",
+          "wind_sensitivity": "Wie viel mehr Wärme das Haus verliert, wenn es stärker als üblich weht. Geschützt: Reihenmittelhaus, luftdicht oder Neubau. Mittel: gewöhnliches Haus. Exponiert: freistehend, offene Lage oder zugig.",
+          "wind_max_correction": "Größte Änderung der Vorlauftemperatur durch Wind, nach oben und unten."
+        }
+      },
+      "tuya_solar_radiation": {
+        "title": "Sonnenstrahlungsquelle",
+        "data": {
+          "solar_panel_wp": "Solarmodulsystemgröße (Wp)",
+          "solar_panel_efficiency": "Solarmodule Effizienzfaktor"
+        },
+        "data_description": {
+          "solar_panel_wp": "Gesamte Spitzenleistung Ihres Solarmodulsystems in Wp. Z.B. 6000 für ein 6 kWp System.",
+          "solar_panel_efficiency": "Reale Effizienz im Vergleich zu STC-Bedingungen. Standard 0,85 berücksichtigt Temperatur, Beschattung und Wechselrichterverluste."
+        }
+      },
+      "tuya_diagnostics": {
+        "title": "Diagnose",
+        "data": {
+          "force_reconnect": "Erzwungene Neuverbindung zum Gerät",
+          "capability_diagnostics": "Diagnose-Bericht für Funktionen erstellen"
+        },
+        "data_description": {
+          "force_reconnect": "Klicken Sie, um sofort eine Neuverbindung zum Tuya-Gerät herzustellen. Verwenden Sie dies, wenn das Gerät den Status 'Getrennt' anzeigt. Umgeht automatische Neuverbindungsverzögerungen und setzt den Fehlerwiederherstellungsstatus zurück.",
+          "capability_diagnostics": "Klicken Sie, um einen detaillierten Bericht zu erstellen, der zeigt, welche Funktionen funktionieren und welche Nullwerte haben"
+        }
+      },
+      "tuya_energy_management": {
+        "title": "Energieverwaltung",
+        "data": {
+          "reset_external_energy_total": "Externe Gesamtenergiezähler zurücksetzen",
+          "reset_external_energy_daily": "Externe Tagesenergiezähler zurücksetzen"
+        },
+        "data_description": {
+          "reset_external_energy_total": "Klicken Sie, um den externen Gesamtenergiezähler auf Null zurückzusetzen. Dies löscht alle akkumulierten Energiemessungen von Flow-Karten.",
+          "reset_external_energy_daily": "Klicken Sie, um den externen Tagesenergiezähler auf Null zurückzusetzen. Dies löscht die heutigen akkumulierten Energiemessungen von Flow-Karten."
+        }
+      },
+      "aurora3_modbus_connection": {
+        "title": "Modbus Verbindung",
+        "data": {
+          "modbus_host": "IP-Adresse (Elfin EW11A oder Modbus Gateway)",
+          "modbus_port": "TCP-Port",
+          "modbus_unit_id": "Modbus Einheits-ID",
+          "modbus_timeout_s": "TCP-Timeout (Sekunden)"
+        },
+        "data_description": {
+          "modbus_port": "Muss dem 'Local port' des Modbus-Gateways entsprechen (die Einrichtungsanleitung verwendet 502). Das serielle Protokoll des Gateways muss auf Modbus stehen.",
+          "modbus_timeout_s": "Maximale Wartezeit auf eine Modbus-TCP-Antwort, bevor die Anfrage als Timeout gilt. Standard ist 10 Sekunden."
+        }
+      },
+      "aurora3_polling": {
+        "title": "Abfrageintervalle",
+        "data": {
+          "poll_superfast_s": "Superschnelles Abfrageintervall (Sekunden)",
+          "poll_superfast_adaptive": "Adaptive superschnelle Abfrage",
+          "poll_fast_s": "Schnelles Abfrageintervall (Sekunden)",
+          "poll_medium_s": "Mittleres Abfrageintervall (Sekunden)",
+          "poll_slow_s": "Langsames Abfrageintervall (Sekunden)"
+        },
+        "data_description": {
+          "poll_superfast_adaptive": "Wenn sich ein superschnelles Register aendert, wird der naechste Lesevorgang nach 2 Sekunden geplant. Bei stabilen Werten gilt wieder das superschnelle Intervall."
+        }
+      },
+      "aurora3_cop_efficiency": {
+        "title": "COP (Leistungszahl) Einstellungen",
+        "data": {
+          "cop_calculation_enabled": "COP-Berechnung aktivieren"
+        },
+        "data_description": {
+          "cop_calculation_enabled": "Aktivieren Sie die automatische COP (Effizienz) Berechnung unter Verwendung verfügbarer Datenquellen."
+        }
+      },
+      "aurora3_features": {
+        "title": "Funktionseinstellungen (App-Neustart erforderlich)",
+        "data": {
+          "enable_power_measurements": "Interne Leistungsmessfunktionen aktivieren"
+        },
+        "data_description": {
+          "enable_power_measurements": "Zeigen/Verbergen Sie Leistungsmessfunktionen (Stromverbrauch). Deaktivieren für eine übersichtlichere Oberfläche, wenn Ihr Gerät keine Leistungsüberwachung hat."
+        }
+      },
+      "aurora3_adaptive_control": {
+        "title": "Adaptive Regelung",
+        "data": {
+          "adaptive_control_enabled": "Adaptive Regelung ein",
+          "adaptive_control_mode": "Regelmodus",
+          "adaptive_min_setpoint": "Niedrigste Wassertemperatur in der Empfehlung (°C)",
+          "adaptive_max_setpoint": "Höchste Wassertemperatur in der Empfehlung (°C)"
+        },
+        "data_description": {
+          "adaptive_control_enabled": "Berechnet alle 5 Minuten eine Empfehlung für die Wassertemperatur (Simulierte Zieltemperatur) und startet bei einer neuen Empfehlung die Karte 'Adaptive Regelung empfiehlt Temperaturanpassung'. Die App ändert den Sollwert nicht selbst: Nur ein Flow mit dieser Karte setzt die Empfehlung um. Erforderlich: die Raumtemperatur über die Karte 'Raumtemperatur an Wärmepumpe senden' und ein Wert bei 'Gewünschte Innentemperatur'; ohne diesen Wert wird jeder Zyklus übersprungen. COP-, Preis- und Windkorrektur wirken nur über diese Empfehlung. Das Gebäudemodell hat einen eigenen Schalter. Standard: aus.",
+          "adaptive_control_mode": "Wie die Empfehlung berechnet wird. Klassisch: alle 5 Minuten ein kleiner Schritt nach oben oder unten; die Schritte addieren sich. Positionell: Die Empfehlung folgt einer Heizkurve, korrigiert um die Raumtemperatur, und bleibt dadurch ruhig. Heizkörper und Fußbodenheizung haben feste Einstellungen und kein Coast; Manuell verwendet die Gruppen 'Feineinstellung (Positionell – Manuell)' und 'Coast'. Wählen Sie Positionell, wenn ein Flow die Empfehlung umsetzt und der Sollwert bei Klassisch wegdriftet oder schwankt. Standard: Klassisch.",
+          "adaptive_min_setpoint": "Die Empfehlung liegt nie unter diesem Wert. Stimmen Sie ihn auf P111 der Wärmepumpe ab (Werkseinstellung 18 °C). Bereich 15–30 °C. Standard: 18 °C.",
+          "adaptive_max_setpoint": "Die Empfehlung liegt nie über diesem Wert. Mindestens 2 °C über dem niedrigsten Wert. Bei Fußbodenheizung: 3 °C Spielraum über dem höchsten Wert Ihrer Heizkurve lassen, für kaltes Wetter. Bereich 25–60 °C. Standard: 60 °C."
+        }
+      },
+      "aurora3_adaptive_curve": {
+        "title": "Adaptive Regelung: Heizkurve (Positionell)",
+        "data": {
+          "adaptive_curve_source": "Grundlage der Empfehlung",
+          "adaptive_curve_at_minus15": "App-Kurve: Wasser bei −15 °C außen (°C)",
+          "adaptive_curve_at_plus15": "App-Kurve: Wasser bei +15 °C außen (°C)"
+        },
+        "data_description": {
+          "adaptive_curve_source": "App-Kurve: die zwei Werte unten, bei der Außentemperatur, die die App verwendet (Flow-Karte unter 1 Stunde alt, sonst Open-Meteo, sonst der Sensor der Wärmepumpe). Heizkurve der Wärmepumpe: Die App folgt laufend dem Wert, den die Klimakurve der Wärmepumpe berechnet, auch nach einer Änderung an der Wärmepumpe. Wählen Sie dies nur, wenn Sie diese Kurve selbst eingestellt haben. Liefert die Wärmepumpe keinen Wert, gilt die App-Kurve. Standard: App-Kurve.",
+          "adaptive_curve_at_minus15": "Die App-Kurve ist eine Gerade durch diesen Wert und den bei +15 °C. Wird bei der Wahl Heizkörper (50) oder Fußbodenheizung (35) ausgefüllt, solange Sie den Wert nicht selbst geändert haben. Zu kalt bei Frost: 1–2 °C höher. Bereich 20–65 °C. Standard: 45 °C.",
+          "adaptive_curve_at_plus15": "Wird bei der Wahl Heizkörper (35) oder Fußbodenheizung (27) ausgefüllt, solange Sie den Wert nicht selbst geändert haben. Zu kalt bei mildem Wetter: 1–2 °C höher. Bereich 15–50 °C. Standard: 30 °C."
+        }
+      },
+      "aurora3_adaptive_tuning_positional": {
+        "title": "Adaptive Regelung: Feineinstellung (Positionell – Manuell)",
+        "data": {
+          "adaptive_pos_kp": "Kp: Grad Wasser pro Grad innen (K/K)",
+          "adaptive_pos_ti": "Ti: Nachstellzeit (Stunden)"
+        },
+        "data_description": {
+          "adaptive_pos_kp": "Um so viele Grad steigt die Empfehlung pro Grad, das es innen zu kalt ist. Höher reagiert schneller, aber unruhiger. Heizkörper und Fußbodenheizung verwenden fest 3. Bereich 1–8. Standard: 3.",
+          "adaptive_pos_ti": "Wie schnell eine bleibende Abweichung innen ausgeglichen wird; kürzer ist schneller. Heizkörper verwenden 3 Stunden, Fußbodenheizung 6 Stunden. Bereich 1–12. Standard: 3."
+        }
+      },
+      "aurora3_adaptive_tuning_classic": {
+        "title": "Adaptive Regelung: Feineinstellung (Klassisch)",
+        "data": {
+          "adaptive_pi_kp": "Kp: Proportionalverstärkung",
+          "adaptive_pi_ki": "Ki: Integralverstärkung",
+          "adaptive_pi_deadband": "Totzone ohne Gebäudemodell (°C)"
+        },
+        "data_description": {
+          "adaptive_pi_kp": "Wie stark die Empfehlung auf eine Abweichung innen reagiert. Höher reagiert schneller, mit dem Risiko des Überschwingens. Nur ändern, wenn Sie PI-Regelung kennen. Bereich 0,5–10. Standard: 5,0.",
+          "adaptive_pi_ki": "Wie stark eine bleibende Abweichung innen nachgeregelt wird. Nur ändern, wenn Sie PI-Regelung kennen. Bereich 0,1–5. Standard: 1,5.",
+          "adaptive_pi_deadband": "Innerhalb dieser Abweichung von der gewünschten Raumtemperatur ändert sich die Empfehlung nicht. Zählt nur, wenn 'Gebäudemodell-Lernen aktivieren' aus ist; mit eingeschaltetem Gebäudemodell berechnet die App die Totzone aus dem Wärmeverlust (0,3–0,8 °C). Bereich 0,1–1,0 °C. Standard: 0,3 °C."
+        }
+      },
+      "aurora3_adaptive_coast": {
+        "title": "Adaptive Regelung: Coast (Klassisch, Positionell – Manuell)",
+        "data": {
+          "adaptive_coast_enabled": "Coast ein",
+          "adaptive_cooldown_offset": "Coast: Empfehlung unter der Wassertemperatur (°C)",
+          "adaptive_cooldown_hysteresis": "Coast: Startschwelle über der Wunschtemperatur (°C)",
+          "adaptive_cooldown_strength": "Coast: Anteil an der Empfehlung (0,60–0,95)",
+          "adaptive_cooldown_max_cycles": "Coast: maximale Dauer (5-Min.-Zyklen)"
+        },
+        "data_description": {
+          "adaptive_coast_enabled": "Ist es innen zu warm, setzt Coast die Empfehlung unter die aktuelle Wassertemperatur, sodass der Kompressor aus bleibt und das Haus von selbst abkühlt. Gilt für Klassisch und Positionell – Manuell; Heizkörper und Fußbodenheizung verwenden kein Coast. Standard: ein.",
+          "adaptive_cooldown_offset": "Während Coast liegt die Empfehlung so viele Grad unter der aktuellen Wassertemperatur. Bereich 0,5–5 °C. Standard: 1 °C.",
+          "adaptive_cooldown_hysteresis": "Coast startet, wenn es innen so viele Grad wärmer ist als gewünscht, zwei Zyklen nacheinander und nicht fallend. Coast endet, wenn der Unterschied unter die Hälfte dieses Werts fällt, oder früher, wenn der Raum abkühlt und Coast kaum noch wirkt. Bereich 0,1–1,0 °C. Standard: 0,3 °C.",
+          "adaptive_cooldown_strength": "Wie stark Coast gegenüber den anderen Teilen der Empfehlung gewichtet wird. Höher: Coast überwiegt. Standard: 0,80.",
+          "adaptive_cooldown_max_cycles": "Coast endet spätestens nach dieser Anzahl Zyklen, auch wenn es innen noch zu warm ist. 24 = 2 Stunden. Bereich 6–48. Standard: 24."
+        }
+      },
+      "aurora3_priority_weights": {
+        "title": "Adaptive Regelung: Gewichtungsfaktoren",
+        "data": {
+          "priority_comfort": "Komfort (%)",
+          "priority_efficiency": "Effizienz (%)",
+          "priority_cost": "Kosten (%)",
+          "priority_thermal": "Gebäudemodell (%) — nur Klassisch"
+        },
+        "data_description": {
+          "priority_comfort": "Wie stark die Regelung auf die Raumtemperatur gewichtet wird. Positionell regelt immer auf die Raumtemperatur; dort bestimmt dieser Wert, wie viel Spielraum Effizienz und Kosten erhalten, um die gewünschte Raumtemperatur zu verschieben: Ein niedrigerer Wert gibt ihnen mehr Spielraum. Die vier Werte werden zusammen auf 100% umgerechnet. Standard: 50%.",
+          "priority_efficiency": "Wie stark ein höherer COP gewichtet wird. Bei Positionell verschiebt dies nur die gewünschte Raumtemperatur, zusammen mit Kosten höchstens 1,5 °C. Standard: 15%.",
+          "priority_cost": "Wie stark ein niedriger Strompreis gewichtet wird. Bei hohen Preisen vorübergehend stärker (15% → 45%). Bei Positionell verschiebt dies nur die gewünschte Raumtemperatur, zusammen mit Effizienz höchstens 1,5 °C. Standard: 15%.",
+          "priority_thermal": "Wie stark die Vorhersage des Gebäudemodells gewichtet wird. Zählt erst ab einer Zuverlässigkeit von 50%. 0 = aus. Bereich 0–50%. Standard: 20%."
+        }
+      },
+      "aurora3_building_model": {
+        "title": "Gebäudemodell-Lernen",
+        "data": {
+          "building_model_enabled": "Gebäudemodell-Lernen aktivieren",
+          "building_model_forgetting_factor": "Lernen: Vergissfaktor (λ)",
+          "building_profile": "Gebäudetyp",
+          "building_model_emitter_type": "Wärmeabgabesystem",
+          "building_model_buffer_volume": "Pufferspeicher",
+          "reset_building_model": "Gebäudemodell-Lernen zurücksetzen",
+          "enable_dynamic_pint": "Dynamische interne Gewinne"
+        },
+        "data_description": {
+          "building_model_enabled": "Lernen Sie thermische Eigenschaften Ihres Hauses (thermische Masse, Wärmeverlust, Solargewinn). Ermöglicht Temperaturvorhersagen und verbessert die Regelgenauigkeit im Laufe der Zeit.",
+          "building_model_forgetting_factor": "⚠️ Erweitert: Wie schnell sich das Modell an Änderungen anpasst. Höher = stabiler, besseres Vertrauen. NICHT ändern, außer bei spezifischen Lernproblemen. Bereich 0.9985–0.9995. Standard: 0.999. Wirkt sofort; das gelernte Modell bleibt erhalten.",
+          "building_profile": "C = Wärmespeicher (kWh/°C), UA = Wärmeverlust (kW/°C), τ = Zeitkonstante (Stunden). Wählen nach Konstruktion. Modell passt sich an.",
+          "building_model_emitter_type": "Startwert für die Wärmeabgabe-Verzögerung: die Zeit zwischen der von der Wärmepumpe gelieferten Wärme und der Wärme, die den Raum erreicht. Heizkörper 30 min, Fußbodenheizung 180 min. Automatisch nutzt den Regelmodus (Positionell – Heizkörper/Fußbodenheizung), sonst den Modus der Wärmepumpe, wenn dieser Fußboden und Heizkörper unterscheidet. Das Gebäudemodell lernt die tatsächliche Verzögerung danach selbst (nach etwa 3 Tagen).",
+          "building_model_buffer_volume": "Inhalt eines Pufferspeichers zwischen Wärmepumpe und Wärmeabgabe, in Litern. 0 = kein Pufferspeicher. Jeder Liter addiert 1 Minute zum Startwert der Wärmeabgabe-Verzögerung. Das Gebäudemodell lernt die tatsächliche Verzögerung danach selbst.",
+          "reset_building_model": "Aktivieren zum Zurücksetzen aller gelernten Gebäudeparameter (C, UA, τ, g, P_int) und Neustart des Lernens mit ausgewähltem Gebäudeprofil. Deaktiviert sich automatisch nach Reset. Verwenden wenn Diagnose korrupten Zustand zeigt (negative Werte, 0% Konfidenz mit vielen Samples).",
+          "enable_dynamic_pint": "Berücksichtigt Wärme von Menschen, Kochen, Geräten je nach Zeit. Nacht (23–06h): 40% (schlafen), Tag (06–18h): 100% (normal), Abend (18–23h): 180% (kochen, TV). Verbessert Vorhersage ~10–15%. Wirkt erst nach 'Gebäudemodell-Lernen zurücksetzen'."
+        }
+      },
+      "aurora3_building_insights": {
+        "title": "Gebäudeerkenntnisse & Empfehlungen",
+        "data": {
+          "building_insights_enabled": "Gebäudeerkenntnisse Aktivieren",
+          "insights_min_confidence": "Mindestvertrauen (%)"
+        },
+        "data_description": {
+          "building_insights_enabled": "Analysieren Sie das thermische Gebäudemodell und geben Sie Energiespartipps mit ROI-Schätzungen. Erkenntnisse erscheinen nach 24–48 Stunden Lernen. ⚠️ Voraussetzung: Gebäudemodell-Lernen muss aktiviert sein.",
+          "insights_min_confidence": "Zeigen Sie nur Erkenntnisse an, wenn das Gebäudemodellvertrauen diesen Schwellenwert überschreitet. 70% = ~24–48 Stunden Lernen. Niedrigere Werte zeigen frühere Erkenntnisse mit geringerer Genauigkeit."
+        }
+      },
+      "aurora3_weather_forecast": {
+        "title": "Wettervorhersage",
+        "data": {
+          "enable_weather_forecast": "Wettervorhersage-Integration aktivieren",
+          "forecast_location_lat": "Standort: Breitengrad",
+          "forecast_location_lon": "Standort: Längengrad"
+        },
+        "data_description": {
+          "enable_weather_forecast": "Wettervorhersage-Sensoren anzeigen (Prognoseberatung, optimale Verzögerung, COP-Korrektur). Open-Meteo-Daten werden im Hintergrund als Fallback für Wind, Temperatur und Solarstrahlung abgerufen. Voraussetzung: Adaptive Steuerung muss aktiviert sein. Kostenlose API, kein Konto erforderlich.",
+          "forecast_location_lat": "Breitengrad für Wettervorhersage (z.B. Amsterdam = 52.37). Finden Sie Ihre Koordinaten auf maps.google.com. Solange der Standardort (Amsterdam) eingestellt ist, verwendet die adaptive Steuerung den Außenfühler der Wärmepumpe statt der Vorhersage.",
+          "forecast_location_lon": "Längengrad für Wettervorhersage (z.B. Amsterdam = 4.90). Finden Sie Ihre Koordinaten auf maps.google.com."
+        }
+      },
+      "aurora3_price_optimizer": {
+        "title": "Energiepreis-Optimierung",
+        "data": {
+          "price_optimizer_enabled": "Preisoptimierung aktivieren",
+          "price_calculation_mode": "Preisberechnungsmodus",
+          "supplier_fee_inc_vat": "Lieferantengebühr (€/kWh inkl. MwSt)",
+          "electricity_tax_inc_vat": "Energiesteuer (€/kWh inkl. MwSt)",
+          "vat_percentage": "MwSt-Prozentsatz (%)",
+          "price_threshold_mode": "Preisschwellen",
+          "price_threshold_very_low": "Sehr Niedriger Preisschwellenwert (€/kWh)",
+          "price_threshold_low": "Niedriger Preisschwellenwert (€/kWh)",
+          "price_threshold_normal": "Normaler Preisschwellenwert (€/kWh)",
+          "price_threshold_high": "Hoher Preisschwellenwert (€/kWh)",
+          "price_max_preheat_offset": "Maximale Vorheiz-Offset (°C)",
+          "adaptive_price_block_hours": "Preisblock-Größe (Stunden)",
+          "adaptive_price_warning_hours": "Teurer Block Warnzeit (Stunden)",
+          "adaptive_price_trend_hours": "Preistrend-Analysefenster (Stunden)"
+        },
+        "data_description": {
+          "price_optimizer_enabled": "Optimieren Sie die Heizung basierend auf Day-Ahead-Energiepreisen (empfangen über die Flow-Karte 'Energiepreise an Wärmepumpe senden'). Vorheizen während niedriger Preisperioden, Reduzierung während hoher Preisperioden. Erfordert dynamischen Energievertrag. Geschätzte Einsparungen: €400–600/Jahr. ⚠️ Voraussetzung: 'Adaptive Regelung ein' (Gruppe 'Adaptive Regelung').",
+          "price_calculation_mode": "Markt: Spotpreis + MwSt. Markt+: plus Lieferantengebühr. All-in: plus Energiesteuer (Gesamtkosten).",
+          "supplier_fee_inc_vat": "Lieferantengebühr pro kWh, inklusive MwSt. Überprüfen Sie Ihren Energievertrag auf diesen Wert.",
+          "electricity_tax_inc_vat": "Energiesteuer pro kWh, inklusive MwSt. Niederlande 2024: ~€0.11085. Überprüfen Sie Ihre Rechnung für aktuelle Rate.",
+          "vat_percentage": "MwSt-Prozentsatz auf Marktpreis. Niederlande: 21% (Standard), 9% (ermäßigter Satz für einige Situationen).",
+          "price_threshold_mode": "Automatisch: Von den Stunden 12 Stunden zurück bis 12 Stunden voraus gelten die günstigsten 10% als 'sehr niedrig', die nächsten 20% als 'niedrig', die teuersten 10% als 'sehr hoch' und die 20% darunter als 'hoch'. Mit weniger als 12 bekannten Preisen gelten die festen Beträge; bei weniger als €0,03/kWh Unterschied gilt jede Stunde als 'normal'. Fest: die vier Beträge unten.",
+          "price_threshold_very_low": "Maximaler Preis als 'sehr niedrig' für maximales Vorheizen (+1.5°C). Marktpreis ohne MwSt. und Aufschläge, nur bei 'Fest' verwendet. Standard: €0.04/kWh",
+          "price_threshold_low": "Maximaler Preis als 'niedrig' für mäßiges Vorheizen (+0.75°C). Marktpreis ohne MwSt. und Aufschläge, nur bei 'Fest' verwendet. Standard: €0.06/kWh",
+          "price_threshold_normal": "Maximaler Preis als 'normal' für Temperaturerhaltung (0°C Anpassung). Marktpreis ohne MwSt. und Aufschläge, nur bei 'Fest' verwendet. Standard: €0.10/kWh",
+          "price_threshold_high": "Maximaler Preis als 'hoch' vor 'sehr hoch' Reduzierung (-1.0°C). Marktpreis ohne MwSt. und Aufschläge, nur bei 'Fest' verwendet. Standard: €0.12/kWh",
+          "price_max_preheat_offset": "Maximale Temperaturerhöhung während sehr niedriger Preisperioden. Standard: 1.5°C",
+          "adaptive_price_block_hours": "Größe der günstigsten/teuersten Blöcke für Day-Ahead-Planung. Verwendet von 'günstigster Block gestartet' Trigger und Block-Erkennung. Standard: 4 Stunden",
+          "adaptive_price_warning_hours": "Löst 'teure Periode naht' Flow N Stunden vor Start des teuren Blocks aus. Zum Vorheizen des Gebäudes verwenden. Standard: 2 Stunden",
+          "adaptive_price_trend_hours": "Anzahl zukünftiger Stunden für Preistrend-Erkennung (steigend/fallend/stabil). Verwendet von 'Preistrend geändert' Trigger. Standard: 6 Stunden"
+        }
+      },
+      "aurora3_cop_optimizer": {
+        "title": "COP-Optimierung",
+        "data": {
+          "cop_optimizer_enabled": "COP-Optimierung aktivieren",
+          "cop_min_acceptable": "Minimal Akzeptabler COP",
+          "cop_target": "Ziel-COP",
+          "cop_strategy": "Optimierungsstrategie"
+        },
+        "data_description": {
+          "cop_optimizer_enabled": "Optimieren Sie die Vorlauftemperatur für maximale Effizienz basierend auf historischen COP-Daten. Lernt optimale Einstellungen für jede Außentemperatur. Geschätzte Einsparungen: €200–300/Jahr. ⚠️ Voraussetzung: COP-Berechnung muss aktiviert sein.",
+          "cop_min_acceptable": "Optimierung starten, wenn COP unter diesen Wert fällt. Standard: 2.5",
+          "cop_target": "Zieleffizienz anzustreben. System versucht COP auf diesen Wert zu verbessern. Standard: 3.5",
+          "cop_strategy": "Wie aggressiv zu optimieren. Konservativ = langsame sichere Anpassungen, Ausgewogen = moderat (empfohlen), Aggressiv = schnelle experimentelle Anpassungen."
+        }
+      },
+      "aurora3_wind_solar": {
+        "title": "Wind- & Solarkorrektur",
+        "data": {
+          "wind_correction_enabled": "Windkorrektur aktivieren",
+          "wind_sensitivity": "Windempfindlichkeit des Hauses",
+          "wind_max_correction": "Maximale Temperaturkorrektur (°C)",
+          "solar_panel_wp": "Solarmodulsystemgröße (Wp)",
+          "solar_panel_efficiency": "Solarmodule Effizienzfaktor"
+        },
+        "data_description": {
+          "wind_correction_enabled": "Nur im positionellen Regelmodus mit Heizkurve: erhöht die Vorlauftemperatur, wenn es stärker als üblich weht, und senkt sie bei weniger Wind. Keine Wirkung im klassischen Modus.",
+          "wind_sensitivity": "Wie viel mehr Wärme das Haus verliert, wenn es stärker als üblich weht. Geschützt: Reihenmittelhaus, luftdicht oder Neubau. Mittel: gewöhnliches Haus. Exponiert: freistehend, offene Lage oder zugig.",
+          "wind_max_correction": "Größte Änderung der Vorlauftemperatur durch Wind, nach oben und unten.",
+          "solar_panel_wp": "Gesamte Spitzenleistung Ihres Solarmodulsystems in Wp. Z.B. 6000 für ein 6 kWp System. Auf 0 setzen wenn keine Panels vorhanden.",
+          "solar_panel_efficiency": "Reale Effizienz im Vergleich zu STC-Bedingungen. Standard 0.85 berücksichtigt Temperatur, Beschattung und Wechselrichterverluste."
+        }
+      },
+      "aurora3_experimental": {
+        "title": "Experimentelle Funktionen",
+        "data": {
+          "experimental_zone_onoff": "Ein/Aus über Zonensteuerung (experimentell)"
+        },
+        "data_description": {
+          "experimental_zone_onoff": "Der Ein/Aus-Schalter schreibt das Zonenregister 4-2101 (0 = Raumheizung und -kühlung aus). Warmwasser wird separat geschaltet. Noch nicht auf allen Anlagen bestätigt."
+        }
+      }
+    },
+    "error": {
+      "adaptive_setpoint_range": "Die maximale Wassertemperatur muss mindestens 2°C über der minimalen Wassertemperatur liegen.",
+      "diy_curve_not_read": "Die DIY-Heizkurve (L28/L29) wurde noch nicht ausgelesen. Versuchen Sie es in einer Minute erneut.",
+      "diy_curve_unusable": "Die DIY-Heizkurve (L28/L29) ist nicht verwendbar: die Steigung L28 ist nicht negativ, oder die Werte liegen außerhalb der App-Kurve (20–65 °C bei −15 °C, 15–50 °C bei +15 °C).",
+      "host_required": "IP-Adresse ist erforderlich",
+      "credentials_required": "Bitte Geräte-ID, lokalen Schlüssel und IP-Adresse eingeben."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "measure_temperature_outlet": {
+        "name": "Vorlauftemperatur (T7)"
+      },
+      "measure_temperature_inlet": {
+        "name": "Rücklauftemperatur (T6)"
+      },
+      "measure_temperature_ambient": {
+        "name": "Außentemperatur (T1)"
+      },
+      "measure_temperature_outer_coil": {
+        "name": "Temperatur Außenwärmetauscher (T2)"
+      },
+      "measure_temperature_inner_coil": {
+        "name": "Temperatur Innenwärmetauscher (T3)"
+      },
+      "measure_temperature_suction": {
+        "name": "Sauggastemperatur (T4)"
+      },
+      "measure_temperature_exhaust": {
+        "name": "Heißgastemperatur (T5)"
+      },
+      "measure_temperature_dhw": {
+        "name": "Warmwasserspeichertemperatur"
+      },
+      "measure_temperature_econ_in": {
+        "name": "Economizer-Einlasstemperatur (T8)"
+      },
+      "measure_temperature_econ_out": {
+        "name": "Economizer-Auslasstemperatur (T9)"
+      },
+      "measure_temperature_hp_sat": {
+        "name": "HD-Sättigungstemperatur"
+      },
+      "measure_temperature_lp_sat": {
+        "name": "ND-Sättigungstemperatur"
+      },
+      "measure_temperature_ipm": {
+        "name": "IPM-Temperatur"
+      },
+      "measure_temperature_plate_hx": {
+        "name": "Plattenwärmetauscher-Temperatur"
+      },
+      "measure_temperature_dhw_return": {
+        "name": "Warmwasser-Rücklauftemperatur"
+      },
+      "measure_temperature_buffer_tank": {
+        "name": "Pufferspeichertemperatur"
+      },
+      "measure_temperature_total_outlet": {
+        "name": "Gesamtvorlauftemperatur"
+      },
+      "measure_temperature_zone1_mix": {
+        "name": "Mischtemperatur Zone 1"
+      },
+      "measure_temperature_zone2": {
+        "name": "Temperatur Zone 2"
+      },
+      "adlar_state_backwater_modbus": {
+        "name": "Rücklaufmodus",
+        "state": {
+          "disable": "Deaktiviert",
+          "continuous": "Dauerkreislauf",
+          "cycle": "Zyklischer Kreislauf",
+          "temp_diff": "Temperaturdifferenz-Kreislauf"
+        }
+      },
+      "measure_frequency_compressor_freq": {
+        "name": "Kompressorfrequenz"
+      },
+      "measure_frequency_comp_target_freq": {
+        "name": "Kompressor-Sollfrequenz"
+      },
+      "adlar_fan_speed": {
+        "name": "Lüftergeschwindigkeit"
+      },
+      "adlar_eev_step": {
+        "name": "EEV-Öffnungsschritte"
+      },
+      "adlar_evi_step": {
+        "name": "EVI-Öffnungsschritte"
+      },
+      "adlar_pump_pwm": {
+        "name": "Pumpe PWM"
+      },
+      "measure_water": {
+        "name": "Wasserdurchfluss"
+      },
+      "adlar_defrost_count_24h": {
+        "name": "Abtauzyklen (24h)"
+      },
+      "adlar_defrost_minutes_24h": {
+        "name": "Abtaudauer (24h)"
+      },
+      "defrost_active_power": {
+        "name": "Abtau-Leistungsaufnahme"
+      },
+      "adlar_fault": {
+        "name": "Fehlercode"
+      },
+      "adlar_fault_active": {
+        "name": "Aktive Fehlerbeschreibung"
+      },
+      "adlar_cop": {
+        "name": "Momentane Leistungszahl"
+      },
+      "adlar_cop_method": {
+        "name": "COP-Berechnungsmethode"
+      },
+      "adlar_cop_daily": {
+        "name": "Gleitender Tagesdurchschnitt COP"
+      },
+      "adlar_cop_weekly": {
+        "name": "Gleitender Wochendurchschnitt COP"
+      },
+      "adlar_cop_monthly": {
+        "name": "Gleitender Monatsdurchschnitt COP"
+      },
+      "adlar_cop_trend": {
+        "name": "COP-Trend"
+      },
+      "adlar_scop": {
+        "name": "Saisonale Leistungszahl"
+      },
+      "adlar_scop_quality": {
+        "name": "SCOP-Qualität"
+      },
+      "heating_curve_formula": {
+        "name": "Heizkurven-Formel"
+      },
+      "heating_curve_slope": {
+        "name": "Heizkurven-Neigung"
+      },
+      "heating_curve_intercept": {
+        "name": "Heizkurven-Schnittpunkt"
+      },
+      "heating_curve_ref_outdoor": {
+        "name": "Referenz-Außentemperatur"
+      },
+      "heating_curve_ref_temp": {
+        "name": "Referenz-Vorlauftemperatur"
+      },
+      "measure_temperature_indoor": {
+        "name": "Temperatur"
+      },
+      "adlar_external_power": {
+        "name": "Externe Leistungsmessung"
+      },
+      "adlar_external_flow": {
+        "name": "Externe Wasserdurchflussmessung"
+      },
+      "adlar_external_ambient": {
+        "name": "Externe Umgebungstemperatur"
+      },
+      "adlar_external_solar_power": {
+        "name": "Externe Solarleistung"
+      },
+      "adlar_external_solar_radiation": {
+        "name": "Externe Sonnenstrahlung"
+      },
+      "adlar_external_wind_speed": {
+        "name": "Externe Windgeschwindigkeit"
+      },
+      "adlar_external_indoor_temperature": {
+        "name": "Externe Raumtemperatur"
+      },
+      "adlar_last_indoor_temp_received": {
+        "name": "Letzte Innentemperatur (Flow-Karte)"
+      },
+      "adlar_last_outdoor_temp_received": {
+        "name": "Letzte Außentemperatur (Flow-Karte)"
+      },
+      "adlar_last_solar_power_received": {
+        "name": "Letzte Solaranlagenleistung (Flow-Karte)"
+      },
+      "adlar_last_solar_radiation_received": {
+        "name": "Letzte Sonnenstrahlung (Flow-Karte)"
+      },
+      "adlar_last_wind_received": {
+        "name": "Letzte Windgeschwindigkeit (Flow-Karte)"
+      },
+      "adlar_energy_price_current": {
+        "name": "Aktueller Energiepreis"
+      },
+      "adlar_energy_price_next": {
+        "name": "Energiepreis Nächste Stunde"
+      },
+      "adlar_energy_price_category": {
+        "name": "Energiepreis-Kategorie",
+        "state": {
+          "very_low": "Sehr Niedrig",
+          "low": "Niedrig",
+          "normal": "Normal",
+          "high": "Hoch",
+          "very_high": "Sehr Hoch"
+        }
+      },
+      "adlar_price_forecast_4h": {
+        "name": "Preisprognose (4 Std)"
+      },
+      "adlar_price_forecast_24h": {
+        "name": "Preisprognose (24 Std)"
+      },
+      "energy_prices_data": {
+        "name": "Energiepreise (24h)"
+      },
+      "adlar_cheapest_block_start": {
+        "name": "Günstigster Block Beginnt"
+      },
+      "adlar_price_savings_potential": {
+        "name": "Tägliches Einsparpotenzial"
+      },
+      "adlar_energy_cost_daily": {
+        "name": "Tägliche Energiekosten"
+      },
+      "adlar_energy_cost_hourly": {
+        "name": "Stündliche Energiekosten"
+      },
+      "adlar_external_energy_daily": {
+        "name": "Geschätzter täglicher Energieverbrauch"
+      },
+      "adlar_external_energy_total": {
+        "name": "Geschätzter Gesamtenergieverbrauch"
+      },
+      "adlar_simulated_target": {
+        "name": "Simulierte Zieltemperatur"
+      },
+      "adaptive_control_diagnostics": {
+        "name": "Adaptive Steuerungsdiagnostik"
+      },
+      "cop_optimizer_diagnostics": {
+        "name": "COP-Optimierer-Diagnose"
+      },
+      "adlar_optimal_delay": {
+        "name": "Optimale Wartezeit"
+      },
+      "adlar_building_ua": {
+        "name": "Wärmeverlust-Koeffizient"
+      },
+      "adlar_building_tau": {
+        "name": "ML Zeitkonstante"
+      },
+      "adlar_building_g": {
+        "name": "Solarer Gewinnfaktor"
+      },
+      "adlar_building_c": {
+        "name": "Thermische Masse"
+      },
+      "adlar_building_pint": {
+        "name": "Interne Wärmegewinne"
+      },
+      "adlar_building_emitter_delay": {
+        "name": "ML Wärmeabgabe-Verzögerung"
+      },
+      "building_model_diagnostics": {
+        "name": "Gebäudemodell-Diagnostik"
+      },
+      "building_insight_insulation": {
+        "name": "Dämmleistung"
+      },
+      "building_insight_preheating": {
+        "name": "Vorheizdauer (Komfort)"
+      },
+      "building_insight_profile": {
+        "name": "Gebäudeprofil"
+      },
+      "building_insight_thermal_storage": {
+        "name": "Thermische Speicherung (Kosteneinsparungen)"
+      },
+      "building_insights_diagnostics": {
+        "name": "Gebäudeerkenntnisse Diagnose (JSON)"
+      },
+      "adlar_forecast_advice": {
+        "name": "Effizienzprognose-Empfehlung"
+      },
+      "adlar_forecast_cop_correction": {
+        "name": "COP Leistung Wetterbedingungen"
+      },
+      "adlar_performance_report": {
+        "name": "Leistungsbericht"
+      },
+      "adlar_performance_score": {
+        "name": "Leistungsbewertung (stündlich)"
+      },
+      "adlar_connection_status": {
+        "name": "Verbindungsstatus"
+      },
+      "adlar_daily_disconnect_count": {
+        "name": "Tägliche Verbindungsabbrüche"
+      },
+      "adlar_firmware_mcu": {
+        "name": "MCU-Firmware-Version"
+      },
+      "adlar_protocol_version": {
+        "name": "Protokollversion"
+      },
+      "adlar_openmeteo_last_fetch": {
+        "name": "Open-Meteo Letzter Abruf"
+      },
+      "measure_power": {
+        "name": "Leistung"
+      },
+      "meter_power": {
+        "name": "Energie"
+      },
+      "measure_voltage": {
+        "name": "Spannung"
+      },
+      "measure_current": {
+        "name": "Strom"
+      },
+      "measure_current_comp_phase": {
+        "name": "Kompressor-Phasenstrom"
+      },
+      "measure_current_b_phase": {
+        "name": "Strom Phase B"
+      },
+      "measure_current_c_phase": {
+        "name": "Strom Phase C"
+      },
+      "tuya_measure_temperature_indoor": {
+        "name": "Gemessene Innentemperatur"
+      },
+      "adlar_sensor_capacity_set": {
+        "name": "Warmwasserkurveneinstellung",
+        "state": {
+          "off": "AUS",
+          "h1": "Stufe H1",
+          "h2": "Stufe H2",
+          "h3": "Stufe H3",
+          "h4": "Stufe H4"
+        }
+      },
+      "measure_frequency_compressor_strength": {
+        "name": "Kompressorfrequenz"
+      },
+      "measure_frequency_fan_motor_frequency": {
+        "name": "Lüftermotorfrequenz"
+      },
+      "tuya_measure_water": {
+        "name": "Wasserdurchfluss"
+      },
+      "measure_temperature_around_temp": {
+        "name": "Umgebungstemperatur"
+      },
+      "measure_temperature_temp_top": {
+        "name": "Einlasstemperatur"
+      },
+      "measure_temperature_temp_bottom": {
+        "name": "Auslasstemperatur"
+      },
+      "measure_temperature_coiler_temp": {
+        "name": "Verdampfer-Kondensatortemperatur"
+      },
+      "measure_temperature_venting_temp": {
+        "name": "Austrittstemperatur"
+      },
+      "measure_temperature_temp_current_f": {
+        "name": "Hochdrucktemperatur"
+      },
+      "measure_temperature_top_temp_f": {
+        "name": "Niederdrucktemperatur"
+      },
+      "measure_temperature_bottom_temp_f": {
+        "name": "Kondensatortemperatur"
+      },
+      "measure_temperature_around_temp_f": {
+        "name": "Tanktemperatur"
+      },
+      "measure_temperature_coiler_temp_f": {
+        "name": "Saugtemperatur"
+      },
+      "measure_temperature_evlin": {
+        "name": "Economizer-Einlasstemperatur"
+      },
+      "measure_temperature_eviout": {
+        "name": "Economizer-Auslasstemperatur"
+      },
+      "adlar_measure_pulse_steps_temp_current": {
+        "name": "EEV-Öffnung"
+      },
+      "adlar_measure_pulse_steps_effluent_temp": {
+        "name": "EVI-Öffnung"
+      },
+      "tuya_measure_power": {
+        "name": "Aktuelle Leistung"
+      },
+      "measure_power_internal": {
+        "name": "Internes Leistung (DPS)"
+      },
+      "meter_power_power_consumption": {
+        "name": "Stromverbrauch heute"
+      },
+      "meter_power_electric_total": {
+        "name": "Gesamtstromverbrauch"
+      },
+      "measure_current_cur_current": {
+        "name": "Strom A"
+      },
+      "measure_current_b_cur": {
+        "name": "Strom B"
+      },
+      "measure_current_c_cur": {
+        "name": "Strom C"
+      },
+      "measure_voltage_voltage_current": {
+        "name": "Spannung A"
+      },
+      "measure_voltage_bv": {
+        "name": "Spannung B"
+      },
+      "measure_voltage_cv": {
+        "name": "Spannung C"
+      },
+      "tuya_adlar_cop": {
+        "name": "Leistungszahl (COP)"
+      },
+      "tuya_adlar_cop_daily": {
+        "name": "Tägliche durchschnittliche COP"
+      },
+      "tuya_adlar_cop_weekly": {
+        "name": "Wöchentliche durchschnittliche COP"
+      },
+      "tuya_adlar_cop_monthly": {
+        "name": "Monatliche durchschnittliche COP"
+      },
+      "tuya_adlar_cop_trend": {
+        "name": "COP-Effizienztrend"
+      },
+      "adlar_zombie_detections_daily": {
+        "name": "Tägliche Zombie-Erkennungen"
+      },
+      "adlar_connection_diagnostics": {
+        "name": "Verbindungsdiagnose"
+      },
+      "aurora3_measure_temperature_outlet": {
+        "name": "Vorlauftemperatur (TA)"
+      },
+      "aurora3_measure_temperature_inlet": {
+        "name": "Rücklauftemperatur (TE1)"
+      },
+      "aurora3_measure_temperature_ambient": {
+        "name": "Außentemperatur (T4)"
+      },
+      "aurora3_measure_temperature_outer_coil": {
+        "name": "Temperatur Außenwärmetauscher (T3)"
+      },
+      "aurora3_measure_temperature_suction": {
+        "name": "Sauggastemperatur (TH)"
+      },
+      "aurora3_measure_temperature_exhaust": {
+        "name": "Heißgastemperatur (TP)"
+      },
+      "aurora3_measure_temperature_dhw": {
+        "name": "Warmwasserspeichertemperatur (TZ2)"
+      },
+      "aurora3_measure_temperature_buffer_tank": {
+        "name": "Pufferspeichertemperatur (TW)"
+      },
+      "aurora3_measure_temperature_total_outlet": {
+        "name": "Gesamtvorlauftemperatur (TC)"
+      },
+      "aurora3_measure_temperature_zone2": {
+        "name": "Temperatur Zone 2 (Tso)"
+      },
+      "adlar_high_pressure": {
+        "name": "Hochdruck"
+      },
+      "adlar_low_pressure": {
+        "name": "Niederdruck"
+      }
+    },
+    "binary_sensor": {
+      "adlar_running": {
+        "name": "Gerät in Betrieb"
+      },
+      "adlar_state_compressor_state": {
+        "name": "Kompressorstatus"
+      },
+      "adlar_state_defrost_state": {
+        "name": "Abtaustatus"
+      },
+      "adlar_antifreeze": {
+        "name": "Frostschutz aktiv"
+      },
+      "adlar_sterilization": {
+        "name": "Sterilisierungsmodus aktiv"
+      },
+      "adlar_defrosting": {
+        "name": "Abtauen"
+      },
+      "alarm_generic": {
+        "name": "Allgemeiner Alarm"
+      },
+      "adlar_fault_shutdown": {
+        "name": "Fehlerabschaltung"
+      },
+      "adlar_fault_1": {
+        "name": "Fehlerregister 1 aktiv"
+      },
+      "adlar_fault_2": {
+        "name": "Fehlerregister 2 aktiv"
+      },
+      "adlar_fault_3": {
+        "name": "Fehlerregister 3 aktiv"
+      },
+      "adlar_connection_active": {
+        "name": "Verbindung Aktiv"
+      },
+      "adlar_state_backwater": {
+        "name": "Rücklaufstatus"
+      },
+      "adlar_compressor_on": {
+        "name": "Kompressor aktiv"
+      },
+      "adlar_dhw_active": {
+        "name": "Warmwasserbereitung aktiv"
+      },
+      "adlar_disinfection_enabled": {
+        "name": "Desinfektionsfunktion aktiviert"
+      }
+    },
+    "number": {
+      "target_temperature": {
+        "name": "Heiz-Sollwert"
+      },
+      "target_temperature_cooling": {
+        "name": "Kühl-Sollwert"
+      },
+      "target_temperature_dhw": {
+        "name": "Warmwasser-Sollwert"
+      },
+      "target_temperature_floor": {
+        "name": "Fußbodenheizungs-Sollwert"
+      },
+      "target_temperature_indoor": {
+        "name": "Gewünschte Innentemperatur"
+      },
+      "tuya_target_temperature": {
+        "name": "Solltemperatur"
+      },
+      "adlar_hotwater": {
+        "name": "Warmwasser Solltemperatur"
+      },
+      "adlar_enum_water_mode": {
+        "name": "Wassertemperaturregelung"
+      },
+      "adlar_enum_volume_set": {
+        "name": "Stromverbrauchsprüfung"
+      }
+    },
+    "select": {
+      "adlar_mode": {
+        "name": "Betriebsmodus",
+        "state": {
+          "0": "Kühlung",
+          "1": "Heizung",
+          "2": "Warmwasser",
+          "3": "Fußbodenheizung",
+          "4": "Kühlung + Warmwasser",
+          "5": "Heizung + Warmwasser",
+          "7": "Fußbodenheizung + Warmwasser"
+        }
+      },
+      "adlar_enum_countdown_set": {
+        "name": "Heizkurveneinstellung",
+        "state": {
+          "off": "AUS",
+          "h1": "H1",
+          "h2": "H2",
+          "h3": "H3",
+          "h4": "H4",
+          "h5": "H5",
+          "h6": "H6",
+          "h7": "H7",
+          "h8": "H8",
+          "l1": "L1",
+          "l2": "L2",
+          "l3": "L3",
+          "l4": "L4",
+          "l5": "L5",
+          "l6": "L6",
+          "l7": "L7",
+          "l8": "L8 - benutzerdefinierte Kurve"
+        }
+      },
+      "adlar_enum_work_mode_modbus": {
+        "name": "Betriebsmodus",
+        "state": {
+          "eco": "ECO (Leise)",
+          "normal": "Normal (Standard)",
+          "boost": "Boost (Hochleistung)"
+        }
+      },
+      "adlar_enum_capacity_set_modbus": {
+        "name": "Warmwasserkurveneinstellung",
+        "state": {
+          "off": "AUS",
+          "h1": "Stufe H1",
+          "h2": "Stufe H2",
+          "h3": "Stufe H3",
+          "h4": "Stufe H4"
+        }
+      },
+      "adlar_enum_mode": {
+        "name": "(Heiz-)Modus einstellen",
+        "state": {
+          "cold": "Kalt",
+          "heating": "Heizen",
+          "floor_heating": "Fußbodenheizung",
+          "hot_water": "Warmwasser",
+          "cold_and_hotwater": "Kalt- und Warmwasser",
+          "heating_and_hot_water": "Heizen und Warmwasser",
+          "floor_heatign_and_hot_water": "Fußbodenheizung und Warmwasser"
+        }
+      },
+      "adlar_enum_work_mode": {
+        "name": "Betriebsmodus einstellen",
+        "state": {
+          "eco": "ECO / Sparen",
+          "normal": "Normal",
+          "boost": "Boost / Schnell"
+        }
+      },
+      "adlar_enum_capacity_set": {
+        "name": "Warmwasserkurve einstellen",
+        "state": {
+          "off": "AUS",
+          "h1": "Stufe H1",
+          "h2": "Stufe H2",
+          "h3": "Stufe H3",
+          "h4": "Stufe H4"
+        }
+      },
+      "adlar_picker_countdown_set": {
+        "name": "Heizkurve einstellen",
+        "state": {
+          "off": "AUS",
+          "h1": "H1",
+          "h2": "H2",
+          "h3": "H3",
+          "h4": "H4",
+          "h5": "H5",
+          "h6": "H6",
+          "h7": "H7",
+          "h8": "H8",
+          "l1": "L1",
+          "l2": "L2",
+          "l3": "L3",
+          "l4": "L4",
+          "l5": "L5",
+          "l6": "L6",
+          "l7": "L7",
+          "l8": "L8 - benutzerdefinierte Kurve"
+        }
+      },
+      "adlar_mode_aurora3": {
+        "name": "Betriebsart",
+        "state": {
+          "0": "Aus",
+          "1": "Kühlung",
+          "2": "Heizen",
+          "4": "Auto"
+        }
+      },
+      "adlar_silent_mode": {
+        "name": "Leisemodus",
+        "state": {
+          "0": "Aus",
+          "1": "Stufe 1",
+          "2": "Stufe 2"
+        }
+      },
+      "adaptive_control_mode": {
+        "name": "Regelmodus",
+        "state": {
+          "classic": "Klassisch (schrittweise)",
+          "positional_radiator": "Positionell – Heizkörper (experimentell)",
+          "positional_floor": "Positionell – Fußbodenheizung (experimentell)",
+          "positional_manual": "Positionell – Manuell (experimentell)"
+        }
+      }
+    },
+    "switch": {
+      "onoff": {
+        "name": "Eingeschaltet"
+      },
+      "tuya_onoff": {
+        "name": "Schalter"
+      },
+      "adlar_dhw_enabled": {
+        "name": "Warmwasserfunktion"
+      },
+      "adlar_backup_heater_forced": {
+        "name": "Erzwungene elektrische Zusatzheizung"
+      },
+      "adaptive_control_enabled": {
+        "name": "Adaptive Regelung ein"
+      }
+    }
+  },
+  "services": {
+    "get_registers": {
+      "name": "Registerübersicht abrufen",
+      "description": "Alle Registerblöcke aus dem Experten-Dashboard mit Namen, Einheiten, Grenzen und Beschreibungen. Liest nichts aus der Wärmepumpe.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        }
+      }
+    },
+    "read_register": {
+      "name": "Register lesen",
+      "description": "Liest ein Register oder eine Coil live aus der Wärmepumpe (Experten-Dashboard). Bei P- und L-Parametern werden die Bankgrenzen mitgeliefert.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "address": {
+          "name": "Adresse",
+          "description": "Register- oder Coil-Adresse, dezimal oder hex (0x0811)."
+        },
+        "is_coil": {
+          "name": "Coil",
+          "description": "Eine Coil statt eines Holding-Registers lesen oder schreiben."
+        },
+        "multiply": {
+          "name": "Multiplikator",
+          "description": "Skalierungsfaktor für Register, die keine Temperatur sind (Standard 1)."
+        },
+        "include_parameter_range": {
+          "name": "Parametergrenzen mitlesen",
+          "description": "Auch die Bankgrenzen eines P- oder L-Parameters lesen."
+        },
+        "is_input": {
+          "name": "Input-Register",
+          "description": "Nur Aurora III: ein Input-Register (FC04, 3-NNNN) statt eines Holding-Registers lesen."
+        }
+      }
+    },
+    "write_register": {
+      "name": "Register schreiben",
+      "description": "Schreibt einen Rohwert in ein Register oder eine Coil (Experten-Dashboard). Uhr, unbekannte Steuerregister und Grenzwertbänke werden abgelehnt.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "address": {
+          "name": "Adresse",
+          "description": "Register- oder Coil-Adresse, dezimal oder hex (0x0811)."
+        },
+        "raw_value": {
+          "name": "Rohwert",
+          "description": "Wert wie er ins Register geschrieben wird (0–65535; negative Werte als Zweierkomplement)."
+        },
+        "is_coil": {
+          "name": "Coil",
+          "description": "Eine Coil statt eines Holding-Registers lesen oder schreiben."
+        }
+      }
+    },
+    "get_parameter_ranges": {
+      "name": "Gespeicherte Parametergrenzen abrufen",
+      "description": "Die bisher gelesenen Grenzen der P- und L-Parameter. Liest nichts aus der Wärmepumpe.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        }
+      }
+    },
+    "read_parameter_ranges": {
+      "name": "Parametergrenzen lesen",
+      "description": "Liest die Min/Max-Grenzen von bis zu 32 P- oder L-Parametern aus der Wärmepumpe. Einstellungen werden nicht geändert.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "addresses": {
+          "name": "Adressen",
+          "description": "Liste von P- oder L-Parameteradressen, höchstens 32."
+        },
+        "refresh": {
+          "name": "Neu lesen",
+          "description": "Auch neu lesen, wenn die Grenzen schon bekannt sind."
+        }
+      }
+    },
+    "read_parameter_bank_block": {
+      "name": "Block aus Grenzwertbank lesen",
+      "description": "Liest bis zu 32 Rohwörter aus einer Grenzwertbank (P/L-Minima oder -Maxima).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "start": {
+          "name": "Startadresse",
+          "description": "Erste Adresse in der Grenzwertbank, dezimal oder hex."
+        },
+        "count": {
+          "name": "Anzahl",
+          "description": "Anzahl Wörter, 1–32."
+        }
+      }
+    },
+    "get_register_changelog": {
+      "name": "Änderungsprotokoll der Register abrufen",
+      "description": "Pro Register, wie oft und wann sich der Wert geändert hat, bei überwachten Einstellregistern mit der Herkunft der letzten Änderung (eigener Schreibvorgang je Weg, von der Pumpe angepasst, extern, extern während keiner Verbindung).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "mode": {
+          "name": "Modus",
+          "description": "Poll: beim Abfragen gesehene Änderungen. Cache: jede Änderung im Registercache, auch eigene Schreibvorgänge."
+        }
+      }
+    },
+    "get_register_cache": {
+      "name": "Registercache abrufen",
+      "description": "Die bekannten Registerwerte aus dem Cache, roh und skaliert, mit der letzten Änderung und ihrer Herkunft. Liest nichts aus der Wärmepumpe.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        }
+      }
+    },
+    "get_modbus_stats": {
+      "name": "Modbus-Antwortstatistik abrufen",
+      "description": "Wie viele Modbus-Antworten verworfen (falsche Länge oder Echo) oder durch einen zweiten Lesevorgang nicht bestätigt wurden, jeweils mit dem letzten Fall.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        }
+      }
+    },
+    "set_diy_heating_curve": {
+      "name": "Eigene Heizkurve einstellen",
+      "description": "Schreibt die eigene Heizkurve L27–L29: Steigung k und Wassertemperatur bei 0 °C außen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "slope": {
+          "name": "Steigung k",
+          "description": "Steigung der Heizkurve, −5,0 bis 0,0."
+        },
+        "intercept": {
+          "name": "Wassertemperatur bei 0 °C",
+          "description": "Wassertemperatur bei 0 °C außen, 30–80 °C."
+        }
+      }
+    },
+    "receive_external_power_data": {
+      "name": "Leistungsdaten an Wärmepumpe senden",
+      "description": "Sendet Stromverbrauchsdaten an die Wärmepumpe für erweiterte COP-Berechnungen",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "power_value": {
+          "name": "Stromverbrauch (W)",
+          "description": "Aktueller Stromverbrauch in Watt"
+        }
+      }
+    },
+    "receive_external_flow_data": {
+      "name": "Durchflussdaten an Wärmepumpe senden",
+      "description": "Sendet Wasserdurchflussdaten an die Wärmepumpe für erweiterte COP-Berechnungen",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "flow_value": {
+          "name": "Wasserdurchflussrate (L/min)",
+          "description": "Aktuelle Wasserdurchflussrate in L/min"
+        }
+      }
+    },
+    "receive_external_ambient_data": {
+      "name": "Umgebungstemperatur an Wärmepumpe senden",
+      "description": "Sendet Umgebungstemperaturdaten an die Wärmepumpe für erweiterte COP/Thermische Masse Berechnungen",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "temperature_value": {
+          "name": "Umgebungstemperatur (°C)",
+          "description": "Aktuelle Umgebungstemperatur in °C"
+        }
+      }
+    },
+    "receive_external_indoor_temperature": {
+      "name": "Raumtemperatur an Wärmepumpe senden",
+      "description": "Sendet aktuelle Raum-/Innentemperatur von einem externen Sensor zur Aktivierung der adaptiven Temperatursteuerung",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "temperature_value": {
+          "name": "Raumtemperatur (°C)",
+          "description": "z.B. 21.5 oder {{ Raumtemperatur }} oder {{ (sensor1 + sensor2) / 2 }}"
+        }
+      }
+    },
+    "receive_external_energy_prices": {
+      "name": "Energiepreise an Wärmepumpe senden",
+      "description": "Sendet stündliche Energiepreise (€/kWh) von externer Quelle zur preisbasierten Optimierung. Akzeptiert zwei Formate: Array [0.11,0.10,...] wobei Index=Stundenoffset (0=aktuelle Stunde), oder Objekt {prices_object} mit Stundenschlüsseln.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "prices_json": {
+          "name": "Energiepreise (JSON)",
+          "description": "[0.11,0.10,0.09,...] oder {prices_object}"
+        }
+      }
+    },
+    "receive_external_wind_data": {
+      "name": "Windgeschwindigkeit an Wärmepumpe senden",
+      "description": "Sendet Windgeschwindigkeit für Wärmeverlustkorrektur. Verwenden mit KNMI Wetter-App.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "wind_speed": {
+          "name": "Windgeschwindigkeit (km/h)",
+          "description": "Aktuelle Windgeschwindigkeit"
+        }
+      }
+    },
+    "receive_external_solar_power": {
+      "name": "Solarleistung an Wärmepumpe senden",
+      "description": "Sendet Solarertrag für genaue Sonnenstrahlungsberechnung. Verwenden mit SolarEdge, Enphase, usw.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "power_value": {
+          "name": "Solarleistung (W)",
+          "description": "Aktuelle Solarleistung in Watt"
+        }
+      }
+    },
+    "receive_external_solar_radiation": {
+      "name": "Sonnenstrahlung an Wärmepumpe senden",
+      "description": "Sendet Sonnenstrahlung für Gebäudemodell. Verwenden mit KNMI Wetter-App.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "radiation_value": {
+          "name": "Sonnenstrahlung (W/m²)",
+          "description": "Aktuelle Sonnenstrahlung"
+        }
+      }
+    },
+    "set_desired_indoor_temperature": {
+      "name": "Gewünschte Innentemperatur einstellen",
+      "description": "Stellen Sie die gewünschte Raumtemperatur für die adaptive Steuerung ein. Das adaptive System passt den Wärmepumpen-Sollwert an, um diese Temperatur zu erreichen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "temperature": {
+          "name": "Innentemperatur",
+          "description": "Gewünschte Innentemperatur in °C"
+        }
+      }
+    },
+    "calculate_curve_value": {
+      "name": "Wert aus Kurvenregeln berechnen",
+      "description": "Berechnet Ausgabewerte basierend auf Eingabe (z.B. Außentemperatur → Heizsollwert). Format: '[Operator] Schwellenwert : Wert'. Operatoren: >, >=, <, <=, ==, !=. Wertet von oben nach unten aus, gibt erste Übereinstimmung zurück. Verwenden Sie 'default : Wert' als Fallback. Beispiel Heizkurve: '< 0 : 55, < 5 : 50, < 10 : 45, default : 35'",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "input_value": {
+          "name": "Eingabewert",
+          "description": "z.B. 5.2 oder {{ Außentemperatur + 2 }}"
+        },
+        "curve": {
+          "name": "Kurven-Definition",
+          "description": "< 0 : 55, < 5 : 50, < 10 : 45, default : 35"
+        }
+      }
+    },
+    "calculate_linear_heating_curve": {
+      "name": "Berechne Custom Heizkurve (L28/L29)",
+      "description": "Berechnet Vorlauftemperatur mit Adlar Custom Heizkurve. Verwendet L29 (Solltemperatur bei -15°C) und L28 (Neigungsgrad pro 10°C). Beispiel: L29=55°C bei -15°C mit L28=-5 ergibt Neigung -0.5/°C, Formel y = -0.5x + 47.5. Für Außentemp 5°C → Vorlauftemp 45°C.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "outdoor_temp": {
+          "name": "Außentemperatur",
+          "description": "z.B. 5 oder {{Außentemperatur}}"
+        },
+        "reference_temp": {
+          "name": "L29: Solltemperatur bei -15°C außen (°C)",
+          "description": "z.B. 55 (L29)"
+        },
+        "slope_grade": {
+          "name": "L28: Neigungsgrad (pro 10°C)",
+          "description": "z.B. -5 (L28)"
+        }
+      }
+    },
+    "calculate_preheat_time": {
+      "name": "Vorheiz-Startzeit berechnen",
+      "description": "Berechnet, wann mit dem Heizen begonnen werden soll, um die gewünschte Innentemperatur zu einer bestimmten Zeit zu erreichen. Verwendet die thermische Zeitkonstante (τ) des Gebäudemodells für genaue Vorhersage.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "target_indoor_temp": {
+          "name": "Ziel-Innentemperatur (°C)",
+          "description": ""
+        },
+        "target_clock_time": {
+          "name": "Fertig um (HH:MM)",
+          "description": "07:00"
+        }
+      }
+    },
+    "calculate_time_based_value": {
+      "name": "Wert aus Zeitplan berechnen",
+      "description": "Bewertet die aktuelle Zeit anhand eines Tagesplans, um Ausgabewerte zu berechnen. Perfekt für zeitbasierte Temperaturplanung, zeitabhängige Tarife und automatisierte tägliche Routinen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "schedule": {
+          "name": "Zeitplan",
+          "description": "06:00-09:00: 22, 09:00-17:00: 19, 17:00-23:00: 21, 23:00-06:00: 18"
+        }
+      }
+    },
+    "force_insight_analysis": {
+      "name": "Erkenntnisanalyse erzwingen",
+      "description": "Sofort Gebäudeerkenntnisse auswerten (ohne auf 50-Minuten-Intervall zu warten). Gibt die Anzahl der erkannten Erkenntnisse und das aktuelle Modellvertrauen zurück.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        }
+      }
+    },
+    "generate_performance_report": {
+      "name": "Leistungsbericht erstellen",
+      "description": "Erstellt einen Leistungsbericht. Effizienz, Wasserkreislauf und Gesundheit werden bewertet; Gebäude, Abtauung, Energie und Preise werden zur Information angezeigt. Gibt Gesamtbewertung, Einstufung und Empfehlungen zurück.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        }
+      }
+    },
+    "get_seasonal_mode": {
+      "name": "Aktuellen Saisonmodus abrufen",
+      "description": "Gibt den Heiz-/Kühlmodus basierend auf dem aktuellen Datum zurück. Heizsaison: 1. Okt - 15. Mai (gemäß EN 14825 SCOP-Standard). Perfekt zum automatischen Umschalten zwischen Winter- und Sommerplänen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        }
+      }
+    },
+    "set_capacity": {
+      "name": "Warmwasserkurve einstellen",
+      "description": "Warmwasserkurveneinstellung für optimale Effizienz einstellen",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "capacity": {
+          "name": "Warmwasserkurveneinstellung",
+          "description": ""
+        }
+      }
+    },
+    "set_curve_for_mode": {
+      "name": "Kurve einstellen (nach Modus)",
+      "description": "Kurveneinstellung einstellen, geleitet an Heizen, Kühlen, Fußbodenheizung oder Warmwasser. Auto folgt dem aktuellen Modus der Wärmepumpe.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "target": {
+          "name": "Anwenden auf",
+          "description": ""
+        },
+        "curve": {
+          "name": "Kurveneinstellung",
+          "description": ""
+        }
+      }
+    },
+    "set_device_onoff": {
+      "name": "Geräteleistung einstellen",
+      "description": "Gerätestromstatus einstellen",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "state": {
+          "name": "Stromstatus",
+          "description": ""
+        }
+      }
+    },
+    "set_heating_curve": {
+      "name": "Heizkurveneinstellung einstellen",
+      "description": "Heizkurveneinstellung einstellen",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "curve": {
+          "name": "Heizkurveneinstellung",
+          "description": ""
+        }
+      }
+    },
+    "set_heating_mode": {
+      "name": "Heizmodus einstellen",
+      "description": "Heizbetriebsmodus einstellen",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "mode": {
+          "name": "Heizmodus",
+          "description": ""
+        }
+      }
+    },
+    "set_hotwater_temperature": {
+      "name": "Warmwassertemperatur einstellen",
+      "description": "Warmwassertemperatureinstellung einstellen",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "temperature": {
+          "name": "Warmwassertemperatur (°C)",
+          "description": "Warmwassertemperatur in °C"
+        }
+      }
+    },
+    "set_setpoint_for_mode": {
+      "name": "Sollwert-Temperatur einstellen (nach Modus)",
+      "description": "Sollwert-Temperatur einstellen, geleitet an Heizen, Kühlen oder Fußbodenheizung. Auto folgt dem aktuellen Modus der Wärmepumpe.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "temperature": {
+          "name": "Temperatur (°C)",
+          "description": "Zieltemperatur in °C"
+        },
+        "target": {
+          "name": "Anwenden auf",
+          "description": ""
+        },
+        "decimal_handling": {
+          "name": "Bei Dezimalwert",
+          "description": ""
+        }
+      }
+    },
+    "set_target_temperature": {
+      "name": "Zieltemperatur (Sollwert) einstellen",
+      "description": "Zieltemperatur (Sollwert) für die Wärmepumpe einstellen",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "temperature": {
+          "name": "Temperatur (°C)",
+          "description": "Zieltemperatur in °C"
+        },
+        "decimal_handling": {
+          "name": "Bei Dezimalwert",
+          "description": ""
+        }
+      }
+    },
+    "set_work_mode": {
+      "name": "Betriebsmodus einstellen",
+      "description": "Systembetriebsmodus einstellen",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "mode": {
+          "name": "Betriebsmodus",
+          "description": ""
+        }
+      }
+    },
+    "set_volume": {
+      "name": "Stromverbrauchsprüfung einstellen",
+      "description": "Stromverbrauchsprüfungsstufe einstellen",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "volume": {
+          "name": "Stromverbrauchsprüfung",
+          "description": "Stufe (0-2)"
+        }
+      }
+    },
+    "set_water_mode": {
+      "name": "Wassersteuermodus einstellen",
+      "description": "Wassersteuermoduseinstellung einstellen",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "mode": {
+          "name": "Wassersteuermodus",
+          "description": "Modus (0-1)"
+        }
+      }
+    },
+    "tuya_get_capabilities": {
+      "name": "Tuya-Capabilities abrufen",
+      "description": "Pro Capability: der aktuelle Wert, die Einstellungen, der DPS, aus dem sie stammt, wann dieser DPS zuletzt empfangen wurde und ob sie über tuya_send_command einstellbar ist.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        }
+      }
+    },
+    "tuya_get_datapoints": {
+      "name": "Tuya-Datenpunkte abrufen",
+      "description": "Pro DPS: Name, Roh- und umgerechneter Wert, wann er empfangen und zuletzt geändert wurde, die Capabilities, die er speist, und welche davon einstellbar sind.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        }
+      }
+    },
+    "tuya_get_changes": {
+      "name": "Tuya-Änderungen abrufen",
+      "description": "Pro DPS: erste und letzte Änderung, vorheriger Wert, Anzahl der Änderungen und das kürzeste, mittlere und längste Intervall zwischen Änderungen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        }
+      }
+    },
+    "tuya_get_events": {
+      "name": "Tuya-Ereignisse abrufen",
+      "description": "Die letzten 500 Ereignisse: empfangene DPS, Verbindungsänderungen und der Verlauf von Befehlen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        }
+      }
+    },
+    "tuya_get_heating_curve": {
+      "name": "Tuya-Heizkurve abrufen",
+      "description": "Heizkurve und Warmwasserkurve, Außentemperatur, Sollwert, die Empfehlung der adaptiven Regelung und die lineare Heizkurve der App.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        }
+      }
+    },
+    "tuya_send_command": {
+      "name": "Tuya-Befehl senden",
+      "description": "Setzt eine einstellbare Capability über ihren DPS und gibt den Befehl sofort zurück. Sein Status geht danach von angefordert zu gesendet und beobachtet, oder zu unbestätigt oder fehlgeschlagen; mit tuya_get_command verfolgen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "capability": {
+          "name": "Capability",
+          "description": "Eine einstellbare Capability, z. B. target_temperature oder adlar_enum_mode."
+        },
+        "value": {
+          "name": "Wert",
+          "description": "Eine Zahl, true/false oder die ID einer Auswahl, im Bereich der Capability."
+        }
+      }
+    },
+    "tuya_get_command": {
+      "name": "Tuya-Befehl abrufen",
+      "description": "Der Befehl mit dieser ID und sein aktueller Status.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "command_id": {
+          "name": "Befehls-ID",
+          "description": "Die ID aus der Antwort von tuya_send_command."
+        }
+      }
+    },
+    "set_backup_heater": {
+      "name": "Erzwungene Zusatzheizung schalten",
+      "description": "Erzwingt die elektrische Zusatzheizung oder gibt sie wieder frei",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "state": {
+          "name": "Zustand",
+          "description": ""
+        }
+      }
+    },
+    "set_dhw_function": {
+      "name": "Warmwasserfunktion schalten",
+      "description": "Schaltet die Warmwasserbereitung ein oder aus",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "state": {
+          "name": "Zustand",
+          "description": ""
+        }
+      }
+    },
+    "set_heating_mode_aurora3": {
+      "name": "Heizmodus einstellen",
+      "description": "Heizbetriebsmodus einstellen",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "mode": {
+          "name": "Heizmodus",
+          "description": ""
+        }
+      }
+    },
+    "set_silent_mode": {
+      "name": "Leisemodus einstellen",
+      "description": "Stellt die Stufe des Leisemodus der Wärmepumpe ein",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "level": {
+          "name": "Leisemodus",
+          "description": ""
+        }
+      }
+    }
+  },
+  "selector": {
+    "changelog_mode": {
+      "options": {
+        "poll": "Poll",
+        "cache": "Cache"
+      }
+    },
+    "set_capacity_capacity": {
+      "options": {
+        "off": "AUS",
+        "h1": "H1",
+        "h2": "H2",
+        "h3": "H3",
+        "h4": "H4"
+      }
+    },
+    "set_curve_for_mode_target": {
+      "options": {
+        "auto": "Auto (aktuellem Modus folgen)",
+        "heating": "Heizen",
+        "cooling": "Kühlen",
+        "floor": "Fußbodenheizung",
+        "hot_water": "Warmwasser"
+      }
+    },
+    "set_curve_for_mode_curve": {
+      "options": {
+        "off": "AUS",
+        "h1": "H1",
+        "h2": "H2",
+        "h3": "H3",
+        "h4": "H4",
+        "h5": "H5",
+        "h6": "H6",
+        "h7": "H7",
+        "h8": "H8",
+        "l1": "L1",
+        "l2": "L2",
+        "l3": "L3",
+        "l4": "L4",
+        "l5": "L5",
+        "l6": "L6",
+        "l7": "L7",
+        "l8": "L8 - individuelle Kurve"
+      }
+    },
+    "set_device_onoff_state": {
+      "options": {
+        "on": "Ein",
+        "off": "Aus"
+      }
+    },
+    "set_heating_curve_curve": {
+      "options": {
+        "off": "AUS",
+        "h1": "H1",
+        "h2": "H2",
+        "h3": "H3",
+        "h4": "H4",
+        "h5": "H5",
+        "h6": "H6",
+        "h7": "H7",
+        "h8": "H8",
+        "l1": "L1",
+        "l2": "L2",
+        "l3": "L3",
+        "l4": "L4",
+        "l5": "L5",
+        "l6": "L6",
+        "l7": "L7",
+        "l8": "L8 - individuelle Kurve"
+      }
+    },
+    "set_heating_mode_mode": {
+      "options": {
+        "cold": "Kalt",
+        "heating": "Heizung",
+        "floor_heating": "Fußbodenheizung",
+        "hot_water": "Warmwasser",
+        "cold_and_hotwater": "Kalt- und Warmwasser",
+        "heating_and_hot_water": "Heizung und Warmwasser",
+        "floor_heatign_and_hot_water": "Fußbodenheizung und Warmwasser"
+      }
+    },
+    "set_setpoint_for_mode_target": {
+      "options": {
+        "auto": "Auto (aktuellem Modus folgen)",
+        "heating": "Heizen",
+        "cooling": "Kühlen",
+        "floor": "Fußbodenheizung"
+      }
+    },
+    "set_setpoint_for_mode_decimal_handling": {
+      "options": {
+        "round": "Automatisch runden (empfohlen)",
+        "error": "Fehler anzeigen"
+      }
+    },
+    "set_target_temperature_decimal_handling": {
+      "options": {
+        "round": "Automatisch runden (empfohlen)",
+        "error": "Fehler anzeigen"
+      }
+    },
+    "set_work_mode_mode": {
+      "options": {
+        "eco": "ECO",
+        "normal": "Normal",
+        "boost": "Boost"
+      }
+    },
+    "set_backup_heater_state": {
+      "options": {
+        "on": "ein",
+        "off": "aus"
+      }
+    },
+    "set_dhw_function_state": {
+      "options": {
+        "on": "ein",
+        "off": "aus"
+      }
+    },
+    "set_heating_mode_aurora3_mode": {
+      "options": {
+        "cool": "Kühlen",
+        "heat": "Heizung",
+        "auto": "Auto"
+      }
+    },
+    "set_silent_mode_level": {
+      "options": {
+        "0": "Aus",
+        "1": "Stufe 1",
+        "2": "Stufe 2"
+      }
+    },
+    "setting_adaptive_control_mode": {
+      "options": {
+        "classic": "Klassisch (schrittweise)",
+        "positional_radiator": "Positionell – Heizkörper (experimentell)",
+        "positional_floor": "Positionell – Fußbodenheizung (experimentell)",
+        "positional_manual": "Positionell – Manuell (experimentell)"
+      }
+    },
+    "setting_adaptive_curve_source": {
+      "options": {
+        "app": "App-Kurve (die zwei Werte unten)",
+        "auto": "Heizkurve der Wärmepumpe (laufend gefolgt)"
+      }
+    },
+    "setting_adaptive_curve_fixed": {
+      "options": {
+        "none": "— (nichts übernehmen)",
+        "diy": "DIY-Heizkurve der Wärmepumpe (L28/L29)",
+        "hh1": "HH1",
+        "hh2": "HH2",
+        "hh3": "HH3",
+        "hh4": "HH4",
+        "hh5": "HH5",
+        "hh6": "HH6",
+        "hh7": "HH7",
+        "hh8": "HH8",
+        "hl1": "HL1",
+        "hl2": "HL2",
+        "hl3": "HL3",
+        "hl4": "HL4",
+        "hl5": "HL5",
+        "hl6": "HL6",
+        "hl7": "HL7",
+        "hl8": "HL8"
+      }
+    },
+    "setting_building_profile": {
+      "options": {
+        "light": "Leicht: Holz/Fertig, Basisisolierung, schnelle Temp-Änderungen | C=7, UA=0.35, τ=20h",
+        "average": "Durchschnitt: Ziegel, Hohlwand, Doppelglas (typisches NL-Haus) | C=15, UA=0.30, τ=50h",
+        "heavy": "Schwer: Beton/Stein, gute Isolierung, HR++-Glas, stabil | C=20, UA=0.25, τ=80h",
+        "passive": "Passiv: Passiv Haus, HR+++-Glas, luftdicht, Wärmerückgewinnung | C=30, UA=0.05, τ=600h"
+      }
+    },
+    "setting_building_model_emitter_type": {
+      "options": {
+        "auto": "Automatisch",
+        "radiator": "Heizkörper / Konvektoren",
+        "floor": "Fußbodenheizung"
+      }
+    },
+    "setting_price_calculation_mode": {
+      "options": {
+        "market": "Marktpreis (Spot + MwSt)",
+        "market_plus": "Markt+ (Spot + Gebühr + MwSt)",
+        "all_in": "All-in Preis (Gesamtkosten)"
+      }
+    },
+    "setting_price_threshold_mode": {
+      "options": {
+        "auto": "Automatisch (relativ zu den umliegenden Stunden)",
+        "fixed": "Fest (Beträge unten)"
+      }
+    },
+    "setting_cop_strategy": {
+      "options": {
+        "conservative": "Konservativ (langsam, sicher)",
+        "balanced": "Ausgewogen (empfohlen)",
+        "aggressive": "Aggressiv (schnell, experimentell)"
+      }
+    },
+    "setting_wind_sensitivity": {
+      "options": {
+        "low": "Geschützt",
+        "medium": "Mittel",
+        "high": "Exponiert"
+      }
+    },
+    "tuya_setting_cop_calculation_method": {
+      "options": {
+        "auto": "Automatisch (beste verfügbare Methode)",
+        "direct_thermal": "Direkt thermisch (±5% - am genauesten)",
+        "power_module": "Leistungsmodul Autoerkennung (±8%)",
+        "refrigerant_circuit": "Kältemittelkreislauf-Analyse (±12%)",
+        "carnot_estimation": "Carnot-Schätzung (±15%)",
+        "valve_correlation": "Ventilpositionskorrelation (±20%)",
+        "temperature_difference": "Temperaturdifferenz (±30% - einfach)"
+      }
+    },
+    "tuya_setting_flow_temperature_alerts": {
+      "options": {
+        "disabled": "Deaktiviert",
+        "auto": "Automatisch (basierend auf verfügbaren Sensoren)",
+        "enabled": "Erzwungen aktiviert"
+      }
+    },
+    "tuya_setting_flow_voltage_alerts": {
+      "options": {
+        "disabled": "Deaktiviert",
+        "auto": "Automatisch (basierend auf verfügbaren Sensoren)",
+        "enabled": "Erzwungen aktiviert"
+      }
+    },
+    "tuya_setting_flow_current_alerts": {
+      "options": {
+        "disabled": "Deaktiviert",
+        "auto": "Automatisch (basierend auf verfügbaren Sensoren)",
+        "enabled": "Erzwungen aktiviert"
+      }
+    },
+    "tuya_setting_flow_power_alerts": {
+      "options": {
+        "disabled": "Deaktiviert",
+        "auto": "Automatisch (basierend auf verfügbaren Sensoren)",
+        "enabled": "Erzwungen aktiviert"
+      }
+    },
+    "tuya_setting_flow_pulse_steps_alerts": {
+      "options": {
+        "disabled": "Deaktiviert",
+        "auto": "Automatisch (basierend auf verfügbaren Sensoren)",
+        "enabled": "Erzwungen aktiviert"
+      }
+    },
+    "tuya_setting_flow_state_alerts": {
+      "options": {
+        "disabled": "Deaktiviert",
+        "auto": "Automatisch (basierend auf verfügbaren Sensoren)",
+        "enabled": "Erzwungen aktiviert"
+      }
+    },
+    "tuya_setting_flow_efficiency_alerts": {
+      "options": {
+        "disabled": "Deaktiviert",
+        "auto": "Automatisch (basierend auf verfügbaren Sensoren)",
+        "enabled": "Erzwungen aktiviert"
+      }
+    },
+    "tuya_setting_adaptive_curve_fixed": {
+      "options": {
+        "none": "— (nichts übernehmen)",
+        "hh1": "H1",
+        "hh2": "H2",
+        "hh3": "H3",
+        "hh4": "H4",
+        "hh5": "H5",
+        "hh6": "H6",
+        "hh7": "H7",
+        "hh8": "H8",
+        "hl1": "L1",
+        "hl2": "L2",
+        "hl3": "L3",
+        "hl4": "L4",
+        "hl5": "L5",
+        "hl6": "L6",
+        "hl7": "L7",
+        "hl8": "L8"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "adaptive_simulation_update": "Simulierte Temperatur aktualisiert",
+      "adaptive_status_change": "Adaptive Steuerung Status geändert",
+      "ambient_temperature_changed_modbus": "Außentemperatur geändert",
+      "building_insight_detected": "Neue Gebäudeerkenntnis erkannt",
+      "building_profile_mismatch": "Gebäudeprofil-Fehlanpassung erkannt",
+      "cheapest_block_started": "Günstigster Block gestartet",
+      "coiler_temperature_alert_modbus": "Verdampfer-Temperaturalarm",
+      "compressor_efficiency_alert_modbus": "Kompressor-Effizienzalarm (Experte)",
+      "cop_trend_detected": "COP-Trend erkannt",
+      "daily_consumption_threshold": "Tagesverbrauchs-Schwellenwert erreicht",
+      "daily_cop_efficiency_changed": "Tägliche COP-Effizienz geändert",
+      "daily_cost_threshold": "Tägliche Energiekosten Schwellenwert überschritten",
+      "discharge_temperature_alert_modbus": "Druckgas-Temperaturalarm",
+      "economizer_inlet_temperature_alert_modbus": "Economizer-Einlass-Temperaturalarm",
+      "economizer_outlet_temperature_alert_modbus": "Economizer-Auslass-Temperaturalarm",
+      "eev_pulse_steps_alert_modbus": "EEV-Öffnungspuls-Alarm",
+      "evi_pulse_steps_alert_modbus": "EVI-Öffnungspuls-Alarm",
+      "expensive_block_approaching": "Teure Periode naht",
+      "fan_motor_efficiency_alert_modbus": "Lüftermotor-Effizienzalarm (Experte)",
+      "fault_detected_modbus": "Störung erkannt",
+      "forecast_heating_advice": "Prognose-Heizempfehlung verfügbar",
+      "heating_mode_changed": "Heizmodus geändert",
+      "high_pressure_temperature_alert_modbus": "Hochdruck-Temperaturalarm",
+      "incoiler_temperature_alert_modbus": "Kondensator-Temperaturalarm",
+      "inlet_temperature_changed_modbus": "Vorlauftemperatur geändert",
+      "inlet_temperature_value_changed": "Vorlauftemperatur hat sich geändert",
+      "learning_milestone_reached": "Gebäudemodell-Lernmeilenstein",
+      "low_pressure_temperature_alert_modbus": "Niederdruck-Temperaturalarm",
+      "monthly_cop_efficiency_changed": "Monatliche COP-Effizienz geändert",
+      "outlet_temperature_changed_modbus": "Rücklauftemperatur geändert",
+      "outlet_temperature_value_changed": "Rücklauftemperatur hat sich geändert",
+      "performance_report_ready_modbus": "Leistungsbericht ist verfügbar",
+      "power_threshold_exceeded": "Leistungs-Schwellenwert überschritten",
+      "pre_heat_recommendation": "Vorheizzeit-Empfehlung",
+      "price_threshold_crossed": "Energiepreis-Schwellenwert überschritten",
+      "price_trend_changed": "Preistrend geändert",
+      "suction_temperature_alert_modbus": "Sauggas-Temperaturalarm",
+      "tank_temperature_alert_modbus": "Warmwasser-Temperaturalarm",
+      "temperature_adjustment_recommended": "Adaptive Regelung empfiehlt Temperaturanpassung",
+      "total_consumption_milestone": "Gesamtverbrauchs-Meilenstein erreicht",
+      "water_flow_alert_modbus": "Wasserdurchfluss-Alarm (Experte)",
+      "work_mode_changed": "Betriebsmodus geändert",
+      "ambient_temperature_changed": "Außentemperatur geändert",
+      "coiler_temperature_alert": "Verdampfer-Temperaturalarm",
+      "compressor_efficiency_alert": "Kompressor-Effizienzalarm (Experte)",
+      "cop_efficiency_changed": "COP-Effizienz geändert",
+      "cop_outlier_detected": "COP-Ausreißer erkannt",
+      "discharge_temperature_alert": "Druckgas-Temperaturalarm",
+      "economizer_inlet_temperature_alert": "Economizer-Einlass-Temperaturalarm",
+      "economizer_outlet_temperature_alert": "Economizer-Auslass-Temperaturalarm",
+      "eev_pulse_steps_alert": "EEV-Öffnungspuls-Alarm",
+      "evi_pulse_steps_alert": "EVI-Öffnungspuls-Alarm",
+      "fan_motor_efficiency_alert": "Lüftermotor-Effizienzalarm (Experte)",
+      "fault_detected": "Störung erkannt",
+      "high_pressure_temperature_alert": "Hochdruck-Temperaturalarm",
+      "incoiler_temperature_alert": "Kondensator-Temperaturalarm",
+      "inlet_temperature_changed": "Vorlauftemperatur geändert",
+      "low_pressure_temperature_alert": "Niederdruck-Temperaturalarm",
+      "outlet_temperature_changed": "Rücklauftemperatur geändert",
+      "performance_report_ready": "Leistungsbericht ist verfügbar",
+      "suction_temperature_alert": "Sauggas-Temperaturalarm",
+      "tank_temperature_alert": "Warmwasser-Temperaturalarm",
+      "water_flow_alert": "Wasserdurchfluss-Alarm (Experte)",
+      "water_mode_changed": "Wassermodus geändert",
+      "ambient_temperature_changed_aurora3": "Außentemperatur geändert",
+      "coiler_temperature_alert_aurora3": "Verdampfer-Temperaturalarm",
+      "compressor_efficiency_alert_aurora3": "Kompressor-Effizienzalarm (Experte)",
+      "discharge_temperature_alert_aurora3": "Druckgas-Temperaturalarm",
+      "eev_pulse_steps_alert_aurora3": "EEV-Öffnungspuls-Alarm",
+      "evi_pulse_steps_alert_aurora3": "EVI-Öffnungspuls-Alarm",
+      "fan_motor_efficiency_alert_aurora3": "Lüftermotor-Effizienzalarm (Experte)",
+      "fault_detected_aurora3": "Störung erkannt",
+      "inlet_temperature_changed_aurora3": "Vorlauftemperatur geändert",
+      "inlet_temperature_value_changed_aurora3": "Vorlauftemperatur hat sich geändert",
+      "outlet_temperature_changed_aurora3": "Rücklauftemperatur geändert",
+      "outlet_temperature_value_changed_aurora3": "Rücklauftemperatur hat sich geändert",
+      "performance_report_ready_aurora3": "Leistungsbericht ist verfügbar",
+      "suction_temperature_alert_aurora3": "Sauggas-Temperaturalarm",
+      "tank_temperature_alert_aurora3": "Warmwasser-Temperaturalarm",
+      "water_flow_alert_aurora3": "Wasserdurchfluss-Alarm (Experte)"
+    },
+    "condition_type": {
+      "capacity_setting_is_modbus": "Warmwasser-Kurveneinstellung ist",
+      "compressor_running_modbus": "Kompressor läuft",
+      "confidence_above_modbus": "Modellvertrauen !{{ist|ist nicht}} über Schwellenwert",
+      "cop_efficiency_check_modbus": "COP-Effizienz ist",
+      "cop_trend_analysis_modbus": "COP-Trendanalyse",
+      "daily_cop_above_threshold_modbus": "Tägliche COP über Schwellenwert",
+      "device_power_is_modbus": "Geräteleistung ist",
+      "fault_active_modbus": "Störung ist aktiv",
+      "heating_curve_is_modbus": "Heizkurveneinstellung ist",
+      "heating_mode_is_modbus": "Heizmodus ist",
+      "hotwater_temperature_is_modbus": "Warmwassertemperatur ist",
+      "insight_is_active_modbus": "Erkenntnis !{{ist|ist nicht}} aktiv",
+      "monthly_cop_above_threshold_modbus": "Monatliche COP über Schwellenwert",
+      "power_above_threshold_modbus": "Stromverbrauch über",
+      "price_in_cheapest_hours_modbus": "Preis in günstigsten Stunden",
+      "price_trend_is_modbus": "Preistrend ist",
+      "price_vs_daily_average_modbus": "Preis vs Tagesdurchschnitt",
+      "savings_above_modbus": "Erkenntniseinsparungen !{{sind|sind nicht}} über Schwellenwert",
+      "target_temperature_is_modbus": "Zieltemperatur (Sollwert) ist",
+      "temperature_above_modbus": "Umgebungstemperatur über",
+      "temperature_differential_modbus": "Temperaturdifferenz prüfen",
+      "total_consumption_above_modbus": "Gesamtverbrauch über Schwellenwert",
+      "water_flow_rate_check_modbus": "Wasserdurchflussrate prüfen",
+      "work_mode_is_modbus": "Betriebsmodus ist",
+      "capacity_setting_is": "Warmwasser-Kurveneinstellung ist",
+      "compressor_running": "Kompressor läuft",
+      "confidence_above": "Modellvertrauen !{{ist|ist nicht}} über Schwellenwert",
+      "cop_calculation_method_is": "COP-Berechnungsmethode ist",
+      "cop_efficiency_check": "COP-Effizienz ist",
+      "cop_trend_analysis": "COP-Trendanalyse",
+      "daily_cop_above_threshold": "Tägliche COP über Schwellenwert",
+      "device_power_is": "Geräteleistung ist",
+      "electrical_balance_check": "Elektrische Bilanz prüfen",
+      "fault_active": "Störung ist aktiv",
+      "heating_curve_is": "Heizkurveneinstellung ist",
+      "heating_mode_is": "Heizmodus ist",
+      "hotwater_temperature_is": "Warmwassertemperatur ist",
+      "insight_is_active": "Erkenntnis !{{ist|ist nicht}} aktiv",
+      "monthly_cop_above_threshold": "Monatliche COP über Schwellenwert",
+      "power_above_threshold": "Stromverbrauch über",
+      "price_in_cheapest_hours": "Preis in günstigsten Stunden",
+      "price_trend_is": "Preistrend ist",
+      "price_vs_daily_average": "Preis vs Tagesdurchschnitt",
+      "savings_above": "Erkenntniseinsparungen !{{sind|sind nicht}} über Schwellenwert",
+      "system_pulse_steps_differential": "System-Pulsschritte-Differenz prüfen",
+      "target_temperature_is": "Zieltemperatur (Sollwert) ist",
+      "temperature_above": "Umgebungstemperatur über",
+      "temperature_differential": "Temperaturdifferenz prüfen",
+      "total_consumption_above": "Gesamtverbrauch über Schwellenwert",
+      "volume_setting_is": "Stromverbrauchsüberwachung ist",
+      "water_flow_rate_check": "Wasserdurchflussrate prüfen",
+      "water_mode_is": "Wassersteuerungsmodus ist",
+      "work_mode_is": "Betriebsmodus ist",
+      "compressor_running_aurora3": "Kompressor läuft",
+      "confidence_above_aurora3": "Modellvertrauen !{{ist|ist nicht}} über Schwellenwert",
+      "cop_efficiency_check_aurora3": "COP-Effizienz ist",
+      "cop_trend_analysis_aurora3": "COP-Trendanalyse",
+      "daily_cop_above_threshold_aurora3": "Tägliche COP über Schwellenwert",
+      "device_power_is_aurora3": "Geräteleistung ist",
+      "dhw_heating_active": "Warmwasser wird bereitet",
+      "fault_active_aurora3": "Störung ist aktiv",
+      "heating_mode_is_aurora3": "Heizmodus ist",
+      "hotwater_temperature_is_aurora3": "Warmwassertemperatur ist",
+      "insight_is_active_aurora3": "Erkenntnis !{{ist|ist nicht}} aktiv",
+      "monthly_cop_above_threshold_aurora3": "Monatliche COP über Schwellenwert",
+      "power_above_threshold_aurora3": "Stromverbrauch über",
+      "price_in_cheapest_hours_aurora3": "Preis in günstigsten Stunden",
+      "price_trend_is_aurora3": "Preistrend ist",
+      "price_vs_daily_average_aurora3": "Preis vs Tagesdurchschnitt",
+      "savings_above_aurora3": "Erkenntniseinsparungen !{{sind|sind nicht}} über Schwellenwert",
+      "silent_mode_is": "Leisemodus ist",
+      "target_temperature_is_aurora3": "Zieltemperatur (Sollwert) ist",
+      "temperature_above_aurora3": "Umgebungstemperatur über",
+      "temperature_differential_aurora3": "Temperaturdifferenz prüfen",
+      "total_consumption_above_aurora3": "Gesamtverbrauch über Schwellenwert",
+      "water_flow_rate_check_aurora3": "Wasserdurchflussrate prüfen"
+    },
+    "extra_fields": {
+      "capacity": "Warmwasser-Kurveneinstellung",
+      "category": "Kategorie",
+      "comparison": "Vergleich",
+      "condition": "Bedingung",
+      "curve": "Heizkurve",
+      "differential": "Temperaturdifferenz",
+      "fault_code": "code",
+      "flow_rate": "Durchflussrate (L/min)",
+      "frequency": "Frequenz",
+      "hours": "Zeitraum",
+      "level": "Stromverbrauchsüberwachung",
+      "margin": "Marge (%)",
+      "method": "Berechnungsmethode",
+      "milestone": "Verbrauchs-Meilenstein (kWh)",
+      "mode": "Modus",
+      "outcome": "Ergebnis",
+      "pulse_steps": "Schritte",
+      "state": "Leistungsstatus",
+      "temperature": "Temperatur",
+      "threshold": "Schwellenwert",
+      "tolerance": "Bilanztoleranz",
+      "trend": "Trend",
+      "trend_type": "Trend-Typ"
+    }
+  }
+}

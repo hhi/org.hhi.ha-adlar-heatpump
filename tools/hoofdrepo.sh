@@ -1,0 +1,11 @@
+#!/bin/sh
+# Pakt de hoofdrepo (hhi/org.hhi.adlar-heatpump) uit op de vaste versie (releasetag) naar build/hoofdrepo,
+# zodat generatoren en gouden tests altijd dezelfde bron gebruiken, los van de werkmap van de hoofdrepo.
+# Gebruik vanuit de root van deze repo: sh tools/hoofdrepo.sh [pad-naar-clone] [versie]
+set -e
+SRC="${1:-../org.hhi.adlar-heatpump}"
+VERSIE="${2:-$(cat tools/HOOFDREPO_VERSIE)}"
+rm -rf build/hoofdrepo && mkdir -p build/hoofdrepo
+git -C "$SRC" archive "$VERSIE" lib drivers .homeycompose locales package.json "docs/Heatpump specs/DPsettings2one.csv" \
+  | tar -x -C build/hoofdrepo
+echo "hoofdrepo $VERSIE uitgepakt in build/hoofdrepo"

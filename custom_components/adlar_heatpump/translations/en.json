@@ -1,0 +1,2789 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adlar Castra Heatpump",
+        "description": "Choose how the heat pump is connected.",
+        "menu_options": {
+          "modbus": "Aurora I/II via Modbus",
+          "aurora3": "Aurora III via Modbus",
+          "tuya": "Aurora I/II via Tuya"
+        }
+      },
+      "modbus": {
+        "title": "Aurora I/II via Modbus",
+        "description": "Connection details of the Modbus gateway.",
+        "data": {
+          "modbus_host": "IP Address (Elfin EW11A or Modbus gateway)",
+          "modbus_port": "TCP Port",
+          "modbus_unit_id": "Modbus Unit ID"
+        }
+      },
+      "aurora3": {
+        "title": "Aurora III via Modbus",
+        "description": "Connection details of the Modbus gateway.",
+        "data": {
+          "modbus_host": "IP Address (Elfin EW11A or Modbus gateway)",
+          "modbus_port": "TCP Port",
+          "modbus_unit_id": "Modbus Unit ID"
+        }
+      },
+      "tuya": {
+        "title": "Aurora I/II via Tuya",
+        "description": "Please enter your Tuya device credentials",
+        "data": {
+          "device_id": "Device ID",
+          "local_key": "Local Key",
+          "ip_address": "Local IP Address",
+          "protocol_version": "Protocol Version"
+        },
+        "data_description": {
+          "device_id": "Enter the unique ID of the device.",
+          "local_key": "Enter the local key for secure communication.",
+          "ip_address": "Enter only the local IP address of the device. Do not use Public-IP-assigned addresses.",
+          "protocol_version": "Tuya protocol version (3.3, 3.4, or 3.5). Default is 3.3. Device will reconnect automatically after changing credentials."
+        }
+      }
+    },
+    "error": {
+      "host_required": "IP address is required",
+      "credentials_required": "Please enter Device ID, Local Key, and IP Address."
+    },
+    "abort": {
+      "already_configured": "This heat pump is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "menu_options": {
+          "modbus_connection": "Modbus Connection",
+          "polling": "Polling Intervals",
+          "cop_efficiency": "COP (Coefficient of Performance) Settings",
+          "features": "Feature Settings (app restart required)",
+          "adaptive_control": "Adaptive control",
+          "adaptive_curve": "Adaptive control: heating curve (Positional)",
+          "adaptive_tuning_positional": "Adaptive control: fine-tuning (Positional – Manual)",
+          "adaptive_tuning_classic": "Adaptive control: fine-tuning (Classic)",
+          "adaptive_coast": "Adaptive control: coast (Classic, Positional – Manual)",
+          "priority_weights": "Adaptive control: weighting factors",
+          "building_model": "Building Model Learning",
+          "building_insights": "Building Insights & Recommendations",
+          "weather_forecast": "Weather Forecast",
+          "price_optimizer": "Energy Price Optimization",
+          "cop_optimizer": "COP Optimization",
+          "wind_solar": "Wind & Solar Correction",
+          "tuya_connection": "Tuya connection",
+          "tuya_cop_efficiency": "COP (Coefficient of Performance) Settings",
+          "tuya_features": "Feature Settings (app restart and exit required)",
+          "tuya_flow_cards": "Flow Card Controls (restart advised)",
+          "tuya_adaptive_control": "Adaptive control (new sensors, restart app)",
+          "tuya_adaptive_curve": "Adaptive control: heating curve (Positional)",
+          "tuya_adaptive_tuning_positional": "Adaptive control: fine-tuning (Positional – Manual)",
+          "tuya_adaptive_tuning_classic": "Adaptive control: fine-tuning (Classic)",
+          "tuya_adaptive_coast": "Adaptive control: coast (Classic, Positional – Manual)",
+          "tuya_priority_weights": "Adaptive control: weighting factors",
+          "tuya_building_model": "Building Model Learning (new sensors, restart app)",
+          "tuya_building_insights": "Building Insights & Recommendations (new sensors, restart app)",
+          "tuya_weather_forecast": "Weather Forecast (new sensors, restart app)",
+          "tuya_price_optimizer": "Energy Price Optimization (new sensors, restart app)",
+          "tuya_cop_optimizer": "COP Optimization",
+          "tuya_wind_correction": "Wind Correction",
+          "tuya_solar_radiation": "Solar Radiation Source",
+          "tuya_diagnostics": "Diagnostics",
+          "tuya_energy_management": "Energy Management",
+          "aurora3_modbus_connection": "Modbus Connection",
+          "aurora3_polling": "Polling Intervals",
+          "aurora3_cop_efficiency": "COP (Coefficient of Performance) Settings",
+          "aurora3_features": "Feature Settings (app restart required)",
+          "aurora3_adaptive_control": "Adaptive control",
+          "aurora3_adaptive_curve": "Adaptive control: heating curve (Positional)",
+          "aurora3_adaptive_tuning_positional": "Adaptive control: fine-tuning (Positional – Manual)",
+          "aurora3_adaptive_tuning_classic": "Adaptive control: fine-tuning (Classic)",
+          "aurora3_adaptive_coast": "Adaptive control: coast (Classic, Positional – Manual)",
+          "aurora3_priority_weights": "Adaptive control: weighting factors",
+          "aurora3_building_model": "Building Model Learning",
+          "aurora3_building_insights": "Building Insights & Recommendations",
+          "aurora3_weather_forecast": "Weather Forecast",
+          "aurora3_price_optimizer": "Energy Price Optimization",
+          "aurora3_cop_optimizer": "COP Optimization",
+          "aurora3_wind_solar": "Wind & Solar Correction",
+          "aurora3_experimental": "Experimental functions"
+        }
+      },
+      "modbus_connection": {
+        "title": "Modbus Connection",
+        "data": {
+          "modbus_host": "IP Address (Elfin EW11A or Modbus gateway)",
+          "modbus_port": "TCP Port",
+          "modbus_unit_id": "Modbus Unit ID"
+        }
+      },
+      "polling": {
+        "title": "Polling Intervals",
+        "data": {
+          "poll_superfast_s": "Superfast poll interval (seconds)",
+          "poll_superfast_adaptive": "Adaptive superfast polling",
+          "poll_fast_s": "Fast poll interval (seconds)",
+          "poll_medium_s": "Medium poll interval (seconds)",
+          "poll_slow_s": "Slow poll interval (seconds)"
+        },
+        "data_description": {
+          "poll_superfast_adaptive": "When a superfast register changes, the next read is scheduled after 2 seconds. When values stay stable, it returns to the superfast interval."
+        }
+      },
+      "cop_efficiency": {
+        "title": "COP (Coefficient of Performance) Settings",
+        "data": {
+          "cop_calculation_enabled": "Enable COP calculation",
+          "cop_max_threshold": "Maximum valid COP"
+        },
+        "data_description": {
+          "cop_calculation_enabled": "Enable automatic COP (efficiency) calculation using available data sources.",
+          "cop_max_threshold": "COP values above this threshold will be flagged as outliers"
+        }
+      },
+      "features": {
+        "title": "Feature Settings (app restart required)",
+        "data": {
+          "enable_power_measurements": "Enable internal power measurement capabilities"
+        },
+        "data_description": {
+          "enable_power_measurements": "Show/hide power measurement capabilities (power consumption). Disable for a cleaner interface if your device lacks power monitoring."
+        }
+      },
+      "adaptive_control": {
+        "title": "Adaptive control",
+        "data": {
+          "adaptive_control_enabled": "Adaptive control on",
+          "adaptive_control_mode": "Control mode",
+          "adaptive_min_setpoint": "Lowest water temperature in the recommendation (°C)",
+          "adaptive_max_setpoint": "Highest water temperature in the recommendation (°C)"
+        },
+        "data_description": {
+          "adaptive_control_enabled": "Calculates a recommended water temperature (Simulated Target Temperature) every 5 minutes and starts the card 'Adaptive control recommends temperature adjustment' when the recommendation changes. The app does not change the setpoint itself: only a flow with that card carries out the recommendation. Required: the indoor temperature via the card 'Send indoor temperature to heat pump' and a value for 'Desired Indoor Temperature'; without it, every cycle is skipped. COP, price and wind corrections only work through this recommendation. The building model has its own switch. Default: off.",
+          "adaptive_control_mode": "How the recommendation is calculated. Classic: a small step up or down every 5 minutes; the steps add up. Positional: the recommendation follows a heating curve, corrected for the indoor temperature, and therefore stays calm. Radiators and Floor heating use fixed settings and no coast; Manual uses the groups 'fine-tuning (Positional – Manual)' and 'coast'. Choose Positional when a flow carries out the recommendation and the setpoint drifts or swings with Classic. Aurora I/II: the heat pump only keeps a new setpoint when the heating curve selection is set to OFF. Default: Classic.",
+          "adaptive_min_setpoint": "The recommendation never goes below this value. Match it to P111 of the heat pump (factory setting 18 °C). Range 15–30 °C. Default: 18 °C.",
+          "adaptive_max_setpoint": "The recommendation never goes above this value. At least 2 °C above the lowest value. With floor heating: keep 3 °C above the highest value of your heating curve, for cold weather. Range 25–60 °C. Default: 60 °C."
+        }
+      },
+      "adaptive_curve": {
+        "title": "Adaptive control: heating curve (Positional)",
+        "data": {
+          "adaptive_curve_source": "Basis of the recommendation",
+          "adaptive_curve_fixed": "Copy once into the app curve",
+          "adaptive_curve_at_minus15": "App curve: water at −15 °C outdoor (°C)",
+          "adaptive_curve_at_plus15": "App curve: water at +15 °C outdoor (°C)"
+        },
+        "data_description": {
+          "adaptive_curve_source": "App curve: the two values below, at the outdoor temperature the app uses (flow card under 1 hour old, else Open-Meteo, else the heat pump's sensor). Heat pump curve: the app continuously follows the DIY heating curve (L28/L29) at the outdoor temperature the heat pump measures itself, also after a change on the heat pump. If DIY is not on, the app curve applies. Default: App curve.",
+          "adaptive_curve_fixed": "Copies a heating curve once into the two values below. After saving, this list returns to '—'; open the settings again to see the new values. The app does not pick up a later change on the heat pump; if you want that, choose the heat pump curve under 'Basis of the recommendation'.",
+          "adaptive_curve_at_minus15": "The app curve is a straight line through this value and the one at +15 °C. Filled in when you choose Radiators (50) or Floor heating (35), as long as you have not changed the value yourself. Too cold in frost: 1–2 °C higher. Range 20–65 °C. Default: 45 °C.",
+          "adaptive_curve_at_plus15": "Filled in when you choose Radiators (35) or Floor heating (27), as long as you have not changed the value yourself. Too cold in mild weather: 1–2 °C higher. Range 15–50 °C. Default: 30 °C."
+        }
+      },
+      "adaptive_tuning_positional": {
+        "title": "Adaptive control: fine-tuning (Positional – Manual)",
+        "data": {
+          "adaptive_pos_kp": "Kp: degrees of water per degree indoors (K/K)",
+          "adaptive_pos_ti": "Ti: integration time (hours)"
+        },
+        "data_description": {
+          "adaptive_pos_kp": "The recommendation rises by this many degrees per degree that it is too cold indoors. Higher reacts faster, but less calmly. Radiators and Floor heating use a fixed 3. Range 1–8. Default: 3.",
+          "adaptive_pos_ti": "How fast a persistent indoor deviation is removed; shorter is faster. Radiators use 3 hours, Floor heating 6 hours. Range 1–12. Default: 3."
+        }
+      },
+      "adaptive_tuning_classic": {
+        "title": "Adaptive control: fine-tuning (Classic)",
+        "data": {
+          "adaptive_pi_kp": "Kp: proportional gain",
+          "adaptive_pi_ki": "Ki: integral gain",
+          "adaptive_pi_deadband": "Deadband without building model (°C)"
+        },
+        "data_description": {
+          "adaptive_pi_kp": "How strongly the recommendation reacts to an indoor deviation. Higher reacts faster, with a risk of overshoot. Only change this if you know PI control. Range 0.5–10. Default: 5.0.",
+          "adaptive_pi_ki": "How strongly a persistent indoor deviation is corrected. Only change this if you know PI control. Range 0.1–5. Default: 1.5.",
+          "adaptive_pi_deadband": "Within this deviation from the desired indoor temperature, the recommendation does not change. Counts only while 'Enable building model learning' is off; with the building model on, the app derives the dead zone from the heat loss (0.3–0.8 °C). Range 0.1–1.0 °C. Default: 0.3 °C."
+        }
+      },
+      "adaptive_coast": {
+        "title": "Adaptive control: coast (Classic, Positional – Manual)",
+        "data": {
+          "adaptive_coast_enabled": "Coast on",
+          "adaptive_cooldown_offset": "Coast: recommendation below the water temperature (°C)",
+          "adaptive_cooldown_hysteresis": "Coast: start threshold above desired (°C)",
+          "adaptive_cooldown_strength": "Coast: share in the recommendation (0.60–0.95)",
+          "adaptive_cooldown_max_cycles": "Coast: maximum duration (5-min cycles)"
+        },
+        "data_description": {
+          "adaptive_coast_enabled": "When it is too warm indoors, coast sets the recommendation below the current water temperature, so the compressor stays off and the house cools down by itself. Applies to Classic and Positional – Manual; Radiators and Floor heating do not use coast. Default: on.",
+          "adaptive_cooldown_offset": "During coast, the recommendation is this many degrees below the current water temperature. Range 0.5–5 °C. Default: 1 °C.",
+          "adaptive_cooldown_hysteresis": "Coast starts when it is this many degrees warmer indoors than desired, two cycles in a row and not falling. Coast stops when the difference drops below half of this, or earlier when the room is cooling and coast has little effect left. Range 0.1–1.0 °C. Default: 0.3 °C.",
+          "adaptive_cooldown_strength": "How much coast weighs against the other parts of the recommendation. Higher: coast dominates. Default: 0.80.",
+          "adaptive_cooldown_max_cycles": "Coast stops after this many cycles at the latest, even if it is still too warm indoors. 24 = 2 hours. Range 6–48. Default: 24."
+        }
+      },
+      "priority_weights": {
+        "title": "Adaptive control: weighting factors",
+        "data": {
+          "priority_comfort": "Comfort (%)",
+          "priority_efficiency": "Efficiency (%)",
+          "priority_cost": "Cost (%)",
+          "priority_thermal": "Building model (%) — Classic only"
+        },
+        "data_description": {
+          "priority_comfort": "How much steering on the indoor temperature weighs. Positional always steers on the indoor temperature; there this value sets how much room efficiency and cost get to shift the desired room temperature: a lower value gives them more room. The four values are rescaled to 100% together. Default: 50%.",
+          "priority_efficiency": "How much a higher COP weighs. With Positional this only shifts the desired room temperature, by at most 1.5 °C together with cost. Default: 15%.",
+          "priority_cost": "How much a low electricity price weighs. Temporarily heavier at high prices (15% → 45%). With Positional this only shifts the desired room temperature, by at most 1.5 °C together with efficiency. Default: 15%.",
+          "priority_thermal": "How much the building model's prediction weighs. Only counts at a confidence of 50% or more. 0 = off. Range 0–50%. Default: 20%."
+        }
+      },
+      "building_model": {
+        "title": "Building Model Learning",
+        "data": {
+          "building_model_enabled": "Enable building model learning",
+          "building_model_forgetting_factor": "Learning: Forgetting Factor (λ)",
+          "building_profile": "Building Type",
+          "building_model_emitter_type": "Emitter System",
+          "building_model_buffer_volume": "Buffer Tank",
+          "reset_building_model": "Reset building model learning",
+          "enable_dynamic_pint": "Dynamic internal gains"
+        },
+        "data_description": {
+          "building_model_enabled": "Learn thermal properties of your home (thermal mass, heat loss, solar gain). Enables temperature predictions and improves control accuracy over time.",
+          "building_model_forgetting_factor": "⚠️ Advanced: How quickly the model adapts to changes. Higher = more stable, better confidence. DO NOT change unless experiencing specific learning issues. Range 0.9985–0.9995. Default: 0.999. Takes effect immediately; the learned model is kept.",
+          "building_profile": "C = Thermal mass (kWh/°C), UA = Heat loss (kW/°C), τ = Time constant (hours). Select based on construction. Model adapts over time.",
+          "building_model_emitter_type": "Start value for the emitter delay: the time between the heat the heat pump delivers and the heat that reaches the room. Radiators 30 min, floor heating 180 min. Automatic uses the control mode (Positional – Radiators/Floor heating), otherwise the heat pump mode when it tells floor from radiators. The building model then learns the actual delay itself (after about 3 days).",
+          "building_model_buffer_volume": "Volume of a buffer tank between the heat pump and the emitters, in litres. 0 = no buffer tank. Each litre adds 1 minute to the start value of the emitter delay. The building model then learns the actual delay itself.",
+          "reset_building_model": "Enable to reset all learned building parameters (C, UA, τ, g, P_int) and restart learning from scratch using the selected building profile. Automatically disables after reset. Use when diagnostics show corrupt state (negative values, 0% confidence with many samples).",
+          "enable_dynamic_pint": "Accounts for heat from people, cooking, appliances varying by time. Night (23–06h): 40% (sleeping), Day (06–18h): 100% (normal), Evening (18–23h): 180% (cooking, TV). Improves prediction accuracy ~10–15%. Takes effect after 'Reset building model learning'."
+        }
+      },
+      "building_insights": {
+        "title": "Building Insights & Recommendations",
+        "data": {
+          "building_insights_enabled": "Enable Building Insights",
+          "insights_min_confidence": "Minimum Confidence (%)"
+        },
+        "data_description": {
+          "building_insights_enabled": "Analyze building thermal model and provide energy-saving recommendations with ROI estimates. Insights appear after 24–48 hours of learning. ⚠️ Requires: Building Model Learning must be enabled.",
+          "insights_min_confidence": "Only show insights when building model confidence exceeds this threshold. 70% = ~24–48 hours learning. Lower values show earlier insights with less accuracy."
+        }
+      },
+      "weather_forecast": {
+        "title": "Weather Forecast",
+        "data": {
+          "enable_weather_forecast": "Enable weather forecast integration",
+          "forecast_location_lat": "Location: Latitude",
+          "forecast_location_lon": "Location: Longitude"
+        },
+        "data_description": {
+          "enable_weather_forecast": "Show weather forecast sensors (forecast advice, optimal delay, COP correction). Open-Meteo data is fetched in the background as fallback for wind, temperature and solar radiation. Requires: Adaptive Control must be enabled. Free API, no account needed.",
+          "forecast_location_lat": "Latitude coordinate for weather forecast (e.g., Amsterdam = 52.37). Find your coordinates at maps.google.com. As long as the default location (Amsterdam) is set, adaptive control uses the heat pump's own outdoor sensor instead of the forecast.",
+          "forecast_location_lon": "Longitude coordinate for weather forecast (e.g., Amsterdam = 4.90). Find your coordinates at maps.google.com."
+        }
+      },
+      "price_optimizer": {
+        "title": "Energy Price Optimization",
+        "data": {
+          "price_optimizer_enabled": "Enable price optimization",
+          "price_calculation_mode": "Price calculation mode",
+          "supplier_fee_inc_vat": "Supplier fee (€/kWh incl. VAT)",
+          "electricity_tax_inc_vat": "Energy tax (€/kWh incl. VAT)",
+          "vat_percentage": "VAT percentage (%)",
+          "price_threshold_mode": "Price thresholds",
+          "price_threshold_very_low": "Very Low Price Threshold (€/kWh)",
+          "price_threshold_low": "Low Price Threshold (€/kWh)",
+          "price_threshold_normal": "Normal Price Threshold (€/kWh)",
+          "price_threshold_high": "High Price Threshold (€/kWh)",
+          "price_max_preheat_offset": "Max Pre-heat Offset (°C)",
+          "adaptive_price_block_hours": "Price Block Size (hours)",
+          "adaptive_price_warning_hours": "Expensive Block Warning Time (hours)",
+          "adaptive_price_trend_hours": "Price Trend Analysis Window (hours)"
+        },
+        "data_description": {
+          "price_optimizer_enabled": "Optimize heating based on day-ahead energy prices (received via the flow card 'Send energy prices to heat pump'). Pre-heats during low-price periods, reduces during high-price periods. Requires dynamic energy contract. Estimated savings: €400–600/year. ⚠️ Requires: 'Adaptive control on' (group 'Adaptive control').",
+          "price_calculation_mode": "Market: spot price + VAT only. Market+: adds supplier fee. All-in: adds energy tax (complete cost).",
+          "supplier_fee_inc_vat": "Supplier/trading fee per kWh, including VAT. Check your energy contract for this value.",
+          "electricity_tax_inc_vat": "Energy tax per kWh, including VAT. Netherlands 2024: ~€0.11085. Check your invoice for current rate.",
+          "vat_percentage": "VAT percentage applied to market price. Netherlands: 21% (standard), 9% (reduced rate for some situations).",
+          "price_threshold_mode": "Automatic: of the hours from 12 hours back to 12 hours ahead, the cheapest 10% count as 'very low', the next 20% as 'low', the most expensive 10% as 'very high' and the 20% below that as 'high'. With fewer than 12 known prices the fixed amounts apply; with less than €0.03/kWh difference every hour counts as 'normal'. Fixed: the four amounts below.",
+          "price_threshold_very_low": "Maximum price considered 'very low' for maximum pre-heating (+1.5°C). Market price excl. VAT and fees, only used with 'Fixed'. Default: €0.04/kWh",
+          "price_threshold_low": "Maximum price considered 'low' for moderate pre-heating (+0.75°C). Market price excl. VAT and fees, only used with 'Fixed'. Default: €0.06/kWh",
+          "price_threshold_normal": "Maximum price considered 'normal' for maintaining temperature (0°C adjustment). Market price excl. VAT and fees, only used with 'Fixed'. Default: €0.10/kWh",
+          "price_threshold_high": "Maximum price considered 'high' before 'very high' reduction (-1.0°C). Market price excl. VAT and fees, only used with 'Fixed'. Default: €0.12/kWh",
+          "price_max_preheat_offset": "Maximum temperature increase during very low price periods. Default: 1.5°C",
+          "adaptive_price_block_hours": "Size of cheapest/expensive blocks for day-ahead planning. Used by 'cheapest block started' trigger and block detection. Default: 4 hours",
+          "adaptive_price_warning_hours": "Trigger 'expensive period approaching' flow N hours before expensive block starts. Use to pre-heat building. Default: 2 hours",
+          "adaptive_price_trend_hours": "Number of future hours to analyze for price trend detection (rising/falling/stable). Used by 'price trend changed' trigger. Default: 6 hours"
+        }
+      },
+      "cop_optimizer": {
+        "title": "COP Optimization",
+        "data": {
+          "cop_optimizer_enabled": "Enable COP optimization",
+          "cop_min_acceptable": "Minimum Acceptable COP",
+          "cop_target": "Target COP",
+          "cop_strategy": "Optimization Strategy"
+        },
+        "data_description": {
+          "cop_optimizer_enabled": "Optimize supply temperature for maximum efficiency based on historical COP data. Learns optimal settings for each outdoor temperature. Estimated savings: €200–300/year. ⚠️ Requires: COP Calculation must be enabled.",
+          "cop_min_acceptable": "Trigger optimization when COP drops below this value. Default: 2.5",
+          "cop_target": "Target efficiency to aim for. System will try to improve COP toward this value. Default: 3.5",
+          "cop_strategy": "How aggressively to optimize. Conservative = slow safe adjustments, Balanced = moderate (recommended), Aggressive = fast experimental adjustments."
+        }
+      },
+      "wind_solar": {
+        "title": "Wind & Solar Correction",
+        "data": {
+          "wind_correction_enabled": "Enable wind correction",
+          "wind_sensitivity": "Wind sensitivity of the house",
+          "wind_max_correction": "Maximum temperature correction (°C)",
+          "solar_panel_wp": "Solar panel system size (Wp)",
+          "solar_panel_efficiency": "Solar panel efficiency factor"
+        },
+        "data_description": {
+          "wind_correction_enabled": "Only in the positional control mode with a heating curve: raises the supply temperature when it is windier than average and lowers it when it is calmer. No effect in the classic mode.",
+          "wind_sensitivity": "How much more heat the house loses when it is windier than average. Sheltered: terraced house, airtight or new build. Average: ordinary house. Exposed: detached, open surroundings or draughty.",
+          "wind_max_correction": "Largest change of the supply temperature due to wind, up and down.",
+          "solar_panel_wp": "Total peak power of your solar panel system in Wp. E.g., 6000 for a 6 kWp system. Set to 0 if no panels.",
+          "solar_panel_efficiency": "Real-world efficiency compared to STC conditions. Default 0.85 accounts for temperature, shading, and inverter losses."
+        }
+      },
+      "tuya_connection": {
+        "title": "Tuya connection",
+        "data": {
+          "device_id": "Device ID",
+          "local_key": "Local Key",
+          "ip_address": "Local IP Address",
+          "protocol_version": "Protocol Version"
+        },
+        "data_description": {
+          "device_id": "Enter the unique ID of the device.",
+          "local_key": "Enter the local key for secure communication.",
+          "ip_address": "Enter only the local IP address of the device. Do not use Public-IP-assigned addresses.",
+          "protocol_version": "Tuya protocol version (3.3, 3.4, or 3.5). Default is 3.3. Device will reconnect automatically after changing credentials."
+        }
+      },
+      "tuya_cop_efficiency": {
+        "title": "COP (Coefficient of Performance) Settings",
+        "data": {
+          "cop_calculation_enabled": "Enable COP calculation",
+          "cop_calculation_method": "COP calculation method",
+          "cop_outlier_detection_enabled": "Enable COP outlier detection",
+          "cop_min_threshold": "Minimum valid COP",
+          "cop_max_threshold": "Maximum valid COP"
+        },
+        "data_description": {
+          "cop_calculation_enabled": "Enable automatic COP (efficiency) calculation using available data sources",
+          "cop_calculation_method": "Override calculation method (Auto uses best available data). All 6 methods: Direct thermal (±5%), Power module (±8%), Refrigerant circuit (±12%), Carnot estimation (±15%), Valve correlation (±20%), Temperature difference (±30%)",
+          "cop_outlier_detection_enabled": "Detect and flag unrealistic COP values that may indicate sensor malfunctions",
+          "cop_min_threshold": "COP values below this threshold will be flagged as outliers",
+          "cop_max_threshold": "COP values above this threshold will be flagged as outliers"
+        }
+      },
+      "tuya_features": {
+        "title": "Feature Settings (app restart and exit required)",
+        "data": {
+          "enable_curve_controls": "Show curve picker controls in device UI",
+          "enable_power_measurements": "Enable internal power measurement capabilities",
+          "enable_slider_controls": "Enable slider (water/power) management capabilities"
+        },
+        "data_description": {
+          "enable_curve_controls": "Show picker controls for heating and hot water curves in device UI. When disabled, only sensor displays are visible (read-only). Flow cards always work regardless of this setting. Requires app restart to take effect.",
+          "enable_power_measurements": "Show/hide 9 DPS power measurement capabilities (power consumption, voltage, current). Disable for cleaner interface if your device lacks power monitoring. Requires app restart to take effect.",
+          "enable_slider_controls": "Show/hide 3 slider control capabilities (hot water temperature, water mode, volume settings). Disable for cleaner interface if you don't need manual control sliders. Requires app restart to take effect."
+        }
+      },
+      "tuya_flow_cards": {
+        "title": "Flow Card Controls (restart advised)",
+        "data": {
+          "flow_temperature_alerts": "Temperature related alerts",
+          "flow_voltage_alerts": "Voltage related alerts",
+          "flow_current_alerts": "Current related alerts",
+          "flow_power_alerts": "Power related alerts",
+          "flow_pulse_steps_alerts": "Pulse-steps related alerts",
+          "flow_state_alerts": "State change related alerts",
+          "flow_efficiency_alerts": "Efficiency (S)COP related alerts",
+          "flow_expert_mode": "Enable HVAC expert feature cards",
+          "show_disconnect_diagnostic": "Show connection diagnostics"
+        },
+        "data_description": {
+          "flow_temperature_alerts": "Control temperature alert flow cards visibility",
+          "flow_voltage_alerts": "Control voltage related alert flow cards visibility",
+          "flow_current_alerts": "Control current related alert flow cards visibility",
+          "flow_power_alerts": "Control power related alert flow cards visibility",
+          "flow_pulse_steps_alerts": "Control pulse-steps related alert flow cards visibility",
+          "flow_state_alerts": "Control state change related alert flow cards visibility",
+          "flow_efficiency_alerts": "Control COP and SCOP efficiency alert flow cards visibility",
+          "flow_expert_mode": "Enable diagnostic and system analysis flow cards (compressor/fan motor/water alert flows) for HVAC experts. This setting only affects flow card availability, NOT adaptive control or building model parameters.",
+          "show_disconnect_diagnostic": "Adds three diagnostic sensors: daily disconnects, daily zombie detections (connection open but silent), and the raw connection telemetry. Only useful for diagnosing connection stability."
+        }
+      },
+      "tuya_adaptive_control": {
+        "title": "Adaptive control (new sensors, restart app)",
+        "data": {
+          "adaptive_control_enabled": "Adaptive control on",
+          "adaptive_control_mode": "Control mode",
+          "adaptive_min_setpoint": "Lowest water temperature in the recommendation",
+          "adaptive_max_setpoint": "Highest water temperature in the recommendation"
+        },
+        "data_description": {
+          "adaptive_control_enabled": "Calculates a recommended water temperature (Simulated Target Temperature) every 5 minutes and starts the card 'Adaptive control recommends temperature adjustment' when the recommendation changes. The app does not change the setpoint itself: only a flow with that card carries out the recommendation. Required: the indoor temperature via the card 'Send indoor temperature to heat pump' and a value for 'Desired Indoor Temperature'; without it, every cycle is skipped. COP, price and wind corrections only work through this recommendation. The building model has its own switch. Default: off.",
+          "adaptive_control_mode": "How the recommendation is calculated. Classic: a small step up or down every 5 minutes; the steps add up. Positional: the recommendation follows a heating curve, corrected for the indoor temperature, and therefore stays calm. Radiators and Floor heating use fixed settings and no coast; Manual uses the groups 'fine-tuning (Positional – Manual)' and 'coast'. Choose Positional when a flow carries out the recommendation and the setpoint drifts or swings with Classic. Tuya: the heat pump only keeps a new setpoint when the heating curve is set to OFF. Default: Classic.",
+          "adaptive_min_setpoint": "The recommendation never goes below this value. Match it to P111 of the heat pump (factory setting 18 °C). Range 15–30 °C. Default: 18 °C.",
+          "adaptive_max_setpoint": "The recommendation never goes above this value. At least 2 °C above the lowest value. With floor heating: keep 3 °C above the highest value of your heating curve, for cold weather. Range 25–65 °C. Default: 65 °C."
+        }
+      },
+      "tuya_adaptive_curve": {
+        "title": "Adaptive control: heating curve (Positional)",
+        "data": {
+          "adaptive_curve_fixed": "Copy once into the app curve",
+          "adaptive_curve_at_minus15": "App curve: water at −15 °C outdoor",
+          "adaptive_curve_at_plus15": "App curve: water at +15 °C outdoor"
+        },
+        "data_description": {
+          "adaptive_curve_fixed": "Copies a fixed heating curve of the heat pump (H1–H8, L1–L8) once into the two values below. After saving, this list returns to '—'; open the settings again to see the new values. Then set the heat pump's heating curve to OFF.",
+          "adaptive_curve_at_minus15": "The app curve is a straight line through this value and the one at +15 °C. Filled in when you choose Radiators (50) or Floor heating (35), as long as you have not changed the value yourself. Too cold in frost: 1–2 °C higher. Range 20–65 °C. Default: 45 °C.",
+          "adaptive_curve_at_plus15": "Filled in when you choose Radiators (35) or Floor heating (27), as long as you have not changed the value yourself. Too cold in mild weather: 1–2 °C higher. Range 15–50 °C. Default: 30 °C."
+        }
+      },
+      "tuya_adaptive_tuning_positional": {
+        "title": "Adaptive control: fine-tuning (Positional – Manual)",
+        "data": {
+          "adaptive_pos_kp": "Kp: degrees of water per degree indoors (K/K)",
+          "adaptive_pos_ti": "Ti: integration time (hours)"
+        },
+        "data_description": {
+          "adaptive_pos_kp": "The recommendation rises by this many degrees per degree that it is too cold indoors. Higher reacts faster, but less calmly. Radiators and Floor heating use a fixed 3. Range 1–8. Default: 3.",
+          "adaptive_pos_ti": "How fast a persistent indoor deviation is removed; shorter is faster. Radiators use 3 hours, Floor heating 6 hours. Range 1–12. Default: 3."
+        }
+      },
+      "tuya_adaptive_tuning_classic": {
+        "title": "Adaptive control: fine-tuning (Classic)",
+        "data": {
+          "adaptive_pi_kp": "Kp: proportional gain",
+          "adaptive_pi_ki": "Ki: integral gain",
+          "adaptive_pi_deadband": "Deadband without building model (°C)"
+        },
+        "data_description": {
+          "adaptive_pi_kp": "How strongly the recommendation reacts to an indoor deviation. Higher reacts faster, with a risk of overshoot. Only change this if you know PI control. Range 0.5–10. Default: 5.0.",
+          "adaptive_pi_ki": "How strongly a persistent indoor deviation is corrected. Only change this if you know PI control. Range 0.1–5. Default: 1.5.",
+          "adaptive_pi_deadband": "Within this deviation from the desired indoor temperature, the recommendation does not change. Counts only while 'Enable building model learning' is off; with the building model on, the app derives the dead zone from the heat loss (0.3–0.8 °C). Range 0.1–1.0 °C. Default: 0.3 °C."
+        }
+      },
+      "tuya_adaptive_coast": {
+        "title": "Adaptive control: coast (Classic, Positional – Manual)",
+        "data": {
+          "adaptive_coast_enabled": "Coast on",
+          "adaptive_cooldown_offset": "Coast: recommendation below the water temperature",
+          "adaptive_cooldown_hysteresis": "Coast: start threshold above desired",
+          "adaptive_cooldown_strength": "Coast: share in the recommendation (0.60–0.95)"
+        },
+        "data_description": {
+          "adaptive_coast_enabled": "When it is too warm indoors, coast sets the recommendation below the current water temperature, so the compressor stays off and the house cools down by itself. Applies to Classic and Positional – Manual; Radiators and Floor heating do not use coast. Default: on.",
+          "adaptive_cooldown_offset": "During coast, the recommendation is this many degrees below the current water temperature. Range 0.5–5 °C. Default: 1 °C.",
+          "adaptive_cooldown_hysteresis": "Coast starts when it is this many degrees warmer indoors than desired, two cycles in a row and not falling. Coast stops when the difference drops below half of this, or earlier when the room is cooling and coast has little effect left. Range 0.1–1.0 °C. Default: 0.3 °C.",
+          "adaptive_cooldown_strength": "How much coast weighs against the other parts of the recommendation. Higher: coast dominates. Default: 0.80."
+        }
+      },
+      "tuya_priority_weights": {
+        "title": "Adaptive control: weighting factors",
+        "data": {
+          "priority_comfort": "Comfort",
+          "priority_efficiency": "Efficiency",
+          "priority_cost": "Cost",
+          "priority_thermal": "Building model — Classic only"
+        },
+        "data_description": {
+          "priority_comfort": "How much steering on the indoor temperature weighs. Positional always steers on the indoor temperature; there this value sets how much room efficiency and cost get to shift the desired room temperature: a lower value gives them more room. The four values are rescaled to 100% together. Default: 50%.",
+          "priority_efficiency": "How much a higher COP weighs. With Positional this only shifts the desired room temperature, by at most 1.5 °C together with cost. Default: 15%.",
+          "priority_cost": "How much a low electricity price weighs. Temporarily heavier at high prices (15% → 45%). With Positional this only shifts the desired room temperature, by at most 1.5 °C together with efficiency. Default: 15%.",
+          "priority_thermal": "How much the building model's prediction weighs. Only counts at a confidence of 50% or more. 0 = off. Range 0–50%. Default: 20%."
+        }
+      },
+      "tuya_building_model": {
+        "title": "Building Model Learning (new sensors, restart app)",
+        "data": {
+          "building_model_enabled": "Enable building model learning",
+          "building_model_forgetting_factor": "Learning: Forgetting Factor",
+          "building_profile": "Building Type",
+          "building_model_emitter_type": "Emitter System",
+          "building_model_buffer_volume": "Buffer Tank",
+          "reset_building_model": "Reset building model learning",
+          "enable_dynamic_pint": "Dynamic internal gains"
+        },
+        "data_description": {
+          "building_model_enabled": "Learn thermal properties of your home (thermal mass, heat loss, solar gain). Enables temperature predictions and improves control accuracy over time.",
+          "building_model_forgetting_factor": "⚠️ Advanced: How quickly the model adapts to changes. Higher = more stable, better confidence. DO NOT change unless experiencing specific learning issues. Range 0.9985–0.9995. Default: 0.999. Takes effect immediately; the learned model is kept.",
+          "building_profile": "C = Thermal mass (kWh/°C), UA = Heat loss (kW/°C), τ = Time constant (hours). Select based on construction. Model adapts over time.",
+          "building_model_emitter_type": "Start value for the emitter delay: the time between the heat the heat pump delivers and the heat that reaches the room. Radiators 30 min, floor heating 180 min. Automatic uses the control mode (Positional – Radiators/Floor heating), otherwise the heat pump mode when it tells floor from radiators. The building model then learns the actual delay itself (after about 3 days).",
+          "building_model_buffer_volume": "Volume of a buffer tank between the heat pump and the emitters, in litres. 0 = no buffer tank. Each litre adds 1 minute to the start value of the emitter delay. The building model then learns the actual delay itself.",
+          "reset_building_model": "Enable to reset all learned building parameters (C, UA, τ, g, P_int) and restart learning from scratch using the selected building profile. Automatically disables after reset. Use when diagnostics show corrupt state (negative values, 0% confidence with many samples).",
+          "enable_dynamic_pint": "Accounts for heat from people, cooking, appliances varying by time. Night (23-06h): 40% (sleeping), Day (06-18h): 100% (normal), Evening (18-23h): 180% (cooking, TV). Improves prediction accuracy ~10-15%. Takes effect after 'Reset building model learning'."
+        }
+      },
+      "tuya_building_insights": {
+        "title": "Building Insights & Recommendations (new sensors, restart app)",
+        "data": {
+          "building_insights_enabled": "Enable Building Insights",
+          "insights_min_confidence": "Minimum Confidence"
+        },
+        "data_description": {
+          "building_insights_enabled": "Analyze building thermal model and provide energy-saving recommendations with ROI estimates. Insights appear after 24-48 hours of learning. ⚠️ Requires: Building Model Learning must be enabled.",
+          "insights_min_confidence": "Only show insights when building model confidence exceeds this threshold. 70% = ~24-48 hours learning. Lower values show earlier insights with less accuracy."
+        }
+      },
+      "tuya_weather_forecast": {
+        "title": "Weather Forecast (new sensors, restart app)",
+        "data": {
+          "enable_weather_forecast": "Enable weather forecast, besides the regular data ingestion",
+          "forecast_location_lat": "Location: Latitude",
+          "forecast_location_lon": "Location: Longitude"
+        },
+        "data_description": {
+          "enable_weather_forecast": "Show weather forecast sensors (forecast advice, optimal delay, COP correction). Open-Meteo data is fetched in the background as fallback for wind, temperature and solar radiation. Requires: Adaptive Control must be enabled. Free API, no account needed.",
+          "forecast_location_lat": "Latitude coordinate for weather forecast (e.g., Amsterdam = 52.37). Find your coordinates at maps.google.com. As long as the default location (Amsterdam) is set, adaptive control uses the heat pump's own outdoor sensor instead of the forecast.",
+          "forecast_location_lon": "Longitude coordinate for weather forecast (e.g., Amsterdam = 4.90). Find your coordinates at maps.google.com."
+        }
+      },
+      "tuya_price_optimizer": {
+        "title": "Energy Price Optimization (new sensors, restart app)",
+        "data": {
+          "price_optimizer_enabled": "Enable price optimization",
+          "price_calculation_mode": "Price calculation mode",
+          "supplier_fee_inc_vat": "Supplier fee (€/kWh incl. VAT)",
+          "electricity_tax_inc_vat": "Energy tax (€/kWh incl. VAT)",
+          "vat_percentage": "VAT percentage (%)",
+          "price_threshold_mode": "Price thresholds",
+          "price_threshold_very_low": "Very Low Price Threshold",
+          "price_threshold_low": "Low Price Threshold",
+          "price_threshold_normal": "Normal Price Threshold",
+          "price_threshold_high": "High Price Threshold",
+          "price_max_preheat_offset": "Max Pre-heat Offset",
+          "adaptive_price_block_hours": "Price Block Size",
+          "adaptive_price_warning_hours": "Expensive Block Warning Time",
+          "adaptive_price_trend_hours": "Price Trend Analysis Window"
+        },
+        "data_description": {
+          "price_optimizer_enabled": "Optimize heating based on day-ahead energy prices (received via the flow card 'Send energy prices to heat pump'). Pre-heats during low-price periods, reduces during high-price periods. Requires dynamic energy contract. Estimated savings: €400-600/year. ⚠️ Requires: 'Adaptive control on' (group 'Adaptive control').",
+          "price_calculation_mode": "Market: spot price + VAT only. Market+: adds supplier fee. All-in: adds energy tax (complete cost).",
+          "supplier_fee_inc_vat": "Supplier/trading fee per kWh, including VAT. Check your energy contract for this value.",
+          "electricity_tax_inc_vat": "Energy tax per kWh, including VAT. Netherlands 2024: ~€0.11085. Check your invoice for current rate.",
+          "vat_percentage": "VAT percentage applied to market price. Netherlands: 21% (standard), 9% (reduced rate for some situations).",
+          "price_threshold_mode": "Automatic: of the hours from 12 hours back to 12 hours ahead, the cheapest 10% count as 'very low', the next 20% as 'low', the most expensive 10% as 'very high' and the 20% below that as 'high'. With fewer than 12 known prices the fixed amounts apply; with less than €0.03/kWh difference every hour counts as 'normal'. Fixed: the four amounts below.",
+          "price_threshold_very_low": "Maximum price considered 'very low' for maximum pre-heating (+1.5°C). Market price excl. VAT and fees, only used with 'Fixed'. Default: €0.04/kWh",
+          "price_threshold_low": "Maximum price considered 'low' for moderate pre-heating (+0.75°C). Market price excl. VAT and fees, only used with 'Fixed'. Default: €0.06/kWh",
+          "price_threshold_normal": "Maximum price considered 'normal' for maintaining temperature (0°C adjustment). Market price excl. VAT and fees, only used with 'Fixed'. Default: €0.10/kWh",
+          "price_threshold_high": "Maximum price considered 'high' before 'very high' reduction (-1.0°C). Market price excl. VAT and fees, only used with 'Fixed'. Default: €0.12/kWh",
+          "price_max_preheat_offset": "Maximum temperature increase during very low price periods. Default: 1.5°C",
+          "adaptive_price_block_hours": "Size of cheapest/expensive blocks for day-ahead planning. Used by 'cheapest block started' trigger and block detection. Default: 4 hours",
+          "adaptive_price_warning_hours": "Trigger 'expensive period approaching' flow N hours before expensive block starts. Use to pre-heat building. Default: 2 hours",
+          "adaptive_price_trend_hours": "Number of future hours to analyze for price trend detection (rising/falling/stable). Used by 'price trend changed' trigger. Default: 6 hours"
+        }
+      },
+      "tuya_cop_optimizer": {
+        "title": "COP Optimization",
+        "data": {
+          "cop_optimizer_enabled": "Enable COP optimization",
+          "cop_min_acceptable": "Minimum Acceptable COP",
+          "cop_target": "Target COP",
+          "cop_strategy": "Optimization Strategy"
+        },
+        "data_description": {
+          "cop_optimizer_enabled": "Optimize supply temperature for maximum efficiency based on historical COP data. Learns optimal settings for each outdoor temperature. Estimated savings: €200-300/year. ⚠️ Requires: COP Calculation must be enabled.",
+          "cop_min_acceptable": "Trigger optimization when COP drops below this value. Default: 2.5",
+          "cop_target": "Target efficiency to aim for. System will try to improve COP toward this value. Default: 3.5",
+          "cop_strategy": "How aggressively to optimize. Conservative = slow safe adjustments, Balanced = moderate (recommended), Aggressive = fast experimental adjustments."
+        }
+      },
+      "tuya_wind_correction": {
+        "title": "Wind Correction",
+        "data": {
+          "wind_correction_enabled": "Enable wind correction",
+          "wind_sensitivity": "Wind sensitivity of the house",
+          "wind_max_correction": "Maximum temperature correction (°C)"
+        },
+        "data_description": {
+          "wind_correction_enabled": "Only in the positional control mode with a heating curve: raises the supply temperature when it is windier than average and lowers it when it is calmer. No effect in the classic mode.",
+          "wind_sensitivity": "How much more heat the house loses when it is windier than average. Sheltered: terraced house, airtight or new build. Average: ordinary house. Exposed: detached, open surroundings or draughty.",
+          "wind_max_correction": "Largest change of the supply temperature due to wind, up and down."
+        }
+      },
+      "tuya_solar_radiation": {
+        "title": "Solar Radiation Source",
+        "data": {
+          "solar_panel_wp": "Solar panel system size (Wp)",
+          "solar_panel_efficiency": "Solar panel efficiency factor"
+        },
+        "data_description": {
+          "solar_panel_wp": "Total peak power of your solar panel system in Wp. E.g., 6000 for a 6 kWp system.",
+          "solar_panel_efficiency": "Real-world efficiency compared to STC conditions. Default 0.85 accounts for temperature, shading, and inverter losses."
+        }
+      },
+      "tuya_diagnostics": {
+        "title": "Diagnostics",
+        "data": {
+          "force_reconnect": "Force reconnect to device",
+          "capability_diagnostics": "Generate capability diagnostics report"
+        },
+        "data_description": {
+          "force_reconnect": "Click to immediately reconnect to the Tuya device. Use this when the device shows 'Disconnected' status. Bypasses automatic reconnection delays and resets error recovery state.",
+          "capability_diagnostics": "Click to generate a detailed report showing which capabilities are working and which have null values"
+        }
+      },
+      "tuya_energy_management": {
+        "title": "Energy Management",
+        "data": {
+          "reset_external_energy_total": "Reset external energy total counter",
+          "reset_external_energy_daily": "Reset external energy daily counter"
+        },
+        "data_description": {
+          "reset_external_energy_total": "Click to reset the external energy total counter to zero. This will clear all accumulated energy measurements from flow cards.",
+          "reset_external_energy_daily": "Click to reset the external daily energy counter to zero. This will clear today's accumulated energy measurements from flow cards."
+        }
+      },
+      "aurora3_modbus_connection": {
+        "title": "Modbus Connection",
+        "data": {
+          "modbus_host": "IP Address (Elfin EW11A or Modbus gateway)",
+          "modbus_port": "TCP Port",
+          "modbus_unit_id": "Modbus Unit ID",
+          "modbus_timeout_s": "TCP timeout (seconds)"
+        },
+        "data_description": {
+          "modbus_port": "Must match the 'Local port' of the Modbus gateway (the setup guide uses 502). The gateway's serial protocol must be set to Modbus.",
+          "modbus_timeout_s": "Maximum time to wait for a Modbus TCP response before treating the request as timed out. Default is 10 seconds."
+        }
+      },
+      "aurora3_polling": {
+        "title": "Polling Intervals",
+        "data": {
+          "poll_superfast_s": "Superfast poll interval (seconds)",
+          "poll_superfast_adaptive": "Adaptive superfast polling",
+          "poll_fast_s": "Fast poll interval (seconds)",
+          "poll_medium_s": "Medium poll interval (seconds)",
+          "poll_slow_s": "Slow poll interval (seconds)"
+        },
+        "data_description": {
+          "poll_superfast_adaptive": "When a superfast register changes, the next read is scheduled after 2 seconds. When values stay stable, it returns to the superfast interval."
+        }
+      },
+      "aurora3_cop_efficiency": {
+        "title": "COP (Coefficient of Performance) Settings",
+        "data": {
+          "cop_calculation_enabled": "Enable COP calculation"
+        },
+        "data_description": {
+          "cop_calculation_enabled": "Enable automatic COP (efficiency) calculation using available data sources."
+        }
+      },
+      "aurora3_features": {
+        "title": "Feature Settings (app restart required)",
+        "data": {
+          "enable_power_measurements": "Enable internal power measurement capabilities"
+        },
+        "data_description": {
+          "enable_power_measurements": "Show/hide power measurement capabilities (power consumption). Disable for a cleaner interface if your device lacks power monitoring."
+        }
+      },
+      "aurora3_adaptive_control": {
+        "title": "Adaptive control",
+        "data": {
+          "adaptive_control_enabled": "Adaptive control on",
+          "adaptive_control_mode": "Control mode",
+          "adaptive_min_setpoint": "Lowest water temperature in the recommendation (°C)",
+          "adaptive_max_setpoint": "Highest water temperature in the recommendation (°C)"
+        },
+        "data_description": {
+          "adaptive_control_enabled": "Calculates a recommended water temperature (Simulated Target Temperature) every 5 minutes and starts the card 'Adaptive control recommends temperature adjustment' when the recommendation changes. The app does not change the setpoint itself: only a flow with that card carries out the recommendation. Required: the indoor temperature via the card 'Send indoor temperature to heat pump' and a value for 'Desired Indoor Temperature'; without it, every cycle is skipped. COP, price and wind corrections only work through this recommendation. The building model has its own switch. Default: off.",
+          "adaptive_control_mode": "How the recommendation is calculated. Classic: a small step up or down every 5 minutes; the steps add up. Positional: the recommendation follows a heating curve, corrected for the indoor temperature, and therefore stays calm. Radiators and Floor heating use fixed settings and no coast; Manual uses the groups 'fine-tuning (Positional – Manual)' and 'coast'. Choose Positional when a flow carries out the recommendation and the setpoint drifts or swings with Classic. Default: Classic.",
+          "adaptive_min_setpoint": "The recommendation never goes below this value. Match it to P111 of the heat pump (factory setting 18 °C). Range 15–30 °C. Default: 18 °C.",
+          "adaptive_max_setpoint": "The recommendation never goes above this value. At least 2 °C above the lowest value. With floor heating: keep 3 °C above the highest value of your heating curve, for cold weather. Range 25–60 °C. Default: 60 °C."
+        }
+      },
+      "aurora3_adaptive_curve": {
+        "title": "Adaptive control: heating curve (Positional)",
+        "data": {
+          "adaptive_curve_source": "Basis of the recommendation",
+          "adaptive_curve_at_minus15": "App curve: water at −15 °C outdoor (°C)",
+          "adaptive_curve_at_plus15": "App curve: water at +15 °C outdoor (°C)"
+        },
+        "data_description": {
+          "adaptive_curve_source": "App curve: the two values below, at the outdoor temperature the app uses (flow card under 1 hour old, else Open-Meteo, else the heat pump's sensor). Heat pump curve: the app continuously follows the value calculated by the heat pump's climate curve, also after a change on the heat pump. Only choose this if you have set that curve yourself. If the heat pump provides no value, the app curve applies. Default: App curve.",
+          "adaptive_curve_at_minus15": "The app curve is a straight line through this value and the one at +15 °C. Filled in when you choose Radiators (50) or Floor heating (35), as long as you have not changed the value yourself. Too cold in frost: 1–2 °C higher. Range 20–65 °C. Default: 45 °C.",
+          "adaptive_curve_at_plus15": "Filled in when you choose Radiators (35) or Floor heating (27), as long as you have not changed the value yourself. Too cold in mild weather: 1–2 °C higher. Range 15–50 °C. Default: 30 °C."
+        }
+      },
+      "aurora3_adaptive_tuning_positional": {
+        "title": "Adaptive control: fine-tuning (Positional – Manual)",
+        "data": {
+          "adaptive_pos_kp": "Kp: degrees of water per degree indoors (K/K)",
+          "adaptive_pos_ti": "Ti: integration time (hours)"
+        },
+        "data_description": {
+          "adaptive_pos_kp": "The recommendation rises by this many degrees per degree that it is too cold indoors. Higher reacts faster, but less calmly. Radiators and Floor heating use a fixed 3. Range 1–8. Default: 3.",
+          "adaptive_pos_ti": "How fast a persistent indoor deviation is removed; shorter is faster. Radiators use 3 hours, Floor heating 6 hours. Range 1–12. Default: 3."
+        }
+      },
+      "aurora3_adaptive_tuning_classic": {
+        "title": "Adaptive control: fine-tuning (Classic)",
+        "data": {
+          "adaptive_pi_kp": "Kp: proportional gain",
+          "adaptive_pi_ki": "Ki: integral gain",
+          "adaptive_pi_deadband": "Deadband without building model (°C)"
+        },
+        "data_description": {
+          "adaptive_pi_kp": "How strongly the recommendation reacts to an indoor deviation. Higher reacts faster, with a risk of overshoot. Only change this if you know PI control. Range 0.5–10. Default: 5.0.",
+          "adaptive_pi_ki": "How strongly a persistent indoor deviation is corrected. Only change this if you know PI control. Range 0.1–5. Default: 1.5.",
+          "adaptive_pi_deadband": "Within this deviation from the desired indoor temperature, the recommendation does not change. Counts only while 'Enable building model learning' is off; with the building model on, the app derives the dead zone from the heat loss (0.3–0.8 °C). Range 0.1–1.0 °C. Default: 0.3 °C."
+        }
+      },
+      "aurora3_adaptive_coast": {
+        "title": "Adaptive control: coast (Classic, Positional – Manual)",
+        "data": {
+          "adaptive_coast_enabled": "Coast on",
+          "adaptive_cooldown_offset": "Coast: recommendation below the water temperature (°C)",
+          "adaptive_cooldown_hysteresis": "Coast: start threshold above desired (°C)",
+          "adaptive_cooldown_strength": "Coast: share in the recommendation (0.60–0.95)",
+          "adaptive_cooldown_max_cycles": "Coast: maximum duration (5-min cycles)"
+        },
+        "data_description": {
+          "adaptive_coast_enabled": "When it is too warm indoors, coast sets the recommendation below the current water temperature, so the compressor stays off and the house cools down by itself. Applies to Classic and Positional – Manual; Radiators and Floor heating do not use coast. Default: on.",
+          "adaptive_cooldown_offset": "During coast, the recommendation is this many degrees below the current water temperature. Range 0.5–5 °C. Default: 1 °C.",
+          "adaptive_cooldown_hysteresis": "Coast starts when it is this many degrees warmer indoors than desired, two cycles in a row and not falling. Coast stops when the difference drops below half of this, or earlier when the room is cooling and coast has little effect left. Range 0.1–1.0 °C. Default: 0.3 °C.",
+          "adaptive_cooldown_strength": "How much coast weighs against the other parts of the recommendation. Higher: coast dominates. Default: 0.80.",
+          "adaptive_cooldown_max_cycles": "Coast stops after this many cycles at the latest, even if it is still too warm indoors. 24 = 2 hours. Range 6–48. Default: 24."
+        }
+      },
+      "aurora3_priority_weights": {
+        "title": "Adaptive control: weighting factors",
+        "data": {
+          "priority_comfort": "Comfort (%)",
+          "priority_efficiency": "Efficiency (%)",
+          "priority_cost": "Cost (%)",
+          "priority_thermal": "Building model (%) — Classic only"
+        },
+        "data_description": {
+          "priority_comfort": "How much steering on the indoor temperature weighs. Positional always steers on the indoor temperature; there this value sets how much room efficiency and cost get to shift the desired room temperature: a lower value gives them more room. The four values are rescaled to 100% together. Default: 50%.",
+          "priority_efficiency": "How much a higher COP weighs. With Positional this only shifts the desired room temperature, by at most 1.5 °C together with cost. Default: 15%.",
+          "priority_cost": "How much a low electricity price weighs. Temporarily heavier at high prices (15% → 45%). With Positional this only shifts the desired room temperature, by at most 1.5 °C together with efficiency. Default: 15%.",
+          "priority_thermal": "How much the building model's prediction weighs. Only counts at a confidence of 50% or more. 0 = off. Range 0–50%. Default: 20%."
+        }
+      },
+      "aurora3_building_model": {
+        "title": "Building Model Learning",
+        "data": {
+          "building_model_enabled": "Enable building model learning",
+          "building_model_forgetting_factor": "Learning: Forgetting Factor (λ)",
+          "building_profile": "Building Type",
+          "building_model_emitter_type": "Emitter System",
+          "building_model_buffer_volume": "Buffer Tank",
+          "reset_building_model": "Reset building model learning",
+          "enable_dynamic_pint": "Dynamic internal gains"
+        },
+        "data_description": {
+          "building_model_enabled": "Learn thermal properties of your home (thermal mass, heat loss, solar gain). Enables temperature predictions and improves control accuracy over time.",
+          "building_model_forgetting_factor": "⚠️ Advanced: How quickly the model adapts to changes. Higher = more stable, better confidence. DO NOT change unless experiencing specific learning issues. Range 0.9985–0.9995. Default: 0.999. Takes effect immediately; the learned model is kept.",
+          "building_profile": "C = Thermal mass (kWh/°C), UA = Heat loss (kW/°C), τ = Time constant (hours). Select based on construction. Model adapts over time.",
+          "building_model_emitter_type": "Start value for the emitter delay: the time between the heat the heat pump delivers and the heat that reaches the room. Radiators 30 min, floor heating 180 min. Automatic uses the control mode (Positional – Radiators/Floor heating), otherwise the heat pump mode when it tells floor from radiators. The building model then learns the actual delay itself (after about 3 days).",
+          "building_model_buffer_volume": "Volume of a buffer tank between the heat pump and the emitters, in litres. 0 = no buffer tank. Each litre adds 1 minute to the start value of the emitter delay. The building model then learns the actual delay itself.",
+          "reset_building_model": "Enable to reset all learned building parameters (C, UA, τ, g, P_int) and restart learning from scratch using the selected building profile. Automatically disables after reset. Use when diagnostics show corrupt state (negative values, 0% confidence with many samples).",
+          "enable_dynamic_pint": "Accounts for heat from people, cooking, appliances varying by time. Night (23–06h): 40% (sleeping), Day (06–18h): 100% (normal), Evening (18–23h): 180% (cooking, TV). Improves prediction accuracy ~10–15%. Takes effect after 'Reset building model learning'."
+        }
+      },
+      "aurora3_building_insights": {
+        "title": "Building Insights & Recommendations",
+        "data": {
+          "building_insights_enabled": "Enable Building Insights",
+          "insights_min_confidence": "Minimum Confidence (%)"
+        },
+        "data_description": {
+          "building_insights_enabled": "Analyze building thermal model and provide energy-saving recommendations with ROI estimates. Insights appear after 24–48 hours of learning. ⚠️ Requires: Building Model Learning must be enabled.",
+          "insights_min_confidence": "Only show insights when building model confidence exceeds this threshold. 70% = ~24–48 hours learning. Lower values show earlier insights with less accuracy."
+        }
+      },
+      "aurora3_weather_forecast": {
+        "title": "Weather Forecast",
+        "data": {
+          "enable_weather_forecast": "Enable weather forecast integration",
+          "forecast_location_lat": "Location: Latitude",
+          "forecast_location_lon": "Location: Longitude"
+        },
+        "data_description": {
+          "enable_weather_forecast": "Show weather forecast sensors (forecast advice, optimal delay, COP correction). Open-Meteo data is fetched in the background as fallback for wind, temperature and solar radiation. Requires: Adaptive Control must be enabled. Free API, no account needed.",
+          "forecast_location_lat": "Latitude coordinate for weather forecast (e.g., Amsterdam = 52.37). Find your coordinates at maps.google.com. As long as the default location (Amsterdam) is set, adaptive control uses the heat pump's own outdoor sensor instead of the forecast.",
+          "forecast_location_lon": "Longitude coordinate for weather forecast (e.g., Amsterdam = 4.90). Find your coordinates at maps.google.com."
+        }
+      },
+      "aurora3_price_optimizer": {
+        "title": "Energy Price Optimization",
+        "data": {
+          "price_optimizer_enabled": "Enable price optimization",
+          "price_calculation_mode": "Price calculation mode",
+          "supplier_fee_inc_vat": "Supplier fee (€/kWh incl. VAT)",
+          "electricity_tax_inc_vat": "Energy tax (€/kWh incl. VAT)",
+          "vat_percentage": "VAT percentage (%)",
+          "price_threshold_mode": "Price thresholds",
+          "price_threshold_very_low": "Very Low Price Threshold (€/kWh)",
+          "price_threshold_low": "Low Price Threshold (€/kWh)",
+          "price_threshold_normal": "Normal Price Threshold (€/kWh)",
+          "price_threshold_high": "High Price Threshold (€/kWh)",
+          "price_max_preheat_offset": "Max Pre-heat Offset (°C)",
+          "adaptive_price_block_hours": "Price Block Size (hours)",
+          "adaptive_price_warning_hours": "Expensive Block Warning Time (hours)",
+          "adaptive_price_trend_hours": "Price Trend Analysis Window (hours)"
+        },
+        "data_description": {
+          "price_optimizer_enabled": "Optimize heating based on day-ahead energy prices (received via the flow card 'Send energy prices to heat pump'). Pre-heats during low-price periods, reduces during high-price periods. Requires dynamic energy contract. Estimated savings: €400–600/year. ⚠️ Requires: 'Adaptive control on' (group 'Adaptive control').",
+          "price_calculation_mode": "Market: spot price + VAT only. Market+: adds supplier fee. All-in: adds energy tax (complete cost).",
+          "supplier_fee_inc_vat": "Supplier/trading fee per kWh, including VAT. Check your energy contract for this value.",
+          "electricity_tax_inc_vat": "Energy tax per kWh, including VAT. Netherlands 2024: ~€0.11085. Check your invoice for current rate.",
+          "vat_percentage": "VAT percentage applied to market price. Netherlands: 21% (standard), 9% (reduced rate for some situations).",
+          "price_threshold_mode": "Automatic: of the hours from 12 hours back to 12 hours ahead, the cheapest 10% count as 'very low', the next 20% as 'low', the most expensive 10% as 'very high' and the 20% below that as 'high'. With fewer than 12 known prices the fixed amounts apply; with less than €0.03/kWh difference every hour counts as 'normal'. Fixed: the four amounts below.",
+          "price_threshold_very_low": "Maximum price considered 'very low' for maximum pre-heating (+1.5°C). Market price excl. VAT and fees, only used with 'Fixed'. Default: €0.04/kWh",
+          "price_threshold_low": "Maximum price considered 'low' for moderate pre-heating (+0.75°C). Market price excl. VAT and fees, only used with 'Fixed'. Default: €0.06/kWh",
+          "price_threshold_normal": "Maximum price considered 'normal' for maintaining temperature (0°C adjustment). Market price excl. VAT and fees, only used with 'Fixed'. Default: €0.10/kWh",
+          "price_threshold_high": "Maximum price considered 'high' before 'very high' reduction (-1.0°C). Market price excl. VAT and fees, only used with 'Fixed'. Default: €0.12/kWh",
+          "price_max_preheat_offset": "Maximum temperature increase during very low price periods. Default: 1.5°C",
+          "adaptive_price_block_hours": "Size of cheapest/expensive blocks for day-ahead planning. Used by 'cheapest block started' trigger and block detection. Default: 4 hours",
+          "adaptive_price_warning_hours": "Trigger 'expensive period approaching' flow N hours before expensive block starts. Use to pre-heat building. Default: 2 hours",
+          "adaptive_price_trend_hours": "Number of future hours to analyze for price trend detection (rising/falling/stable). Used by 'price trend changed' trigger. Default: 6 hours"
+        }
+      },
+      "aurora3_cop_optimizer": {
+        "title": "COP Optimization",
+        "data": {
+          "cop_optimizer_enabled": "Enable COP optimization",
+          "cop_min_acceptable": "Minimum Acceptable COP",
+          "cop_target": "Target COP",
+          "cop_strategy": "Optimization Strategy"
+        },
+        "data_description": {
+          "cop_optimizer_enabled": "Optimize supply temperature for maximum efficiency based on historical COP data. Learns optimal settings for each outdoor temperature. Estimated savings: €200–300/year. ⚠️ Requires: COP Calculation must be enabled.",
+          "cop_min_acceptable": "Trigger optimization when COP drops below this value. Default: 2.5",
+          "cop_target": "Target efficiency to aim for. System will try to improve COP toward this value. Default: 3.5",
+          "cop_strategy": "How aggressively to optimize. Conservative = slow safe adjustments, Balanced = moderate (recommended), Aggressive = fast experimental adjustments."
+        }
+      },
+      "aurora3_wind_solar": {
+        "title": "Wind & Solar Correction",
+        "data": {
+          "wind_correction_enabled": "Enable wind correction",
+          "wind_sensitivity": "Wind sensitivity of the house",
+          "wind_max_correction": "Maximum temperature correction (°C)",
+          "solar_panel_wp": "Solar panel system size (Wp)",
+          "solar_panel_efficiency": "Solar panel efficiency factor"
+        },
+        "data_description": {
+          "wind_correction_enabled": "Only in the positional control mode with a heating curve: raises the supply temperature when it is windier than average and lowers it when it is calmer. No effect in the classic mode.",
+          "wind_sensitivity": "How much more heat the house loses when it is windier than average. Sheltered: terraced house, airtight or new build. Average: ordinary house. Exposed: detached, open surroundings or draughty.",
+          "wind_max_correction": "Largest change of the supply temperature due to wind, up and down.",
+          "solar_panel_wp": "Total peak power of your solar panel system in Wp. E.g., 6000 for a 6 kWp system. Set to 0 if no panels.",
+          "solar_panel_efficiency": "Real-world efficiency compared to STC conditions. Default 0.85 accounts for temperature, shading, and inverter losses."
+        }
+      },
+      "aurora3_experimental": {
+        "title": "Experimental functions",
+        "data": {
+          "experimental_zone_onoff": "On/off via zone control (experimental)"
+        },
+        "data_description": {
+          "experimental_zone_onoff": "Lets the on/off switch write zone control register 4-2101 (0 = space heating and cooling off). Hot water is switched separately. Not yet confirmed on all installations."
+        }
+      }
+    },
+    "error": {
+      "adaptive_setpoint_range": "The maximum water temperature must be at least 2°C above the minimum water temperature.",
+      "diy_curve_not_read": "The DIY heating curve (L28/L29) has not been read yet. Try again in a minute.",
+      "diy_curve_unusable": "The DIY heating curve (L28/L29) cannot be used: the slope L28 is not negative, or the values fall outside the app curve (20–65 °C at −15 °C, 15–50 °C at +15 °C).",
+      "host_required": "IP address is required",
+      "credentials_required": "Please enter Device ID, Local Key, and IP Address."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "measure_temperature_outlet": {
+        "name": "Outlet temperature (T7)"
+      },
+      "measure_temperature_inlet": {
+        "name": "Inlet temperature (T6)"
+      },
+      "measure_temperature_ambient": {
+        "name": "Ambient temperature (T1)"
+      },
+      "measure_temperature_outer_coil": {
+        "name": "Outer coil temperature (T2)"
+      },
+      "measure_temperature_inner_coil": {
+        "name": "Inner coil temperature (T3)"
+      },
+      "measure_temperature_suction": {
+        "name": "Suction temperature (T4)"
+      },
+      "measure_temperature_exhaust": {
+        "name": "Exhaust temperature (T5)"
+      },
+      "measure_temperature_dhw": {
+        "name": "DHW tank temperature"
+      },
+      "measure_temperature_econ_in": {
+        "name": "Economizer inlet (T8)"
+      },
+      "measure_temperature_econ_out": {
+        "name": "Economizer outlet (T9)"
+      },
+      "measure_temperature_hp_sat": {
+        "name": "HP saturation temperature"
+      },
+      "measure_temperature_lp_sat": {
+        "name": "LP saturation temperature"
+      },
+      "measure_temperature_ipm": {
+        "name": "IPM temperature"
+      },
+      "measure_temperature_plate_hx": {
+        "name": "Plate heat exchanger temperature"
+      },
+      "measure_temperature_dhw_return": {
+        "name": "DHW return temperature"
+      },
+      "measure_temperature_buffer_tank": {
+        "name": "Buffer tank temperature"
+      },
+      "measure_temperature_total_outlet": {
+        "name": "Total water outlet temperature"
+      },
+      "measure_temperature_zone1_mix": {
+        "name": "Zone 1 mixing temperature"
+      },
+      "measure_temperature_zone2": {
+        "name": "Zone 2 temperature"
+      },
+      "adlar_state_backwater_modbus": {
+        "name": "Backwater mode",
+        "state": {
+          "disable": "Disabled",
+          "continuous": "Continuous return",
+          "cycle": "Cycle return",
+          "temp_diff": "Temperature differential return"
+        }
+      },
+      "measure_frequency_compressor_freq": {
+        "name": "Compressor frequency"
+      },
+      "measure_frequency_comp_target_freq": {
+        "name": "Compressor target frequency"
+      },
+      "adlar_fan_speed": {
+        "name": "Fan speed"
+      },
+      "adlar_eev_step": {
+        "name": "EEV opening steps"
+      },
+      "adlar_evi_step": {
+        "name": "EVI opening steps"
+      },
+      "adlar_pump_pwm": {
+        "name": "Pump PWM"
+      },
+      "measure_water": {
+        "name": "Water flow"
+      },
+      "adlar_defrost_count_24h": {
+        "name": "Defrost cycles (24h)"
+      },
+      "adlar_defrost_minutes_24h": {
+        "name": "Defrost duration (24h)"
+      },
+      "defrost_active_power": {
+        "name": "Defrost Power Consumption"
+      },
+      "adlar_fault": {
+        "name": "Fault Code"
+      },
+      "adlar_fault_active": {
+        "name": "Active fault description"
+      },
+      "adlar_cop": {
+        "name": "Instant Coefficient of Performance"
+      },
+      "adlar_cop_method": {
+        "name": "COP Calculation Method"
+      },
+      "adlar_cop_daily": {
+        "name": "Rolling Daily Average COP"
+      },
+      "adlar_cop_weekly": {
+        "name": "Rolling Weekly Average COP"
+      },
+      "adlar_cop_monthly": {
+        "name": "Rolling Monthly Average COP"
+      },
+      "adlar_cop_trend": {
+        "name": "COP Trend"
+      },
+      "adlar_scop": {
+        "name": "Seasonal Coefficient of Performance"
+      },
+      "adlar_scop_quality": {
+        "name": "SCOP Quality"
+      },
+      "heating_curve_formula": {
+        "name": "Heating Curve Formula"
+      },
+      "heating_curve_slope": {
+        "name": "Heating Curve Slope"
+      },
+      "heating_curve_intercept": {
+        "name": "Heating Curve Intercept"
+      },
+      "heating_curve_ref_outdoor": {
+        "name": "Reference Outdoor Temperature"
+      },
+      "heating_curve_ref_temp": {
+        "name": "Reference Temperature"
+      },
+      "measure_temperature_indoor": {
+        "name": "Temperature"
+      },
+      "adlar_external_power": {
+        "name": "External Power Measurement"
+      },
+      "adlar_external_flow": {
+        "name": "External Water Flow Measurement"
+      },
+      "adlar_external_ambient": {
+        "name": "External Ambient Temperature"
+      },
+      "adlar_external_solar_power": {
+        "name": "External Solar Power"
+      },
+      "adlar_external_solar_radiation": {
+        "name": "External Solar Radiation"
+      },
+      "adlar_external_wind_speed": {
+        "name": "External Wind Speed"
+      },
+      "adlar_external_indoor_temperature": {
+        "name": "External Indoor Temperature"
+      },
+      "adlar_last_indoor_temp_received": {
+        "name": "Last Indoor Temperature (Flow Card)"
+      },
+      "adlar_last_outdoor_temp_received": {
+        "name": "Last Outdoor Temperature (Flow Card)"
+      },
+      "adlar_last_solar_power_received": {
+        "name": "Last Solar Panel Power (Flow Card)"
+      },
+      "adlar_last_solar_radiation_received": {
+        "name": "Last Solar Radiation (Flow Card)"
+      },
+      "adlar_last_wind_received": {
+        "name": "Last Wind Speed (Flow Card)"
+      },
+      "adlar_energy_price_current": {
+        "name": "Current Energy Price"
+      },
+      "adlar_energy_price_next": {
+        "name": "Next Hour Energy Price"
+      },
+      "adlar_energy_price_category": {
+        "name": "Energy Price Category",
+        "state": {
+          "very_low": "Very Low",
+          "low": "Low",
+          "normal": "Normal",
+          "high": "High",
+          "very_high": "Very High"
+        }
+      },
+      "adlar_price_forecast_4h": {
+        "name": "Price Forecast (4h)"
+      },
+      "adlar_price_forecast_24h": {
+        "name": "Price Forecast (24h)"
+      },
+      "energy_prices_data": {
+        "name": "Energy Prices (24h)"
+      },
+      "adlar_cheapest_block_start": {
+        "name": "Cheapest Block Starts"
+      },
+      "adlar_price_savings_potential": {
+        "name": "Daily Savings Potential"
+      },
+      "adlar_energy_cost_daily": {
+        "name": "Daily Energy Cost"
+      },
+      "adlar_energy_cost_hourly": {
+        "name": "Hourly Energy Cost"
+      },
+      "adlar_external_energy_daily": {
+        "name": "Daily Estimated Energy Consumption"
+      },
+      "adlar_external_energy_total": {
+        "name": "Estimated Total Energy Consumption"
+      },
+      "adlar_simulated_target": {
+        "name": "Simulated Target Temperature"
+      },
+      "adaptive_control_diagnostics": {
+        "name": "Adaptive Control Diagnostics"
+      },
+      "cop_optimizer_diagnostics": {
+        "name": "COP Optimizer Diagnostics"
+      },
+      "adlar_optimal_delay": {
+        "name": "Optimal delay"
+      },
+      "adlar_building_ua": {
+        "name": "Heat Loss Coefficient"
+      },
+      "adlar_building_tau": {
+        "name": "ML Time Constant"
+      },
+      "adlar_building_g": {
+        "name": "Solar Gain Factor"
+      },
+      "adlar_building_c": {
+        "name": "Thermal Mass"
+      },
+      "adlar_building_pint": {
+        "name": "Internal Heat Gains"
+      },
+      "adlar_building_emitter_delay": {
+        "name": "ML Emitter Delay"
+      },
+      "building_model_diagnostics": {
+        "name": "Building Model Diagnostics"
+      },
+      "building_insight_insulation": {
+        "name": "Insulation Performance"
+      },
+      "building_insight_preheating": {
+        "name": "Pre-heating duration (comfort)"
+      },
+      "building_insight_profile": {
+        "name": "Building Profile"
+      },
+      "building_insight_thermal_storage": {
+        "name": "Thermal Storage (cost savings)"
+      },
+      "building_insights_diagnostics": {
+        "name": "Building Insights Diagnostics (JSON)"
+      },
+      "adlar_forecast_advice": {
+        "name": "Efficiency Forecast advice"
+      },
+      "adlar_forecast_cop_correction": {
+        "name": "COP Weather Conditions Performance"
+      },
+      "adlar_performance_report": {
+        "name": "Performance Report"
+      },
+      "adlar_performance_score": {
+        "name": "Performance Score (hourly)"
+      },
+      "adlar_connection_status": {
+        "name": "Connection Status"
+      },
+      "adlar_daily_disconnect_count": {
+        "name": "Daily Disconnect Count"
+      },
+      "adlar_firmware_mcu": {
+        "name": "MCU Firmware Version"
+      },
+      "adlar_protocol_version": {
+        "name": "Protocol Version"
+      },
+      "adlar_openmeteo_last_fetch": {
+        "name": "Open-Meteo Last Fetch"
+      },
+      "measure_power": {
+        "name": "Power"
+      },
+      "meter_power": {
+        "name": "Energy"
+      },
+      "measure_voltage": {
+        "name": "Voltage"
+      },
+      "measure_current": {
+        "name": "Current"
+      },
+      "measure_current_comp_phase": {
+        "name": "Compressor phase current"
+      },
+      "measure_current_b_phase": {
+        "name": "B-phase current"
+      },
+      "measure_current_c_phase": {
+        "name": "C-phase current"
+      },
+      "tuya_measure_temperature_indoor": {
+        "name": "Indoor Temperature Measured"
+      },
+      "adlar_sensor_capacity_set": {
+        "name": "Hot Water curve setting",
+        "state": {
+          "off": "OFF",
+          "h1": "H1",
+          "h2": "H2",
+          "h3": "H3",
+          "h4": "H4"
+        }
+      },
+      "measure_frequency_compressor_strength": {
+        "name": "Compressor Frequency"
+      },
+      "measure_frequency_fan_motor_frequency": {
+        "name": "Fan motor frequency"
+      },
+      "tuya_measure_water": {
+        "name": "Water flow"
+      },
+      "measure_temperature_around_temp": {
+        "name": "Ambient temp"
+      },
+      "measure_temperature_temp_top": {
+        "name": "Inlet temp"
+      },
+      "measure_temperature_temp_bottom": {
+        "name": "Outlet temp"
+      },
+      "measure_temperature_coiler_temp": {
+        "name": "Coiler temp"
+      },
+      "measure_temperature_venting_temp": {
+        "name": "Discharge temp"
+      },
+      "measure_temperature_temp_current_f": {
+        "name": "High pressure temp"
+      },
+      "measure_temperature_top_temp_f": {
+        "name": "Low presure temp"
+      },
+      "measure_temperature_bottom_temp_f": {
+        "name": "Incoiler temp"
+      },
+      "measure_temperature_around_temp_f": {
+        "name": "Tank temp"
+      },
+      "measure_temperature_coiler_temp_f": {
+        "name": "Suction Temp"
+      },
+      "measure_temperature_evlin": {
+        "name": "Economizer inlet Temp"
+      },
+      "measure_temperature_eviout": {
+        "name": "Economizer outlet Temp"
+      },
+      "adlar_measure_pulse_steps_temp_current": {
+        "name": "EEV Open"
+      },
+      "adlar_measure_pulse_steps_effluent_temp": {
+        "name": "EVI Open"
+      },
+      "tuya_measure_power": {
+        "name": "Current power"
+      },
+      "measure_power_internal": {
+        "name": "Internal Power (DPS)"
+      },
+      "meter_power_power_consumption": {
+        "name": "Electricity Consumption of Today"
+      },
+      "meter_power_electric_total": {
+        "name": "Total Electricity Consumption"
+      },
+      "measure_current_cur_current": {
+        "name": "Current A"
+      },
+      "measure_current_b_cur": {
+        "name": "Current B"
+      },
+      "measure_current_c_cur": {
+        "name": "Current C"
+      },
+      "measure_voltage_voltage_current": {
+        "name": "Voltage A"
+      },
+      "measure_voltage_bv": {
+        "name": "Voltage B"
+      },
+      "measure_voltage_cv": {
+        "name": "Voltage C"
+      },
+      "tuya_adlar_cop": {
+        "name": "Coefficient of Performance (COP)"
+      },
+      "tuya_adlar_cop_daily": {
+        "name": "Daily Average COP"
+      },
+      "tuya_adlar_cop_weekly": {
+        "name": "Weekly Average COP"
+      },
+      "tuya_adlar_cop_monthly": {
+        "name": "Monthly Average COP"
+      },
+      "tuya_adlar_cop_trend": {
+        "name": "COP Efficiency Trend"
+      },
+      "adlar_zombie_detections_daily": {
+        "name": "Daily Zombie Detections"
+      },
+      "adlar_connection_diagnostics": {
+        "name": "Connection Diagnostics"
+      },
+      "aurora3_measure_temperature_outlet": {
+        "name": "Supply temperature (TA)"
+      },
+      "aurora3_measure_temperature_inlet": {
+        "name": "Return temperature (TE1)"
+      },
+      "aurora3_measure_temperature_ambient": {
+        "name": "Ambient temperature (T4)"
+      },
+      "aurora3_measure_temperature_outer_coil": {
+        "name": "Outdoor coil temperature (T3)"
+      },
+      "aurora3_measure_temperature_suction": {
+        "name": "Suction temperature (TH)"
+      },
+      "aurora3_measure_temperature_exhaust": {
+        "name": "Discharge temperature (TP)"
+      },
+      "aurora3_measure_temperature_dhw": {
+        "name": "DHW tank temperature (TZ2)"
+      },
+      "aurora3_measure_temperature_buffer_tank": {
+        "name": "Buffer tank temperature (TW)"
+      },
+      "aurora3_measure_temperature_total_outlet": {
+        "name": "Total outlet temperature (TC)"
+      },
+      "aurora3_measure_temperature_zone2": {
+        "name": "Zone 2 temperature (Tso)"
+      },
+      "adlar_high_pressure": {
+        "name": "High pressure"
+      },
+      "adlar_low_pressure": {
+        "name": "Low pressure"
+      }
+    },
+    "binary_sensor": {
+      "adlar_running": {
+        "name": "Unit running"
+      },
+      "adlar_state_compressor_state": {
+        "name": "Compressor state"
+      },
+      "adlar_state_defrost_state": {
+        "name": "Defrosting"
+      },
+      "adlar_antifreeze": {
+        "name": "Antifreeze protection active"
+      },
+      "adlar_sterilization": {
+        "name": "Sterilization mode active"
+      },
+      "adlar_defrosting": {
+        "name": "Defrosting"
+      },
+      "alarm_generic": {
+        "name": "Generic alarm"
+      },
+      "adlar_fault_shutdown": {
+        "name": "Fault shutdown"
+      },
+      "adlar_fault_1": {
+        "name": "Fault register 1 active"
+      },
+      "adlar_fault_2": {
+        "name": "Fault register 2 active"
+      },
+      "adlar_fault_3": {
+        "name": "Fault register 3 active"
+      },
+      "adlar_connection_active": {
+        "name": "Connection Active"
+      },
+      "adlar_state_backwater": {
+        "name": "Backwater state"
+      },
+      "adlar_compressor_on": {
+        "name": "Compressor active"
+      },
+      "adlar_dhw_active": {
+        "name": "Hot water heating active"
+      },
+      "adlar_disinfection_enabled": {
+        "name": "Disinfection function enabled"
+      }
+    },
+    "number": {
+      "target_temperature": {
+        "name": "Heating setpoint"
+      },
+      "target_temperature_cooling": {
+        "name": "Cooling setpoint"
+      },
+      "target_temperature_dhw": {
+        "name": "DHW setpoint"
+      },
+      "target_temperature_floor": {
+        "name": "Floor heating setpoint"
+      },
+      "target_temperature_indoor": {
+        "name": "Desired Indoor Temperature"
+      },
+      "tuya_target_temperature": {
+        "name": "Setpoint temperature"
+      },
+      "adlar_hotwater": {
+        "name": "Hot Water Set Temp"
+      },
+      "adlar_enum_water_mode": {
+        "name": "Water Control Temperature"
+      },
+      "adlar_enum_volume_set": {
+        "name": "Electricity Consumption Checking"
+      }
+    },
+    "select": {
+      "adlar_mode": {
+        "name": "Operating mode",
+        "state": {
+          "0": "Cooling",
+          "1": "Heating",
+          "2": "Hot Water",
+          "3": "Floor Heating",
+          "4": "Cooling + Hot Water",
+          "5": "Heating + Hot Water",
+          "7": "Floor Heating + Hot Water"
+        }
+      },
+      "adlar_enum_countdown_set": {
+        "name": "Heating curve setting",
+        "state": {
+          "off": "OFF",
+          "h1": "H1",
+          "h2": "H2",
+          "h3": "H3",
+          "h4": "H4",
+          "h5": "H5",
+          "h6": "H6",
+          "h7": "H7",
+          "h8": "H8",
+          "l1": "L1",
+          "l2": "L2",
+          "l3": "L3",
+          "l4": "L4",
+          "l5": "L5",
+          "l6": "L6",
+          "l7": "L7",
+          "l8": "L8 - custom curve"
+        }
+      },
+      "adlar_enum_work_mode_modbus": {
+        "name": "Work mode",
+        "state": {
+          "eco": "ECO (Silent)",
+          "normal": "Normal (Standard)",
+          "boost": "Boost (High Power)"
+        }
+      },
+      "adlar_enum_capacity_set_modbus": {
+        "name": "Hot water curve setting",
+        "state": {
+          "off": "OFF",
+          "h1": "H1",
+          "h2": "H2",
+          "h3": "H3",
+          "h4": "H4"
+        }
+      },
+      "adlar_enum_mode": {
+        "name": "Set (Heating) mode",
+        "state": {
+          "cold": "Cold",
+          "heating": "Heating",
+          "floor_heating": "Floor heating",
+          "hot_water": "Hot water",
+          "cold_and_hotwater": "Cold and hot water",
+          "heating_and_hot_water": "Heating and hot water",
+          "floor_heatign_and_hot_water": "Floor heating and hot water"
+        }
+      },
+      "adlar_enum_work_mode": {
+        "name": "Set Working mode",
+        "state": {
+          "eco": "ECO",
+          "normal": "Normal",
+          "boost": "Boost"
+        }
+      },
+      "adlar_enum_capacity_set": {
+        "name": "Set Hot Water curve",
+        "state": {
+          "off": "OFF",
+          "h1": "H1",
+          "h2": "H2",
+          "h3": "H3",
+          "h4": "H4"
+        }
+      },
+      "adlar_picker_countdown_set": {
+        "name": "Set Heating curve",
+        "state": {
+          "off": "OFF",
+          "h1": "H1",
+          "h2": "H2",
+          "h3": "H3",
+          "h4": "H4",
+          "h5": "H5",
+          "h6": "H6",
+          "h7": "H7",
+          "h8": "H8",
+          "l1": "L1",
+          "l2": "L2",
+          "l3": "L3",
+          "l4": "L4",
+          "l5": "L5",
+          "l6": "L6",
+          "l7": "L7",
+          "l8": "L8 - custom curve"
+        }
+      },
+      "adlar_mode_aurora3": {
+        "name": "Operating mode",
+        "state": {
+          "0": "Off",
+          "1": "Cooling",
+          "2": "Heating",
+          "4": "Auto"
+        }
+      },
+      "adlar_silent_mode": {
+        "name": "Silent mode",
+        "state": {
+          "0": "Off",
+          "1": "Level 1",
+          "2": "Level 2"
+        }
+      },
+      "adaptive_control_mode": {
+        "name": "Control mode",
+        "state": {
+          "classic": "Classic (step by step)",
+          "positional_radiator": "Positional – Radiators (experimental)",
+          "positional_floor": "Positional – Floor heating (experimental)",
+          "positional_manual": "Positional – Manual (experimental)"
+        }
+      }
+    },
+    "switch": {
+      "onoff": {
+        "name": "Turned on"
+      },
+      "tuya_onoff": {
+        "name": "Switch"
+      },
+      "adlar_dhw_enabled": {
+        "name": "Hot water function"
+      },
+      "adlar_backup_heater_forced": {
+        "name": "Forced electric backup heater"
+      },
+      "adaptive_control_enabled": {
+        "name": "Adaptive control on"
+      }
+    }
+  },
+  "services": {
+    "get_registers": {
+      "name": "Get register catalog",
+      "description": "All register blocks from the expert dashboard, with names, units, limits and descriptions. Does not contact the heat pump.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        }
+      }
+    },
+    "read_register": {
+      "name": "Read register",
+      "description": "Reads one register or coil live from the heat pump (expert dashboard). For P and L parameters the bank limits are included.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "address": {
+          "name": "Address",
+          "description": "Register or coil address, decimal or hex (0x0811)."
+        },
+        "is_coil": {
+          "name": "Coil",
+          "description": "Read or write a coil instead of a holding register."
+        },
+        "multiply": {
+          "name": "Multiply",
+          "description": "Scale factor for non-temperature registers (default 1)."
+        },
+        "include_parameter_range": {
+          "name": "Include parameter limits",
+          "description": "Also read the bank limits of a P or L parameter."
+        },
+        "is_input": {
+          "name": "Input register",
+          "description": "Aurora III only: read an input register (FC04, 3-NNNN) instead of a holding register."
+        }
+      }
+    },
+    "write_register": {
+      "name": "Write register",
+      "description": "Writes one raw value to a register or coil (expert dashboard). The clock, unknown control registers and the limit banks are refused.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "address": {
+          "name": "Address",
+          "description": "Register or coil address, decimal or hex (0x0811)."
+        },
+        "raw_value": {
+          "name": "Raw value",
+          "description": "Value as written to the register (0–65535; negative values are written as two's complement)."
+        },
+        "is_coil": {
+          "name": "Coil",
+          "description": "Read or write a coil instead of a holding register."
+        }
+      }
+    },
+    "get_parameter_ranges": {
+      "name": "Get cached parameter limits",
+      "description": "The P and L parameter limits read so far. Does not contact the heat pump.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        }
+      }
+    },
+    "read_parameter_ranges": {
+      "name": "Read parameter limits",
+      "description": "Reads the min/max limits of up to 32 P or L parameters from the heat pump. Settings are not changed.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "addresses": {
+          "name": "Addresses",
+          "description": "List of P or L parameter addresses, at most 32."
+        },
+        "refresh": {
+          "name": "Refresh",
+          "description": "Read again even if the limits are already known."
+        }
+      }
+    },
+    "read_parameter_bank_block": {
+      "name": "Read limit bank block",
+      "description": "Reads up to 32 raw words from one limit bank (P/L minima or maxima).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "start": {
+          "name": "Start address",
+          "description": "First address in the limit bank, decimal or hex."
+        },
+        "count": {
+          "name": "Count",
+          "description": "Number of words, 1–32."
+        }
+      }
+    },
+    "get_register_changelog": {
+      "name": "Get register change log",
+      "description": "Per register how often and when its value changed, with the origin of the last change for watched setting registers (own write per route, pump-adjusted, external, external while offline).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "mode": {
+          "name": "Mode",
+          "description": "Poll: changes seen by polling. Cache: every change in the register cache, including own writes."
+        }
+      }
+    },
+    "get_register_cache": {
+      "name": "Get register cache",
+      "description": "The known register values from the cache, raw and scaled, with the last change and its origin. Reads nothing from the heat pump.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        }
+      }
+    },
+    "get_modbus_stats": {
+      "name": "Get Modbus response statistics",
+      "description": "How many Modbus responses were rejected (wrong length or echo) or not confirmed by a second read, with the last case of each.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        }
+      }
+    },
+    "set_diy_heating_curve": {
+      "name": "Set DIY heating curve",
+      "description": "Writes the custom heating curve L27–L29: slope k and water temperature at 0 °C outdoors.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "slope": {
+          "name": "Slope k",
+          "description": "Slope of the heating curve, −5.0 to 0.0."
+        },
+        "intercept": {
+          "name": "Water temperature at 0 °C",
+          "description": "Water temperature at 0 °C outdoors, 30–80 °C."
+        }
+      }
+    },
+    "receive_external_power_data": {
+      "name": "Send power data to heat pump",
+      "description": "Sends power consumption data to the heat pump for enhanced COP calculations",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "power_value": {
+          "name": "Power consumption (W)",
+          "description": "Current power consumption in watts"
+        }
+      }
+    },
+    "receive_external_flow_data": {
+      "name": "Send flow data to heat pump",
+      "description": "Sends water flow data to the heat pump for enhanced COP calculations",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "flow_value": {
+          "name": "Water flow rate (L/min)",
+          "description": "Current water flow rate in L/min"
+        }
+      }
+    },
+    "receive_external_ambient_data": {
+      "name": "Send ambient temperature to heat pump",
+      "description": "Sends ambient temperature data to the heat pump for enhanced COP/thermal mass calculations",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "temperature_value": {
+          "name": "Ambient temperature (°C)",
+          "description": "Current ambient temperature in °C"
+        }
+      }
+    },
+    "receive_external_indoor_temperature": {
+      "name": "Send indoor temperature to heat pump",
+      "description": "Sends current indoor/room temperature from an external sensor to enable adaptive temperature control",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "temperature_value": {
+          "name": "Indoor temperature (°C)",
+          "description": "e.g., 21.5 or {{ room_temperature }} or {{ (sensor1 + sensor2) / 2 }}"
+        }
+      }
+    },
+    "receive_external_energy_prices": {
+      "name": "Send energy prices to heat pump",
+      "description": "Sends hourly energy prices (€/kWh) from external source to enable price-based optimization. Accepts two formats: Array [0.11,0.10,...] where index=hour offset (0=current hour), or Object {prices_object} with hour keys.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "prices_json": {
+          "name": "Energy prices (JSON)",
+          "description": "[0.11,0.10,0.09,...] or {prices_object}"
+        }
+      }
+    },
+    "receive_external_wind_data": {
+      "name": "Send wind speed data to heat pump",
+      "description": "Sends wind speed data for heat loss correction. Use with KNMI weather app.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "wind_speed": {
+          "name": "Wind speed (km/h)",
+          "description": "Current wind speed"
+        }
+      }
+    },
+    "receive_external_solar_power": {
+      "name": "Send solar panel power to heat pump",
+      "description": "Sends solar panel output for accurate solar radiation calculation. Use with SolarEdge, Enphase, etc.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "power_value": {
+          "name": "Solar panel power (W)",
+          "description": "Current solar output in watts"
+        }
+      }
+    },
+    "receive_external_solar_radiation": {
+      "name": "Send solar radiation to heat pump",
+      "description": "Sends solar radiation data for building model. Use with KNMI weather app.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "radiation_value": {
+          "name": "Solar radiation (W/m²)",
+          "description": "Current solar radiation"
+        }
+      }
+    },
+    "set_desired_indoor_temperature": {
+      "name": "Set desired indoor temperature",
+      "description": "Set the desired room temperature for adaptive control. The adaptive control system will adjust the heat pump setpoint to reach this temperature.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "temperature": {
+          "name": "Indoor Temperature",
+          "description": "Desired indoor temperature in °C"
+        }
+      }
+    },
+    "calculate_curve_value": {
+      "name": "Calculate value from curve rules",
+      "description": "Calculates output values based on input (e.g., outdoor temperature → heating setpoint). Format: '[operator] threshold : value'. Operators: >, >=, <, <=, ==, !=. Evaluates top to bottom, returns first match. Use 'default : value' as fallback. Example heating curve: '< 0 : 55, < 5 : 50, < 10 : 45, default : 35'",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "input_value": {
+          "name": "Input Value",
+          "description": "e.g., 5.2 or {{ outdoor_temperature }}"
+        },
+        "curve": {
+          "name": "Curve Definition",
+          "description": "< 0 : 55, < 5 : 50, < 10 : 45, default : 35"
+        }
+      }
+    },
+    "calculate_linear_heating_curve": {
+      "name": "Calculate Custom heating curve (L28/L29)",
+      "description": "Calculates supply temperature using Adlar Custom heating curve. Uses L29 (set temp at -15°C) and L28 (slope grade per 10°C). Example: L29=55°C at -15°C with L28=-5 gives slope -0.5/°C, formula y = -0.5x + 47.5. For outdoor temp 5°C → supply temp 45°C.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "outdoor_temp": {
+          "name": "Outdoor Temperature",
+          "description": "e.g., 5 or {{outdoor_temperature}}"
+        },
+        "reference_temp": {
+          "name": "L29: Set temp at -15°C outdoor (°C)",
+          "description": "e.g., 55 (L29)"
+        },
+        "slope_grade": {
+          "name": "L28: Slope grade (per 10°C)",
+          "description": "e.g., -5 (L28)"
+        }
+      }
+    },
+    "calculate_preheat_time": {
+      "name": "Calculate pre-heat start time",
+      "description": "Calculate when to start heating to reach the desired indoor temperature at a specific time. Uses the building model's thermal time constant (τ) for accurate prediction.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "target_indoor_temp": {
+          "name": "Target indoor temperature (°C)",
+          "description": ""
+        },
+        "target_clock_time": {
+          "name": "Ready at (HH:MM)",
+          "description": "07:00"
+        }
+      }
+    },
+    "calculate_time_based_value": {
+      "name": "Calculate value from time schedule",
+      "description": "Evaluates current time against a daily schedule to calculate output values. Perfect for time-based temperature scheduling, time-of-use pricing, and automated daily routines.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "schedule": {
+          "name": "Time schedule",
+          "description": "06:00-09:00: 22, 09:00-17:00: 19, 17:00-23:00: 21, 23:00-06:00: 18"
+        }
+      }
+    },
+    "force_insight_analysis": {
+      "name": "Force insight analysis",
+      "description": "Immediately evaluate building insights (without waiting for 50-minute interval). Returns number of insights detected and current model confidence.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        }
+      }
+    },
+    "generate_performance_report": {
+      "name": "Generate performance report",
+      "description": "Generate a performance report. Efficiency, the water circuit and health are scored; building, defrost, energy and prices are shown for information. Returns overall score, rating and recommendations.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        }
+      }
+    },
+    "get_seasonal_mode": {
+      "name": "Get current seasonal mode",
+      "description": "Returns heating/cooling mode based on current date. Heating season: Oct 1 - May 15 (aligned with EN 14825 SCOP standard). Perfect for automatically switching between winter and summer schedules.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        }
+      }
+    },
+    "set_capacity": {
+      "name": "Set hot water curve setting",
+      "description": "Set the hot water curve setting for optimal efficiency",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "capacity": {
+          "name": "Hot water curve setting",
+          "description": ""
+        }
+      }
+    },
+    "set_curve_for_mode": {
+      "name": "Set curve (by mode)",
+      "description": "Set the curve setting, routed to heating, cooling, floor heating, or hot water. Auto follows the heat pump's current mode.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "target": {
+          "name": "Apply to",
+          "description": ""
+        },
+        "curve": {
+          "name": "Curve setting",
+          "description": ""
+        }
+      }
+    },
+    "set_device_onoff": {
+      "name": "Set device power",
+      "description": "Set the device power state",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "state": {
+          "name": "Power state",
+          "description": ""
+        }
+      }
+    },
+    "set_heating_curve": {
+      "name": "Set heating curve setting",
+      "description": "Set the heating curve setting",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "curve": {
+          "name": "Heating curve setting",
+          "description": ""
+        }
+      }
+    },
+    "set_heating_mode": {
+      "name": "Set heating mode",
+      "description": "Set the heating operation mode",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "mode": {
+          "name": "Heating mode",
+          "description": ""
+        }
+      }
+    },
+    "set_hotwater_temperature": {
+      "name": "Set hot water temperature",
+      "description": "Set the hot water temperature setting",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "temperature": {
+          "name": "Hot water temperature (°C)",
+          "description": "Hot water temperature in °C"
+        }
+      }
+    },
+    "set_setpoint_for_mode": {
+      "name": "Set setpoint temperature (by mode)",
+      "description": "Set the setpoint temperature, routed to heating, cooling, or floor heating. Auto follows the heat pump's current mode.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "temperature": {
+          "name": "Temperature (°C)",
+          "description": "Target temperature in °C"
+        },
+        "target": {
+          "name": "Apply to",
+          "description": ""
+        },
+        "decimal_handling": {
+          "name": "If decimal value",
+          "description": ""
+        }
+      }
+    },
+    "set_target_temperature": {
+      "name": "Set target (setpoint) temperature",
+      "description": "Set the target (setpoint) temperature for the heat pump",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "temperature": {
+          "name": "Temperature (°C)",
+          "description": "Target temperature in °C"
+        },
+        "decimal_handling": {
+          "name": "If decimal value",
+          "description": ""
+        }
+      }
+    },
+    "set_work_mode": {
+      "name": "Set work mode",
+      "description": "Set the system work mode",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "mode": {
+          "name": "Work mode",
+          "description": ""
+        }
+      }
+    },
+    "set_volume": {
+      "name": "Set electricity consumption checking",
+      "description": "Set the electricity consumption checking level",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "volume": {
+          "name": "Electricity consumption checking",
+          "description": "Level (0-2)"
+        }
+      }
+    },
+    "set_water_mode": {
+      "name": "Set water control mode",
+      "description": "Set the water control mode setting",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "mode": {
+          "name": "Water control mode",
+          "description": "Mode (0-1)"
+        }
+      }
+    },
+    "tuya_get_capabilities": {
+      "name": "Get Tuya capabilities",
+      "description": "Per capability: the current value, its settings, the DPS it comes from, when that DPS was last received, and whether it can be set via tuya_send_command.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        }
+      }
+    },
+    "tuya_get_datapoints": {
+      "name": "Get Tuya datapoints",
+      "description": "Per DPS: name, raw and converted value, when it was received and last changed, the capabilities it feeds and which of them can be set.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        }
+      }
+    },
+    "tuya_get_changes": {
+      "name": "Get Tuya changes",
+      "description": "Per DPS: first and last change, previous value, number of changes and the shortest, average and longest interval between changes.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        }
+      }
+    },
+    "tuya_get_events": {
+      "name": "Get Tuya events",
+      "description": "The last 500 events: received DPS, connection changes and the progress of commands.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        }
+      }
+    },
+    "tuya_get_heating_curve": {
+      "name": "Get Tuya heating curve",
+      "description": "Heating curve and hot water curve setting, outdoor temperature, setpoint, the recommendation of adaptive control and the linear heating curve of the app.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        }
+      }
+    },
+    "tuya_send_command": {
+      "name": "Send Tuya command",
+      "description": "Sets a writable capability via its DPS and returns the command at once. Its status then goes from requested to sent and observed, or to unconfirmed or failed; follow it with tuya_get_command.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "capability": {
+          "name": "Capability",
+          "description": "A writable capability, such as target_temperature or adlar_enum_mode."
+        },
+        "value": {
+          "name": "Value",
+          "description": "A number, true/false or the id of a choice, within the range of the capability."
+        }
+      }
+    },
+    "tuya_get_command": {
+      "name": "Get Tuya command",
+      "description": "The command with this id and its current status.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "command_id": {
+          "name": "Command id",
+          "description": "The id from the answer of tuya_send_command."
+        }
+      }
+    },
+    "set_backup_heater": {
+      "name": "Switch forced backup heater",
+      "description": "Forces the electric backup heater on or releases it",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "state": {
+          "name": "State",
+          "description": ""
+        }
+      }
+    },
+    "set_dhw_function": {
+      "name": "Switch hot water function",
+      "description": "Switches domestic hot water heating on or off",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "state": {
+          "name": "State",
+          "description": ""
+        }
+      }
+    },
+    "set_heating_mode_aurora3": {
+      "name": "Set heating mode",
+      "description": "Set the heating operation mode",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "mode": {
+          "name": "Heating mode",
+          "description": ""
+        }
+      }
+    },
+    "set_silent_mode": {
+      "name": "Set silent mode",
+      "description": "Sets the silent mode level of the heat pump",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "level": {
+          "name": "Silent mode",
+          "description": ""
+        }
+      }
+    }
+  },
+  "selector": {
+    "changelog_mode": {
+      "options": {
+        "poll": "Poll",
+        "cache": "Cache"
+      }
+    },
+    "set_capacity_capacity": {
+      "options": {
+        "off": "OFF",
+        "h1": "H1",
+        "h2": "H2",
+        "h3": "H3",
+        "h4": "H4"
+      }
+    },
+    "set_curve_for_mode_target": {
+      "options": {
+        "auto": "Auto (follow current mode)",
+        "heating": "Heating",
+        "cooling": "Cooling",
+        "floor": "Floor heating",
+        "hot_water": "Hot water"
+      }
+    },
+    "set_curve_for_mode_curve": {
+      "options": {
+        "off": "OFF",
+        "h1": "H1",
+        "h2": "H2",
+        "h3": "H3",
+        "h4": "H4",
+        "h5": "H5",
+        "h6": "H6",
+        "h7": "H7",
+        "h8": "H8",
+        "l1": "L1",
+        "l2": "L2",
+        "l3": "L3",
+        "l4": "L4",
+        "l5": "L5",
+        "l6": "L6",
+        "l7": "L7",
+        "l8": "L8 - custom curve"
+      }
+    },
+    "set_device_onoff_state": {
+      "options": {
+        "on": "On",
+        "off": "Off"
+      }
+    },
+    "set_heating_curve_curve": {
+      "options": {
+        "off": "OFF",
+        "h1": "H1",
+        "h2": "H2",
+        "h3": "H3",
+        "h4": "H4",
+        "h5": "H5",
+        "h6": "H6",
+        "h7": "H7",
+        "h8": "H8",
+        "l1": "L1",
+        "l2": "L2",
+        "l3": "L3",
+        "l4": "L4",
+        "l5": "L5",
+        "l6": "L6",
+        "l7": "L7",
+        "l8": "L8 - custom curve"
+      }
+    },
+    "set_heating_mode_mode": {
+      "options": {
+        "cold": "Cold",
+        "heating": "Heating",
+        "floor_heating": "Floor heating",
+        "hot_water": "Hot water",
+        "cold_and_hotwater": "Cold and hot water",
+        "heating_and_hot_water": "Heating and hot water",
+        "floor_heatign_and_hot_water": "Floor heating and hot water"
+      }
+    },
+    "set_setpoint_for_mode_target": {
+      "options": {
+        "auto": "Auto (follow current mode)",
+        "heating": "Heating",
+        "cooling": "Cooling",
+        "floor": "Floor heating"
+      }
+    },
+    "set_setpoint_for_mode_decimal_handling": {
+      "options": {
+        "round": "Auto-round (recommended)",
+        "error": "Show error"
+      }
+    },
+    "set_target_temperature_decimal_handling": {
+      "options": {
+        "round": "Auto-round (recommended)",
+        "error": "Show error"
+      }
+    },
+    "set_work_mode_mode": {
+      "options": {
+        "eco": "ECO",
+        "normal": "Normal",
+        "boost": "Boost"
+      }
+    },
+    "set_backup_heater_state": {
+      "options": {
+        "on": "on",
+        "off": "off"
+      }
+    },
+    "set_dhw_function_state": {
+      "options": {
+        "on": "on",
+        "off": "off"
+      }
+    },
+    "set_heating_mode_aurora3_mode": {
+      "options": {
+        "cool": "Cooling",
+        "heat": "Heating",
+        "auto": "Auto"
+      }
+    },
+    "set_silent_mode_level": {
+      "options": {
+        "0": "Off",
+        "1": "Level 1",
+        "2": "Level 2"
+      }
+    },
+    "setting_adaptive_control_mode": {
+      "options": {
+        "classic": "Classic (step by step)",
+        "positional_radiator": "Positional – Radiators (experimental)",
+        "positional_floor": "Positional – Floor heating (experimental)",
+        "positional_manual": "Positional – Manual (experimental)"
+      }
+    },
+    "setting_adaptive_curve_source": {
+      "options": {
+        "app": "App curve (the two values below)",
+        "auto": "Heat pump curve (followed continuously)"
+      }
+    },
+    "setting_adaptive_curve_fixed": {
+      "options": {
+        "none": "— (copy nothing)",
+        "diy": "DIY heating curve of the heat pump (L28/L29)",
+        "hh1": "HH1",
+        "hh2": "HH2",
+        "hh3": "HH3",
+        "hh4": "HH4",
+        "hh5": "HH5",
+        "hh6": "HH6",
+        "hh7": "HH7",
+        "hh8": "HH8",
+        "hl1": "HL1",
+        "hl2": "HL2",
+        "hl3": "HL3",
+        "hl4": "HL4",
+        "hl5": "HL5",
+        "hl6": "HL6",
+        "hl7": "HL7",
+        "hl8": "HL8"
+      }
+    },
+    "setting_building_profile": {
+      "options": {
+        "light": "Light: Wood/prefab, basic insulation, quick temp changes | C=7, UA=0.35, τ=20h",
+        "average": "Average: Brick, cavity walls, double glass (typical NL home) | C=15, UA=0.30, τ=50h",
+        "heavy": "Heavy: Concrete/stone, good insulation, HR++ glass, stable | C=20, UA=0.25, τ=80h",
+        "passive": "Passive: Passive house, HR+++ glass, airtight, heat recovery | C=30, UA=0.05, τ=600h"
+      }
+    },
+    "setting_building_model_emitter_type": {
+      "options": {
+        "auto": "Automatic",
+        "radiator": "Radiators / convectors",
+        "floor": "Floor heating"
+      }
+    },
+    "setting_price_calculation_mode": {
+      "options": {
+        "market": "Market price (spot + VAT)",
+        "market_plus": "Market+ (spot + fee + VAT)",
+        "all_in": "All-in price (complete cost)"
+      }
+    },
+    "setting_price_threshold_mode": {
+      "options": {
+        "auto": "Automatic (relative to surrounding hours)",
+        "fixed": "Fixed (amounts below)"
+      }
+    },
+    "setting_cop_strategy": {
+      "options": {
+        "conservative": "Conservative (slow, safe)",
+        "balanced": "Balanced (recommended)",
+        "aggressive": "Aggressive (fast, experimental)"
+      }
+    },
+    "setting_wind_sensitivity": {
+      "options": {
+        "low": "Sheltered",
+        "medium": "Average",
+        "high": "Exposed"
+      }
+    },
+    "tuya_setting_cop_calculation_method": {
+      "options": {
+        "auto": "Auto (best available method)",
+        "direct_thermal": "Direct thermal (±5% - most accurate)",
+        "power_module": "Power module auto-detection (±8%)",
+        "refrigerant_circuit": "Refrigerant circuit analysis (±12%)",
+        "carnot_estimation": "Carnot estimation (±15%)",
+        "valve_correlation": "Valve position correlation (±20%)",
+        "temperature_difference": "Temperature difference (±30% - basic)"
+      }
+    },
+    "tuya_setting_flow_temperature_alerts": {
+      "options": {
+        "disabled": "Disabled",
+        "auto": "Auto (based on available sensors)",
+        "enabled": "Force enabled"
+      }
+    },
+    "tuya_setting_flow_voltage_alerts": {
+      "options": {
+        "disabled": "Disabled",
+        "auto": "Auto (based on available sensors)",
+        "enabled": "Force enabled"
+      }
+    },
+    "tuya_setting_flow_current_alerts": {
+      "options": {
+        "disabled": "Disabled",
+        "auto": "Auto (based on available sensors)",
+        "enabled": "Force enabled"
+      }
+    },
+    "tuya_setting_flow_power_alerts": {
+      "options": {
+        "disabled": "Disabled",
+        "auto": "Auto (based on available sensors)",
+        "enabled": "Force enabled"
+      }
+    },
+    "tuya_setting_flow_pulse_steps_alerts": {
+      "options": {
+        "disabled": "Disabled",
+        "auto": "Auto (based on available sensors)",
+        "enabled": "Force enabled"
+      }
+    },
+    "tuya_setting_flow_state_alerts": {
+      "options": {
+        "disabled": "Disabled",
+        "auto": "Auto (based on available sensors)",
+        "enabled": "Force enabled"
+      }
+    },
+    "tuya_setting_flow_efficiency_alerts": {
+      "options": {
+        "disabled": "Disabled",
+        "auto": "Auto (based on available sensors)",
+        "enabled": "Force enabled"
+      }
+    },
+    "tuya_setting_adaptive_curve_fixed": {
+      "options": {
+        "none": "— (copy nothing)",
+        "hh1": "H1",
+        "hh2": "H2",
+        "hh3": "H3",
+        "hh4": "H4",
+        "hh5": "H5",
+        "hh6": "H6",
+        "hh7": "H7",
+        "hh8": "H8",
+        "hl1": "L1",
+        "hl2": "L2",
+        "hl3": "L3",
+        "hl4": "L4",
+        "hl5": "L5",
+        "hl6": "L6",
+        "hl7": "L7",
+        "hl8": "L8"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "adaptive_simulation_update": "Simulated temperature updated",
+      "adaptive_status_change": "Adaptive control status changed",
+      "ambient_temperature_changed_modbus": "Ambient temperature changed",
+      "building_insight_detected": "New building insight detected",
+      "building_profile_mismatch": "Building profile mismatch detected",
+      "cheapest_block_started": "Cheapest block started",
+      "coiler_temperature_alert_modbus": "Coiler temperature alert",
+      "compressor_efficiency_alert_modbus": "Compressor efficiency alert (Expert)",
+      "cop_trend_detected": "COP trend detected",
+      "daily_consumption_threshold": "Daily consumption threshold reached",
+      "daily_cop_efficiency_changed": "Daily COP efficiency changed",
+      "daily_cost_threshold": "Daily energy cost exceeded threshold",
+      "discharge_temperature_alert_modbus": "Discharge temperature alert",
+      "economizer_inlet_temperature_alert_modbus": "Economizer inlet temperature alert",
+      "economizer_outlet_temperature_alert_modbus": "Economizer outlet temperature alert",
+      "eev_pulse_steps_alert_modbus": "EEV Open pulse-steps alert",
+      "evi_pulse_steps_alert_modbus": "EVI Open pulse-steps alert",
+      "expensive_block_approaching": "Expensive period approaching",
+      "fan_motor_efficiency_alert_modbus": "Fan motor efficiency alert (Expert)",
+      "fault_detected_modbus": "Fault detected",
+      "forecast_heating_advice": "Forecast heating advice available",
+      "heating_mode_changed": "Heating mode changed",
+      "high_pressure_temperature_alert_modbus": "High pressure temperature alert",
+      "incoiler_temperature_alert_modbus": "Incoiler temperature alert",
+      "inlet_temperature_changed_modbus": "Inlet temperature changed",
+      "inlet_temperature_value_changed": "Inlet temperature has changed",
+      "learning_milestone_reached": "Building model learning milestone",
+      "low_pressure_temperature_alert_modbus": "Low pressure temperature alert",
+      "monthly_cop_efficiency_changed": "Monthly COP efficiency changed",
+      "outlet_temperature_changed_modbus": "Outlet temperature changed",
+      "outlet_temperature_value_changed": "Outlet temperature has changed",
+      "performance_report_ready_modbus": "Performance report is ready",
+      "power_threshold_exceeded": "Power threshold exceeded",
+      "pre_heat_recommendation": "Pre-heating time recommendation",
+      "price_threshold_crossed": "Energy price crossed threshold",
+      "price_trend_changed": "Price trend changed",
+      "suction_temperature_alert_modbus": "Suction temperature alert",
+      "tank_temperature_alert_modbus": "Tank temperature alert",
+      "temperature_adjustment_recommended": "Adaptive control recommends temperature adjustment",
+      "total_consumption_milestone": "Total consumption milestone reached",
+      "water_flow_alert_modbus": "Water flow rate alert (Expert)",
+      "work_mode_changed": "Work mode changed",
+      "ambient_temperature_changed": "Ambient temperature changed",
+      "coiler_temperature_alert": "Coiler temperature alert",
+      "compressor_efficiency_alert": "Compressor efficiency alert (Expert)",
+      "cop_efficiency_changed": "COP efficiency changed",
+      "cop_outlier_detected": "COP outlier detected",
+      "discharge_temperature_alert": "Discharge temperature alert",
+      "economizer_inlet_temperature_alert": "Economizer inlet temperature alert",
+      "economizer_outlet_temperature_alert": "Economizer outlet temperature alert",
+      "eev_pulse_steps_alert": "EEV Open pulse-steps alert",
+      "evi_pulse_steps_alert": "EVI Open pulse-steps alert",
+      "fan_motor_efficiency_alert": "Fan motor efficiency alert (Expert)",
+      "fault_detected": "Fault detected",
+      "high_pressure_temperature_alert": "High pressure temperature alert",
+      "incoiler_temperature_alert": "Incoiler temperature alert",
+      "inlet_temperature_changed": "Inlet temperature changed",
+      "low_pressure_temperature_alert": "Low pressure temperature alert",
+      "outlet_temperature_changed": "Outlet temperature changed",
+      "performance_report_ready": "Performance report is ready",
+      "suction_temperature_alert": "Suction temperature alert",
+      "tank_temperature_alert": "Tank temperature alert",
+      "water_flow_alert": "Water flow rate alert (Expert)",
+      "water_mode_changed": "Water mode changed",
+      "ambient_temperature_changed_aurora3": "Ambient temperature changed",
+      "coiler_temperature_alert_aurora3": "Coiler temperature alert",
+      "compressor_efficiency_alert_aurora3": "Compressor efficiency alert (Expert)",
+      "discharge_temperature_alert_aurora3": "Discharge temperature alert",
+      "eev_pulse_steps_alert_aurora3": "EEV Open pulse-steps alert",
+      "evi_pulse_steps_alert_aurora3": "EVI Open pulse-steps alert",
+      "fan_motor_efficiency_alert_aurora3": "Fan motor efficiency alert (Expert)",
+      "fault_detected_aurora3": "Fault detected",
+      "inlet_temperature_changed_aurora3": "Inlet temperature changed",
+      "inlet_temperature_value_changed_aurora3": "Inlet temperature is changed",
+      "outlet_temperature_changed_aurora3": "Outlet temperature changed",
+      "outlet_temperature_value_changed_aurora3": "Outlet temperature is changed",
+      "performance_report_ready_aurora3": "Performance report is ready",
+      "suction_temperature_alert_aurora3": "Suction temperature alert",
+      "tank_temperature_alert_aurora3": "Tank temperature alert",
+      "water_flow_alert_aurora3": "Water flow rate alert (Expert)"
+    },
+    "condition_type": {
+      "capacity_setting_is_modbus": "Hot water curve setting is",
+      "compressor_running_modbus": "Compressor is running",
+      "confidence_above_modbus": "Model confidence !{{is|isn't}} above threshold",
+      "cop_efficiency_check_modbus": "COP efficiency is",
+      "cop_trend_analysis_modbus": "COP trend analysis",
+      "daily_cop_above_threshold_modbus": "Daily COP above threshold",
+      "device_power_is_modbus": "Device power is",
+      "fault_active_modbus": "Fault is active",
+      "heating_curve_is_modbus": "Heating curve setting is",
+      "heating_mode_is_modbus": "Heating mode is",
+      "hotwater_temperature_is_modbus": "Hot water temperature is",
+      "insight_is_active_modbus": "Insight !{{is|isn't}} active",
+      "monthly_cop_above_threshold_modbus": "Monthly COP above threshold",
+      "power_above_threshold_modbus": "Power consumption above",
+      "price_in_cheapest_hours_modbus": "Price in cheapest hours",
+      "price_trend_is_modbus": "Price trend is",
+      "price_vs_daily_average_modbus": "Price vs daily average",
+      "savings_above_modbus": "Insight savings !{{are|aren't}} above threshold",
+      "target_temperature_is_modbus": "Target (setpoint) temperature is",
+      "temperature_above_modbus": "Ambient temperature above",
+      "temperature_differential_modbus": "Temperature differential check",
+      "total_consumption_above_modbus": "Total consumption above threshold",
+      "water_flow_rate_check_modbus": "Water flow rate check",
+      "work_mode_is_modbus": "Work mode is",
+      "capacity_setting_is": "Hot water curve setting is",
+      "compressor_running": "Compressor is running",
+      "confidence_above": "Model confidence !{{is|isn't}} above threshold",
+      "cop_calculation_method_is": "COP calculation method is",
+      "cop_efficiency_check": "COP efficiency is",
+      "cop_trend_analysis": "COP trend analysis",
+      "daily_cop_above_threshold": "Daily COP above threshold",
+      "device_power_is": "Device power is",
+      "electrical_balance_check": "Electrical balance check",
+      "fault_active": "Fault is active",
+      "heating_curve_is": "Heating curve setting is",
+      "heating_mode_is": "Heating mode is",
+      "hotwater_temperature_is": "Hot water temperature is",
+      "insight_is_active": "Insight !{{is|isn't}} active",
+      "monthly_cop_above_threshold": "Monthly COP above threshold",
+      "power_above_threshold": "Power consumption above",
+      "price_in_cheapest_hours": "Price in cheapest hours",
+      "price_trend_is": "Price trend is",
+      "price_vs_daily_average": "Price vs daily average",
+      "savings_above": "Insight savings !{{are|aren't}} above threshold",
+      "system_pulse_steps_differential": "System pulse-steps differential check",
+      "target_temperature_is": "Target (setpoint) temperature is",
+      "temperature_above": "Ambient temperature above",
+      "temperature_differential": "Temperature differential check",
+      "total_consumption_above": "Total consumption above threshold",
+      "volume_setting_is": "Electricity consumption checking is",
+      "water_flow_rate_check": "Water flow rate check",
+      "water_mode_is": "Water control mode is",
+      "work_mode_is": "Work mode is",
+      "compressor_running_aurora3": "Compressor is running",
+      "confidence_above_aurora3": "Model confidence !{{is|isn't}} above threshold",
+      "cop_efficiency_check_aurora3": "COP efficiency is",
+      "cop_trend_analysis_aurora3": "COP trend analysis",
+      "daily_cop_above_threshold_aurora3": "Daily COP above threshold",
+      "device_power_is_aurora3": "Device power is",
+      "dhw_heating_active": "Hot water is being heated",
+      "fault_active_aurora3": "Fault is active",
+      "heating_mode_is_aurora3": "Heating mode is",
+      "hotwater_temperature_is_aurora3": "Hot water temperature is",
+      "insight_is_active_aurora3": "Insight !{{is|isn't}} active",
+      "monthly_cop_above_threshold_aurora3": "Monthly COP above threshold",
+      "power_above_threshold_aurora3": "Power consumption above",
+      "price_in_cheapest_hours_aurora3": "Price in cheapest hours",
+      "price_trend_is_aurora3": "Price trend is",
+      "price_vs_daily_average_aurora3": "Price vs daily average",
+      "savings_above_aurora3": "Insight savings !{{are|aren't}} above threshold",
+      "silent_mode_is": "Silent mode is",
+      "target_temperature_is_aurora3": "Target (setpoint) temperature is",
+      "temperature_above_aurora3": "Ambient temperature above",
+      "temperature_differential_aurora3": "Temperature differential check",
+      "total_consumption_above_aurora3": "Total consumption above threshold",
+      "water_flow_rate_check_aurora3": "Water flow rate check"
+    },
+    "extra_fields": {
+      "capacity": "Hot water curve setting",
+      "category": "Category",
+      "comparison": "Comparison",
+      "condition": "Condition",
+      "curve": "Heating curve",
+      "differential": "Temperature differential",
+      "fault_code": "code",
+      "flow_rate": "Flow rate (L/min)",
+      "frequency": "Frequency",
+      "hours": "Time period",
+      "level": "Electricity consumption checking",
+      "margin": "Margin (%)",
+      "method": "Calculation method",
+      "milestone": "Consumption milestone (kWh)",
+      "mode": "Mode",
+      "outcome": "Outcome",
+      "pulse_steps": "Pulse-steps",
+      "state": "Power state",
+      "temperature": "Temperature",
+      "threshold": "Threshold",
+      "tolerance": "Balance tolerance",
+      "trend": "Trend",
+      "trend_type": "Trend type"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# Testomgeving (Python 3.14): de versies die Home Assistant 2026.10.4 zelf vastzet
+# (homeassistant/package_constraints.txt), zodat de tests draaien op wat een echte installatie gebruikt.
+# pytest-homeassistant-custom-component 0.13.375 hoort bij die release en zet pytest en pytest-asyncio vast.
+homeassistant==2026.10.4
+pytest-homeassistant-custom-component==0.13.375
+pymodbus==3.13.1
+tinytuya==1.22.0
+# habluetooth zet Home Assistant op 7.1.2, maar dat volgt pip hier niet. 10.0.0 mist recover_adapter, die
+# pytest-homeassistant-custom-component 0.13.375 vervangt; daarom de versie waarmee de tests slaagden.
+habluetooth==9.0.0
+pyflakes==4.1.0

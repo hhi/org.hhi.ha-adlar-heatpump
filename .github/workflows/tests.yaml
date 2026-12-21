@@ -1,0 +1,31 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements_test.txt
+      - name: Afhankelijkheden
+        run: pip install -r requirements_test.txt
+      # Zonder build/hoofdrepo slaan de bronbewaking en de taaltest over; de gouden uitkomsten staan in tests/golden.
+      - name: Tests
+        run: python -m pytest -q -p no:cacheprovider -p no:logging tests
+      # De gegenereerde registerkaarten hebben bewust ongebruikte namen.
+      - name: Pyflakes
+        run: |
+          out=$(python -m pyflakes custom_components tests tools \
+            | grep -v -e adlar_modbus_registers.py -e adlar3_modbus_registers.py || true)
+          if [ -n "$out" ]; then echo "$out"; exit 1; fi

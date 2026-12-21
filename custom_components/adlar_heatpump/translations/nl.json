@@ -1,0 +1,2789 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adlar Castra Warmtepomp",
+        "description": "Kies hoe de warmtepomp is aangesloten.",
+        "menu_options": {
+          "modbus": "Aurora I/II via Modbus",
+          "aurora3": "Aurora III via Modbus",
+          "tuya": "Aurora I/II via Tuya"
+        }
+      },
+      "modbus": {
+        "title": "Aurora I/II via Modbus",
+        "description": "Verbindingsgegevens van de Modbus-gateway.",
+        "data": {
+          "modbus_host": "IP-adres (Elfin EW11A of Modbus gateway)",
+          "modbus_port": "TCP-poort",
+          "modbus_unit_id": "Modbus Unit ID"
+        }
+      },
+      "aurora3": {
+        "title": "Aurora III via Modbus",
+        "description": "Verbindingsgegevens van de Modbus-gateway.",
+        "data": {
+          "modbus_host": "IP-adres (Elfin EW11A of Modbus gateway)",
+          "modbus_port": "TCP-poort",
+          "modbus_unit_id": "Modbus Unit ID"
+        }
+      },
+      "tuya": {
+        "title": "Aurora I/II via Tuya",
+        "description": "Voer uw Tuya apparaat gegevens in",
+        "data": {
+          "device_id": "Apparaat ID",
+          "local_key": "Lokale Sleutel",
+          "ip_address": "Lokaal IP-adres",
+          "protocol_version": "Protocolversie"
+        },
+        "data_description": {
+          "device_id": "Voer de unieke ID van het apparaat in.",
+          "local_key": "Voer de lokale sleutel in voor veilige communicatie.",
+          "ip_address": "Voer alleen het lokale IP-adres van het apparaat in. Gebruik geen publieke IP-adressen.",
+          "protocol_version": "Tuya protocolversie (3.3, 3.4 of 3.5). Standaard is 3.3. Apparaat maakt automatisch opnieuw verbinding na wijzigen van inloggegevens."
+        }
+      }
+    },
+    "error": {
+      "host_required": "IP-adres is verplicht",
+      "credentials_required": "Vul apparaat-ID, lokale sleutel en IP-adres in."
+    },
+    "abort": {
+      "already_configured": "Deze warmtepomp is al ingesteld"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Instellingen",
+        "menu_options": {
+          "modbus_connection": "Modbus Verbinding",
+          "polling": "Poll-intervallen",
+          "cop_efficiency": "COP (Prestatiecoëfficiënt) Instellingen",
+          "features": "Functie Instellingen (herstart app vereist)",
+          "adaptive_control": "Adaptieve regeling",
+          "adaptive_curve": "Adaptieve regeling: stooklijn (Positioneel)",
+          "adaptive_tuning_positional": "Adaptieve regeling: fijnafstelling (Positioneel – Handmatig)",
+          "adaptive_tuning_classic": "Adaptieve regeling: fijnafstelling (Klassiek)",
+          "adaptive_coast": "Adaptieve regeling: coast (Klassiek, Positioneel – Handmatig)",
+          "priority_weights": "Adaptieve regeling: wegingsfactoren",
+          "building_model": "Gebouwmodel Leren",
+          "building_insights": "Gebouw Inzichten & Aanbevelingen",
+          "weather_forecast": "Weerprognose",
+          "price_optimizer": "Energieprijs Optimalisatie",
+          "cop_optimizer": "COP Optimalisatie",
+          "wind_solar": "Wind & Zonne-energie Correctie",
+          "tuya_connection": "Tuya-verbinding",
+          "tuya_cop_efficiency": "COP (Prestatiecoëfficiënt) Instellingen",
+          "tuya_features": "Functie Instellingen (herstart en afsluiten van app vereist)",
+          "tuya_flow_cards": "Flow Kaart Afhandeling Instellingen (herstart en afsluiten van app aanbevolen)",
+          "tuya_adaptive_control": "Adaptieve regeling (nieuwe sensoren, herstart app)",
+          "tuya_adaptive_curve": "Adaptieve regeling: stooklijn (Positioneel)",
+          "tuya_adaptive_tuning_positional": "Adaptieve regeling: fijnafstelling (Positioneel – Handmatig)",
+          "tuya_adaptive_tuning_classic": "Adaptieve regeling: fijnafstelling (Klassiek)",
+          "tuya_adaptive_coast": "Adaptieve regeling: coast (Klassiek, Positioneel – Handmatig)",
+          "tuya_priority_weights": "Adaptieve regeling: wegingsfactoren",
+          "tuya_building_model": "Gebouwmodel Leren (nieuwe sensoren, herstart app)",
+          "tuya_building_insights": "Gebouw Inzichten & Aanbevelingen (nieuwe sensoren, herstart app)",
+          "tuya_weather_forecast": "Weerprognose (nieuwe sensoren, herstart app)",
+          "tuya_price_optimizer": "Energieprijs Optimalisatie (nieuwe sensoren, herstart app)",
+          "tuya_cop_optimizer": "COP Optimalisatie",
+          "tuya_wind_correction": "Wind Correctie",
+          "tuya_solar_radiation": "Zonnestraling Bron",
+          "tuya_diagnostics": "Diagnostiek",
+          "tuya_energy_management": "Energie Beheer",
+          "aurora3_modbus_connection": "Modbus Verbinding",
+          "aurora3_polling": "Poll-intervallen",
+          "aurora3_cop_efficiency": "COP (Prestatiecoëfficiënt) Instellingen",
+          "aurora3_features": "Functie Instellingen (herstart app vereist)",
+          "aurora3_adaptive_control": "Adaptieve regeling",
+          "aurora3_adaptive_curve": "Adaptieve regeling: stooklijn (Positioneel)",
+          "aurora3_adaptive_tuning_positional": "Adaptieve regeling: fijnafstelling (Positioneel – Handmatig)",
+          "aurora3_adaptive_tuning_classic": "Adaptieve regeling: fijnafstelling (Klassiek)",
+          "aurora3_adaptive_coast": "Adaptieve regeling: coast (Klassiek, Positioneel – Handmatig)",
+          "aurora3_priority_weights": "Adaptieve regeling: wegingsfactoren",
+          "aurora3_building_model": "Gebouwmodel Leren",
+          "aurora3_building_insights": "Gebouw Inzichten & Aanbevelingen",
+          "aurora3_weather_forecast": "Weerprognose",
+          "aurora3_price_optimizer": "Energieprijs Optimalisatie",
+          "aurora3_cop_optimizer": "COP Optimalisatie",
+          "aurora3_wind_solar": "Wind & Zonne-energie Correctie",
+          "aurora3_experimental": "Experimentele functies"
+        }
+      },
+      "modbus_connection": {
+        "title": "Modbus Verbinding",
+        "data": {
+          "modbus_host": "IP-adres (Elfin EW11A of Modbus gateway)",
+          "modbus_port": "TCP-poort",
+          "modbus_unit_id": "Modbus Unit ID"
+        }
+      },
+      "polling": {
+        "title": "Poll-intervallen",
+        "data": {
+          "poll_superfast_s": "Supersnel poll-interval (seconden)",
+          "poll_superfast_adaptive": "Adaptief supersnel pollen",
+          "poll_fast_s": "Snel poll-interval (seconden)",
+          "poll_medium_s": "Medium poll-interval (seconden)",
+          "poll_slow_s": "Langzaam poll-interval (seconden)"
+        },
+        "data_description": {
+          "poll_superfast_adaptive": "Als een supersnel register wijzigt, wordt de volgende leesactie na 2 seconden gepland. Bij stabiele waarden gaat de interval terug naar supersnel."
+        }
+      },
+      "cop_efficiency": {
+        "title": "COP (Prestatiecoëfficiënt) Instellingen",
+        "data": {
+          "cop_calculation_enabled": "COP-berekening inschakelen",
+          "cop_max_threshold": "Maximale geldige COP"
+        },
+        "data_description": {
+          "cop_calculation_enabled": "Schakel automatische COP (efficiëntie) berekening in met beschikbare gegevensbronnen.",
+          "cop_max_threshold": "COP waarden boven deze drempel worden gemarkeerd als uitschieters"
+        }
+      },
+      "features": {
+        "title": "Functie Instellingen (herstart app vereist)",
+        "data": {
+          "enable_power_measurements": "Interne vermogingsmeting capabilities inschakelen"
+        },
+        "data_description": {
+          "enable_power_measurements": "Toon/verberg vermogingsmeting capabilities (stroomverbruik). Uitschakelen voor schonere interface als uw apparaat geen vermogingsmonitoring heeft."
+        }
+      },
+      "adaptive_control": {
+        "title": "Adaptieve regeling",
+        "data": {
+          "adaptive_control_enabled": "Adaptieve regeling aan",
+          "adaptive_control_mode": "Regelmodus",
+          "adaptive_min_setpoint": "Laagste watertemperatuur in het advies (°C)",
+          "adaptive_max_setpoint": "Hoogste watertemperatuur in het advies (°C)"
+        },
+        "data_description": {
+          "adaptive_control_enabled": "Berekent elke 5 minuten een advies voor de watertemperatuur (Gesimuleerde Doeltemperatuur) en start bij een nieuw advies de kaart 'Adaptieve regeling beveelt temperatuur aanpassing aan'. De app past het setpoint niet zelf aan: alleen een flow met die kaart voert het advies uit. Nodig: de binnentemperatuur via de kaart 'Stuur binnentemperatuur naar warmtepomp' en een waarde bij 'Binnentemperatuur gewenst'; zonder die waarde slaat de regeling elke cyclus over. COP-, prijs- en windcorrectie werken alleen via dit advies. Het gebouwmodel heeft een eigen schakelaar. Standaard: uit.",
+          "adaptive_control_mode": "Hoe het advies wordt berekend. Klassiek: elke 5 minuten een kleine stap omhoog of omlaag; de stappen tellen op. Positioneel: het advies volgt een stooklijn, met een correctie voor de binnentemperatuur, en blijft daardoor rustig. Radiatoren en Vloerverwarming hebben vaste instellingen en geen coast; Handmatig gebruikt de groepen 'fijnafstelling (Positioneel – Handmatig)' en 'coast'. Kies Positioneel als een flow het advies uitvoert en het setpoint bij Klassiek wegkruipt of slingert. Aurora I/II: de warmtepomp houdt een nieuw setpoint alleen vast als de stooklijnkeuze op OFF staat. Standaard: Klassiek.",
+          "adaptive_min_setpoint": "Het advies komt nooit onder deze waarde. Stem af op P111 van de warmtepomp (fabrieksinstelling 18 °C). Bereik 15–30 °C. Standaard: 18 °C.",
+          "adaptive_max_setpoint": "Het advies komt nooit boven deze waarde. Minstens 2 °C boven de laagste waarde. Bij vloerverwarming: houd 3 °C ruimte boven de hoogste waarde van uw stooklijn, voor koud weer. Bereik 25–60 °C. Standaard: 60 °C."
+        }
+      },
+      "adaptive_curve": {
+        "title": "Adaptieve regeling: stooklijn (Positioneel)",
+        "data": {
+          "adaptive_curve_source": "Basis van het advies",
+          "adaptive_curve_fixed": "Eenmalig overnemen in de app-stooklijn",
+          "adaptive_curve_at_minus15": "App-stooklijn: water bij −15 °C buiten (°C)",
+          "adaptive_curve_at_plus15": "App-stooklijn: water bij +15 °C buiten (°C)"
+        },
+        "data_description": {
+          "adaptive_curve_source": "App-stooklijn: de twee waarden hieronder, bij de buitentemperatuur die de app gebruikt (flowkaart van minder dan 1 uur oud, anders Open-Meteo, anders de sensor van de warmtepomp). Stooklijn van de warmtepomp: de app volgt steeds de DIY-stooklijn (L28/L29) bij de buitentemperatuur die de pomp zelf meet, ook na een wijziging op de pomp. Staat DIY niet aan, dan geldt de app-stooklijn. Standaard: App-stooklijn.",
+          "adaptive_curve_fixed": "Neemt één keer een stooklijn over in de twee waarden hieronder. Na het opslaan springt deze lijst terug naar '—'; open de instellingen opnieuw om de nieuwe waarden te zien. Een latere wijziging op de warmtepomp neemt de app niet over; wilt u dat wel, kies dan bij 'Basis van het advies' de stooklijn van de warmtepomp.",
+          "adaptive_curve_at_minus15": "De app-stooklijn is een rechte lijn door deze waarde en die bij +15 °C. Wordt ingevuld bij de keuze Radiatoren (50) of Vloerverwarming (35), zolang u de waarde niet zelf heeft aangepast. Te koud bij vorst: 1–2 °C hoger. Bereik 20–65 °C. Standaard: 45 °C.",
+          "adaptive_curve_at_plus15": "Wordt ingevuld bij de keuze Radiatoren (35) of Vloerverwarming (27), zolang u de waarde niet zelf heeft aangepast. Te koud bij zacht weer: 1–2 °C hoger. Bereik 15–50 °C. Standaard: 30 °C."
+        }
+      },
+      "adaptive_tuning_positional": {
+        "title": "Adaptieve regeling: fijnafstelling (Positioneel – Handmatig)",
+        "data": {
+          "adaptive_pos_kp": "Kp: graden water per graad binnen (K/K)",
+          "adaptive_pos_ti": "Ti: integratietijd (uren)"
+        },
+        "data_description": {
+          "adaptive_pos_kp": "Zoveel graden gaat het advies omhoog per graad dat het binnen te koud is. Hoger reageert sneller, maar onrustiger. Radiatoren en Vloerverwarming gebruiken vast 3. Bereik 1–8. Standaard: 3.",
+          "adaptive_pos_ti": "Hoe snel een blijvende afwijking binnen wordt weggewerkt; korter is sneller. Radiatoren gebruiken 3 uur, Vloerverwarming 6 uur. Bereik 1–12. Standaard: 3."
+        }
+      },
+      "adaptive_tuning_classic": {
+        "title": "Adaptieve regeling: fijnafstelling (Klassiek)",
+        "data": {
+          "adaptive_pi_kp": "Kp: proportionele versterking",
+          "adaptive_pi_ki": "Ki: integrale versterking",
+          "adaptive_pi_deadband": "Dode zone zonder gebouwmodel (°C)"
+        },
+        "data_description": {
+          "adaptive_pi_kp": "Hoe sterk het advies reageert op een afwijking binnen. Hoger reageert sneller, met kans op doorschieten. Alleen aanpassen als u PI-regeling kent. Bereik 0,5–10. Standaard: 5,0.",
+          "adaptive_pi_ki": "Hoe sterk een blijvende afwijking binnen wordt bijgestuurd. Alleen aanpassen als u PI-regeling kent. Bereik 0,1–5. Standaard: 1,5.",
+          "adaptive_pi_deadband": "Binnen deze afwijking van de gewenste binnentemperatuur verandert het advies niet. Telt alleen als 'Gebouwmodel leren inschakelen' uit staat; met het gebouwmodel aan berekent de app de dode zone uit het warmteverlies (0,3–0,8 °C). Bereik 0,1–1,0 °C. Standaard: 0,3 °C."
+        }
+      },
+      "adaptive_coast": {
+        "title": "Adaptieve regeling: coast (Klassiek, Positioneel – Handmatig)",
+        "data": {
+          "adaptive_coast_enabled": "Coast aan",
+          "adaptive_cooldown_offset": "Coast: advies onder de watertemperatuur (°C)",
+          "adaptive_cooldown_hysteresis": "Coast: startdrempel boven gewenst (°C)",
+          "adaptive_cooldown_strength": "Coast: aandeel in het advies (0,60–0,95)",
+          "adaptive_cooldown_max_cycles": "Coast: maximale duur (cycli van 5 min)"
+        },
+        "data_description": {
+          "adaptive_coast_enabled": "Is het binnen te warm, dan zet coast het advies onder de huidige watertemperatuur, zodat de compressor stil blijft en het huis zelf afkoelt. Telt bij Klassiek en Positioneel – Handmatig; Radiatoren en Vloerverwarming gebruiken geen coast. Standaard: aan.",
+          "adaptive_cooldown_offset": "Tijdens coast ligt het advies zoveel graden onder de huidige watertemperatuur. Bereik 0,5–5 °C. Standaard: 1 °C.",
+          "adaptive_cooldown_hysteresis": "Coast start als het binnen zoveel graden warmer is dan gewenst, twee cycli achter elkaar en niet dalend. Coast stopt als het verschil kleiner wordt dan de helft hiervan, of eerder als de kamer daalt en coast nog maar weinig doet. Bereik 0,1–1,0 °C. Standaard: 0,3 °C.",
+          "adaptive_cooldown_strength": "Hoe zwaar coast meeweegt tegen de andere onderdelen van het advies. Hoger: coast overheerst. Standaard: 0,80.",
+          "adaptive_cooldown_max_cycles": "Coast stopt uiterlijk na dit aantal cycli, ook als het binnen nog te warm is. 24 = 2 uur. Bereik 6–48. Standaard: 24."
+        }
+      },
+      "priority_weights": {
+        "title": "Adaptieve regeling: wegingsfactoren",
+        "data": {
+          "priority_comfort": "Comfort (%)",
+          "priority_efficiency": "Efficiëntie (%)",
+          "priority_cost": "Kosten (%)",
+          "priority_thermal": "Gebouwmodel (%) — alleen Klassiek"
+        },
+        "data_description": {
+          "priority_comfort": "Hoe zwaar het bijsturen op de binnentemperatuur weegt. Positioneel stuurt altijd op de binnentemperatuur; daar bepaalt deze waarde hoeveel ruimte efficiëntie en kosten krijgen om het gewenste kamerdoel te verschuiven: een lagere waarde geeft ze meer ruimte. De vier waarden worden samen naar 100% herrekend. Standaard: 50%.",
+          "priority_efficiency": "Hoe zwaar een hogere COP weegt. Bij Positioneel verschuift dit alleen het gewenste kamerdoel, samen met kosten hooguit 1,5 °C. Standaard: 15%.",
+          "priority_cost": "Hoe zwaar een lage stroomprijs weegt. Bij hoge prijzen tijdelijk zwaarder (15% → 45%). Bij Positioneel verschuift dit alleen het gewenste kamerdoel, samen met efficiëntie hooguit 1,5 °C. Standaard: 15%.",
+          "priority_thermal": "Hoe zwaar de voorspelling van het gebouwmodel weegt. Telt pas bij een betrouwbaarheid van 50% of meer. 0 = uit. Bereik 0–50%. Standaard: 20%."
+        }
+      },
+      "building_model": {
+        "title": "Gebouwmodel Leren",
+        "data": {
+          "building_model_enabled": "Gebouwmodel leren inschakelen",
+          "building_model_forgetting_factor": "Leren: Vergeetfactor (λ)",
+          "building_profile": "Gebouwtype",
+          "building_model_emitter_type": "Afgiftesysteem",
+          "building_model_buffer_volume": "Buffervat",
+          "reset_building_model": "Reset gebouwmodel leren",
+          "enable_dynamic_pint": "Dynamische interne warmtewinsten"
+        },
+        "data_description": {
+          "building_model_enabled": "Leer thermische eigenschappen van je woning (thermische massa, warmteverlies, zonnewinst). Maakt temperatuurvoorspellingen mogelijk en verbetert regelnauwkeurigheid in de loop van de tijd.",
+          "building_model_forgetting_factor": "⚠️ Geavanceerd: Hoe snel het model zich aanpast aan veranderingen. Hoger = stabieler, betere betrouwbaarheid. PAS NIET AAN tenzij je specifieke leerproblemen hebt. Bereik 0.9985–0.9995. Standaard: 0.999. Werkt direct; het geleerde model blijft behouden.",
+          "building_profile": "C = Thermische massa (kWh/°C), UA = Warmteverlies (kW/°C), τ = Tijdconstante (uren). Selecteer op basis van constructie. Model past zich aan.",
+          "building_model_emitter_type": "Startwaarde voor de afgiftevertraging: de tijd tussen de warmte die de warmtepomp levert en de warmte die de kamer bereikt. Radiatoren 30 min, vloerverwarming 180 min. Automatisch gebruikt de regelmodus (Positioneel – Radiatoren/Vloerverwarming), anders de modus van de warmtepomp als die vloer en radiatoren onderscheidt. Het gebouwmodel leert de werkelijke vertraging daarna zelf (na ongeveer 3 dagen).",
+          "building_model_buffer_volume": "Inhoud van een buffervat tussen de warmtepomp en de afgifte, in liter. 0 = geen buffervat. Elke liter telt 1 minuut op bij de startwaarde van de afgiftevertraging. Het gebouwmodel leert de werkelijke vertraging daarna zelf.",
+          "reset_building_model": "Schakel in om alle geleerde gebouwparameters (C, UA, τ, g, P_int) te resetten en opnieuw te beginnen met het geselecteerde gebouwprofiel. Schakelt automatisch uit na reset. Gebruik wanneer diagnostics corrupte state tonen (negatieve waarden, 0% confidence met veel samples).",
+          "enable_dynamic_pint": "Houdt rekening met warmte van mensen, koken, apparaten per tijdstip. Nacht (23–06u): 40% (slapen), Dag (06–18u): 100% (normaal), Avond (18–23u): 180% (koken, TV). Verbetert voorspelling ~10–15%. Werkt pas na 'Reset gebouwmodel leren'."
+        }
+      },
+      "building_insights": {
+        "title": "Gebouw Inzichten & Aanbevelingen",
+        "data": {
+          "building_insights_enabled": "Gebouw Inzichten Inschakelen",
+          "insights_min_confidence": "Minimale Betrouwbaarheid (%)"
+        },
+        "data_description": {
+          "building_insights_enabled": "Analyseer thermisch gebouwmodel en geef energie-besparende aanbevelingen met ROI schattingen. Inzichten verschijnen na 24–48 uur leren. ⚠️ Vereist: Gebouwmodel Leren moet ingeschakeld zijn.",
+          "insights_min_confidence": "Toon alleen inzichten wanneer gebouwmodel betrouwbaarheid deze drempel overschrijdt. 70% = ~24–48 uur leren. Lagere waarden tonen eerdere inzichten met minder nauwkeurigheid."
+        }
+      },
+      "weather_forecast": {
+        "title": "Weerprognose",
+        "data": {
+          "enable_weather_forecast": "Weersvoorspelling integratie inschakelen",
+          "forecast_location_lat": "Locatie: Breedtegraad",
+          "forecast_location_lon": "Locatie: Lengtegraad"
+        },
+        "data_description": {
+          "enable_weather_forecast": "Toon weerprognose sensoren (prognose advies, optimale vertraging, COP correctie). Open-Meteo data wordt op de achtergrond opgehaald als fallback voor wind, temperatuur en zonnestraling. Vereist: Adaptieve Regeling moet ingeschakeld zijn. Gratis API, geen account nodig.",
+          "forecast_location_lat": "Breedtegraad coördinaat voor weerprognose (bijv. Amsterdam = 52.37). Vind je coördinaten op maps.google.com. Zolang de standaardlocatie (Amsterdam) is ingesteld, gebruikt de adaptieve regeling de buitensensor van de warmtepomp in plaats van de prognose.",
+          "forecast_location_lon": "Lengtegraad coördinaat voor weerprognose (bijv. Amsterdam = 4.90). Vind je coördinaten op maps.google.com."
+        }
+      },
+      "price_optimizer": {
+        "title": "Energieprijs Optimalisatie",
+        "data": {
+          "price_optimizer_enabled": "Prijsoptimalisatie inschakelen",
+          "price_calculation_mode": "Prijsberekening modus",
+          "supplier_fee_inc_vat": "Inkoopvergoeding (€/kWh incl. BTW)",
+          "electricity_tax_inc_vat": "Energiebelasting (€/kWh incl. BTW)",
+          "vat_percentage": "BTW-percentage (%)",
+          "price_threshold_mode": "Prijsdrempels",
+          "price_threshold_very_low": "Zeer Lage Prijs Drempel (€/kWh)",
+          "price_threshold_low": "Lage Prijs Drempel (€/kWh)",
+          "price_threshold_normal": "Normale Prijs Drempel (€/kWh)",
+          "price_threshold_high": "Hoge Prijs Drempel (€/kWh)",
+          "price_max_preheat_offset": "Max Voorverwarmen Offset (°C)",
+          "adaptive_price_block_hours": "Prijsblok Grootte (uren)",
+          "adaptive_price_warning_hours": "Duur Blok Waarschuwingstijd (uren)",
+          "adaptive_price_trend_hours": "Prijstrend Analyse Venster (uren)"
+        },
+        "data_description": {
+          "price_optimizer_enabled": "Optimaliseer verwarming op basis van day-ahead energieprijzen (ontvangen via de flowkaart 'Stuur energieprijzen naar warmtepomp'). Voorverwarmt tijdens lage-prijs periodes, vermindert tijdens hoge-prijs periodes. Vereist dynamisch energiecontract. Geschatte besparing: €400–600/jaar. ⚠️ Vereist: 'Adaptieve regeling aan' (groep 'Adaptieve regeling').",
+          "price_calculation_mode": "Marktprijs: spotprijs + BTW. Marktprijs+: incl. leveranciersopslag. All-in: incl. energiebelasting (complete kosten).",
+          "supplier_fee_inc_vat": "Leveranciersopslag per kWh, inclusief BTW. Controleer uw energiecontract voor deze waarde.",
+          "electricity_tax_inc_vat": "Energiebelasting per kWh, inclusief BTW. Nederland 2024: ~€0.11085. Controleer uw factuur voor actueel tarief.",
+          "vat_percentage": "BTW-percentage toegepast op marktprijs. Nederland: 21% (standaard), 9% (verlaagd tarief voor sommige situaties).",
+          "price_threshold_mode": "Automatisch: van de uren van 12 uur terug tot 12 uur vooruit gelden de goedkoopste 10% als 'zeer laag', de volgende 20% als 'laag', de duurste 10% als 'zeer hoog' en de 20% daaronder als 'hoog'. Met minder dan 12 bekende prijzen gelden de vaste bedragen; bij minder dan €0,03/kWh verschil geldt elk uur als 'normaal'. Vast: de vier bedragen hieronder.",
+          "price_threshold_very_low": "Maximum prijs beschouwd als 'zeer laag' voor maximaal voorverwarmen (+1.5°C). Marktprijs zonder btw en opslagen, alleen gebruikt bij 'Vast'. Standaard: €0.04/kWh",
+          "price_threshold_low": "Maximum prijs beschouwd als 'laag' voor matig voorverwarmen (+0.75°C). Marktprijs zonder btw en opslagen, alleen gebruikt bij 'Vast'. Standaard: €0.06/kWh",
+          "price_threshold_normal": "Maximum prijs beschouwd als 'normaal' voor temperatuur handhaven (0°C aanpassing). Marktprijs zonder btw en opslagen, alleen gebruikt bij 'Vast'. Standaard: €0.10/kWh",
+          "price_threshold_high": "Maximum prijs beschouwd als 'hoog' voor 'zeer hoog' reductie (-1.0°C). Marktprijs zonder btw en opslagen, alleen gebruikt bij 'Vast'. Standaard: €0.12/kWh",
+          "price_max_preheat_offset": "Maximale temperatuurverhoging tijdens zeer lage prijs periodes. Standaard: 1.5°C",
+          "adaptive_price_block_hours": "Grootte van goedkoopste/duurste blokken voor dag-vooruit planning. Gebruikt door 'goedkoopste blok gestart' trigger en blok detectie. Standaard: 4 uren",
+          "adaptive_price_warning_hours": "Activeer 'dure periode nadert' flow N uur voor duur blok begint. Gebruik om gebouw voor te verwarmen. Standaard: 2 uren",
+          "adaptive_price_trend_hours": "Aantal toekomstige uren om te analyseren voor prijstrend detectie (stijgend/dalend/stabiel). Gebruikt door 'prijstrend veranderd' trigger. Standaard: 6 uren"
+        }
+      },
+      "cop_optimizer": {
+        "title": "COP Optimalisatie",
+        "data": {
+          "cop_optimizer_enabled": "COP optimalisatie inschakelen",
+          "cop_min_acceptable": "Minimaal Acceptabele COP",
+          "cop_target": "Doel COP",
+          "cop_strategy": "Optimalisatie Strategie"
+        },
+        "data_description": {
+          "cop_optimizer_enabled": "Optimaliseer aanvoertemperatuur voor maximale efficiëntie op basis van historische COP data. Leert optimale instellingen voor elke buitentemperatuur. Geschatte besparing: €200–300/jaar. ⚠️ Vereist: COP Berekening moet ingeschakeld zijn.",
+          "cop_min_acceptable": "Start optimalisatie wanneer COP onder deze waarde komt. Standaard: 2.5",
+          "cop_target": "Doel efficiëntie om naar te streven. Systeem probeert COP naar deze waarde te verbeteren. Standaard: 3.5",
+          "cop_strategy": "Hoe agressief te optimaliseren. Conservatief = langzame veilige aanpassingen, Gebalanceerd = matig (aanbevolen), Agressief = snelle experimentele aanpassingen."
+        }
+      },
+      "wind_solar": {
+        "title": "Wind & Zonne-energie Correctie",
+        "data": {
+          "wind_correction_enabled": "Wind correctie inschakelen",
+          "wind_sensitivity": "Windgevoeligheid van de woning",
+          "wind_max_correction": "Maximale temperatuur correctie (°C)",
+          "solar_panel_wp": "Zonnepaneel systeem grootte (Wp)",
+          "solar_panel_efficiency": "Zonnepaneel efficiëntie factor"
+        },
+        "data_description": {
+          "wind_correction_enabled": "Alleen in de positionele regelmodus met een stooklijn: verhoogt de aanvoertemperatuur als het harder waait dan gemiddeld en verlaagt die bij minder wind. Geen effect in de klassieke modus.",
+          "wind_sensitivity": "Hoeveel meer warmte de woning verliest als het harder waait dan gemiddeld. Beschut: tussenwoning, luchtdicht of nieuwbouw. Gemiddeld: gewone woning. Onbeschut: vrijstaand, open ligging of tochtig.",
+          "wind_max_correction": "Grootste verandering van de aanvoertemperatuur door wind, omhoog en omlaag.",
+          "solar_panel_wp": "Totaal piekvermogen van uw zonnepaneelsysteem in Wp. Bijv. 6000 voor een 6 kWp systeem. Stel in op 0 als er geen panelen zijn.",
+          "solar_panel_efficiency": "Werkelijke efficiëntie vergeleken met STC-condities. Standaard 0.85 houdt rekening met temperatuur, schaduw en omvormerverliezen."
+        }
+      },
+      "tuya_connection": {
+        "title": "Tuya-verbinding",
+        "data": {
+          "device_id": "Apparaat ID",
+          "local_key": "Lokale Sleutel",
+          "ip_address": "Lokaal IP-adres",
+          "protocol_version": "Protocolversie"
+        },
+        "data_description": {
+          "device_id": "Voer de unieke ID van het apparaat in.",
+          "local_key": "Voer de lokale sleutel in voor veilige communicatie.",
+          "ip_address": "Voer alleen het lokale IP-adres van het apparaat in. Gebruik geen publieke IP-adressen.",
+          "protocol_version": "Tuya protocolversie (3.3, 3.4 of 3.5). Standaard is 3.3. Apparaat maakt automatisch opnieuw verbinding na wijzigen van inloggegevens."
+        }
+      },
+      "tuya_cop_efficiency": {
+        "title": "COP (Prestatiecoëfficiënt) Instellingen",
+        "data": {
+          "cop_calculation_enabled": "COP berekening inschakelen",
+          "cop_calculation_method": "COP berekenings methode",
+          "cop_outlier_detection_enabled": "COP outlier detectie inschakelen",
+          "cop_min_threshold": "Minimale geldige COP",
+          "cop_max_threshold": "Maximale geldige COP"
+        },
+        "data_description": {
+          "cop_calculation_enabled": "Schakel automatische COP (efficiëntie) berekening in met beschikbare gegevensbronnen",
+          "cop_calculation_method": "Overschrijf berekenings methode (Auto gebruikt best beschikbare data). Alle 6 methoden: Directe thermisch (±5%), Vermogen module (±8%), Koelmiddel circuit (±12%), Carnot schatting (±15%), Klep correlatie (±20%), Temperatuur verschil (±30%)",
+          "cop_outlier_detection_enabled": "Detecteer en markeer onrealistische COP waarden die sensor storingen kunnen aanduiden",
+          "cop_min_threshold": "COP waarden onder deze drempel worden gemarkeerd als uitschieters",
+          "cop_max_threshold": "COP waarden boven deze drempel worden gemarkeerd als uitschieters"
+        }
+      },
+      "tuya_features": {
+        "title": "Functie Instellingen (herstart en afsluiten van app vereist)",
+        "data": {
+          "enable_curve_controls": "Toon curve instelbediening in apparaat UI",
+          "enable_power_measurements": "Interne vermogingsmeting capabilities inschakelen",
+          "enable_slider_controls": "Slider (water/power) management capabilities inschakelen"
+        },
+        "data_description": {
+          "enable_curve_controls": "Toon instelbediening voor verwarmings- en warmwater curves in apparaat UI. Indien uitgeschakeld zijn alleen sensor weergaven zichtbaar (alleen-lezen). Flow kaarten werken altijd ongeacht deze instelling. Vereist app herstart om effect te hebben.",
+          "enable_power_measurements": "Toon/verberg 9 DPS vermogingsmeting capabilities (stroomverbruik, spanning, stroomsterkte). Uitschakelen voor schonere interface als uw apparaat geen vermogingsmonitoring heeft. Vereist app herstart om effect te hebben.",
+          "enable_slider_controls": "Toon/verberg 3 schuifbalk besturing capabilities (warmwatertemperatuur, water modus, volume instellingen). Uitschakelen voor schonere interface als u geen handmatige schuifbalken nodig heeft. Vereist app herstart om effect te hebben."
+        }
+      },
+      "tuya_flow_cards": {
+        "title": "Flow Kaart Afhandeling Instellingen (herstart en afsluiten van app aanbevolen)",
+        "data": {
+          "flow_temperature_alerts": "Temperatuur gerelateerde alarm afhandeling",
+          "flow_voltage_alerts": "Spanning gerelateerde alarm afhandeling",
+          "flow_current_alerts": "Stroom gerelateerde alarm afhandeling",
+          "flow_power_alerts": "Vermogen gerelateerde alarm afhandeling",
+          "flow_pulse_steps_alerts": "Pulse-stappen gerelateerde alarm afhandeling",
+          "flow_state_alerts": "Status wijziging gerelateerde alarm afhandeling",
+          "flow_efficiency_alerts": "Efficiëntie (S)COP gerelateerde alarm afhandeling",
+          "flow_expert_mode": "Expert HVAC functie kaarten inschakelen",
+          "show_disconnect_diagnostic": "Toon verbindingsdiagnostiek"
+        },
+        "data_description": {
+          "flow_temperature_alerts": "Beheers zichtbaarheid van temperatuur alarm flow kaarten",
+          "flow_voltage_alerts": "Beheers zichtbaarheid van spanning gerelateerde alarm flow kaarten",
+          "flow_current_alerts": "Beheers zichtbaarheid van stroom gerelateerde alarm flow kaarten",
+          "flow_power_alerts": "Beheers zichtbaarheid van vermogen gerelateerde alarm flow kaarten",
+          "flow_pulse_steps_alerts": "Beheers zichtbaarheid van pulse-stappen gerelateerde alarm flow kaarten",
+          "flow_state_alerts": "Beheers zichtbaarheid van status wijziging gerelateerde alarm flow kaarten",
+          "flow_efficiency_alerts": "Beheers zichtbaarheid van COP en SCOP efficiëntie alarm flow kaarten",
+          "flow_expert_mode": "Schakel diagnose en systeem analyse flow kaarten (compressor/fan motor/water alert flows) in voor HVAC experts. Deze instelling beïnvloedt alleen flow kaarten, NIET adaptieve regeling of gebouwmodel parameters.",
+          "show_disconnect_diagnostic": "Voegt drie diagnostische sensoren toe: dagelijkse disconnects, dagelijkse zombie-detecties (verbinding open maar stil) en de ruwe verbindingstelemetrie. Alleen nuttig voor diagnose van verbindingsstabiliteit."
+        }
+      },
+      "tuya_adaptive_control": {
+        "title": "Adaptieve regeling (nieuwe sensoren, herstart app)",
+        "data": {
+          "adaptive_control_enabled": "Adaptieve regeling aan",
+          "adaptive_control_mode": "Regelmodus",
+          "adaptive_min_setpoint": "Laagste watertemperatuur in het advies",
+          "adaptive_max_setpoint": "Hoogste watertemperatuur in het advies"
+        },
+        "data_description": {
+          "adaptive_control_enabled": "Berekent elke 5 minuten een advies voor de watertemperatuur (Gesimuleerde Doeltemperatuur) en start bij een nieuw advies de kaart 'Adaptieve regeling beveelt temperatuur aanpassing aan'. De app past het setpoint niet zelf aan: alleen een flow met die kaart voert het advies uit. Nodig: de binnentemperatuur via de kaart 'Stuur binnentemperatuur naar warmtepomp' en een waarde bij 'Binnentemperatuur gewenst'; zonder die waarde slaat de regeling elke cyclus over. COP-, prijs- en windcorrectie werken alleen via dit advies. Het gebouwmodel heeft een eigen schakelaar. Standaard: uit.",
+          "adaptive_control_mode": "Hoe het advies wordt berekend. Klassiek: elke 5 minuten een kleine stap omhoog of omlaag; de stappen tellen op. Positioneel: het advies volgt een stooklijn, met een correctie voor de binnentemperatuur, en blijft daardoor rustig. Radiatoren en Vloerverwarming hebben vaste instellingen en geen coast; Handmatig gebruikt de groepen 'fijnafstelling (Positioneel – Handmatig)' en 'coast'. Kies Positioneel als een flow het advies uitvoert en het setpoint bij Klassiek wegkruipt of slingert. Tuya: de warmtepomp houdt een nieuw setpoint alleen vast als de verwarmingscurve op OFF staat. Standaard: Klassiek.",
+          "adaptive_min_setpoint": "Het advies komt nooit onder deze waarde. Stem af op P111 van de warmtepomp (fabrieksinstelling 18 °C). Bereik 15–30 °C. Standaard: 18 °C.",
+          "adaptive_max_setpoint": "Het advies komt nooit boven deze waarde. Minstens 2 °C boven de laagste waarde. Bij vloerverwarming: houd 3 °C ruimte boven de hoogste waarde van uw stooklijn, voor koud weer. Bereik 25–65 °C. Standaard: 65 °C."
+        }
+      },
+      "tuya_adaptive_curve": {
+        "title": "Adaptieve regeling: stooklijn (Positioneel)",
+        "data": {
+          "adaptive_curve_fixed": "Eenmalig overnemen in de app-stooklijn",
+          "adaptive_curve_at_minus15": "App-stooklijn: water bij −15 °C buiten",
+          "adaptive_curve_at_plus15": "App-stooklijn: water bij +15 °C buiten"
+        },
+        "data_description": {
+          "adaptive_curve_fixed": "Neemt één keer een vaste verwarmingscurve van de warmtepomp (H1–H8, L1–L8) over in de twee waarden hieronder. Na het opslaan springt deze lijst terug naar '—'; open de instellingen opnieuw om de nieuwe waarden te zien. Zet daarna de verwarmingscurve van de warmtepomp op OFF.",
+          "adaptive_curve_at_minus15": "De app-stooklijn is een rechte lijn door deze waarde en die bij +15 °C. Wordt ingevuld bij de keuze Radiatoren (50) of Vloerverwarming (35), zolang u de waarde niet zelf heeft aangepast. Te koud bij vorst: 1–2 °C hoger. Bereik 20–65 °C. Standaard: 45 °C.",
+          "adaptive_curve_at_plus15": "Wordt ingevuld bij de keuze Radiatoren (35) of Vloerverwarming (27), zolang u de waarde niet zelf heeft aangepast. Te koud bij zacht weer: 1–2 °C hoger. Bereik 15–50 °C. Standaard: 30 °C."
+        }
+      },
+      "tuya_adaptive_tuning_positional": {
+        "title": "Adaptieve regeling: fijnafstelling (Positioneel – Handmatig)",
+        "data": {
+          "adaptive_pos_kp": "Kp: graden water per graad binnen (K/K)",
+          "adaptive_pos_ti": "Ti: integratietijd (uren)"
+        },
+        "data_description": {
+          "adaptive_pos_kp": "Zoveel graden gaat het advies omhoog per graad dat het binnen te koud is. Hoger reageert sneller, maar onrustiger. Radiatoren en Vloerverwarming gebruiken vast 3. Bereik 1–8. Standaard: 3.",
+          "adaptive_pos_ti": "Hoe snel een blijvende afwijking binnen wordt weggewerkt; korter is sneller. Radiatoren gebruiken 3 uur, Vloerverwarming 6 uur. Bereik 1–12. Standaard: 3."
+        }
+      },
+      "tuya_adaptive_tuning_classic": {
+        "title": "Adaptieve regeling: fijnafstelling (Klassiek)",
+        "data": {
+          "adaptive_pi_kp": "Kp: proportionele versterking",
+          "adaptive_pi_ki": "Ki: integrale versterking",
+          "adaptive_pi_deadband": "Dode zone zonder gebouwmodel (°C)"
+        },
+        "data_description": {
+          "adaptive_pi_kp": "Hoe sterk het advies reageert op een afwijking binnen. Hoger reageert sneller, met kans op doorschieten. Alleen aanpassen als u PI-regeling kent. Bereik 0,5–10. Standaard: 5,0.",
+          "adaptive_pi_ki": "Hoe sterk een blijvende afwijking binnen wordt bijgestuurd. Alleen aanpassen als u PI-regeling kent. Bereik 0,1–5. Standaard: 1,5.",
+          "adaptive_pi_deadband": "Binnen deze afwijking van de gewenste binnentemperatuur verandert het advies niet. Telt alleen als 'Gebouwmodel leren inschakelen' uit staat; met het gebouwmodel aan berekent de app de dode zone uit het warmteverlies (0,3–0,8 °C). Bereik 0,1–1,0 °C. Standaard: 0,3 °C."
+        }
+      },
+      "tuya_adaptive_coast": {
+        "title": "Adaptieve regeling: coast (Klassiek, Positioneel – Handmatig)",
+        "data": {
+          "adaptive_coast_enabled": "Coast aan",
+          "adaptive_cooldown_offset": "Coast: advies onder de watertemperatuur",
+          "adaptive_cooldown_hysteresis": "Coast: startdrempel boven gewenst",
+          "adaptive_cooldown_strength": "Coast: aandeel in het advies (0,60–0,95)"
+        },
+        "data_description": {
+          "adaptive_coast_enabled": "Is het binnen te warm, dan zet coast het advies onder de huidige watertemperatuur, zodat de compressor stil blijft en het huis zelf afkoelt. Telt bij Klassiek en Positioneel – Handmatig; Radiatoren en Vloerverwarming gebruiken geen coast. Standaard: aan.",
+          "adaptive_cooldown_offset": "Tijdens coast ligt het advies zoveel graden onder de huidige watertemperatuur. Bereik 0,5–5 °C. Standaard: 1 °C.",
+          "adaptive_cooldown_hysteresis": "Coast start als het binnen zoveel graden warmer is dan gewenst, twee cycli achter elkaar en niet dalend. Coast stopt als het verschil kleiner wordt dan de helft hiervan, of eerder als de kamer daalt en coast nog maar weinig doet. Bereik 0,1–1,0 °C. Standaard: 0,3 °C.",
+          "adaptive_cooldown_strength": "Hoe zwaar coast meeweegt tegen de andere onderdelen van het advies. Hoger: coast overheerst. Standaard: 0,80."
+        }
+      },
+      "tuya_priority_weights": {
+        "title": "Adaptieve regeling: wegingsfactoren",
+        "data": {
+          "priority_comfort": "Comfort",
+          "priority_efficiency": "Efficiëntie",
+          "priority_cost": "Kosten",
+          "priority_thermal": "Gebouwmodel — alleen Klassiek"
+        },
+        "data_description": {
+          "priority_comfort": "Hoe zwaar het bijsturen op de binnentemperatuur weegt. Positioneel stuurt altijd op de binnentemperatuur; daar bepaalt deze waarde hoeveel ruimte efficiëntie en kosten krijgen om het gewenste kamerdoel te verschuiven: een lagere waarde geeft ze meer ruimte. De vier waarden worden samen naar 100% herrekend. Standaard: 50%.",
+          "priority_efficiency": "Hoe zwaar een hogere COP weegt. Bij Positioneel verschuift dit alleen het gewenste kamerdoel, samen met kosten hooguit 1,5 °C. Standaard: 15%.",
+          "priority_cost": "Hoe zwaar een lage stroomprijs weegt. Bij hoge prijzen tijdelijk zwaarder (15% → 45%). Bij Positioneel verschuift dit alleen het gewenste kamerdoel, samen met efficiëntie hooguit 1,5 °C. Standaard: 15%.",
+          "priority_thermal": "Hoe zwaar de voorspelling van het gebouwmodel weegt. Telt pas bij een betrouwbaarheid van 50% of meer. 0 = uit. Bereik 0–50%. Standaard: 20%."
+        }
+      },
+      "tuya_building_model": {
+        "title": "Gebouwmodel Leren (nieuwe sensoren, herstart app)",
+        "data": {
+          "building_model_enabled": "Gebouwmodel leren inschakelen",
+          "building_model_forgetting_factor": "Leren: Vergeetfactor",
+          "building_profile": "Gebouwtype",
+          "building_model_emitter_type": "Afgiftesysteem",
+          "building_model_buffer_volume": "Buffervat",
+          "reset_building_model": "Reset gebouwmodel leren",
+          "enable_dynamic_pint": "Dynamische interne warmtewinsten"
+        },
+        "data_description": {
+          "building_model_enabled": "Leer thermische eigenschappen van je woning (thermische massa, warmteverlies, zonnewinst). Maakt temperatuurvoorspellingen mogelijk en verbetert regelnauwkeurigheid in de loop van de tijd.",
+          "building_model_forgetting_factor": "⚠️ Geavanceerd: Hoe snel het model zich aanpast aan veranderingen. Hoger = stabieler, betere betrouwbaarheid. PAS NIET AAN tenzij je specifieke leerproblemen hebt. Bereik 0.9985–0.9995. Standaard: 0.999. Werkt direct; het geleerde model blijft behouden.",
+          "building_profile": "C = Thermische massa (kWh/°C), UA = Warmteverlies (kW/°C), τ = Tijdconstante (uren). Selecteer op basis van constructie. Model past zich aan.",
+          "building_model_emitter_type": "Startwaarde voor de afgiftevertraging: de tijd tussen de warmte die de warmtepomp levert en de warmte die de kamer bereikt. Radiatoren 30 min, vloerverwarming 180 min. Automatisch gebruikt de regelmodus (Positioneel – Radiatoren/Vloerverwarming), anders de modus van de warmtepomp als die vloer en radiatoren onderscheidt. Het gebouwmodel leert de werkelijke vertraging daarna zelf (na ongeveer 3 dagen).",
+          "building_model_buffer_volume": "Inhoud van een buffervat tussen de warmtepomp en de afgifte, in liter. 0 = geen buffervat. Elke liter telt 1 minuut op bij de startwaarde van de afgiftevertraging. Het gebouwmodel leert de werkelijke vertraging daarna zelf.",
+          "reset_building_model": "Schakel in om alle geleerde gebouwparameters (C, UA, τ, g, P_int) te resetten en opnieuw te beginnen met het geselecteerde gebouwprofiel. Schakelt automatisch uit na reset. Gebruik wanneer diagnostics corrupte state tonen (negatieve waarden, 0% confidence met veel samples).",
+          "enable_dynamic_pint": "Houdt rekening met warmte van mensen, koken, apparaten per tijdstip. Nacht (23-06u): 40% (slapen), Dag (06-18u): 100% (normaal), Avond (18-23u): 180% (koken, TV). Verbetert voorspelling ~10-15%. Werkt pas na 'Reset gebouwmodel leren'."
+        }
+      },
+      "tuya_building_insights": {
+        "title": "Gebouw Inzichten & Aanbevelingen (nieuwe sensoren, herstart app)",
+        "data": {
+          "building_insights_enabled": "Gebouw Inzichten Inschakelen",
+          "insights_min_confidence": "Minimale Betrouwbaarheid"
+        },
+        "data_description": {
+          "building_insights_enabled": "Analyseer thermisch gebouwmodel en geef energie-besparende aanbevelingen met ROI schattingen. Inzichten verschijnen na 24-48 uur leren. ⚠️ Vereist: Gebouwmodel Leren moet ingeschakeld zijn.",
+          "insights_min_confidence": "Toon alleen inzichten wanneer gebouwmodel betrouwbaarheid deze drempel overschrijdt. 70% = ~24-48 uur leren. Lagere waarden tonen eerdere inzichten met minder nauwkeurigheid."
+        }
+      },
+      "tuya_weather_forecast": {
+        "title": "Weerprognose (nieuwe sensoren, herstart app)",
+        "data": {
+          "enable_weather_forecast": "Weerprognose inschakelen naast de reguliere gegevensinvoer",
+          "forecast_location_lat": "Locatie: Breedtegraad",
+          "forecast_location_lon": "Locatie: Lengtegraad"
+        },
+        "data_description": {
+          "enable_weather_forecast": "Toon weerprognose sensoren (prognose advies, optimale vertraging, COP correctie). Open-Meteo data wordt op de achtergrond opgehaald als fallback voor wind, temperatuur en zonnestraling. Vereist: Adaptieve Regeling moet ingeschakeld zijn. Gratis API, geen account nodig.",
+          "forecast_location_lat": "Breedtegraad coördinaat voor weerprognose (bijv. Amsterdam = 52.37). Vind je coördinaten op maps.google.com. Zolang de standaardlocatie (Amsterdam) is ingesteld, gebruikt de adaptieve regeling de buitensensor van de warmtepomp in plaats van de prognose.",
+          "forecast_location_lon": "Lengtegraad coördinaat voor weerprognose (bijv. Amsterdam = 4.90). Vind je coördinaten op maps.google.com."
+        }
+      },
+      "tuya_price_optimizer": {
+        "title": "Energieprijs Optimalisatie (nieuwe sensoren, herstart app)",
+        "data": {
+          "price_optimizer_enabled": "Prijsoptimalisatie inschakelen",
+          "price_calculation_mode": "Prijsberekening modus",
+          "supplier_fee_inc_vat": "Inkoopvergoeding (€/kWh incl. BTW)",
+          "electricity_tax_inc_vat": "Energiebelasting (€/kWh incl. BTW)",
+          "vat_percentage": "BTW-percentage (%)",
+          "price_threshold_mode": "Prijsdrempels",
+          "price_threshold_very_low": "Zeer Lage Prijs Drempel",
+          "price_threshold_low": "Lage Prijs Drempel",
+          "price_threshold_normal": "Normale Prijs Drempel",
+          "price_threshold_high": "Hoge Prijs Drempel",
+          "price_max_preheat_offset": "Max Voorverwarmen Offset",
+          "adaptive_price_block_hours": "Prijsblok Grootte",
+          "adaptive_price_warning_hours": "Duur Blok Waarschuwingstijd",
+          "adaptive_price_trend_hours": "Prijstrend Analyse Venster"
+        },
+        "data_description": {
+          "price_optimizer_enabled": "Optimaliseer verwarming op basis van day-ahead energieprijzen (ontvangen via de flowkaart 'Stuur energieprijzen naar warmtepomp'). Voorverwarmt tijdens lage-prijs periodes, vermindert tijdens hoge-prijs periodes. Vereist dynamisch energiecontract. Geschatte besparing: €400-600/jaar. ⚠️ Vereist: 'Adaptieve regeling aan' (groep 'Adaptieve regeling').",
+          "price_calculation_mode": "Marktprijs: spotprijs + BTW. Marktprijs+: incl. leveranciersopslag. All-in: incl. energiebelasting (complete kosten).",
+          "supplier_fee_inc_vat": "Leveranciersopslag per kWh, inclusief BTW. Controleer uw energiecontract voor deze waarde.De huidige waarde hier is die van Frank Energie",
+          "electricity_tax_inc_vat": "Energiebelasting per kWh, inclusief BTW. Nederland 2024: ~€0.11085. Controleer uw factuur voor actueel tarief.",
+          "vat_percentage": "BTW-percentage toegepast op marktprijs. Nederland: 21% (standaard), 9% (verlaagd tarief voor sommige situaties).",
+          "price_threshold_mode": "Automatisch: van de uren van 12 uur terug tot 12 uur vooruit gelden de goedkoopste 10% als 'zeer laag', de volgende 20% als 'laag', de duurste 10% als 'zeer hoog' en de 20% daaronder als 'hoog'. Met minder dan 12 bekende prijzen gelden de vaste bedragen; bij minder dan €0,03/kWh verschil geldt elk uur als 'normaal'. Vast: de vier bedragen hieronder.",
+          "price_threshold_very_low": "Maximum prijs beschouwd als 'zeer laag' voor maximaal voorverwarmen (+1.5°C). Marktprijs zonder btw en opslagen, alleen gebruikt bij 'Vast'. Standaard: €0.04/kWh",
+          "price_threshold_low": "Maximum prijs beschouwd als 'laag' voor matig voorverwarmen (+0.75°C). Marktprijs zonder btw en opslagen, alleen gebruikt bij 'Vast'. Standaard: €0.06/kWh",
+          "price_threshold_normal": "Maximum prijs beschouwd als 'normaal' voor temperatuur handhaven (0°C aanpassing). Marktprijs zonder btw en opslagen, alleen gebruikt bij 'Vast'. Standaard: €0.10/kWh",
+          "price_threshold_high": "Maximum prijs beschouwd als 'hoog' voor 'zeer hoog' reductie (-1.0°C). Marktprijs zonder btw en opslagen, alleen gebruikt bij 'Vast'. Standaard: €0.12/kWh",
+          "price_max_preheat_offset": "Maximale temperatuurverhoging tijdens zeer lage prijs periodes. Standaard: 1.5°C",
+          "adaptive_price_block_hours": "Grootte van goedkoopste/duurste blokken voor dag-vooruit planning. Gebruikt door 'goedkoopste blok gestart' trigger en blok detectie. Standaard: 4 uren",
+          "adaptive_price_warning_hours": "Activeer 'dure periode nadert' flow N uur voor duur blok begint. Gebruik om gebouw voor te verwarmen. Standaard: 2 uren",
+          "adaptive_price_trend_hours": "Aantal toekomstige uren om te analyseren voor prijstrend detectie (stijgend/dalend/stabiel). Gebruikt door 'prijstrend veranderd' trigger. Standaard: 6 uren"
+        }
+      },
+      "tuya_cop_optimizer": {
+        "title": "COP Optimalisatie",
+        "data": {
+          "cop_optimizer_enabled": "COP optimalisatie inschakelen",
+          "cop_min_acceptable": "Minimaal Acceptabele COP",
+          "cop_target": "Doel COP",
+          "cop_strategy": "Optimalisatie Strategie"
+        },
+        "data_description": {
+          "cop_optimizer_enabled": "Optimaliseer aanvoertemperatuur voor maximale efficiëntie op basis van historische COP data. Leert optimale instellingen voor elke buitentemperatuur. Geschatte besparing: €200-300/jaar. ⚠️ Vereist: COP Berekening moet ingeschakeld zijn.",
+          "cop_min_acceptable": "Start optimalisatie wanneer COP onder deze waarde komt. Standaard: 2.5",
+          "cop_target": "Doel efficiëntie om naar te streven. Systeem probeert COP naar deze waarde te verbeteren. Standaard: 3.5",
+          "cop_strategy": "Hoe agressief te optimaliseren. Conservatief = langzame veilige aanpassingen, Gebalanceerd = matig (aanbevolen), Agressief = snelle experimentele aanpassingen."
+        }
+      },
+      "tuya_wind_correction": {
+        "title": "Wind Correctie",
+        "data": {
+          "wind_correction_enabled": "Wind correctie inschakelen",
+          "wind_sensitivity": "Windgevoeligheid van de woning",
+          "wind_max_correction": "Maximale temperatuur correctie (°C)"
+        },
+        "data_description": {
+          "wind_correction_enabled": "Alleen in de positionele regelmodus met een stooklijn: verhoogt de aanvoertemperatuur als het harder waait dan gemiddeld en verlaagt die bij minder wind. Geen effect in de klassieke modus.",
+          "wind_sensitivity": "Hoeveel meer warmte de woning verliest als het harder waait dan gemiddeld. Beschut: tussenwoning, luchtdicht of nieuwbouw. Gemiddeld: gewone woning. Onbeschut: vrijstaand, open ligging of tochtig.",
+          "wind_max_correction": "Grootste verandering van de aanvoertemperatuur door wind, omhoog en omlaag."
+        }
+      },
+      "tuya_solar_radiation": {
+        "title": "Zonnestraling Bron",
+        "data": {
+          "solar_panel_wp": "Zonnepaneel systeem grootte (Wp)",
+          "solar_panel_efficiency": "Zonnepaneel efficiëntie factor"
+        },
+        "data_description": {
+          "solar_panel_wp": "Totaal piekvermogen van uw zonnepaneelsysteem in Wp. Bijv. 6000 voor een 6 kWp systeem.",
+          "solar_panel_efficiency": "Werkelijke efficiëntie vergeleken met STC-condities. Standaard 0.85 houdt rekening met temperatuur, schaduw en omvormerverliezen."
+        }
+      },
+      "tuya_diagnostics": {
+        "title": "Diagnostiek",
+        "data": {
+          "force_reconnect": "Forceer herverbinding met apparaat",
+          "capability_diagnostics": "Genereer capability diagnostiek rapport"
+        },
+        "data_description": {
+          "force_reconnect": "Klik om direct opnieuw verbinding te maken met het Tuya apparaat. Gebruik dit wanneer het apparaat 'Disconnected' status toont. Omzeilt automatische herverbindings vertragingen en reset fout herstel status.",
+          "capability_diagnostics": "Klik om een gedetailleerd rapport te genereren dat toont welke capabilities werken en welke null waarden hebben"
+        }
+      },
+      "tuya_energy_management": {
+        "title": "Energie Beheer",
+        "data": {
+          "reset_external_energy_total": "Reset externe energie totaal teller",
+          "reset_external_energy_daily": "Reset externe energie dagelijkse teller"
+        },
+        "data_description": {
+          "reset_external_energy_total": "Klik om de externe energie totaal teller naar nul te resetten. Dit wist alle geaccumuleerde energie metingen van flow kaarten.",
+          "reset_external_energy_daily": "Klik om de externe dagelijkse energie teller naar nul te resetten. Dit wist de geaccumuleerde energie metingen van vandaag van flow kaarten."
+        }
+      },
+      "aurora3_modbus_connection": {
+        "title": "Modbus Verbinding",
+        "data": {
+          "modbus_host": "IP-adres (Elfin EW11A of Modbus gateway)",
+          "modbus_port": "TCP-poort",
+          "modbus_unit_id": "Modbus Unit ID",
+          "modbus_timeout_s": "TCP-timeout (seconden)"
+        },
+        "data_description": {
+          "modbus_port": "Moet gelijk zijn aan de 'Local port' van de Modbus-gateway (de installatiehandleiding gebruikt 502). Het seriële protocol van de gateway moet op Modbus staan.",
+          "modbus_timeout_s": "Maximale wachttijd op een Modbus TCP-antwoord voordat de aanvraag als timeout telt. Standaard is 10 seconden."
+        }
+      },
+      "aurora3_polling": {
+        "title": "Poll-intervallen",
+        "data": {
+          "poll_superfast_s": "Supersnel poll-interval (seconden)",
+          "poll_superfast_adaptive": "Adaptief supersnel pollen",
+          "poll_fast_s": "Snel poll-interval (seconden)",
+          "poll_medium_s": "Medium poll-interval (seconden)",
+          "poll_slow_s": "Langzaam poll-interval (seconden)"
+        },
+        "data_description": {
+          "poll_superfast_adaptive": "Als een supersnel register wijzigt, wordt de volgende leesactie na 2 seconden gepland. Bij stabiele waarden gaat de interval terug naar supersnel."
+        }
+      },
+      "aurora3_cop_efficiency": {
+        "title": "COP (Prestatiecoëfficiënt) Instellingen",
+        "data": {
+          "cop_calculation_enabled": "COP-berekening inschakelen"
+        },
+        "data_description": {
+          "cop_calculation_enabled": "Schakel automatische COP (efficiëntie) berekening in met beschikbare gegevensbronnen."
+        }
+      },
+      "aurora3_features": {
+        "title": "Functie Instellingen (herstart app vereist)",
+        "data": {
+          "enable_power_measurements": "Interne vermogingsmeting capabilities inschakelen"
+        },
+        "data_description": {
+          "enable_power_measurements": "Toon/verberg vermogingsmeting capabilities (stroomverbruik). Uitschakelen voor schonere interface als uw apparaat geen vermogingsmonitoring heeft."
+        }
+      },
+      "aurora3_adaptive_control": {
+        "title": "Adaptieve regeling",
+        "data": {
+          "adaptive_control_enabled": "Adaptieve regeling aan",
+          "adaptive_control_mode": "Regelmodus",
+          "adaptive_min_setpoint": "Laagste watertemperatuur in het advies (°C)",
+          "adaptive_max_setpoint": "Hoogste watertemperatuur in het advies (°C)"
+        },
+        "data_description": {
+          "adaptive_control_enabled": "Berekent elke 5 minuten een advies voor de watertemperatuur (Gesimuleerde Doeltemperatuur) en start bij een nieuw advies de kaart 'Adaptieve regeling beveelt temperatuur aanpassing aan'. De app past het setpoint niet zelf aan: alleen een flow met die kaart voert het advies uit. Nodig: de binnentemperatuur via de kaart 'Stuur binnentemperatuur naar warmtepomp' en een waarde bij 'Binnentemperatuur gewenst'; zonder die waarde slaat de regeling elke cyclus over. COP-, prijs- en windcorrectie werken alleen via dit advies. Het gebouwmodel heeft een eigen schakelaar. Standaard: uit.",
+          "adaptive_control_mode": "Hoe het advies wordt berekend. Klassiek: elke 5 minuten een kleine stap omhoog of omlaag; de stappen tellen op. Positioneel: het advies volgt een stooklijn, met een correctie voor de binnentemperatuur, en blijft daardoor rustig. Radiatoren en Vloerverwarming hebben vaste instellingen en geen coast; Handmatig gebruikt de groepen 'fijnafstelling (Positioneel – Handmatig)' en 'coast'. Kies Positioneel als een flow het advies uitvoert en het setpoint bij Klassiek wegkruipt of slingert. Standaard: Klassiek.",
+          "adaptive_min_setpoint": "Het advies komt nooit onder deze waarde. Stem af op P111 van de warmtepomp (fabrieksinstelling 18 °C). Bereik 15–30 °C. Standaard: 18 °C.",
+          "adaptive_max_setpoint": "Het advies komt nooit boven deze waarde. Minstens 2 °C boven de laagste waarde. Bij vloerverwarming: houd 3 °C ruimte boven de hoogste waarde van uw stooklijn, voor koud weer. Bereik 25–60 °C. Standaard: 60 °C."
+        }
+      },
+      "aurora3_adaptive_curve": {
+        "title": "Adaptieve regeling: stooklijn (Positioneel)",
+        "data": {
+          "adaptive_curve_source": "Basis van het advies",
+          "adaptive_curve_at_minus15": "App-stooklijn: water bij −15 °C buiten (°C)",
+          "adaptive_curve_at_plus15": "App-stooklijn: water bij +15 °C buiten (°C)"
+        },
+        "data_description": {
+          "adaptive_curve_source": "App-stooklijn: de twee waarden hieronder, bij de buitentemperatuur die de app gebruikt (flowkaart van minder dan 1 uur oud, anders Open-Meteo, anders de sensor van de warmtepomp). Stooklijn van de warmtepomp: de app volgt steeds de waarde die de klimaatcurve van de warmtepomp berekent, ook na een wijziging op de pomp. Kies dit alleen als u die curve zelf heeft ingesteld. Geeft de pomp geen waarde, dan geldt de app-stooklijn. Standaard: App-stooklijn.",
+          "adaptive_curve_at_minus15": "De app-stooklijn is een rechte lijn door deze waarde en die bij +15 °C. Wordt ingevuld bij de keuze Radiatoren (50) of Vloerverwarming (35), zolang u de waarde niet zelf heeft aangepast. Te koud bij vorst: 1–2 °C hoger. Bereik 20–65 °C. Standaard: 45 °C.",
+          "adaptive_curve_at_plus15": "Wordt ingevuld bij de keuze Radiatoren (35) of Vloerverwarming (27), zolang u de waarde niet zelf heeft aangepast. Te koud bij zacht weer: 1–2 °C hoger. Bereik 15–50 °C. Standaard: 30 °C."
+        }
+      },
+      "aurora3_adaptive_tuning_positional": {
+        "title": "Adaptieve regeling: fijnafstelling (Positioneel – Handmatig)",
+        "data": {
+          "adaptive_pos_kp": "Kp: graden water per graad binnen (K/K)",
+          "adaptive_pos_ti": "Ti: integratietijd (uren)"
+        },
+        "data_description": {
+          "adaptive_pos_kp": "Zoveel graden gaat het advies omhoog per graad dat het binnen te koud is. Hoger reageert sneller, maar onrustiger. Radiatoren en Vloerverwarming gebruiken vast 3. Bereik 1–8. Standaard: 3.",
+          "adaptive_pos_ti": "Hoe snel een blijvende afwijking binnen wordt weggewerkt; korter is sneller. Radiatoren gebruiken 3 uur, Vloerverwarming 6 uur. Bereik 1–12. Standaard: 3."
+        }
+      },
+      "aurora3_adaptive_tuning_classic": {
+        "title": "Adaptieve regeling: fijnafstelling (Klassiek)",
+        "data": {
+          "adaptive_pi_kp": "Kp: proportionele versterking",
+          "adaptive_pi_ki": "Ki: integrale versterking",
+          "adaptive_pi_deadband": "Dode zone zonder gebouwmodel (°C)"
+        },
+        "data_description": {
+          "adaptive_pi_kp": "Hoe sterk het advies reageert op een afwijking binnen. Hoger reageert sneller, met kans op doorschieten. Alleen aanpassen als u PI-regeling kent. Bereik 0,5–10. Standaard: 5,0.",
+          "adaptive_pi_ki": "Hoe sterk een blijvende afwijking binnen wordt bijgestuurd. Alleen aanpassen als u PI-regeling kent. Bereik 0,1–5. Standaard: 1,5.",
+          "adaptive_pi_deadband": "Binnen deze afwijking van de gewenste binnentemperatuur verandert het advies niet. Telt alleen als 'Gebouwmodel leren inschakelen' uit staat; met het gebouwmodel aan berekent de app de dode zone uit het warmteverlies (0,3–0,8 °C). Bereik 0,1–1,0 °C. Standaard: 0,3 °C."
+        }
+      },
+      "aurora3_adaptive_coast": {
+        "title": "Adaptieve regeling: coast (Klassiek, Positioneel – Handmatig)",
+        "data": {
+          "adaptive_coast_enabled": "Coast aan",
+          "adaptive_cooldown_offset": "Coast: advies onder de watertemperatuur (°C)",
+          "adaptive_cooldown_hysteresis": "Coast: startdrempel boven gewenst (°C)",
+          "adaptive_cooldown_strength": "Coast: aandeel in het advies (0,60–0,95)",
+          "adaptive_cooldown_max_cycles": "Coast: maximale duur (cycli van 5 min)"
+        },
+        "data_description": {
+          "adaptive_coast_enabled": "Is het binnen te warm, dan zet coast het advies onder de huidige watertemperatuur, zodat de compressor stil blijft en het huis zelf afkoelt. Telt bij Klassiek en Positioneel – Handmatig; Radiatoren en Vloerverwarming gebruiken geen coast. Standaard: aan.",
+          "adaptive_cooldown_offset": "Tijdens coast ligt het advies zoveel graden onder de huidige watertemperatuur. Bereik 0,5–5 °C. Standaard: 1 °C.",
+          "adaptive_cooldown_hysteresis": "Coast start als het binnen zoveel graden warmer is dan gewenst, twee cycli achter elkaar en niet dalend. Coast stopt als het verschil kleiner wordt dan de helft hiervan, of eerder als de kamer daalt en coast nog maar weinig doet. Bereik 0,1–1,0 °C. Standaard: 0,3 °C.",
+          "adaptive_cooldown_strength": "Hoe zwaar coast meeweegt tegen de andere onderdelen van het advies. Hoger: coast overheerst. Standaard: 0,80.",
+          "adaptive_cooldown_max_cycles": "Coast stopt uiterlijk na dit aantal cycli, ook als het binnen nog te warm is. 24 = 2 uur. Bereik 6–48. Standaard: 24."
+        }
+      },
+      "aurora3_priority_weights": {
+        "title": "Adaptieve regeling: wegingsfactoren",
+        "data": {
+          "priority_comfort": "Comfort (%)",
+          "priority_efficiency": "Efficiëntie (%)",
+          "priority_cost": "Kosten (%)",
+          "priority_thermal": "Gebouwmodel (%) — alleen Klassiek"
+        },
+        "data_description": {
+          "priority_comfort": "Hoe zwaar het bijsturen op de binnentemperatuur weegt. Positioneel stuurt altijd op de binnentemperatuur; daar bepaalt deze waarde hoeveel ruimte efficiëntie en kosten krijgen om het gewenste kamerdoel te verschuiven: een lagere waarde geeft ze meer ruimte. De vier waarden worden samen naar 100% herrekend. Standaard: 50%.",
+          "priority_efficiency": "Hoe zwaar een hogere COP weegt. Bij Positioneel verschuift dit alleen het gewenste kamerdoel, samen met kosten hooguit 1,5 °C. Standaard: 15%.",
+          "priority_cost": "Hoe zwaar een lage stroomprijs weegt. Bij hoge prijzen tijdelijk zwaarder (15% → 45%). Bij Positioneel verschuift dit alleen het gewenste kamerdoel, samen met efficiëntie hooguit 1,5 °C. Standaard: 15%.",
+          "priority_thermal": "Hoe zwaar de voorspelling van het gebouwmodel weegt. Telt pas bij een betrouwbaarheid van 50% of meer. 0 = uit. Bereik 0–50%. Standaard: 20%."
+        }
+      },
+      "aurora3_building_model": {
+        "title": "Gebouwmodel Leren",
+        "data": {
+          "building_model_enabled": "Gebouwmodel leren inschakelen",
+          "building_model_forgetting_factor": "Leren: Vergeetfactor (λ)",
+          "building_profile": "Gebouwtype",
+          "building_model_emitter_type": "Afgiftesysteem",
+          "building_model_buffer_volume": "Buffervat",
+          "reset_building_model": "Reset gebouwmodel leren",
+          "enable_dynamic_pint": "Dynamische interne warmtewinsten"
+        },
+        "data_description": {
+          "building_model_enabled": "Leer thermische eigenschappen van je woning (thermische massa, warmteverlies, zonnewinst). Maakt temperatuurvoorspellingen mogelijk en verbetert regelnauwkeurigheid in de loop van de tijd.",
+          "building_model_forgetting_factor": "⚠️ Geavanceerd: Hoe snel het model zich aanpast aan veranderingen. Hoger = stabieler, betere betrouwbaarheid. PAS NIET AAN tenzij je specifieke leerproblemen hebt. Bereik 0.9985–0.9995. Standaard: 0.999. Werkt direct; het geleerde model blijft behouden.",
+          "building_profile": "C = Thermische massa (kWh/°C), UA = Warmteverlies (kW/°C), τ = Tijdconstante (uren). Selecteer op basis van constructie. Model past zich aan.",
+          "building_model_emitter_type": "Startwaarde voor de afgiftevertraging: de tijd tussen de warmte die de warmtepomp levert en de warmte die de kamer bereikt. Radiatoren 30 min, vloerverwarming 180 min. Automatisch gebruikt de regelmodus (Positioneel – Radiatoren/Vloerverwarming), anders de modus van de warmtepomp als die vloer en radiatoren onderscheidt. Het gebouwmodel leert de werkelijke vertraging daarna zelf (na ongeveer 3 dagen).",
+          "building_model_buffer_volume": "Inhoud van een buffervat tussen de warmtepomp en de afgifte, in liter. 0 = geen buffervat. Elke liter telt 1 minuut op bij de startwaarde van de afgiftevertraging. Het gebouwmodel leert de werkelijke vertraging daarna zelf.",
+          "reset_building_model": "Schakel in om alle geleerde gebouwparameters (C, UA, τ, g, P_int) te resetten en opnieuw te beginnen met het geselecteerde gebouwprofiel. Schakelt automatisch uit na reset. Gebruik wanneer diagnostics corrupte state tonen (negatieve waarden, 0% confidence met veel samples).",
+          "enable_dynamic_pint": "Houdt rekening met warmte van mensen, koken, apparaten per tijdstip. Nacht (23–06u): 40% (slapen), Dag (06–18u): 100% (normaal), Avond (18–23u): 180% (koken, TV). Verbetert voorspelling ~10–15%. Werkt pas na 'Reset gebouwmodel leren'."
+        }
+      },
+      "aurora3_building_insights": {
+        "title": "Gebouw Inzichten & Aanbevelingen",
+        "data": {
+          "building_insights_enabled": "Gebouw Inzichten Inschakelen",
+          "insights_min_confidence": "Minimale Betrouwbaarheid (%)"
+        },
+        "data_description": {
+          "building_insights_enabled": "Analyseer thermisch gebouwmodel en geef energie-besparende aanbevelingen met ROI schattingen. Inzichten verschijnen na 24–48 uur leren. ⚠️ Vereist: Gebouwmodel Leren moet ingeschakeld zijn.",
+          "insights_min_confidence": "Toon alleen inzichten wanneer gebouwmodel betrouwbaarheid deze drempel overschrijdt. 70% = ~24–48 uur leren. Lagere waarden tonen eerdere inzichten met minder nauwkeurigheid."
+        }
+      },
+      "aurora3_weather_forecast": {
+        "title": "Weerprognose",
+        "data": {
+          "enable_weather_forecast": "Weersvoorspelling integratie inschakelen",
+          "forecast_location_lat": "Locatie: Breedtegraad",
+          "forecast_location_lon": "Locatie: Lengtegraad"
+        },
+        "data_description": {
+          "enable_weather_forecast": "Toon weerprognose sensoren (prognose advies, optimale vertraging, COP correctie). Open-Meteo data wordt op de achtergrond opgehaald als fallback voor wind, temperatuur en zonnestraling. Vereist: Adaptieve Regeling moet ingeschakeld zijn. Gratis API, geen account nodig.",
+          "forecast_location_lat": "Breedtegraad coördinaat voor weerprognose (bijv. Amsterdam = 52.37). Vind je coördinaten op maps.google.com. Zolang de standaardlocatie (Amsterdam) is ingesteld, gebruikt de adaptieve regeling de buitensensor van de warmtepomp in plaats van de prognose.",
+          "forecast_location_lon": "Lengtegraad coördinaat voor weerprognose (bijv. Amsterdam = 4.90). Vind je coördinaten op maps.google.com."
+        }
+      },
+      "aurora3_price_optimizer": {
+        "title": "Energieprijs Optimalisatie",
+        "data": {
+          "price_optimizer_enabled": "Prijsoptimalisatie inschakelen",
+          "price_calculation_mode": "Prijsberekening modus",
+          "supplier_fee_inc_vat": "Inkoopvergoeding (€/kWh incl. BTW)",
+          "electricity_tax_inc_vat": "Energiebelasting (€/kWh incl. BTW)",
+          "vat_percentage": "BTW-percentage (%)",
+          "price_threshold_mode": "Prijsdrempels",
+          "price_threshold_very_low": "Zeer Lage Prijs Drempel (€/kWh)",
+          "price_threshold_low": "Lage Prijs Drempel (€/kWh)",
+          "price_threshold_normal": "Normale Prijs Drempel (€/kWh)",
+          "price_threshold_high": "Hoge Prijs Drempel (€/kWh)",
+          "price_max_preheat_offset": "Max Voorverwarmen Offset (°C)",
+          "adaptive_price_block_hours": "Prijsblok Grootte (uren)",
+          "adaptive_price_warning_hours": "Duur Blok Waarschuwingstijd (uren)",
+          "adaptive_price_trend_hours": "Prijstrend Analyse Venster (uren)"
+        },
+        "data_description": {
+          "price_optimizer_enabled": "Optimaliseer verwarming op basis van day-ahead energieprijzen (ontvangen via de flowkaart 'Stuur energieprijzen naar warmtepomp'). Voorverwarmt tijdens lage-prijs periodes, vermindert tijdens hoge-prijs periodes. Vereist dynamisch energiecontract. Geschatte besparing: €400–600/jaar. ⚠️ Vereist: 'Adaptieve regeling aan' (groep 'Adaptieve regeling').",
+          "price_calculation_mode": "Marktprijs: spotprijs + BTW. Marktprijs+: incl. leveranciersopslag. All-in: incl. energiebelasting (complete kosten).",
+          "supplier_fee_inc_vat": "Leveranciersopslag per kWh, inclusief BTW. Controleer uw energiecontract voor deze waarde.",
+          "electricity_tax_inc_vat": "Energiebelasting per kWh, inclusief BTW. Nederland 2024: ~€0.11085. Controleer uw factuur voor actueel tarief.",
+          "vat_percentage": "BTW-percentage toegepast op marktprijs. Nederland: 21% (standaard), 9% (verlaagd tarief voor sommige situaties).",
+          "price_threshold_mode": "Automatisch: van de uren van 12 uur terug tot 12 uur vooruit gelden de goedkoopste 10% als 'zeer laag', de volgende 20% als 'laag', de duurste 10% als 'zeer hoog' en de 20% daaronder als 'hoog'. Met minder dan 12 bekende prijzen gelden de vaste bedragen; bij minder dan €0,03/kWh verschil geldt elk uur als 'normaal'. Vast: de vier bedragen hieronder.",
+          "price_threshold_very_low": "Maximum prijs beschouwd als 'zeer laag' voor maximaal voorverwarmen (+1.5°C). Marktprijs zonder btw en opslagen, alleen gebruikt bij 'Vast'. Standaard: €0.04/kWh",
+          "price_threshold_low": "Maximum prijs beschouwd als 'laag' voor matig voorverwarmen (+0.75°C). Marktprijs zonder btw en opslagen, alleen gebruikt bij 'Vast'. Standaard: €0.06/kWh",
+          "price_threshold_normal": "Maximum prijs beschouwd als 'normaal' voor temperatuur handhaven (0°C aanpassing). Marktprijs zonder btw en opslagen, alleen gebruikt bij 'Vast'. Standaard: €0.10/kWh",
+          "price_threshold_high": "Maximum prijs beschouwd als 'hoog' voor 'zeer hoog' reductie (-1.0°C). Marktprijs zonder btw en opslagen, alleen gebruikt bij 'Vast'. Standaard: €0.12/kWh",
+          "price_max_preheat_offset": "Maximale temperatuurverhoging tijdens zeer lage prijs periodes. Standaard: 1.5°C",
+          "adaptive_price_block_hours": "Grootte van goedkoopste/duurste blokken voor dag-vooruit planning. Gebruikt door 'goedkoopste blok gestart' trigger en blok detectie. Standaard: 4 uren",
+          "adaptive_price_warning_hours": "Activeer 'dure periode nadert' flow N uur voor duur blok begint. Gebruik om gebouw voor te verwarmen. Standaard: 2 uren",
+          "adaptive_price_trend_hours": "Aantal toekomstige uren om te analyseren voor prijstrend detectie (stijgend/dalend/stabiel). Gebruikt door 'prijstrend veranderd' trigger. Standaard: 6 uren"
+        }
+      },
+      "aurora3_cop_optimizer": {
+        "title": "COP Optimalisatie",
+        "data": {
+          "cop_optimizer_enabled": "COP optimalisatie inschakelen",
+          "cop_min_acceptable": "Minimaal Acceptabele COP",
+          "cop_target": "Doel COP",
+          "cop_strategy": "Optimalisatie Strategie"
+        },
+        "data_description": {
+          "cop_optimizer_enabled": "Optimaliseer aanvoertemperatuur voor maximale efficiëntie op basis van historische COP data. Leert optimale instellingen voor elke buitentemperatuur. Geschatte besparing: €200–300/jaar. ⚠️ Vereist: COP Berekening moet ingeschakeld zijn.",
+          "cop_min_acceptable": "Start optimalisatie wanneer COP onder deze waarde komt. Standaard: 2.5",
+          "cop_target": "Doel efficiëntie om naar te streven. Systeem probeert COP naar deze waarde te verbeteren. Standaard: 3.5",
+          "cop_strategy": "Hoe agressief te optimaliseren. Conservatief = langzame veilige aanpassingen, Gebalanceerd = matig (aanbevolen), Agressief = snelle experimentele aanpassingen."
+        }
+      },
+      "aurora3_wind_solar": {
+        "title": "Wind & Zonne-energie Correctie",
+        "data": {
+          "wind_correction_enabled": "Wind correctie inschakelen",
+          "wind_sensitivity": "Windgevoeligheid van de woning",
+          "wind_max_correction": "Maximale temperatuur correctie (°C)",
+          "solar_panel_wp": "Zonnepaneel systeem grootte (Wp)",
+          "solar_panel_efficiency": "Zonnepaneel efficiëntie factor"
+        },
+        "data_description": {
+          "wind_correction_enabled": "Alleen in de positionele regelmodus met een stooklijn: verhoogt de aanvoertemperatuur als het harder waait dan gemiddeld en verlaagt die bij minder wind. Geen effect in de klassieke modus.",
+          "wind_sensitivity": "Hoeveel meer warmte de woning verliest als het harder waait dan gemiddeld. Beschut: tussenwoning, luchtdicht of nieuwbouw. Gemiddeld: gewone woning. Onbeschut: vrijstaand, open ligging of tochtig.",
+          "wind_max_correction": "Grootste verandering van de aanvoertemperatuur door wind, omhoog en omlaag.",
+          "solar_panel_wp": "Totaal piekvermogen van uw zonnepaneelsysteem in Wp. Bijv. 6000 voor een 6 kWp systeem. Stel in op 0 als er geen panelen zijn.",
+          "solar_panel_efficiency": "Werkelijke efficiëntie vergeleken met STC-condities. Standaard 0.85 houdt rekening met temperatuur, schaduw en omvormerverliezen."
+        }
+      },
+      "aurora3_experimental": {
+        "title": "Experimentele functies",
+        "data": {
+          "experimental_zone_onoff": "Aan/uit via zonebesturing (experimenteel)"
+        },
+        "data_description": {
+          "experimental_zone_onoff": "Laat de aan/uit-schakelaar zoneregister 4-2101 schrijven (0 = ruimteverwarming en -koeling uit). Tapwater wordt apart geschakeld. Nog niet op alle installaties bevestigd."
+        }
+      }
+    },
+    "error": {
+      "adaptive_setpoint_range": "De maximale watertemperatuur moet minstens 2°C boven de minimale watertemperatuur liggen.",
+      "diy_curve_not_read": "De DIY-stooklijn (L28/L29) is nog niet uitgelezen. Probeer het over een minuut opnieuw.",
+      "diy_curve_unusable": "De DIY-stooklijn (L28/L29) is niet te gebruiken: de helling L28 is niet negatief, of de waarden vallen buiten de app-stooklijn (20–65 °C bij −15 °C, 15–50 °C bij +15 °C).",
+      "host_required": "IP-adres is verplicht",
+      "credentials_required": "Vul apparaat-ID, lokale sleutel en IP-adres in."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "measure_temperature_outlet": {
+        "name": "Uitlaattemperatuur (T7)"
+      },
+      "measure_temperature_inlet": {
+        "name": "Inlaattemperatuur (T6)"
+      },
+      "measure_temperature_ambient": {
+        "name": "Buitentemperatuur (T1)"
+      },
+      "measure_temperature_outer_coil": {
+        "name": "Temperatuur buitenste spoel (T2)"
+      },
+      "measure_temperature_inner_coil": {
+        "name": "Temperatuur binnenste spoel (T3)"
+      },
+      "measure_temperature_suction": {
+        "name": "Zuigtemperatuur (T4)"
+      },
+      "measure_temperature_exhaust": {
+        "name": "Uitlaattemperatuur compressor (T5)"
+      },
+      "measure_temperature_dhw": {
+        "name": "Warmwaterboiler temperatuur"
+      },
+      "measure_temperature_econ_in": {
+        "name": "Economizer inlaat (T8)"
+      },
+      "measure_temperature_econ_out": {
+        "name": "Economizer uitlaat (T9)"
+      },
+      "measure_temperature_hp_sat": {
+        "name": "HP saturatietemperatuur"
+      },
+      "measure_temperature_lp_sat": {
+        "name": "LP saturatietemperatuur"
+      },
+      "measure_temperature_ipm": {
+        "name": "IPM-temperatuur"
+      },
+      "measure_temperature_plate_hx": {
+        "name": "Temperatuur plaatwarmtewisselaar"
+      },
+      "measure_temperature_dhw_return": {
+        "name": "Warmwater retourtemperatuur"
+      },
+      "measure_temperature_buffer_tank": {
+        "name": "Buffervat temperatuur"
+      },
+      "measure_temperature_total_outlet": {
+        "name": "Totaal uitlaattemperatuur water"
+      },
+      "measure_temperature_zone1_mix": {
+        "name": "Zone 1 mengtemperatuur"
+      },
+      "measure_temperature_zone2": {
+        "name": "Zone 2 temperatuur"
+      },
+      "adlar_state_backwater_modbus": {
+        "name": "Retourwater modus",
+        "state": {
+          "disable": "Uitgeschakeld",
+          "continuous": "Continue circulatie",
+          "cycle": "Cyclische circulatie",
+          "temp_diff": "Temperatuurverschil circulatie"
+        }
+      },
+      "measure_frequency_compressor_freq": {
+        "name": "Compressorfrequentie"
+      },
+      "measure_frequency_comp_target_freq": {
+        "name": "Compressor doelfrequentie"
+      },
+      "adlar_fan_speed": {
+        "name": "Ventilatorsnelheid"
+      },
+      "adlar_eev_step": {
+        "name": "EEV-openingsstappen"
+      },
+      "adlar_evi_step": {
+        "name": "EVI-openingsstappen"
+      },
+      "adlar_pump_pwm": {
+        "name": "Pomp PWM"
+      },
+      "measure_water": {
+        "name": "Waterdebiet"
+      },
+      "adlar_defrost_count_24h": {
+        "name": "Ontdooicycli (24u)"
+      },
+      "adlar_defrost_minutes_24h": {
+        "name": "Ontdooitijd (24u)"
+      },
+      "defrost_active_power": {
+        "name": "Ontdooistand Vermogensverbruik"
+      },
+      "adlar_fault": {
+        "name": "Foutcode"
+      },
+      "adlar_fault_active": {
+        "name": "Actieve foutomschrijving"
+      },
+      "adlar_cop": {
+        "name": "Momentopname Prestatiecoëfficiënt"
+      },
+      "adlar_cop_method": {
+        "name": "COP Berekenings Methode"
+      },
+      "adlar_cop_daily": {
+        "name": "Voortschrijdend Dagelijks Gemiddelde COP"
+      },
+      "adlar_cop_weekly": {
+        "name": "Voortschrijdend Wekelijks Gemiddelde COP"
+      },
+      "adlar_cop_monthly": {
+        "name": "Voortschrijdend Maandelijkse Gemiddelde COP"
+      },
+      "adlar_cop_trend": {
+        "name": "COP Trend"
+      },
+      "adlar_scop": {
+        "name": "Seizoensgebonden Prestatiecoëfficiënt"
+      },
+      "adlar_scop_quality": {
+        "name": "SCOP Kwaliteit"
+      },
+      "heating_curve_formula": {
+        "name": "Verwarmingscurve Formule"
+      },
+      "heating_curve_slope": {
+        "name": "Verwarmingscurve Helling"
+      },
+      "heating_curve_intercept": {
+        "name": "Verwarmingscurve Intercept"
+      },
+      "heating_curve_ref_outdoor": {
+        "name": "Referentie Buitentemperatuur"
+      },
+      "heating_curve_ref_temp": {
+        "name": "Referentie Temperatuur"
+      },
+      "measure_temperature_indoor": {
+        "name": "Temperatuur"
+      },
+      "adlar_external_power": {
+        "name": "Externe Vermogen Meting"
+      },
+      "adlar_external_flow": {
+        "name": "Externe Water Doorstroom Meting"
+      },
+      "adlar_external_ambient": {
+        "name": "Externe Buitentemperatuur"
+      },
+      "adlar_external_solar_power": {
+        "name": "Externe Zonnepaneel Vermogen"
+      },
+      "adlar_external_solar_radiation": {
+        "name": "Externe Zonnestraling"
+      },
+      "adlar_external_wind_speed": {
+        "name": "Externe Windsnelheid"
+      },
+      "adlar_external_indoor_temperature": {
+        "name": "Externe binnentemperatuur"
+      },
+      "adlar_last_indoor_temp_received": {
+        "name": "Laatste Binnentemperatuur (Flow Kaart)"
+      },
+      "adlar_last_outdoor_temp_received": {
+        "name": "Laatste Buitentemperatuur (Flow Kaart)"
+      },
+      "adlar_last_solar_power_received": {
+        "name": "Laatste Zonnepaneelvermogen (Flow Kaart)"
+      },
+      "adlar_last_solar_radiation_received": {
+        "name": "Laatste Zonnestraling (Flow Kaart)"
+      },
+      "adlar_last_wind_received": {
+        "name": "Laatste Windsnelheid (Flow Kaart)"
+      },
+      "adlar_energy_price_current": {
+        "name": "Huidige Energieprijs"
+      },
+      "adlar_energy_price_next": {
+        "name": "Energieprijs Volgend Uur"
+      },
+      "adlar_energy_price_category": {
+        "name": "Energieprijs Categorie",
+        "state": {
+          "very_low": "Zeer Laag",
+          "low": "Laag",
+          "normal": "Normaal",
+          "high": "Hoog",
+          "very_high": "Zeer Hoog"
+        }
+      },
+      "adlar_price_forecast_4h": {
+        "name": "Prijsvoorspelling (4u)"
+      },
+      "adlar_price_forecast_24h": {
+        "name": "Prijsvoorspelling (24u)"
+      },
+      "energy_prices_data": {
+        "name": "Energieprijzen (24u)"
+      },
+      "adlar_cheapest_block_start": {
+        "name": "Goedkoopste Blok Begint"
+      },
+      "adlar_price_savings_potential": {
+        "name": "Dagelijks Besparingspotentieel"
+      },
+      "adlar_energy_cost_daily": {
+        "name": "Dagelijkse Energiekosten"
+      },
+      "adlar_energy_cost_hourly": {
+        "name": "Uurlijkse Energiekosten"
+      },
+      "adlar_external_energy_daily": {
+        "name": "Dagelijks Geschat Energieverbruik"
+      },
+      "adlar_external_energy_total": {
+        "name": "Geschat Totaal Energieverbruik"
+      },
+      "adlar_simulated_target": {
+        "name": "Gesimuleerde Doeltemperatuur"
+      },
+      "adaptive_control_diagnostics": {
+        "name": "Adaptieve Controle Diagnostiek"
+      },
+      "cop_optimizer_diagnostics": {
+        "name": "COP Optimizer Diagnostiek"
+      },
+      "adlar_optimal_delay": {
+        "name": "Optimale wachttijd"
+      },
+      "adlar_building_ua": {
+        "name": "Warmteverlies Coëfficiënt"
+      },
+      "adlar_building_tau": {
+        "name": "ML Tijdsconstante"
+      },
+      "adlar_building_g": {
+        "name": "Zonnewinst Factor"
+      },
+      "adlar_building_c": {
+        "name": "Thermische Massa"
+      },
+      "adlar_building_pint": {
+        "name": "Interne Warmtewinst"
+      },
+      "adlar_building_emitter_delay": {
+        "name": "ML Afgiftevertraging"
+      },
+      "building_model_diagnostics": {
+        "name": "Gebouwmodel Diagnostiek"
+      },
+      "building_insight_insulation": {
+        "name": "Isolatie Prestatie"
+      },
+      "building_insight_preheating": {
+        "name": "Voorverwarming duur (comfort)"
+      },
+      "building_insight_profile": {
+        "name": "Gebouwprofiel"
+      },
+      "building_insight_thermal_storage": {
+        "name": "Thermische Opslag (kostenbesparing)"
+      },
+      "building_insights_diagnostics": {
+        "name": "Gebouw Inzichten Diagnostiek (JSON)"
+      },
+      "adlar_forecast_advice": {
+        "name": "Efficiëntie forecast advies"
+      },
+      "adlar_forecast_cop_correction": {
+        "name": "COP rendement weercondities"
+      },
+      "adlar_performance_report": {
+        "name": "Prestatierapport"
+      },
+      "adlar_performance_score": {
+        "name": "Prestatiescore (per uur)"
+      },
+      "adlar_connection_status": {
+        "name": "Verbindingsstatus"
+      },
+      "adlar_daily_disconnect_count": {
+        "name": "Dagelijkse Disconnect Telling"
+      },
+      "adlar_firmware_mcu": {
+        "name": "MCU Firmware versie"
+      },
+      "adlar_protocol_version": {
+        "name": "Protocolversie"
+      },
+      "adlar_openmeteo_last_fetch": {
+        "name": "Open-Meteo Laatste Ophaling"
+      },
+      "measure_power": {
+        "name": "Vermogen"
+      },
+      "meter_power": {
+        "name": "Energie"
+      },
+      "measure_voltage": {
+        "name": "Spanning"
+      },
+      "measure_current": {
+        "name": "Stroom"
+      },
+      "measure_current_comp_phase": {
+        "name": "Compressor fasestroom"
+      },
+      "measure_current_b_phase": {
+        "name": "B-fase stroom"
+      },
+      "measure_current_c_phase": {
+        "name": "C-fase stroom"
+      },
+      "tuya_measure_temperature_indoor": {
+        "name": "Binnentemperatuur gemeten"
+      },
+      "adlar_sensor_capacity_set": {
+        "name": "Warmwater curve instelling",
+        "state": {
+          "off": "UIT",
+          "h1": "H1",
+          "h2": "H2",
+          "h3": "H3",
+          "h4": "H4"
+        }
+      },
+      "measure_frequency_compressor_strength": {
+        "name": "Compressor frequentie"
+      },
+      "measure_frequency_fan_motor_frequency": {
+        "name": "Ventilator frequentie"
+      },
+      "tuya_measure_water": {
+        "name": "Water doorstroming"
+      },
+      "measure_temperature_around_temp": {
+        "name": "Buitentemperatuur"
+      },
+      "measure_temperature_temp_top": {
+        "name": "Waterintredetemperatuur"
+      },
+      "measure_temperature_temp_bottom": {
+        "name": "Wateruittredetemperatuur"
+      },
+      "measure_temperature_coiler_temp": {
+        "name": "Verdampingscondensatortemperatuur"
+      },
+      "measure_temperature_venting_temp": {
+        "name": "Persgastemperatuur"
+      },
+      "measure_temperature_temp_current_f": {
+        "name": "Hogedruk verzadigingstemperatuur"
+      },
+      "measure_temperature_top_temp_f": {
+        "name": "Lagedruk verzadigingstemperatuur"
+      },
+      "measure_temperature_bottom_temp_f": {
+        "name": "Condensortemperatuur"
+      },
+      "measure_temperature_around_temp_f": {
+        "name": "Tapwatertemperatuur"
+      },
+      "measure_temperature_coiler_temp_f": {
+        "name": "Zuiggastemperatuur"
+      },
+      "measure_temperature_evlin": {
+        "name": "Zuiggastemperatuur EVI-warmtewisselaar"
+      },
+      "measure_temperature_eviout": {
+        "name": "Persgastemperatuur EVI-warmtewisselaar"
+      },
+      "adlar_measure_pulse_steps_temp_current": {
+        "name": "EEV Open"
+      },
+      "adlar_measure_pulse_steps_effluent_temp": {
+        "name": "EVI-openingsstap"
+      },
+      "tuya_measure_power": {
+        "name": "Huidig vermogen"
+      },
+      "measure_power_internal": {
+        "name": "Intern Vermogen (DPS)"
+      },
+      "meter_power_power_consumption": {
+        "name": "Stroom dagverbruik"
+      },
+      "meter_power_electric_total": {
+        "name": "Totaal stroomverbruik"
+      },
+      "measure_current_cur_current": {
+        "name": "Hudige stroomsterkte"
+      },
+      "measure_current_b_cur": {
+        "name": "Amperage B"
+      },
+      "measure_current_c_cur": {
+        "name": "Amperage C"
+      },
+      "measure_voltage_voltage_current": {
+        "name": "Huidige spanning"
+      },
+      "measure_voltage_bv": {
+        "name": "Spanning B"
+      },
+      "measure_voltage_cv": {
+        "name": "Voltage C"
+      },
+      "tuya_adlar_cop": {
+        "name": "Prestatiecoëfficiënt (COP)"
+      },
+      "tuya_adlar_cop_daily": {
+        "name": "Dagelijkse Gemiddelde COP"
+      },
+      "tuya_adlar_cop_weekly": {
+        "name": "Wekelijkse Gemiddelde COP"
+      },
+      "tuya_adlar_cop_monthly": {
+        "name": "Maandelijkse Gemiddelde COP"
+      },
+      "tuya_adlar_cop_trend": {
+        "name": "COP Efficiëntie Trend"
+      },
+      "adlar_zombie_detections_daily": {
+        "name": "Dagelijkse Zombie-detecties"
+      },
+      "adlar_connection_diagnostics": {
+        "name": "Verbindingsdiagnostiek"
+      },
+      "aurora3_measure_temperature_outlet": {
+        "name": "Aanvoertemperatuur (TA)"
+      },
+      "aurora3_measure_temperature_inlet": {
+        "name": "Retourtemperatuur (TE1)"
+      },
+      "aurora3_measure_temperature_ambient": {
+        "name": "Buitentemperatuur (T4)"
+      },
+      "aurora3_measure_temperature_outer_coil": {
+        "name": "Buitenspoeltemperatuur (T3)"
+      },
+      "aurora3_measure_temperature_suction": {
+        "name": "Zuigtemperatuur (TH)"
+      },
+      "aurora3_measure_temperature_exhaust": {
+        "name": "Perstemperatuur (TP)"
+      },
+      "aurora3_measure_temperature_dhw": {
+        "name": "Warmwaterboiler temperatuur (TZ2)"
+      },
+      "aurora3_measure_temperature_buffer_tank": {
+        "name": "Buffervat temperatuur (TW)"
+      },
+      "aurora3_measure_temperature_total_outlet": {
+        "name": "Totaal aanvoertemperatuur (TC)"
+      },
+      "aurora3_measure_temperature_zone2": {
+        "name": "Zone 2 temperatuur (Tso)"
+      },
+      "adlar_high_pressure": {
+        "name": "Hogedruk"
+      },
+      "adlar_low_pressure": {
+        "name": "Lagedruk"
+      }
+    },
+    "binary_sensor": {
+      "adlar_running": {
+        "name": "Unit in bedrijf"
+      },
+      "adlar_state_compressor_state": {
+        "name": "Compressor status"
+      },
+      "adlar_state_defrost_state": {
+        "name": "Ontdooi status"
+      },
+      "adlar_antifreeze": {
+        "name": "Antivriesbeveiliging actief"
+      },
+      "adlar_sterilization": {
+        "name": "Sterilisatiemodus actief"
+      },
+      "adlar_defrosting": {
+        "name": "Ontdooien"
+      },
+      "alarm_generic": {
+        "name": "Algemeen alarm"
+      },
+      "adlar_fault_shutdown": {
+        "name": "Fout - unit gestopt"
+      },
+      "adlar_fault_1": {
+        "name": "Foutregister 1 actief"
+      },
+      "adlar_fault_2": {
+        "name": "Foutregister 2 actief"
+      },
+      "adlar_fault_3": {
+        "name": "Foutregister 3 actief"
+      },
+      "adlar_connection_active": {
+        "name": "Verbinding Actief"
+      },
+      "adlar_state_backwater": {
+        "name": "Retourwater status"
+      },
+      "adlar_compressor_on": {
+        "name": "Compressor actief"
+      },
+      "adlar_dhw_active": {
+        "name": "Tapwater wordt verwarmd"
+      },
+      "adlar_disinfection_enabled": {
+        "name": "Desinfectiefunctie ingeschakeld"
+      }
+    },
+    "number": {
+      "target_temperature": {
+        "name": "Verwarming setpoint"
+      },
+      "target_temperature_cooling": {
+        "name": "Koeling setpoint"
+      },
+      "target_temperature_dhw": {
+        "name": "Warmwater setpoint"
+      },
+      "target_temperature_floor": {
+        "name": "Vloerverwarming setpoint"
+      },
+      "target_temperature_indoor": {
+        "name": "Binnentemperatuur gewenst"
+      },
+      "tuya_target_temperature": {
+        "name": "Setpoint temperatuur"
+      },
+      "adlar_hotwater": {
+        "name": "Warmwater stel temperatuur"
+      },
+      "adlar_enum_water_mode": {
+        "name": "Temperatuurregeling water"
+      },
+      "adlar_enum_volume_set": {
+        "name": "Stroomverbruik controleren"
+      }
+    },
+    "select": {
+      "adlar_mode": {
+        "name": "Bedrijfsmodus",
+        "state": {
+          "0": "Koeling",
+          "1": "Verwarming",
+          "2": "Warmwater",
+          "3": "Vloerverwarming",
+          "4": "Koeling + Warmwater",
+          "5": "Verwarming + Warmwater",
+          "7": "Vloerverwarming + Warmwater"
+        }
+      },
+      "adlar_enum_countdown_set": {
+        "name": "Verwarmingscurve (stooklijn) instelling",
+        "state": {
+          "off": "UIT",
+          "h1": "H1",
+          "h2": "H2",
+          "h3": "H3",
+          "h4": "H4",
+          "h5": "H5",
+          "h6": "H6",
+          "h7": "H7",
+          "h8": "H8",
+          "l1": "L1",
+          "l2": "L2",
+          "l3": "L3",
+          "l4": "L4",
+          "l5": "L5",
+          "l6": "L6",
+          "l7": "L7",
+          "l8": "L8 - aangepaste curve"
+        }
+      },
+      "adlar_enum_work_mode_modbus": {
+        "name": "Werkmodus",
+        "state": {
+          "eco": "ECO (Stil)",
+          "normal": "Normaal (Standaard)",
+          "boost": "Boost (Hoog vermogen)"
+        }
+      },
+      "adlar_enum_capacity_set_modbus": {
+        "name": "Warmwater curve instelling",
+        "state": {
+          "off": "UIT",
+          "h1": "H1",
+          "h2": "H2",
+          "h3": "H3",
+          "h4": "H4"
+        }
+      },
+      "adlar_enum_mode": {
+        "name": "(Verwarmings)modus instellen",
+        "state": {
+          "cold": "Koud",
+          "heating": "Verwarmen",
+          "floor_heating": "Vloerverwarming",
+          "hot_water": "Warm water",
+          "cold_and_hotwater": "Koud en warm water",
+          "heating_and_hot_water": "Verwarmen en warm water",
+          "floor_heatign_and_hot_water": "Vloerverwarming en warm water"
+        }
+      },
+      "adlar_enum_work_mode": {
+        "name": "Bedrijfsmodus instellen",
+        "state": {
+          "eco": "ECO",
+          "normal": "Normaal",
+          "boost": "Boost"
+        }
+      },
+      "adlar_enum_capacity_set": {
+        "name": "Warmwater curve instellen",
+        "state": {
+          "off": "UIT",
+          "h1": "H1",
+          "h2": "H2",
+          "h3": "H3",
+          "h4": "H4"
+        }
+      },
+      "adlar_picker_countdown_set": {
+        "name": "Verwarmingscurve instellen",
+        "state": {
+          "off": "UIT",
+          "h1": "H1",
+          "h2": "H2",
+          "h3": "H3",
+          "h4": "H4",
+          "h5": "H5",
+          "h6": "H6",
+          "h7": "H7",
+          "h8": "H8",
+          "l1": "L1",
+          "l2": "L2",
+          "l3": "L3",
+          "l4": "L4",
+          "l5": "L5",
+          "l6": "L6",
+          "l7": "L7",
+          "l8": "L8 - aangepaste curve"
+        }
+      },
+      "adlar_mode_aurora3": {
+        "name": "Bedrijfsmodus",
+        "state": {
+          "0": "Uit",
+          "1": "Koeling",
+          "2": "Verwarming",
+          "4": "Auto"
+        }
+      },
+      "adlar_silent_mode": {
+        "name": "Stille modus",
+        "state": {
+          "0": "Uit",
+          "1": "Niveau 1",
+          "2": "Niveau 2"
+        }
+      },
+      "adaptive_control_mode": {
+        "name": "Regelmodus",
+        "state": {
+          "classic": "Klassiek (stapsgewijs)",
+          "positional_radiator": "Positioneel – Radiatoren (experimenteel)",
+          "positional_floor": "Positioneel – Vloerverwarming (experimenteel)",
+          "positional_manual": "Positioneel – Handmatig (experimenteel)"
+        }
+      }
+    },
+    "switch": {
+      "onoff": {
+        "name": "Aangezet"
+      },
+      "tuya_onoff": {
+        "name": "Schakelaar"
+      },
+      "adlar_dhw_enabled": {
+        "name": "Tapwaterfunctie"
+      },
+      "adlar_backup_heater_forced": {
+        "name": "Geforceerde elektrische bijverwarming"
+      },
+      "adaptive_control_enabled": {
+        "name": "Adaptieve regeling aan"
+      }
+    }
+  },
+  "services": {
+    "get_registers": {
+      "name": "Registeroverzicht ophalen",
+      "description": "Alle registerblokken uit het expertdashboard, met namen, eenheden, grenzen en omschrijvingen. Leest niets uit de warmtepomp.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        }
+      }
+    },
+    "read_register": {
+      "name": "Register lezen",
+      "description": "Leest één register of coil live uit de warmtepomp (expertdashboard). Bij P- en L-parameters komen de bankgrenzen mee.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "address": {
+          "name": "Adres",
+          "description": "Adres van register of coil, decimaal of hex (0x0811)."
+        },
+        "is_coil": {
+          "name": "Coil",
+          "description": "Een coil lezen of schrijven in plaats van een holding register."
+        },
+        "multiply": {
+          "name": "Vermenigvuldiging",
+          "description": "Schaalfactor voor registers die geen temperatuur zijn (standaard 1)."
+        },
+        "include_parameter_range": {
+          "name": "Parametergrenzen meelezen",
+          "description": "Ook de bankgrenzen van een P- of L-parameter lezen."
+        },
+        "is_input": {
+          "name": "Input register",
+          "description": "Alleen Aurora III: een input register lezen (FC04, 3-NNNN) in plaats van een holding register."
+        }
+      }
+    },
+    "write_register": {
+      "name": "Register schrijven",
+      "description": "Schrijft één ruwe waarde naar een register of coil (expertdashboard). De klok, onbekende bedieningsregisters en de grenswaardenbanken worden geweigerd.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "address": {
+          "name": "Adres",
+          "description": "Adres van register of coil, decimaal of hex (0x0811)."
+        },
+        "raw_value": {
+          "name": "Ruwe waarde",
+          "description": "Waarde zoals die in het register komt (0–65535; negatieve waarden als two's complement)."
+        },
+        "is_coil": {
+          "name": "Coil",
+          "description": "Een coil lezen of schrijven in plaats van een holding register."
+        }
+      }
+    },
+    "get_parameter_ranges": {
+      "name": "Opgeslagen parametergrenzen ophalen",
+      "description": "De tot nu toe gelezen grenzen van P- en L-parameters. Leest niets uit de warmtepomp.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        }
+      }
+    },
+    "read_parameter_ranges": {
+      "name": "Parametergrenzen lezen",
+      "description": "Leest de min/max-grenzen van maximaal 32 P- of L-parameters uit de warmtepomp. Instellingen worden niet gewijzigd.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "addresses": {
+          "name": "Adressen",
+          "description": "Lijst met adressen van P- of L-parameters, maximaal 32."
+        },
+        "refresh": {
+          "name": "Opnieuw lezen",
+          "description": "Ook opnieuw lezen als de grenzen al bekend zijn."
+        }
+      }
+    },
+    "read_parameter_bank_block": {
+      "name": "Blok uit grenswaardenbank lezen",
+      "description": "Leest maximaal 32 ruwe woorden uit één grenswaardenbank (P/L-minima of -maxima).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "start": {
+          "name": "Startadres",
+          "description": "Eerste adres in de grenswaardenbank, decimaal of hex."
+        },
+        "count": {
+          "name": "Aantal",
+          "description": "Aantal woorden, 1–32."
+        }
+      }
+    },
+    "get_register_changelog": {
+      "name": "Wijzigingslog van registers ophalen",
+      "description": "Per register hoe vaak en wanneer de waarde veranderde, met bij bewaakte instelregisters de herkomst van de laatste wijziging (eigen schrijfactie per route, aangepast door de pomp, extern, extern terwijl niet verbonden).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "mode": {
+          "name": "Modus",
+          "description": "Poll: wijzigingen die bij het pollen gezien zijn. Cache: elke wijziging in de registercache, ook eigen schrijfacties."
+        }
+      }
+    },
+    "get_register_cache": {
+      "name": "Registercache ophalen",
+      "description": "De bekende registerwaarden uit de cache, ruw en geschaald, met de laatste wijziging en de herkomst. Leest niets uit de warmtepomp.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        }
+      }
+    },
+    "get_modbus_stats": {
+      "name": "Modbus-antwoordstatistiek ophalen",
+      "description": "Hoeveel Modbus-antwoorden verworpen zijn (verkeerde lengte of echo) of niet bevestigd door een tweede lezing, met het laatste geval van elk.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        }
+      }
+    },
+    "set_diy_heating_curve": {
+      "name": "Eigen stooklijn instellen",
+      "description": "Schrijft de eigen stooklijn L27–L29: helling k en watertemperatuur bij 0 °C buiten.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "slope": {
+          "name": "Helling k",
+          "description": "Helling van de stooklijn, −5,0 tot 0,0."
+        },
+        "intercept": {
+          "name": "Watertemperatuur bij 0 °C",
+          "description": "Watertemperatuur bij 0 °C buiten, 30–80 °C."
+        }
+      }
+    },
+    "receive_external_power_data": {
+      "name": "Stuur vermogensgegevens naar warmtepomp",
+      "description": "Stuurt stroomverbruikgegevens naar de warmtepomp voor verbeterde COP-berekeningen",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "power_value": {
+          "name": "Stroomverbruik (W)",
+          "description": "Huidig stroomverbruik in watt"
+        }
+      }
+    },
+    "receive_external_flow_data": {
+      "name": "Stuur doorstroom gegevens naar warmtepomp",
+      "description": "Stuurt water doorstroom gegevens naar de warmtepomp voor verbeterde COP-berekeningen",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "flow_value": {
+          "name": "Water doorstroom (L/min)",
+          "description": "Huidige water doorstroom in L/min"
+        }
+      }
+    },
+    "receive_external_ambient_data": {
+      "name": "Stuur buitentemperatuur naar warmtepomp",
+      "description": "Stuurt buitentemperatuur gegevens naar de warmtepomp voor verbeterde COP/thermische massa berekeningen",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "temperature_value": {
+          "name": "Buitentemperatuur (°C)",
+          "description": "Huidige buitentemperatuur in °C"
+        }
+      }
+    },
+    "receive_external_indoor_temperature": {
+      "name": "Stuur binnentemperatuur naar warmtepomp",
+      "description": "Stuurt huidige binnen-/kamertemperatuur van een externe sensor om adaptieve temperatuurregeling mogelijk te maken",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "temperature_value": {
+          "name": "Binnentemperatuur (°C)",
+          "description": "bijv. 21.5 of {{ kamer_temp }} of {{ (sensor1 + sensor2) / 2 }}"
+        }
+      }
+    },
+    "receive_external_energy_prices": {
+      "name": "Stuur energieprijzen naar warmtepomp",
+      "description": "Stuurt uurlijkse energieprijzen (€/kWh) van externe bron om prijsgebaseerde optimalisatie mogelijk te maken. Accepteert twee formaten: Array [0.11,0.10,...] waarbij index=uur offset (0=huidig uur), of Object {prices_object} met uur-keys.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "prices_json": {
+          "name": "Energieprijzen (JSON)",
+          "description": "[0.11,0.10,0.09,...] of {prices_object}"
+        }
+      }
+    },
+    "receive_external_wind_data": {
+      "name": "Stuur windsnelheid naar warmtepomp",
+      "description": "Stuurt windsnelheid voor warmteverlies correctie. Gebruik met KNMI weer app.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "wind_speed": {
+          "name": "Windsnelheid (km/u)",
+          "description": "Huidige windsnelheid"
+        }
+      }
+    },
+    "receive_external_solar_power": {
+      "name": "Stuur zonnepaneel vermogen naar warmtepomp",
+      "description": "Stuurt zonnepaneel opbrengst voor nauwkeurige zonnestraling berekening. Gebruik met SolarEdge, Enphase, etc.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "power_value": {
+          "name": "Zonnepaneel vermogen (W)",
+          "description": "Huidige zonne-opbrengst in watt"
+        }
+      }
+    },
+    "receive_external_solar_radiation": {
+      "name": "Stuur zonnestraling naar warmtepomp",
+      "description": "Stuurt zonnestraling voor gebouwmodel. Gebruik met KNMI weer app.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "radiation_value": {
+          "name": "Zonnestraling (W/m²)",
+          "description": "Huidige zonnestraling"
+        }
+      }
+    },
+    "set_desired_indoor_temperature": {
+      "name": "Gewenste binnentemperatuur instellen",
+      "description": "Stel de gewenste kamertemperatuur in voor adaptieve regeling. Het adaptieve systeem past het warmtepomp setpoint aan om deze temperatuur te bereiken.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "temperature": {
+          "name": "Binnentemperatuur",
+          "description": "Gewenste binnentemperatuur in °C"
+        }
+      }
+    },
+    "calculate_curve_value": {
+      "name": "Bereken waarde uit curveregels",
+      "description": "Berekent output waarden op basis van input (bijv. buitentemperatuur → verwarmingssetpoint). Formaat: '[operator] drempel : waarde'. Operatoren: >, >=, <, <=, ==, !=. Evalueert van boven naar beneden, geeft eerste match terug. Gebruik 'default : waarde' als vangnet. Voorbeeld verwarmingscurve: '< 0 : 55, < 5 : 50, < 10 : 45, default : 35'",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "input_value": {
+          "name": "Invoer Waarde",
+          "description": "bijv. 5.2 of {{ buitentemperatuur + 2}}"
+        },
+        "curve": {
+          "name": "Curve Definitie",
+          "description": "< 0 : 55, < 5 : 50, < 10 : 45, default : 35"
+        }
+      }
+    },
+    "calculate_linear_heating_curve": {
+      "name": "Bereken Custom stooklijn (L28/L29)",
+      "description": "Berekent aanvoertemperatuur met Adlar Custom stooklijn. Gebruikt L29 (set temp bij -15°C) en L28 (hellingsgraad per 10°C). Voorbeeld: L29=55°C bij -15°C met L28=-5 geeft helling -0.5/°C, formule y = -0.5x + 47.5. Voor buitentemp 5°C → aanvoertemp 45°C.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "outdoor_temp": {
+          "name": "Buitentemperatuur",
+          "description": "bijv. 5 of {{buitentemperatuur}}"
+        },
+        "reference_temp": {
+          "name": "L29: Set temp bij -15°C buiten (°C)",
+          "description": "bijv. 55 (L29)"
+        },
+        "slope_grade": {
+          "name": "L28: Hellingsgraad (per 10°C)",
+          "description": "bijv. -5 (L28)"
+        }
+      }
+    },
+    "calculate_preheat_time": {
+      "name": "Bereken voorverwarm starttijd",
+      "description": "Bereken wanneer te beginnen met verwarmen om de gewenste binnentemperatuur op een specifiek tijdstip te bereiken. Gebruikt de thermische tijdsconstante (τ) van het gebouwmodel voor nauwkeurige voorspelling.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "target_indoor_temp": {
+          "name": "Gewenste binnentemperatuur (°C)",
+          "description": ""
+        },
+        "target_clock_time": {
+          "name": "Klaar om (UU:MM)",
+          "description": "07:00"
+        }
+      }
+    },
+    "calculate_time_based_value": {
+      "name": "Bereken waarde uit tijdschema",
+      "description": "Evalueert de huidige tijd tegen een dagschema om uitvoerwaarden te berekenen. Perfect voor tijdgebaseerde temperatuurschema's, tijd-van-gebruik tarieven en geautomatiseerde dagelijkse routines.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "schedule": {
+          "name": "Tijdschema",
+          "description": "06:00-09:00: 22, 09:00-17:00: 19, 17:00-23:00: 21, 23:00-06:00: 18"
+        }
+      }
+    },
+    "force_insight_analysis": {
+      "name": "Forceer inzicht analyse",
+      "description": "Evalueer direct gebouw inzichten (zonder te wachten op 50-minuten interval). Retourneert aantal gedetecteerde inzichten en huidige model betrouwbaarheid.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        }
+      }
+    },
+    "generate_performance_report": {
+      "name": "Genereer prestatierapport",
+      "description": "Genereer een prestatierapport. Efficiëntie, watercircuit en gezondheid krijgen een score; gebouw, ontdooiing, energie en prijzen staan erbij ter informatie. Retourneert totaalscore, beoordeling en aanbevelingen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        }
+      }
+    },
+    "get_seasonal_mode": {
+      "name": "Haal huidig seizoensmodus op",
+      "description": "Retourneert verwarmings/koelmodus op basis van huidige datum. Stookseizoen: 1 okt - 15 mei (conform EN 14825 SCOP standaard). Perfect voor automatisch schakelen tussen winter- en zomerschema's.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        }
+      }
+    },
+    "set_capacity": {
+      "name": "Warmwater curve instellen",
+      "description": "Stel de warmwater curve instelling voor optimale efficiëntie in",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "capacity": {
+          "name": "Warmwater curve instelling",
+          "description": ""
+        }
+      }
+    },
+    "set_curve_for_mode": {
+      "name": "Curve instellen (per modus)",
+      "description": "Stel de curve-instelling in, gericht op verwarmen, koelen, vloerverwarming of warm water. Auto volgt de huidige modus van de warmtepomp.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "target": {
+          "name": "Toepassen op",
+          "description": ""
+        },
+        "curve": {
+          "name": "Curve instelling",
+          "description": ""
+        }
+      }
+    },
+    "set_device_onoff": {
+      "name": "Apparaat vermogen instellen",
+      "description": "Stel de apparaat vermogen status in",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "state": {
+          "name": "Vermogen status",
+          "description": ""
+        }
+      }
+    },
+    "set_heating_curve": {
+      "name": "Verwarmingscurve (stooklijn) instellen",
+      "description": "Stel de stooklijn instelling in",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "curve": {
+          "name": "Verwarmingscurve instelling",
+          "description": ""
+        }
+      }
+    },
+    "set_heating_mode": {
+      "name": "Verwarmingsmodus instellen",
+      "description": "Stel de verwarming bedrijfsmodus in",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "mode": {
+          "name": "Verwarmingsmodus",
+          "description": ""
+        }
+      }
+    },
+    "set_hotwater_temperature": {
+      "name": "Warmwatertemperatuur instellen",
+      "description": "Stel de warmwatertemperatuur in",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "temperature": {
+          "name": "Warmwatertemperatuur (°C)",
+          "description": "Warmwatertemperatuur in °C"
+        }
+      }
+    },
+    "set_setpoint_for_mode": {
+      "name": "Setpoint temperatuur instellen (per modus)",
+      "description": "Stel de setpoint temperatuur in, gericht op verwarmen, koelen of vloerverwarming. Auto volgt de huidige modus van de warmtepomp.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "temperature": {
+          "name": "Temperatuur (°C)",
+          "description": "Doel temperatuur in °C"
+        },
+        "target": {
+          "name": "Toepassen op",
+          "description": ""
+        },
+        "decimal_handling": {
+          "name": "Bij decimale waarde",
+          "description": ""
+        }
+      }
+    },
+    "set_target_temperature": {
+      "name": "Doel (setpoint) temperatuur instellen",
+      "description": "Stel de doel (setpoint) temperatuur voor de warmtepomp in",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "temperature": {
+          "name": "Temperatuur (°C)",
+          "description": "Doel temperatuur in °C"
+        },
+        "decimal_handling": {
+          "name": "Bij decimale waarde",
+          "description": ""
+        }
+      }
+    },
+    "set_work_mode": {
+      "name": "Bedrijfsmodus instellen",
+      "description": "Stel de systeem werkmodus in",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "mode": {
+          "name": "Werkmodus",
+          "description": ""
+        }
+      }
+    },
+    "set_volume": {
+      "name": "Stroomverbruik controleren instellen",
+      "description": "Stel de stroomverbruik controle niveau in",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "volume": {
+          "name": "Stroomverbruik controleren",
+          "description": "Niveau (0-2)"
+        }
+      }
+    },
+    "set_water_mode": {
+      "name": "Water controle modus instellen",
+      "description": "Stel de water controle modus instelling in",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "mode": {
+          "name": "Water controle modus",
+          "description": "Modus (0-1)"
+        }
+      }
+    },
+    "tuya_get_capabilities": {
+      "name": "Tuya-capabilities ophalen",
+      "description": "Per capability: de huidige waarde, de instellingen, de DPS waar ze vandaan komt, wanneer die DPS het laatst binnenkwam en of ze met tuya_send_command in te stellen is.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        }
+      }
+    },
+    "tuya_get_datapoints": {
+      "name": "Tuya-datapunten ophalen",
+      "description": "Per DPS: naam, ruwe en omgerekende waarde, wanneer hij binnenkwam en het laatst veranderde, de capabilities die hij voedt en welke daarvan in te stellen zijn.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        }
+      }
+    },
+    "tuya_get_changes": {
+      "name": "Tuya-wijzigingen ophalen",
+      "description": "Per DPS: eerste en laatste wijziging, vorige waarde, aantal wijzigingen en de kortste, gemiddelde en langste tijd tussen wijzigingen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        }
+      }
+    },
+    "tuya_get_events": {
+      "name": "Tuya-gebeurtenissen ophalen",
+      "description": "De laatste 500 gebeurtenissen: ontvangen DPS, wijzigingen van de verbinding en de afloop van opdrachten.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        }
+      }
+    },
+    "tuya_get_heating_curve": {
+      "name": "Tuya-stooklijn ophalen",
+      "description": "Stooklijn en warmwatercurve, buitentemperatuur, setpoint, het advies van de adaptieve regeling en de lineaire stooklijn van de app.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        }
+      }
+    },
+    "tuya_send_command": {
+      "name": "Tuya-opdracht sturen",
+      "description": "Zet een instelbare capability via haar DPS en geeft de opdracht meteen terug. De status gaat daarna van gevraagd naar verzonden en waargenomen, of naar onbevestigd of mislukt; volg hem met tuya_get_command.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "capability": {
+          "name": "Capability",
+          "description": "Een instelbare capability, zoals target_temperature of adlar_enum_mode."
+        },
+        "value": {
+          "name": "Waarde",
+          "description": "Een getal, true/false of het id van een keuze, binnen het bereik van de capability."
+        }
+      }
+    },
+    "tuya_get_command": {
+      "name": "Tuya-opdracht ophalen",
+      "description": "De opdracht met dit id en zijn huidige status.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "command_id": {
+          "name": "Opdracht-id",
+          "description": "Het id uit het antwoord van tuya_send_command."
+        }
+      }
+    },
+    "set_backup_heater": {
+      "name": "Geforceerde bijverwarming schakelen",
+      "description": "Forceert de elektrische bijverwarming of geeft deze weer vrij",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "state": {
+          "name": "Stand",
+          "description": ""
+        }
+      }
+    },
+    "set_dhw_function": {
+      "name": "Tapwaterfunctie schakelen",
+      "description": "Schakelt de tapwaterverwarming aan of uit",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "state": {
+          "name": "Stand",
+          "description": ""
+        }
+      }
+    },
+    "set_heating_mode_aurora3": {
+      "name": "Verwarmingsmodus instellen",
+      "description": "Stel de verwarming bedrijfsmodus in",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "mode": {
+          "name": "Verwarmingsmodus",
+          "description": ""
+        }
+      }
+    },
+    "set_silent_mode": {
+      "name": "Stille modus instellen",
+      "description": "Stelt het niveau van de stille modus van de warmtepomp in",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "level": {
+          "name": "Stille modus",
+          "description": ""
+        }
+      }
+    }
+  },
+  "selector": {
+    "changelog_mode": {
+      "options": {
+        "poll": "Poll",
+        "cache": "Cache"
+      }
+    },
+    "set_capacity_capacity": {
+      "options": {
+        "off": "UIT",
+        "h1": "H1",
+        "h2": "H2",
+        "h3": "H3",
+        "h4": "H4"
+      }
+    },
+    "set_curve_for_mode_target": {
+      "options": {
+        "auto": "Auto (volg huidige modus)",
+        "heating": "Verwarmen",
+        "cooling": "Koelen",
+        "floor": "Vloerverwarming",
+        "hot_water": "Warm water"
+      }
+    },
+    "set_curve_for_mode_curve": {
+      "options": {
+        "off": "UIT",
+        "h1": "H1",
+        "h2": "H2",
+        "h3": "H3",
+        "h4": "H4",
+        "h5": "H5",
+        "h6": "H6",
+        "h7": "H7",
+        "h8": "H8",
+        "l1": "L1",
+        "l2": "L2",
+        "l3": "L3",
+        "l4": "L4",
+        "l5": "L5",
+        "l6": "L6",
+        "l7": "L7",
+        "l8": "L8 - custom curve"
+      }
+    },
+    "set_device_onoff_state": {
+      "options": {
+        "on": "Aan",
+        "off": "Uit"
+      }
+    },
+    "set_heating_curve_curve": {
+      "options": {
+        "off": "UIT",
+        "h1": "H1",
+        "h2": "H2",
+        "h3": "H3",
+        "h4": "H4",
+        "h5": "H5",
+        "h6": "H6",
+        "h7": "H7",
+        "h8": "H8",
+        "l1": "L1",
+        "l2": "L2",
+        "l3": "L3",
+        "l4": "L4",
+        "l5": "L5",
+        "l6": "L6",
+        "l7": "L7",
+        "l8": "L8 - custom curve"
+      }
+    },
+    "set_heating_mode_mode": {
+      "options": {
+        "cold": "Koud",
+        "heating": "Verwarmen",
+        "floor_heating": "Vloerverwarming",
+        "hot_water": "Warm water",
+        "cold_and_hotwater": "Koud en warm water",
+        "heating_and_hot_water": "Verwarmen en warm water",
+        "floor_heatign_and_hot_water": "Vloerverwarming en warm water"
+      }
+    },
+    "set_setpoint_for_mode_target": {
+      "options": {
+        "auto": "Auto (volg huidige modus)",
+        "heating": "Verwarmen",
+        "cooling": "Koelen",
+        "floor": "Vloerverwarming"
+      }
+    },
+    "set_setpoint_for_mode_decimal_handling": {
+      "options": {
+        "round": "Automatisch afronden (aanbevolen)",
+        "error": "Foutmelding tonen"
+      }
+    },
+    "set_target_temperature_decimal_handling": {
+      "options": {
+        "round": "Automatisch afronden (aanbevolen)",
+        "error": "Foutmelding tonen"
+      }
+    },
+    "set_work_mode_mode": {
+      "options": {
+        "eco": "ECO",
+        "normal": "Normaal",
+        "boost": "Boost"
+      }
+    },
+    "set_backup_heater_state": {
+      "options": {
+        "on": "aan",
+        "off": "uit"
+      }
+    },
+    "set_dhw_function_state": {
+      "options": {
+        "on": "aan",
+        "off": "uit"
+      }
+    },
+    "set_heating_mode_aurora3_mode": {
+      "options": {
+        "cool": "Koeling",
+        "heat": "Verwarmen",
+        "auto": "Auto"
+      }
+    },
+    "set_silent_mode_level": {
+      "options": {
+        "0": "Uit",
+        "1": "Niveau 1",
+        "2": "Niveau 2"
+      }
+    },
+    "setting_adaptive_control_mode": {
+      "options": {
+        "classic": "Klassiek (stapsgewijs)",
+        "positional_radiator": "Positioneel – Radiatoren (experimenteel)",
+        "positional_floor": "Positioneel – Vloerverwarming (experimenteel)",
+        "positional_manual": "Positioneel – Handmatig (experimenteel)"
+      }
+    },
+    "setting_adaptive_curve_source": {
+      "options": {
+        "app": "App-stooklijn (de twee waarden hieronder)",
+        "auto": "Stooklijn van de warmtepomp (steeds gevolgd)"
+      }
+    },
+    "setting_adaptive_curve_fixed": {
+      "options": {
+        "none": "— (niets overnemen)",
+        "diy": "DIY-stooklijn van de warmtepomp (L28/L29)",
+        "hh1": "HH1",
+        "hh2": "HH2",
+        "hh3": "HH3",
+        "hh4": "HH4",
+        "hh5": "HH5",
+        "hh6": "HH6",
+        "hh7": "HH7",
+        "hh8": "HH8",
+        "hl1": "HL1",
+        "hl2": "HL2",
+        "hl3": "HL3",
+        "hl4": "HL4",
+        "hl5": "HL5",
+        "hl6": "HL6",
+        "hl7": "HL7",
+        "hl8": "HL8"
+      }
+    },
+    "setting_building_profile": {
+      "options": {
+        "light": "Licht: Hout/prefab, basis isolatie, snelle temp wisselingen | C=7, UA=0.35, τ=20h",
+        "average": "Gemiddeld: Baksteen, spouwmuur, dubbel glas (typisch NL huis) | C=15, UA=0.30, τ=50h",
+        "heavy": "Zwaar: Beton/steen, goede isolatie, HR++ glas, stabiel | C=20, UA=0.25, τ=80h",
+        "passive": "Passief: Passief huis, HR+++ glas, luchtdicht, warmte terugwin ventilatie | C=30, UA=0.05, τ=600h"
+      }
+    },
+    "setting_building_model_emitter_type": {
+      "options": {
+        "auto": "Automatisch",
+        "radiator": "Radiatoren / convectoren",
+        "floor": "Vloerverwarming"
+      }
+    },
+    "setting_price_calculation_mode": {
+      "options": {
+        "market": "Marktprijs (spot + BTW)",
+        "market_plus": "Marktprijs+ (spot + opslag + BTW)",
+        "all_in": "All-in prijs (complete kosten)"
+      }
+    },
+    "setting_price_threshold_mode": {
+      "options": {
+        "auto": "Automatisch (ten opzichte van de uren eromheen)",
+        "fixed": "Vast (bedragen hieronder)"
+      }
+    },
+    "setting_cop_strategy": {
+      "options": {
+        "conservative": "Conservatief (langzaam, veilig)",
+        "balanced": "Gebalanceerd (aanbevolen)",
+        "aggressive": "Agressief (snel, experimenteel)"
+      }
+    },
+    "setting_wind_sensitivity": {
+      "options": {
+        "low": "Beschut",
+        "medium": "Gemiddeld",
+        "high": "Onbeschut"
+      }
+    },
+    "tuya_setting_cop_calculation_method": {
+      "options": {
+        "auto": "Automatisch (beste beschikbare methode)",
+        "direct_thermal": "Directe thermisch (±5% - meest accuraat)",
+        "power_module": "Vermogen module auto-detectie (±8%)",
+        "refrigerant_circuit": "Koelmiddel circuit analyse (±12%)",
+        "carnot_estimation": "Carnot schatting (±15%)",
+        "valve_correlation": "Klep positie correlatie (±20%)",
+        "temperature_difference": "Temperatuur verschil (±30% - basis)"
+      }
+    },
+    "tuya_setting_flow_temperature_alerts": {
+      "options": {
+        "disabled": "Uitgeschakeld",
+        "auto": "Automatisch (gebaseerd op beschikbare sensoren)",
+        "enabled": "Geforceerd ingeschakeld"
+      }
+    },
+    "tuya_setting_flow_voltage_alerts": {
+      "options": {
+        "disabled": "Uitgeschakeld",
+        "auto": "Automatisch (gebaseerd op beschikbare sensoren)",
+        "enabled": "Geforceerd ingeschakeld"
+      }
+    },
+    "tuya_setting_flow_current_alerts": {
+      "options": {
+        "disabled": "Uitgeschakeld",
+        "auto": "Automatisch (gebaseerd op beschikbare sensoren)",
+        "enabled": "Geforceerd ingeschakeld"
+      }
+    },
+    "tuya_setting_flow_power_alerts": {
+      "options": {
+        "disabled": "Uitgeschakeld",
+        "auto": "Automatisch (gebaseerd op beschikbare sensoren)",
+        "enabled": "Geforceerd ingeschakeld"
+      }
+    },
+    "tuya_setting_flow_pulse_steps_alerts": {
+      "options": {
+        "disabled": "Uitgeschakeld",
+        "auto": "Automatisch (gebaseerd op beschikbare sensoren)",
+        "enabled": "Geforceerd ingeschakeld"
+      }
+    },
+    "tuya_setting_flow_state_alerts": {
+      "options": {
+        "disabled": "Uitgeschakeld",
+        "auto": "Automatisch (gebaseerd op beschikbare sensoren)",
+        "enabled": "Geforceerd ingeschakeld"
+      }
+    },
+    "tuya_setting_flow_efficiency_alerts": {
+      "options": {
+        "disabled": "Uitgeschakeld",
+        "auto": "Automatisch (gebaseerd op beschikbare sensoren)",
+        "enabled": "Geforceerd ingeschakeld"
+      }
+    },
+    "tuya_setting_adaptive_curve_fixed": {
+      "options": {
+        "none": "— (niets overnemen)",
+        "hh1": "H1",
+        "hh2": "H2",
+        "hh3": "H3",
+        "hh4": "H4",
+        "hh5": "H5",
+        "hh6": "H6",
+        "hh7": "H7",
+        "hh8": "H8",
+        "hl1": "L1",
+        "hl2": "L2",
+        "hl3": "L3",
+        "hl4": "L4",
+        "hl5": "L5",
+        "hl6": "L6",
+        "hl7": "L7",
+        "hl8": "L8"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "adaptive_simulation_update": "Gesimuleerde temperatuur bijgewerkt",
+      "adaptive_status_change": "Adaptieve regeling status gewijzigd",
+      "ambient_temperature_changed_modbus": "Buitentemperatuur gewijzigd",
+      "building_insight_detected": "Nieuw gebouw inzicht gedetecteerd",
+      "building_profile_mismatch": "Gebouwprofiel mismatch gedetecteerd",
+      "cheapest_block_started": "Goedkoopste blok gestart",
+      "coiler_temperature_alert_modbus": "Alarm verdampingscondensatortemperatuur",
+      "compressor_efficiency_alert_modbus": "Compressor efficiëntie alarm (Expert)",
+      "cop_trend_detected": "COP trend gedetecteerd",
+      "daily_consumption_threshold": "Dagverbruik drempel bereikt",
+      "daily_cop_efficiency_changed": "Dagelijkse COP efficiëntie gewijzigd",
+      "daily_cost_threshold": "Dagelijkse energiekosten drempel overschreden",
+      "discharge_temperature_alert_modbus": "Alarm persgastemperatuur",
+      "economizer_inlet_temperature_alert_modbus": "Alarm zuiggastemperatuur EVI-warmtewisselaar",
+      "economizer_outlet_temperature_alert_modbus": "Alarm persgastemperatuur EVI-warmtewisselaar",
+      "eev_pulse_steps_alert_modbus": "EEV-openingsstap puls-stappen alarm",
+      "evi_pulse_steps_alert_modbus": "EVI-openingsstap puls-stappen alarm",
+      "expensive_block_approaching": "Dure periode nadert",
+      "fan_motor_efficiency_alert_modbus": "Ventilator motor efficiëntie alarm (Expert)",
+      "fault_detected_modbus": "Storing gedetecteerd",
+      "forecast_heating_advice": "Forecast verwarmingsadvies beschikbaar",
+      "heating_mode_changed": "Verwarmingsmodus gewijzigd",
+      "high_pressure_temperature_alert_modbus": "Hogedruk verzadigingstemperatuur alarm",
+      "incoiler_temperature_alert_modbus": "Alarm condensortemperatuur",
+      "inlet_temperature_changed_modbus": "Waterintredetemperatuur gewijzigd",
+      "inlet_temperature_value_changed": "Waterintredetemperatuur is veranderd",
+      "learning_milestone_reached": "Gebouwmodel leer mijlpaal",
+      "low_pressure_temperature_alert_modbus": "Lagedruk verzadigingstemperatuur alarm",
+      "monthly_cop_efficiency_changed": "Maandelijkse COP efficiëntie gewijzigd",
+      "outlet_temperature_changed_modbus": "Wateruittredetemperatuur gewijzigd",
+      "outlet_temperature_value_changed": "Wateruittredetemperatuur is veranderd",
+      "performance_report_ready_modbus": "Prestatierapport is beschikbaar",
+      "power_threshold_exceeded": "Vermogen drempel overschreden",
+      "pre_heat_recommendation": "Voorverwarm tijd aanbeveling",
+      "price_threshold_crossed": "Energieprijs drempel overschreden",
+      "price_trend_changed": "Prijstrend veranderd",
+      "suction_temperature_alert_modbus": "Alarm zuiggastemperatuur",
+      "tank_temperature_alert_modbus": "Alarm tapwatertemperatuur",
+      "temperature_adjustment_recommended": "Adaptieve regeling beveelt temperatuur aanpassing aan",
+      "total_consumption_milestone": "Totaalverbruik mijlpaal bereikt",
+      "water_flow_alert_modbus": "Water doorstroom alarm (Expert)",
+      "work_mode_changed": "Bedrijfsmodus gewijzigd",
+      "ambient_temperature_changed": "Buitentemperatuur gewijzigd",
+      "coiler_temperature_alert": "Alarm verdampingscondensatortemperatuur",
+      "compressor_efficiency_alert": "Compressor efficiëntie alarm (Expert)",
+      "cop_efficiency_changed": "COP efficiëntie gewijzigd",
+      "cop_outlier_detected": "COP uitschieter gedetecteerd",
+      "discharge_temperature_alert": "Alarm persgastemperatuur",
+      "economizer_inlet_temperature_alert": "Alarm zuiggastemperatuur EVI-warmtewisselaar",
+      "economizer_outlet_temperature_alert": "Alarm persgastemperatuur EVI-warmtewisselaar",
+      "eev_pulse_steps_alert": "EEV-openingsstap puls-stappen alarm",
+      "evi_pulse_steps_alert": "EVI-openingsstap puls-stappen alarm",
+      "fan_motor_efficiency_alert": "Ventilator motor efficiëntie alarm (Expert)",
+      "fault_detected": "Storing gedetecteerd",
+      "high_pressure_temperature_alert": "Hogedruk verzadigingstemperatuur alarm",
+      "incoiler_temperature_alert": "Alarm condensortemperatuur",
+      "inlet_temperature_changed": "Waterintredetemperatuur gewijzigd",
+      "low_pressure_temperature_alert": "Lagedruk verzadigingstemperatuur alarm",
+      "outlet_temperature_changed": "Wateruittredetemperatuur gewijzigd",
+      "performance_report_ready": "Prestatierapport is beschikbaar",
+      "suction_temperature_alert": "Alarm zuiggastemperatuur",
+      "tank_temperature_alert": "Alarm tapwatertemperatuur",
+      "water_flow_alert": "Water doorstroom alarm (Expert)",
+      "water_mode_changed": "Watermodus gewijzigd",
+      "ambient_temperature_changed_aurora3": "Buitentemperatuur gewijzigd",
+      "coiler_temperature_alert_aurora3": "Alarm verdampingscondensatortemperatuur",
+      "compressor_efficiency_alert_aurora3": "Compressor efficiëntie alarm (Expert)",
+      "discharge_temperature_alert_aurora3": "Alarm persgastemperatuur",
+      "eev_pulse_steps_alert_aurora3": "EEV-openingsstap puls-stappen alarm",
+      "evi_pulse_steps_alert_aurora3": "EVI-openingsstap puls-stappen alarm",
+      "fan_motor_efficiency_alert_aurora3": "Ventilator motor efficiëntie alarm (Expert)",
+      "fault_detected_aurora3": "Storing gedetecteerd",
+      "inlet_temperature_changed_aurora3": "Waterintredetemperatuur gewijzigd",
+      "inlet_temperature_value_changed_aurora3": "Waterintredetemperatuur is veranderd",
+      "outlet_temperature_changed_aurora3": "Wateruittredetemperatuur gewijzigd",
+      "outlet_temperature_value_changed_aurora3": "Wateruittredetemperatuur is veranderd",
+      "performance_report_ready_aurora3": "Prestatierapport is beschikbaar",
+      "suction_temperature_alert_aurora3": "Alarm zuiggastemperatuur",
+      "tank_temperature_alert_aurora3": "Alarm tapwatertemperatuur",
+      "water_flow_alert_aurora3": "Water doorstroom alarm (Expert)"
+    },
+    "condition_type": {
+      "capacity_setting_is_modbus": "Warmwater curve instelling is",
+      "compressor_running_modbus": "Compressor draait",
+      "confidence_above_modbus": "Model betrouwbaarheid !{{is|is niet}} boven drempel",
+      "cop_efficiency_check_modbus": "COP efficiëntie is",
+      "cop_trend_analysis_modbus": "COP trend analyse",
+      "daily_cop_above_threshold_modbus": "Dagelijkse COP boven drempel",
+      "device_power_is_modbus": "Apparaat vermogen is",
+      "fault_active_modbus": "Fout is actief",
+      "heating_curve_is_modbus": "Verwarmingscurve (stooklijn) instelling is",
+      "heating_mode_is_modbus": "Verwarmingsmodus is",
+      "hotwater_temperature_is_modbus": "Warmwatertemperatuur is",
+      "insight_is_active_modbus": "Inzicht !{{is|is niet}} actief",
+      "monthly_cop_above_threshold_modbus": "Maandelijkse COP boven drempel",
+      "power_above_threshold_modbus": "Stroomverbruik boven",
+      "price_in_cheapest_hours_modbus": "Prijs in goedkoopste uren",
+      "price_trend_is_modbus": "Prijstrend is",
+      "price_vs_daily_average_modbus": "Prijs vs daggemiddelde",
+      "savings_above_modbus": "Inzicht besparing !{{is|is niet}} boven drempel",
+      "target_temperature_is_modbus": "Doel (setpoint) temperatuur is",
+      "temperature_above_modbus": "Buitentemperatuur boven",
+      "temperature_differential_modbus": "Temperatuur verschil controle",
+      "total_consumption_above_modbus": "Totaalverbruik boven drempel",
+      "water_flow_rate_check_modbus": "Water doorstroming controle",
+      "work_mode_is_modbus": "Bedrijfsmodus is",
+      "capacity_setting_is": "Warmwater curve instelling is",
+      "compressor_running": "Compressor draait",
+      "confidence_above": "Model betrouwbaarheid !{{is|is niet}} boven drempel",
+      "cop_calculation_method_is": "COP berekeningsmethode is",
+      "cop_efficiency_check": "COP efficiëntie is",
+      "cop_trend_analysis": "COP trend analyse",
+      "daily_cop_above_threshold": "Dagelijkse COP boven drempel",
+      "device_power_is": "Apparaat vermogen is",
+      "electrical_balance_check": "Elektrische balans controle",
+      "fault_active": "Fout is actief",
+      "heating_curve_is": "Verwarmingscurve (stooklijn) instelling is",
+      "heating_mode_is": "Verwarmingsmodus is",
+      "hotwater_temperature_is": "Warmwatertemperatuur is",
+      "insight_is_active": "Inzicht !{{is|is niet}} actief",
+      "monthly_cop_above_threshold": "Maandelijkse COP boven drempel",
+      "power_above_threshold": "Stroomverbruik boven",
+      "price_in_cheapest_hours": "Prijs in goedkoopste uren",
+      "price_trend_is": "Prijstrend is",
+      "price_vs_daily_average": "Prijs vs daggemiddelde",
+      "savings_above": "Inzicht besparing !{{is|is niet}} boven drempel",
+      "system_pulse_steps_differential": "Systeem puls-stappen verschil controle",
+      "target_temperature_is": "Doel (setpoint) temperatuur is",
+      "temperature_above": "Buitentemperatuur boven",
+      "temperature_differential": "Temperatuur verschil controle",
+      "total_consumption_above": "Totaalverbruik boven drempel",
+      "volume_setting_is": "Stroomverbruik controleren is",
+      "water_flow_rate_check": "Water doorstroming controle",
+      "water_mode_is": "Water controle modus is",
+      "work_mode_is": "Bedrijfsmodus is",
+      "compressor_running_aurora3": "Compressor draait",
+      "confidence_above_aurora3": "Model betrouwbaarheid !{{is|is niet}} boven drempel",
+      "cop_efficiency_check_aurora3": "COP efficiëntie is",
+      "cop_trend_analysis_aurora3": "COP trend analyse",
+      "daily_cop_above_threshold_aurora3": "Dagelijkse COP boven drempel",
+      "device_power_is_aurora3": "Apparaat vermogen is",
+      "dhw_heating_active": "Tapwater wordt verwarmd",
+      "fault_active_aurora3": "Fout is actief",
+      "heating_mode_is_aurora3": "Verwarmingsmodus is",
+      "hotwater_temperature_is_aurora3": "Warmwatertemperatuur is",
+      "insight_is_active_aurora3": "Inzicht !{{is|is niet}} actief",
+      "monthly_cop_above_threshold_aurora3": "Maandelijkse COP boven drempel",
+      "power_above_threshold_aurora3": "Stroomverbruik boven",
+      "price_in_cheapest_hours_aurora3": "Prijs in goedkoopste uren",
+      "price_trend_is_aurora3": "Prijstrend is",
+      "price_vs_daily_average_aurora3": "Prijs vs daggemiddelde",
+      "savings_above_aurora3": "Inzicht besparing !{{is|is niet}} boven drempel",
+      "silent_mode_is": "Stille modus is",
+      "target_temperature_is_aurora3": "Doel (setpoint) temperatuur is",
+      "temperature_above_aurora3": "Buitentemperatuur boven",
+      "temperature_differential_aurora3": "Temperatuur verschil controle",
+      "total_consumption_above_aurora3": "Totaalverbruik boven drempel",
+      "water_flow_rate_check_aurora3": "Water doorstroming controle"
+    },
+    "extra_fields": {
+      "capacity": "Instelling warmwater curve",
+      "category": "Categorie",
+      "comparison": "Vergelijking",
+      "condition": "Conditie",
+      "curve": "Stooklijn (verwarmingscurve)",
+      "differential": "Temperatuur verschil",
+      "fault_code": "code",
+      "flow_rate": "Doorstroom (L/min)",
+      "frequency": "Frequentie",
+      "hours": "Tijdsperiode",
+      "level": "Stroomverbruik controleren",
+      "margin": "Marge (%)",
+      "method": "Berekeningsmethode",
+      "milestone": "Verbruik mijlpaal (kWh)",
+      "mode": "Modus",
+      "outcome": "Uitkomst",
+      "pulse_steps": "Puls-stappen",
+      "state": "Vermogen status",
+      "temperature": "Temperatuur",
+      "threshold": "Drempel",
+      "tolerance": "Balans tolerantie",
+      "trend": "Trend",
+      "trend_type": "Trend type"
+    }
+  }
+}

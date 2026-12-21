@@ -1,0 +1,21 @@
+{
+  "domain": "adlar_heatpump",
+  "name": "Adlar Castra Heatpump",
+  "codeowners": [
+    "@hhi"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/hhi/org.hhi.ha-adlar-heatpump",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/hhi/org.hhi.ha-adlar-heatpump/issues",
+  "loggers": [
+    "pymodbus",
+    "tinytuya"
+  ],
+  "requirements": [
+    "pymodbus>=3.11.2",
+    "tinytuya>=1.22.0"
+  ],
+  "version": "0.1.0"
+}

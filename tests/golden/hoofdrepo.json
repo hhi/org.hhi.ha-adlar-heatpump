@@ -1,0 +1,4309 @@
+{
+ "calls": [
+  {
+   "name": "decodeTemperatureRaw",
+   "args": [
+    450,
+    "x10"
+   ],
+   "result": 45
+  },
+  {
+   "name": "decodeTemperatureRaw",
+   "args": [
+    45,
+    "x1"
+   ],
+   "result": 45
+  },
+  {
+   "name": "decodeTemperatureRaw",
+   "args": [
+    455,
+    "x10"
+   ],
+   "result": 45.5
+  },
+  {
+   "name": "encodeTemperatureRaw",
+   "args": [
+    40.5,
+    "x10"
+   ],
+   "result": 405
+  },
+  {
+   "name": "encodeTemperatureRaw",
+   "args": [
+    40.5,
+    "x1"
+   ],
+   "result": 41
+  },
+  {
+   "name": "encodeTemperatureRaw",
+   "args": [
+    -0.5,
+    "x1"
+   ],
+   "result": 0
+  },
+  {
+   "name": "encodeTemperatureRaw",
+   "args": [
+    2.25,
+    "x10"
+   ],
+   "result": 23
+  },
+  {
+   "name": "temperatureScaleFromSetpoint",
+   "args": [
+    45
+   ],
+   "result": "x1"
+  },
+  {
+   "name": "temperatureScaleFromSetpoint",
+   "args": [
+    450
+   ],
+   "result": "x10"
+  },
+  {
+   "name": "temperatureScaleFromSetpoint",
+   "args": [
+    95
+   ],
+   "result": null
+  },
+  {
+   "name": "temperatureScaleFromSetpoint",
+   "args": [
+    0
+   ],
+   "result": null
+  },
+  {
+   "name": "resolveTemperatureScale",
+   "args": [
+    2,
+    45,
+    "x1"
+   ],
+   "result": {
+    "scale": "x1",
+    "source": "refrigerant",
+    "conflict": false,
+    "setpointScale": "x1"
+   }
+  },
+  {
+   "name": "resolveTemperatureScale",
+   "args": [
+    2,
+    450,
+    "x1"
+   ],
+   "result": {
+    "scale": "x1",
+    "source": "refrigerant",
+    "conflict": true,
+    "setpointScale": "x10"
+   }
+  },
+  {
+   "name": "resolveTemperatureScale",
+   "args": [
+    2,
+    null,
+    "x10"
+   ],
+   "result": {
+    "scale": "x1",
+    "source": "refrigerant",
+    "conflict": false,
+    "setpointScale": null
+   }
+  },
+  {
+   "name": "resolveTemperatureScale",
+   "args": [
+    3,
+    450,
+    "x1"
+   ],
+   "result": {
+    "scale": "x10",
+    "source": "setpoint",
+    "conflict": false,
+    "setpointScale": "x10"
+   }
+  },
+  {
+   "name": "resolveTemperatureScale",
+   "args": [
+    1,
+    0,
+    "x1"
+   ],
+   "result": {
+    "scale": "x1",
+    "source": "unchanged",
+    "conflict": false,
+    "setpointScale": null
+   }
+  },
+  {
+   "name": "resolveTemperatureScale",
+   "args": [
+    null,
+    450,
+    "x1"
+   ],
+   "result": {
+    "scale": "x10",
+    "source": "setpoint",
+    "conflict": false,
+    "setpointScale": "x10"
+   }
+  },
+  {
+   "name": "scaleRegisterValue",
+   "args": [
+    80,
+    35,
+    "x1",
+    0.1
+   ],
+   "result": 35
+  },
+  {
+   "name": "scaleRegisterValue",
+   "args": [
+    80,
+    355,
+    "x10",
+    0.1
+   ],
+   "result": 35.5
+  },
+  {
+   "name": "scaleRegisterValue",
+   "args": [
+    69,
+    55,
+    "x1",
+    0.1
+   ],
+   "result": 5.5
+  },
+  {
+   "name": "scaleRegisterValue",
+   "args": [
+    92,
+    123,
+    "x1",
+    0.01
+   ],
+   "result": 1.23
+  },
+  {
+   "name": "scaleRegisterValue",
+   "args": [
+    68,
+    231,
+    "x10",
+    0.99
+   ],
+   "result": 228.69
+  },
+  {
+   "name": "decodeFaults",
+   "args": [
+    5,
+    2,
+    1
+   ],
+   "result": [
+    "F1.WRONG_PHASE",
+    "F1.WATER_FLOW",
+    "F3.PHASE_SEQ_DISCONNECT"
+   ]
+  },
+  {
+   "name": "decodeFaults",
+   "args": [
+    65535,
+    65535,
+    65535
+   ],
+   "result": [
+    "F1.WRONG_PHASE",
+    "F1.LACK_OF_PHASE",
+    "F1.WATER_FLOW",
+    "F1.COMMUNICATION",
+    "F1.EMERGENCY",
+    "F1.USE_TIME_EXPIRED",
+    "F1.WATER_TANK_TEMP",
+    "F1.WATER_INLET_TEMP",
+    "F1.INDOOR_TEMP",
+    "F1.ENVIRONMENTAL_TEMP",
+    "F1.USER_BACKWATER_TEMP",
+    "F1.COOLING_OUTLET_LOW",
+    "F1.WATER_LEVEL_SWITCH",
+    "F1.WATER_OUTLET_TEMP",
+    "F1.HEATING_OUTLET_HIGH",
+    "F1.EXCESSIVE_TEMP_DIFF",
+    "F2.ENV_LOW_TEMP_PROTECT",
+    "F2.INDOOR_HUMIDITY",
+    "F2.PHASE_ORDER_DIAL",
+    "F2.WATER_PUMP_1_FEEDBACK",
+    "F2.WATER_PUMP_2_FEEDBACK",
+    "F2.LOW_WATER_FLOW",
+    "F3.PHASE_SEQ_DISCONNECT",
+    "F3.EXPANSION_BOARD_COMM",
+    "F3.PLATE_HX_TEMP",
+    "F3.FAN_MOTOR_1_COMM",
+    "F3.FAN_MOTOR_2_COMM",
+    "F3.ONLINE_MODEL_MISMATCH",
+    "F3.SOLAR_HW_SENSOR",
+    "F3.AHS_TEMP_SENSOR",
+    "F3.BUFFER_TANK",
+    "F3.MAIN_OUTLET_TEMP",
+    "F3.ZONE_1_TEMP_SENSOR"
+   ]
+  },
+  {
+   "name": "decodeFaults",
+   "args": [
+    0,
+    0,
+    0,
+    1,
+    16,
+    1,
+    4,
+    2
+   ],
+   "result": [
+    "SYS1_F1.HIGH_PRESSURE_SWITCH",
+    "SYS1_F2.COMP_DRIVE_BOARD_COMM",
+    "SYS1_D1.IPM_OVERCURRENT",
+    "SYS1_D2.PIM_OVERHEAT",
+    "SYS1_D3.COMPRESSOR_MISSING_PHASE"
+   ]
+  },
+  {
+   "name": "decodeFaults",
+   "args": [
+    65535,
+    65535,
+    65535,
+    65535,
+    65535,
+    65535,
+    65535,
+    65535
+   ],
+   "result": [
+    "F1.WRONG_PHASE",
+    "F1.LACK_OF_PHASE",
+    "F1.WATER_FLOW",
+    "F1.COMMUNICATION",
+    "F1.EMERGENCY",
+    "F1.USE_TIME_EXPIRED",
+    "F1.WATER_TANK_TEMP",
+    "F1.WATER_INLET_TEMP",
+    "F1.INDOOR_TEMP",
+    "F1.ENVIRONMENTAL_TEMP",
+    "F1.USER_BACKWATER_TEMP",
+    "F1.COOLING_OUTLET_LOW",
+    "F1.WATER_LEVEL_SWITCH",
+    "F1.WATER_OUTLET_TEMP",
+    "F1.HEATING_OUTLET_HIGH",
+    "F1.EXCESSIVE_TEMP_DIFF",
+    "F2.ENV_LOW_TEMP_PROTECT",
+    "F2.INDOOR_HUMIDITY",
+    "F2.PHASE_ORDER_DIAL",
+    "F2.WATER_PUMP_1_FEEDBACK",
+    "F2.WATER_PUMP_2_FEEDBACK",
+    "F2.LOW_WATER_FLOW",
+    "F3.PHASE_SEQ_DISCONNECT",
+    "F3.EXPANSION_BOARD_COMM",
+    "F3.PLATE_HX_TEMP",
+    "F3.FAN_MOTOR_1_COMM",
+    "F3.FAN_MOTOR_2_COMM",
+    "F3.ONLINE_MODEL_MISMATCH",
+    "F3.SOLAR_HW_SENSOR",
+    "F3.AHS_TEMP_SENSOR",
+    "F3.BUFFER_TANK",
+    "F3.MAIN_OUTLET_TEMP",
+    "F3.ZONE_1_TEMP_SENSOR",
+    "SYS1_F1.HIGH_PRESSURE_SWITCH",
+    "SYS1_F1.LOW_PRESSURE_SWITCH",
+    "SYS1_F1.HIGH_PRESSURE_OVER",
+    "SYS1_F1.LOW_PRESSURE_OVER",
+    "SYS1_F1.EXHAUST_OVER",
+    "SYS1_F1.CURRENT_PROTECTION",
+    "SYS1_F1.COIL_PRESSURE_HIGH",
+    "SYS1_F1.COIL_TEMP_FAULT",
+    "SYS1_F1.RETURN_AIR_TEMP_FAULT",
+    "SYS1_F1.EXHAUST_TEMP_FAULT",
+    "SYS1_F1.ECONOMIZER_INLET_FAULT",
+    "SYS1_F1.ECONOMIZER_OUTLET_FAULT",
+    "SYS1_F1.FAN_DRIVE_COMM",
+    "SYS1_F1.DC_FAN_FAULT",
+    "SYS1_F1.REFRIG_COIL_TEMP_FAULT",
+    "SYS1_F2.HIGH_PRESSURE_SENSOR",
+    "SYS1_F2.LOW_PRESSURE_SENSOR",
+    "SYS1_F2.MIDDLE_PRESSURE_SWITCH",
+    "SYS1_F2.COIL_TEMP_OVER_HIGH",
+    "SYS1_F2.COMP_DRIVE_BOARD_COMM",
+    "SYS1_D1.IPM_OVERCURRENT",
+    "SYS1_D1.COMPRESSOR_DRIVE",
+    "SYS1_D1.COMPRESSOR_OVERCURRENT",
+    "SYS1_D1.INPUT_VOLTAGE_LOSS",
+    "SYS1_D1.IPM_CURRENT_SAMPLING",
+    "SYS1_D1.POWER_COMP_OVERHEAT",
+    "SYS1_D1.PRECHARGE_FAILED",
+    "SYS1_D1.DC_BUS_OVERVOLTAGE",
+    "SYS1_D1.DC_BUS_UNDERVOLTAGE",
+    "SYS1_D1.AC_INPUT_UNDERVOLTAGE",
+    "SYS1_D1.AC_INPUT_OVERVOLTAGE",
+    "SYS1_D1.INPUT_VOLT_SAMPLING",
+    "SYS1_D1.DSP_PFC_COMM",
+    "SYS1_D1.RADIATOR_TEMP_SENSOR",
+    "SYS1_D1.DSP_COMM_BOARD",
+    "SYS1_D1.MAIN_CONTROL_BOARD",
+    "SYS1_D2.COMPRESSOR_OVERCURRENT_ALARM",
+    "SYS1_D2.WEAK_MAGNETIC_PROTECTION",
+    "SYS1_D2.PIM_OVERHEAT",
+    "SYS1_D2.PFC_OVERHEAT",
+    "SYS1_D2.AC_INPUT_OVERCURRENT",
+    "SYS1_D2.EEPROM_ERROR",
+    "SYS1_D2.EEPROM_REFRESH_COMPLETE",
+    "SYS1_D2.TEMP_SENSING_LIMIT",
+    "SYS1_D2.AC_UNDERVOLT_FREQ_LIMIT",
+    "SYS1_D3.IPM_OVERHEAT_SHUTDOWN",
+    "SYS1_D3.COMPRESSOR_MISSING_PHASE",
+    "SYS1_D3.COMPRESSOR_OVERLOAD",
+    "SYS1_D3.INPUT_CURRENT_SAMPLING",
+    "SYS1_D3.PIM_SUPPLY_VOLTAGE",
+    "SYS1_D3.PRECHARGE_VOLTAGE",
+    "SYS1_D3.EEPROM_FAILURE",
+    "SYS1_D3.AC_INPUT_OVERVOLTAGE",
+    "SYS1_D3.MICROELECTRONICS",
+    "SYS1_D3.COMPRESSOR_TYPE_CODE",
+    "SYS1_D3.CURRENT_SAMPLING_OVERCURRENT"
+   ]
+  },
+  {
+   "name": "describeFault",
+   "args": [
+    "F1.WRONG_PHASE"
+   ],
+   "result": "Wrong phase"
+  },
+  {
+   "name": "describeFault",
+   "args": [
+    "SYS1_D2.AC_INPUT_OVERCURRENT"
+   ],
+   "result": "AC input overcurrent"
+  },
+  {
+   "name": "describeFault",
+   "args": [
+    "F3.PLATE_HX_TEMP"
+   ],
+   "result": "Plate HX temp"
+  },
+  {
+   "name": "describeFault",
+   "args": [
+    "NO_DOT"
+   ],
+   "result": "No dot"
+  },
+  {
+   "name": "decodeRelayStatus",
+   "args": [
+    3,
+    1,
+    null,
+    null
+   ],
+   "result": [
+    "hot water eheating",
+    "fan high wind",
+    "compressor 1"
+   ]
+  },
+  {
+   "name": "decodeRelayStatus",
+   "args": [
+    65535,
+    65535,
+    65535,
+    65535
+   ],
+   "result": [
+    "hot water eheating",
+    "fan high wind",
+    "fan low wind",
+    "ac eheating",
+    "floor eheating",
+    "main circulating pump",
+    "elec crankshaft heating",
+    "chassis eheating",
+    "return valve pump",
+    "ac solenoid 3way",
+    "floor solenoid 3way",
+    "compressor 1",
+    "liquid injection 1",
+    "evi eev 1",
+    "four way valve 1",
+    "bypass valve 1",
+    "fan motor 1",
+    "aux heating pump",
+    "compressor 2",
+    "liquid injection 2",
+    "evi eev 2",
+    "four way valve 2",
+    "expansion tank eheating",
+    "hw heat source pump",
+    "heating heat source pump",
+    "ahs signal output",
+    "pipe eheating 1",
+    "pipe eheating 2",
+    "aux water pump",
+    "zone 2 water pump",
+    "zone 1 water pump"
+   ]
+  },
+  {
+   "name": "fanFreqToRpm",
+   "args": [
+    10
+   ],
+   "result": 150
+  },
+  {
+   "name": "fanFreqToRpm",
+   "args": [
+    33.3
+   ],
+   "result": 499.49999999999994
+  },
+  {
+   "name": "fanRpmToFreq",
+   "args": [
+    600
+   ],
+   "result": 40
+  },
+  {
+   "name": "fanRpmToFreq",
+   "args": [
+    555
+   ],
+   "result": 37
+  },
+  {
+   "name": "validateRefrigerant",
+   "args": [
+    2
+   ],
+   "result": {
+    "valid": true,
+    "type": 2,
+    "name": "R32",
+    "expected": "R32"
+   }
+  },
+  {
+   "name": "validateRefrigerant",
+   "args": [
+    3
+   ],
+   "result": {
+    "valid": false,
+    "type": 3,
+    "name": "R290",
+    "expected": "R32"
+   }
+  },
+  {
+   "name": "validateRefrigerant",
+   "args": [
+    9
+   ],
+   "result": {
+    "valid": false,
+    "type": 9,
+    "name": "Unknown(9)",
+    "expected": "R32"
+   }
+  },
+  {
+   "name": "getActiveMinFreqParam",
+   "args": [
+    "heating",
+    5
+   ],
+   "result": "P57_heatingMinFreq_above0"
+  },
+  {
+   "name": "getActiveMinFreqParam",
+   "args": [
+    "heating",
+    -3
+   ],
+   "result": "P58_heatingMinFreq_neg10to0"
+  },
+  {
+   "name": "getActiveMinFreqParam",
+   "args": [
+    "hotwater",
+    -12
+   ],
+   "result": "P65_hotWaterMinFreq_below10"
+  },
+  {
+   "name": "getActiveMinFreqParam",
+   "args": [
+    "hotwater",
+    -10
+   ],
+   "result": "P64_hotWaterMinFreq_neg10to0"
+  },
+  {
+   "name": "protocolSupportsCoils",
+   "args": [
+    129
+   ],
+   "result": false
+  },
+  {
+   "name": "protocolSupportsCoils",
+   "args": [
+    130
+   ],
+   "result": true
+  },
+  {
+   "name": "calculateDIYCurveTemp",
+   "args": [
+    -0.5,
+    55,
+    -7
+   ],
+   "result": 51
+  },
+  {
+   "name": "calculateDIYCurveTemp",
+   "args": [
+    -1.2,
+    60,
+    12.5
+   ],
+   "result": 27
+  },
+  {
+   "name": "encodeTemperature",
+   "args": [
+    -7.25
+   ],
+   "result": -72
+  },
+  {
+   "name": "encodeTemperature",
+   "args": [
+    45.05
+   ],
+   "result": 450
+  },
+  {
+   "name": "decodeTemperature",
+   "args": [
+    65531
+   ],
+   "result": 6553.1
+  },
+  {
+   "name": "decodeTemperature",
+   "args": [
+    455
+   ],
+   "result": 45.5
+  },
+  {
+   "name": "interpolateCalibration",
+   "args": [
+    3.3,
+    null
+   ],
+   "result": 2.62
+  },
+  {
+   "name": "interpolateCalibration",
+   "args": [
+    0,
+    null
+   ],
+   "result": 0
+  },
+  {
+   "name": "interpolateCalibration",
+   "args": [
+    100,
+    null
+   ],
+   "result": 53.5
+  },
+  {
+   "name": "plausibleHeatingLimits",
+   "args": [
+    15,
+    50
+   ],
+   "result": {
+    "min": 15,
+    "max": 50
+   }
+  },
+  {
+   "name": "plausibleHeatingLimits",
+   "args": [
+    15.04,
+    49.96
+   ],
+   "result": {
+    "min": 15,
+    "max": 50
+   }
+  },
+  {
+   "name": "plausibleHeatingLimits",
+   "args": [
+    1.5,
+    5
+   ],
+   "result": null
+  },
+  {
+   "name": "plausibleHeatingLimits",
+   "args": [
+    null,
+    50
+   ],
+   "result": null
+  },
+  {
+   "name": "resolveEffectiveRange",
+   "args": [
+    {
+     "min": 20,
+     "max": 60
+    },
+    {
+     "min": 15,
+     "max": 50
+    },
+    {
+     "min": 18,
+     "max": 60
+    }
+   ],
+   "result": {
+    "min": 20,
+    "max": 50,
+    "minSource": "register",
+    "maxSource": "heat_pump"
+   }
+  },
+  {
+   "name": "resolveEffectiveRange",
+   "args": [
+    {
+     "min": 20,
+     "max": 60
+    },
+    null,
+    {
+     "min": 18,
+     "max": 60
+    }
+   ],
+   "result": {
+    "min": 20,
+    "max": 60,
+    "minSource": "register",
+    "maxSource": "setting"
+   }
+  },
+  {
+   "name": "heatingCurveToEnumId",
+   "args": [
+    0
+   ],
+   "result": "OFF"
+  },
+  {
+   "name": "heatingCurveToEnumId",
+   "args": [
+    8
+   ],
+   "result": "H8"
+  },
+  {
+   "name": "heatingCurveToEnumId",
+   "args": [
+    14
+   ],
+   "result": "L4"
+  },
+  {
+   "name": "heatingCurveToEnumId",
+   "args": [
+    9
+   ],
+   "result": "OFF"
+  },
+  {
+   "name": "enumIdToHeatingCurve",
+   "args": [
+    "L3"
+   ],
+   "result": 13
+  },
+  {
+   "name": "enumIdToHeatingCurve",
+   "args": [
+    "H8"
+   ],
+   "result": 8
+  },
+  {
+   "name": "userModeToWorkModeId",
+   "args": [
+    2
+   ],
+   "result": "ECO"
+  },
+  {
+   "name": "workModeIdToUserMode",
+   "args": [
+    "Boost"
+   ],
+   "result": 1
+  },
+  {
+   "name": "hotWaterCurveToEnumId",
+   "args": [
+    4
+   ],
+   "result": "H4"
+  },
+  {
+   "name": "hotWaterCurveToEnumId",
+   "args": [
+    5
+   ],
+   "result": "OFF"
+  },
+  {
+   "name": "backwaterModeToEnumId",
+   "args": [
+    3
+   ],
+   "result": "temp_diff"
+  },
+  {
+   "name": "modeToSpaceSetpointTarget",
+   "args": [
+    7
+   ],
+   "result": "floor"
+  },
+  {
+   "name": "modeToSpaceSetpointTarget",
+   "args": [
+    2
+   ],
+   "result": null
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "empty",
+   "snapshot": {
+    "sourcePollGroup": "manual",
+    "status": {
+     "running": false,
+     "waiting": false,
+     "defrosting": false,
+     "antifreeze": false,
+     "sterilization": false,
+     "compressorOn": false,
+     "faultAlarm": false,
+     "faultShutdown": false,
+     "activeFaults": []
+    },
+    "control": {
+     "on": false,
+     "mode": 0,
+     "modeName": "Cooling",
+     "userMode": 0,
+     "heatingSetpointC": 0,
+     "coolingSetpointC": 0,
+     "dhwSetpointC": 0,
+     "floorSetpointC": 0,
+     "heatingCurve": 0,
+     "hotWaterCurve": 0,
+     "backwaterMode": 0,
+     "protocolVersion": 0,
+     "coilsAvailable": false,
+     "tempControlMode": null,
+     "acReturnDiffC": null,
+     "floorReturnDiffC": null,
+     "dhwReturnDiffC": null,
+     "hotWaterHeatSourceReturnDiffC": null,
+     "heatingHeatSourceReturnDiffC": null,
+     "heatingLimits": null
+    },
+    "power": {
+     "inputPowerKw": 0,
+     "inputCurrentA": 0,
+     "inputVoltageV": 0,
+     "totalEnergyKwh": 0,
+     "derivedPowerKw": 0,
+     "acVoltageV": 0,
+     "acCurrentA": 0,
+     "powerSource": "none"
+    },
+    "cop": {
+     "thermalPowerKw": 0,
+     "electricalPowerKw": 0,
+     "deltaTc": 0,
+     "flowLpm": 0,
+     "ambientTempC": 0,
+     "cop": 0,
+     "valid": false,
+     "reason": "Elektrisch vermogen niet beschikbaar (0x005C=0). Externe kWh meter aanbevolen."
+    },
+    "version": {
+     "programVersionRaw": null,
+     "programVersion": null,
+     "deviceToolingNo": null,
+     "productType": null,
+     "productTypeId": null,
+     "protocolVersion": null,
+     "protocolVersionFormatted": null
+    },
+    "sensors": {}
+   }
+  },
+  {
+   "name": "running_x1",
+   "snapshot": {
+    "sourcePollGroup": "manual",
+    "status": {
+     "running": true,
+     "waiting": false,
+     "defrosting": false,
+     "antifreeze": false,
+     "sterilization": false,
+     "compressorOn": true,
+     "faultAlarm": false,
+     "faultShutdown": false,
+     "activeFaults": []
+    },
+    "control": {
+     "on": true,
+     "mode": 1,
+     "modeName": "Heating",
+     "userMode": 0,
+     "heatingSetpointC": 45,
+     "coolingSetpointC": 12,
+     "dhwSetpointC": 50,
+     "floorSetpointC": 35,
+     "heatingCurve": 3,
+     "hotWaterCurve": 2,
+     "backwaterMode": 1,
+     "protocolVersion": 143,
+     "coilsAvailable": true,
+     "tempControlMode": 1,
+     "acReturnDiffC": 5,
+     "floorReturnDiffC": 3,
+     "dhwReturnDiffC": 5,
+     "hotWaterHeatSourceReturnDiffC": 4,
+     "heatingHeatSourceReturnDiffC": 6,
+     "heatingLimits": {
+      "min": 15,
+      "max": 50
+     }
+    },
+    "power": {
+     "inputPowerKw": 1.2,
+     "inputCurrentA": 5.2,
+     "inputVoltageV": 230,
+     "totalEnergyKwh": 4321,
+     "derivedPowerKw": 1.2,
+     "acVoltageV": 227.7,
+     "acCurrentA": 4,
+     "powerSource": "unit-direct"
+    },
+    "cop": {
+     "thermalPowerKw": 6.977,
+     "electricalPowerKw": 1.2,
+     "deltaTc": 5,
+     "flowLpm": 20,
+     "ambientTempC": 8,
+     "cop": 5.81,
+     "valid": true
+    },
+    "version": {
+     "programVersionRaw": 433,
+     "programVersion": "v4.3.3",
+     "deviceToolingNo": 7,
+     "productType": 1,
+     "productTypeId": 2,
+     "protocolVersion": 143,
+     "protocolVersionFormatted": "v1.4.3"
+    },
+    "sensors": {
+     "compRunningFreq": {
+      "address": 64,
+      "raw": 45,
+      "value": 45,
+      "unit": "Hz",
+      "label": "Compressor Running Frequency"
+     },
+     "compTargetFreq": {
+      "address": 39,
+      "raw": 50,
+      "value": 50,
+      "unit": "Hz",
+      "label": "Compressor Target Frequency"
+     },
+     "fanSpeed": {
+      "address": 65,
+      "raw": 600,
+      "value": 600,
+      "unit": "RPM",
+      "label": "Fan Running Speed"
+     },
+     "eevStep": {
+      "address": 66,
+      "raw": 300,
+      "value": 300,
+      "unit": "P",
+      "label": "EEV Open Step"
+     },
+     "eviStep": {
+      "address": 67,
+      "raw": 100,
+      "value": 100,
+      "unit": "P",
+      "label": "EVI Valve Open Step"
+     },
+     "pumpPwm": {
+      "address": 87,
+      "raw": 80,
+      "value": 80,
+      "unit": "%",
+      "label": "Water Pump Speed PWM"
+     },
+     "waterFlow": {
+      "address": 88,
+      "raw": 20,
+      "value": 20,
+      "unit": "L/min",
+      "label": "Water Flow"
+     },
+     "acVoltage": {
+      "address": 68,
+      "raw": 230,
+      "value": 227.7,
+      "unit": "V",
+      "label": "AC Input Voltage"
+     },
+     "acCurrent": {
+      "address": 69,
+      "raw": 55,
+      "value": 4,
+      "unit": "A",
+      "label": "AC Input Current"
+     },
+     "compPhaseI": {
+      "address": 70,
+      "raw": 60,
+      "value": 6,
+      "unit": "A",
+      "label": "Compressor Phase Current"
+     },
+     "unitVoltage": {
+      "address": 90,
+      "raw": 230,
+      "value": 230,
+      "unit": "V",
+      "label": "Unit Input Voltage"
+     },
+     "unitCurrent": {
+      "address": 91,
+      "raw": 520,
+      "value": 5.2,
+      "unit": "A",
+      "label": "Unit Input Current"
+     },
+     "unitPower": {
+      "address": 92,
+      "raw": 120,
+      "value": 1.2,
+      "unit": "kW",
+      "label": "Unit Input Power"
+     },
+     "totalEnergy": {
+      "address": 93,
+      "raw": 4321,
+      "value": 4321,
+      "unit": "kWh",
+      "label": "Total Energy Consumption"
+     },
+     "ipmTemp": {
+      "address": 71,
+      "raw": 40,
+      "value": 40,
+      "unit": "°C",
+      "label": "Compressor IPM Temp"
+     },
+     "hpSatTemp": {
+      "address": 72,
+      "raw": 45,
+      "value": 45,
+      "unit": "°C",
+      "label": "High Pressure Saturation Temp"
+     },
+     "lpSatTemp": {
+      "address": 73,
+      "raw": 2,
+      "value": 2,
+      "unit": "°C",
+      "label": "Low Pressure Saturation Temp"
+     },
+     "ambientT1": {
+      "address": 74,
+      "raw": 8,
+      "value": 8,
+      "unit": "°C",
+      "label": "Ambient Temp (T1)"
+     },
+     "outerCoilT2": {
+      "address": 75,
+      "raw": 3,
+      "value": 3,
+      "unit": "°C",
+      "label": "Outer Coil Temp (T2)"
+     },
+     "innerCoilT3": {
+      "address": 76,
+      "raw": 30,
+      "value": 30,
+      "unit": "°C",
+      "label": "Inner Coil Temp (T3)"
+     },
+     "suctionT4": {
+      "address": 77,
+      "raw": 5,
+      "value": 5,
+      "unit": "°C",
+      "label": "Suction Temp (T4)"
+     },
+     "exhaustT5": {
+      "address": 78,
+      "raw": 70,
+      "value": 70,
+      "unit": "°C",
+      "label": "Exhaust Temp (T5)"
+     },
+     "inletT6": {
+      "address": 79,
+      "raw": 30,
+      "value": 30,
+      "unit": "°C",
+      "label": "Water Inlet Temp (T6)"
+     },
+     "outletT7": {
+      "address": 80,
+      "raw": 35,
+      "value": 35,
+      "unit": "°C",
+      "label": "Water Outlet Temp (T7)"
+     },
+     "econInT8": {
+      "address": 81,
+      "raw": 20,
+      "value": 20,
+      "unit": "°C",
+      "label": "Economizer Inlet Temp (T8)"
+     },
+     "econOutT9": {
+      "address": 82,
+      "raw": 18,
+      "value": 18,
+      "unit": "°C",
+      "label": "Economizer Outlet Temp (T9)"
+     },
+     "dhwTankTemp": {
+      "address": 84,
+      "raw": 48,
+      "value": 48,
+      "unit": "°C",
+      "label": "DHW Tank Temperature"
+     },
+     "plateHxTemp": {
+      "address": 85,
+      "raw": 33,
+      "value": 33,
+      "unit": "°C",
+      "label": "Plate HX Exhaust Temp"
+     },
+     "dhwReturnTemp": {
+      "address": 89,
+      "raw": 40,
+      "value": 40,
+      "unit": "°C",
+      "label": "DHW Return Water Temp"
+     },
+     "bufferTankTemp": {
+      "address": 116,
+      "raw": 36,
+      "value": 36,
+      "unit": "°C",
+      "label": "Buffer Tank Temp"
+     },
+     "totalOutlet": {
+      "address": 117,
+      "raw": 35,
+      "value": 35,
+      "unit": "°C",
+      "label": "Total Water Outlet Temp"
+     },
+     "zone1MixTemp": {
+      "address": 124,
+      "raw": 32,
+      "value": 32,
+      "unit": "°C",
+      "label": "Zone 1 Mixing Temp"
+     },
+     "zone2Temp": {
+      "address": 115,
+      "raw": 21,
+      "value": 21,
+      "unit": "°C",
+      "label": "Zone 2 Temp"
+     },
+     "bPhaseVoltage": {
+      "address": 118,
+      "raw": 231,
+      "value": 231,
+      "unit": "V",
+      "label": "B Phase Input Voltage"
+     },
+     "bPhaseCurrent": {
+      "address": 119,
+      "raw": 310,
+      "value": 3.1,
+      "unit": "A",
+      "label": "B Phase Input Current"
+     },
+     "cPhaseVoltage": {
+      "address": 120,
+      "raw": 229,
+      "value": 229,
+      "unit": "V",
+      "label": "C Phase Input Voltage"
+     },
+     "cPhaseCurrent": {
+      "address": 121,
+      "raw": 305,
+      "value": 3.0500000000000003,
+      "unit": "A",
+      "label": "C Phase Input Current"
+     }
+    },
+    "diy": {
+     "active": false,
+     "slopeK": -0.5,
+     "interceptB": 55,
+     "calcSetpoint": [
+      51,
+      47.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "running_x10",
+   "snapshot": {
+    "sourcePollGroup": "manual",
+    "status": {
+     "running": true,
+     "waiting": false,
+     "defrosting": false,
+     "antifreeze": false,
+     "sterilization": false,
+     "compressorOn": true,
+     "faultAlarm": false,
+     "faultShutdown": false,
+     "activeFaults": []
+    },
+    "control": {
+     "on": true,
+     "mode": 1,
+     "modeName": "Heating",
+     "userMode": 0,
+     "heatingSetpointC": 45,
+     "coolingSetpointC": 12,
+     "dhwSetpointC": 50,
+     "floorSetpointC": 35,
+     "heatingCurve": 3,
+     "hotWaterCurve": 2,
+     "backwaterMode": 1,
+     "protocolVersion": 143,
+     "coilsAvailable": true,
+     "tempControlMode": 1,
+     "acReturnDiffC": 5,
+     "floorReturnDiffC": 3,
+     "dhwReturnDiffC": 5,
+     "hotWaterHeatSourceReturnDiffC": 4,
+     "heatingHeatSourceReturnDiffC": 6,
+     "heatingLimits": {
+      "min": 15,
+      "max": 50
+     }
+    },
+    "power": {
+     "inputPowerKw": 1.2,
+     "inputCurrentA": 5.2,
+     "inputVoltageV": 230,
+     "totalEnergyKwh": 4321,
+     "derivedPowerKw": 1.2,
+     "acVoltageV": 227.7,
+     "acCurrentA": 4,
+     "powerSource": "unit-direct"
+    },
+    "cop": {
+     "thermalPowerKw": 6.977,
+     "electricalPowerKw": 1.2,
+     "deltaTc": 5,
+     "flowLpm": 20,
+     "ambientTempC": 8,
+     "cop": 5.81,
+     "valid": true
+    },
+    "version": {
+     "programVersionRaw": 433,
+     "programVersion": "v4.3.3",
+     "deviceToolingNo": 7,
+     "productType": 1,
+     "productTypeId": 2,
+     "protocolVersion": 143,
+     "protocolVersionFormatted": "v1.4.3"
+    },
+    "sensors": {
+     "compRunningFreq": {
+      "address": 64,
+      "raw": 45,
+      "value": 45,
+      "unit": "Hz",
+      "label": "Compressor Running Frequency"
+     },
+     "compTargetFreq": {
+      "address": 39,
+      "raw": 50,
+      "value": 50,
+      "unit": "Hz",
+      "label": "Compressor Target Frequency"
+     },
+     "fanSpeed": {
+      "address": 65,
+      "raw": 600,
+      "value": 600,
+      "unit": "RPM",
+      "label": "Fan Running Speed"
+     },
+     "eevStep": {
+      "address": 66,
+      "raw": 300,
+      "value": 300,
+      "unit": "P",
+      "label": "EEV Open Step"
+     },
+     "eviStep": {
+      "address": 67,
+      "raw": 100,
+      "value": 100,
+      "unit": "P",
+      "label": "EVI Valve Open Step"
+     },
+     "pumpPwm": {
+      "address": 87,
+      "raw": 80,
+      "value": 80,
+      "unit": "%",
+      "label": "Water Pump Speed PWM"
+     },
+     "waterFlow": {
+      "address": 88,
+      "raw": 20,
+      "value": 20,
+      "unit": "L/min",
+      "label": "Water Flow"
+     },
+     "acVoltage": {
+      "address": 68,
+      "raw": 230,
+      "value": 227.7,
+      "unit": "V",
+      "label": "AC Input Voltage"
+     },
+     "acCurrent": {
+      "address": 69,
+      "raw": 55,
+      "value": 4,
+      "unit": "A",
+      "label": "AC Input Current"
+     },
+     "compPhaseI": {
+      "address": 70,
+      "raw": 60,
+      "value": 6,
+      "unit": "A",
+      "label": "Compressor Phase Current"
+     },
+     "unitVoltage": {
+      "address": 90,
+      "raw": 230,
+      "value": 230,
+      "unit": "V",
+      "label": "Unit Input Voltage"
+     },
+     "unitCurrent": {
+      "address": 91,
+      "raw": 520,
+      "value": 5.2,
+      "unit": "A",
+      "label": "Unit Input Current"
+     },
+     "unitPower": {
+      "address": 92,
+      "raw": 120,
+      "value": 1.2,
+      "unit": "kW",
+      "label": "Unit Input Power"
+     },
+     "totalEnergy": {
+      "address": 93,
+      "raw": 4321,
+      "value": 4321,
+      "unit": "kWh",
+      "label": "Total Energy Consumption"
+     },
+     "ipmTemp": {
+      "address": 71,
+      "raw": 400,
+      "value": 40,
+      "unit": "°C",
+      "label": "Compressor IPM Temp"
+     },
+     "hpSatTemp": {
+      "address": 72,
+      "raw": 450,
+      "value": 45,
+      "unit": "°C",
+      "label": "High Pressure Saturation Temp"
+     },
+     "lpSatTemp": {
+      "address": 73,
+      "raw": 20,
+      "value": 2,
+      "unit": "°C",
+      "label": "Low Pressure Saturation Temp"
+     },
+     "ambientT1": {
+      "address": 74,
+      "raw": 80,
+      "value": 8,
+      "unit": "°C",
+      "label": "Ambient Temp (T1)"
+     },
+     "outerCoilT2": {
+      "address": 75,
+      "raw": 30,
+      "value": 3,
+      "unit": "°C",
+      "label": "Outer Coil Temp (T2)"
+     },
+     "innerCoilT3": {
+      "address": 76,
+      "raw": 300,
+      "value": 30,
+      "unit": "°C",
+      "label": "Inner Coil Temp (T3)"
+     },
+     "suctionT4": {
+      "address": 77,
+      "raw": 50,
+      "value": 5,
+      "unit": "°C",
+      "label": "Suction Temp (T4)"
+     },
+     "exhaustT5": {
+      "address": 78,
+      "raw": 700,
+      "value": 70,
+      "unit": "°C",
+      "label": "Exhaust Temp (T5)"
+     },
+     "inletT6": {
+      "address": 79,
+      "raw": 300,
+      "value": 30,
+      "unit": "°C",
+      "label": "Water Inlet Temp (T6)"
+     },
+     "outletT7": {
+      "address": 80,
+      "raw": 350,
+      "value": 35,
+      "unit": "°C",
+      "label": "Water Outlet Temp (T7)"
+     },
+     "econInT8": {
+      "address": 81,
+      "raw": 200,
+      "value": 20,
+      "unit": "°C",
+      "label": "Economizer Inlet Temp (T8)"
+     },
+     "econOutT9": {
+      "address": 82,
+      "raw": 180,
+      "value": 18,
+      "unit": "°C",
+      "label": "Economizer Outlet Temp (T9)"
+     },
+     "dhwTankTemp": {
+      "address": 84,
+      "raw": 480,
+      "value": 48,
+      "unit": "°C",
+      "label": "DHW Tank Temperature"
+     },
+     "plateHxTemp": {
+      "address": 85,
+      "raw": 330,
+      "value": 33,
+      "unit": "°C",
+      "label": "Plate HX Exhaust Temp"
+     },
+     "dhwReturnTemp": {
+      "address": 89,
+      "raw": 400,
+      "value": 40,
+      "unit": "°C",
+      "label": "DHW Return Water Temp"
+     },
+     "bufferTankTemp": {
+      "address": 116,
+      "raw": 360,
+      "value": 36,
+      "unit": "°C",
+      "label": "Buffer Tank Temp"
+     },
+     "totalOutlet": {
+      "address": 117,
+      "raw": 350,
+      "value": 35,
+      "unit": "°C",
+      "label": "Total Water Outlet Temp"
+     },
+     "zone1MixTemp": {
+      "address": 124,
+      "raw": 320,
+      "value": 32,
+      "unit": "°C",
+      "label": "Zone 1 Mixing Temp"
+     },
+     "zone2Temp": {
+      "address": 115,
+      "raw": 210,
+      "value": 21,
+      "unit": "°C",
+      "label": "Zone 2 Temp"
+     },
+     "bPhaseVoltage": {
+      "address": 118,
+      "raw": 231,
+      "value": 231,
+      "unit": "V",
+      "label": "B Phase Input Voltage"
+     },
+     "bPhaseCurrent": {
+      "address": 119,
+      "raw": 310,
+      "value": 3.1,
+      "unit": "A",
+      "label": "B Phase Input Current"
+     },
+     "cPhaseVoltage": {
+      "address": 120,
+      "raw": 229,
+      "value": 229,
+      "unit": "V",
+      "label": "C Phase Input Voltage"
+     },
+     "cPhaseCurrent": {
+      "address": 121,
+      "raw": 305,
+      "value": 3.0500000000000003,
+      "unit": "A",
+      "label": "C Phase Input Current"
+     }
+    },
+    "diy": {
+     "active": false,
+     "slopeK": -0.5,
+     "interceptB": 55,
+     "calcSetpoint": [
+      51,
+      47.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "negative_faults_diy",
+   "snapshot": {
+    "sourcePollGroup": "manual",
+    "status": {
+     "running": false,
+     "waiting": false,
+     "defrosting": true,
+     "antifreeze": true,
+     "sterilization": true,
+     "compressorOn": false,
+     "faultAlarm": true,
+     "faultShutdown": false,
+     "activeFaults": [
+      "F1.WRONG_PHASE",
+      "F1.WATER_FLOW",
+      "F3.PHASE_SEQ_DISCONNECT"
+     ]
+    },
+    "control": {
+     "on": true,
+     "mode": 1,
+     "modeName": "Heating",
+     "userMode": 0,
+     "heatingSetpointC": 45,
+     "coolingSetpointC": 12,
+     "dhwSetpointC": 50,
+     "floorSetpointC": 35,
+     "heatingCurve": 3,
+     "hotWaterCurve": 2,
+     "backwaterMode": 1,
+     "protocolVersion": 143,
+     "coilsAvailable": true,
+     "tempControlMode": 1,
+     "acReturnDiffC": 5,
+     "floorReturnDiffC": 3,
+     "dhwReturnDiffC": 5,
+     "hotWaterHeatSourceReturnDiffC": 4,
+     "heatingHeatSourceReturnDiffC": 6,
+     "heatingLimits": {
+      "min": 15,
+      "max": 50
+     }
+    },
+    "power": {
+     "inputPowerKw": 1.2,
+     "inputCurrentA": 5.2,
+     "inputVoltageV": 230,
+     "totalEnergyKwh": 4321,
+     "derivedPowerKw": 1.2,
+     "acVoltageV": 227.7,
+     "acCurrentA": 4,
+     "powerSource": "unit-direct"
+    },
+    "cop": {
+     "thermalPowerKw": 6.977,
+     "electricalPowerKw": 1.2,
+     "deltaTc": 5,
+     "flowLpm": 20,
+     "ambientTempC": -7,
+     "cop": 5.81,
+     "valid": true
+    },
+    "version": {
+     "programVersionRaw": 433,
+     "programVersion": "v4.3.3",
+     "deviceToolingNo": 7,
+     "productType": 1,
+     "productTypeId": 2,
+     "protocolVersion": 143,
+     "protocolVersionFormatted": "v1.4.3"
+    },
+    "sensors": {
+     "compRunningFreq": {
+      "address": 64,
+      "raw": 0,
+      "value": 0,
+      "unit": "Hz",
+      "label": "Compressor Running Frequency"
+     },
+     "compTargetFreq": {
+      "address": 39,
+      "raw": 50,
+      "value": 50,
+      "unit": "Hz",
+      "label": "Compressor Target Frequency"
+     },
+     "fanSpeed": {
+      "address": 65,
+      "raw": 600,
+      "value": 600,
+      "unit": "RPM",
+      "label": "Fan Running Speed"
+     },
+     "eevStep": {
+      "address": 66,
+      "raw": 300,
+      "value": 300,
+      "unit": "P",
+      "label": "EEV Open Step"
+     },
+     "eviStep": {
+      "address": 67,
+      "raw": 100,
+      "value": 100,
+      "unit": "P",
+      "label": "EVI Valve Open Step"
+     },
+     "pumpPwm": {
+      "address": 87,
+      "raw": 80,
+      "value": 80,
+      "unit": "%",
+      "label": "Water Pump Speed PWM"
+     },
+     "waterFlow": {
+      "address": 88,
+      "raw": 20,
+      "value": 20,
+      "unit": "L/min",
+      "label": "Water Flow"
+     },
+     "acVoltage": {
+      "address": 68,
+      "raw": 230,
+      "value": 227.7,
+      "unit": "V",
+      "label": "AC Input Voltage"
+     },
+     "acCurrent": {
+      "address": 69,
+      "raw": 55,
+      "value": 4,
+      "unit": "A",
+      "label": "AC Input Current"
+     },
+     "compPhaseI": {
+      "address": 70,
+      "raw": 60,
+      "value": 6,
+      "unit": "A",
+      "label": "Compressor Phase Current"
+     },
+     "unitVoltage": {
+      "address": 90,
+      "raw": 230,
+      "value": 230,
+      "unit": "V",
+      "label": "Unit Input Voltage"
+     },
+     "unitCurrent": {
+      "address": 91,
+      "raw": 520,
+      "value": 5.2,
+      "unit": "A",
+      "label": "Unit Input Current"
+     },
+     "unitPower": {
+      "address": 92,
+      "raw": 120,
+      "value": 1.2,
+      "unit": "kW",
+      "label": "Unit Input Power"
+     },
+     "totalEnergy": {
+      "address": 93,
+      "raw": 4321,
+      "value": 4321,
+      "unit": "kWh",
+      "label": "Total Energy Consumption"
+     },
+     "ipmTemp": {
+      "address": 71,
+      "raw": 40,
+      "value": 40,
+      "unit": "°C",
+      "label": "Compressor IPM Temp"
+     },
+     "hpSatTemp": {
+      "address": 72,
+      "raw": 45,
+      "value": 45,
+      "unit": "°C",
+      "label": "High Pressure Saturation Temp"
+     },
+     "lpSatTemp": {
+      "address": 73,
+      "raw": -15,
+      "value": -15,
+      "unit": "°C",
+      "label": "Low Pressure Saturation Temp"
+     },
+     "ambientT1": {
+      "address": 74,
+      "raw": -7,
+      "value": -7,
+      "unit": "°C",
+      "label": "Ambient Temp (T1)"
+     },
+     "outerCoilT2": {
+      "address": 75,
+      "raw": -12,
+      "value": -12,
+      "unit": "°C",
+      "label": "Outer Coil Temp (T2)"
+     },
+     "innerCoilT3": {
+      "address": 76,
+      "raw": 30,
+      "value": 30,
+      "unit": "°C",
+      "label": "Inner Coil Temp (T3)"
+     },
+     "suctionT4": {
+      "address": 77,
+      "raw": 5,
+      "value": 5,
+      "unit": "°C",
+      "label": "Suction Temp (T4)"
+     },
+     "exhaustT5": {
+      "address": 78,
+      "raw": 70,
+      "value": 70,
+      "unit": "°C",
+      "label": "Exhaust Temp (T5)"
+     },
+     "inletT6": {
+      "address": 79,
+      "raw": 30,
+      "value": 30,
+      "unit": "°C",
+      "label": "Water Inlet Temp (T6)"
+     },
+     "outletT7": {
+      "address": 80,
+      "raw": 35,
+      "value": 35,
+      "unit": "°C",
+      "label": "Water Outlet Temp (T7)"
+     },
+     "econInT8": {
+      "address": 81,
+      "raw": 20,
+      "value": 20,
+      "unit": "°C",
+      "label": "Economizer Inlet Temp (T8)"
+     },
+     "econOutT9": {
+      "address": 82,
+      "raw": 18,
+      "value": 18,
+      "unit": "°C",
+      "label": "Economizer Outlet Temp (T9)"
+     },
+     "dhwTankTemp": {
+      "address": 84,
+      "raw": 48,
+      "value": 48,
+      "unit": "°C",
+      "label": "DHW Tank Temperature"
+     },
+     "plateHxTemp": {
+      "address": 85,
+      "raw": 33,
+      "value": 33,
+      "unit": "°C",
+      "label": "Plate HX Exhaust Temp"
+     },
+     "dhwReturnTemp": {
+      "address": 89,
+      "raw": 40,
+      "value": 40,
+      "unit": "°C",
+      "label": "DHW Return Water Temp"
+     },
+     "bufferTankTemp": {
+      "address": 116,
+      "raw": 36,
+      "value": 36,
+      "unit": "°C",
+      "label": "Buffer Tank Temp"
+     },
+     "totalOutlet": {
+      "address": 117,
+      "raw": 35,
+      "value": 35,
+      "unit": "°C",
+      "label": "Total Water Outlet Temp"
+     },
+     "zone1MixTemp": {
+      "address": 124,
+      "raw": 32,
+      "value": 32,
+      "unit": "°C",
+      "label": "Zone 1 Mixing Temp"
+     },
+     "zone2Temp": {
+      "address": 115,
+      "raw": 21,
+      "value": 21,
+      "unit": "°C",
+      "label": "Zone 2 Temp"
+     },
+     "bPhaseVoltage": {
+      "address": 118,
+      "raw": 231,
+      "value": 231,
+      "unit": "V",
+      "label": "B Phase Input Voltage"
+     },
+     "bPhaseCurrent": {
+      "address": 119,
+      "raw": 310,
+      "value": 3.1,
+      "unit": "A",
+      "label": "B Phase Input Current"
+     },
+     "cPhaseVoltage": {
+      "address": 120,
+      "raw": 229,
+      "value": 229,
+      "unit": "V",
+      "label": "C Phase Input Voltage"
+     },
+     "cPhaseCurrent": {
+      "address": 121,
+      "raw": 305,
+      "value": 3.0500000000000003,
+      "unit": "A",
+      "label": "C Phase Input Current"
+     }
+    },
+    "diy": {
+     "active": true,
+     "slopeK": -0.5,
+     "interceptB": 55,
+     "calcSetpoint": [
+      51,
+      47.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "power_unit_derived",
+   "snapshot": {
+    "sourcePollGroup": "manual",
+    "status": {
+     "running": true,
+     "waiting": false,
+     "defrosting": false,
+     "antifreeze": false,
+     "sterilization": false,
+     "compressorOn": true,
+     "faultAlarm": false,
+     "faultShutdown": false,
+     "activeFaults": []
+    },
+    "control": {
+     "on": true,
+     "mode": 1,
+     "modeName": "Heating",
+     "userMode": 0,
+     "heatingSetpointC": 45,
+     "coolingSetpointC": 12,
+     "dhwSetpointC": 50,
+     "floorSetpointC": 35,
+     "heatingCurve": 3,
+     "hotWaterCurve": 2,
+     "backwaterMode": 1,
+     "protocolVersion": 143,
+     "coilsAvailable": true,
+     "tempControlMode": 1,
+     "acReturnDiffC": 5,
+     "floorReturnDiffC": 3,
+     "dhwReturnDiffC": 5,
+     "hotWaterHeatSourceReturnDiffC": 4,
+     "heatingHeatSourceReturnDiffC": 6,
+     "heatingLimits": {
+      "min": 15,
+      "max": 50
+     }
+    },
+    "power": {
+     "inputPowerKw": 1.196,
+     "inputCurrentA": 5.2,
+     "inputVoltageV": 230,
+     "totalEnergyKwh": 4321,
+     "derivedPowerKw": 1.196,
+     "acVoltageV": 227.7,
+     "acCurrentA": 4,
+     "powerSource": "unit-derived"
+    },
+    "cop": {
+     "thermalPowerKw": 6.977,
+     "electricalPowerKw": 1.196,
+     "deltaTc": 5,
+     "flowLpm": 20,
+     "ambientTempC": 8,
+     "cop": 5.83,
+     "valid": true
+    },
+    "version": {
+     "programVersionRaw": 433,
+     "programVersion": "v4.3.3",
+     "deviceToolingNo": 7,
+     "productType": 1,
+     "productTypeId": 2,
+     "protocolVersion": 143,
+     "protocolVersionFormatted": "v1.4.3"
+    },
+    "sensors": {
+     "compRunningFreq": {
+      "address": 64,
+      "raw": 45,
+      "value": 45,
+      "unit": "Hz",
+      "label": "Compressor Running Frequency"
+     },
+     "compTargetFreq": {
+      "address": 39,
+      "raw": 50,
+      "value": 50,
+      "unit": "Hz",
+      "label": "Compressor Target Frequency"
+     },
+     "fanSpeed": {
+      "address": 65,
+      "raw": 600,
+      "value": 600,
+      "unit": "RPM",
+      "label": "Fan Running Speed"
+     },
+     "eevStep": {
+      "address": 66,
+      "raw": 300,
+      "value": 300,
+      "unit": "P",
+      "label": "EEV Open Step"
+     },
+     "eviStep": {
+      "address": 67,
+      "raw": 100,
+      "value": 100,
+      "unit": "P",
+      "label": "EVI Valve Open Step"
+     },
+     "pumpPwm": {
+      "address": 87,
+      "raw": 80,
+      "value": 80,
+      "unit": "%",
+      "label": "Water Pump Speed PWM"
+     },
+     "waterFlow": {
+      "address": 88,
+      "raw": 20,
+      "value": 20,
+      "unit": "L/min",
+      "label": "Water Flow"
+     },
+     "acVoltage": {
+      "address": 68,
+      "raw": 230,
+      "value": 227.7,
+      "unit": "V",
+      "label": "AC Input Voltage"
+     },
+     "acCurrent": {
+      "address": 69,
+      "raw": 55,
+      "value": 4,
+      "unit": "A",
+      "label": "AC Input Current"
+     },
+     "compPhaseI": {
+      "address": 70,
+      "raw": 60,
+      "value": 6,
+      "unit": "A",
+      "label": "Compressor Phase Current"
+     },
+     "unitVoltage": {
+      "address": 90,
+      "raw": 230,
+      "value": 230,
+      "unit": "V",
+      "label": "Unit Input Voltage"
+     },
+     "unitCurrent": {
+      "address": 91,
+      "raw": 520,
+      "value": 5.2,
+      "unit": "A",
+      "label": "Unit Input Current"
+     },
+     "unitPower": {
+      "address": 92,
+      "raw": 0,
+      "value": 0,
+      "unit": "kW",
+      "label": "Unit Input Power"
+     },
+     "totalEnergy": {
+      "address": 93,
+      "raw": 4321,
+      "value": 4321,
+      "unit": "kWh",
+      "label": "Total Energy Consumption"
+     },
+     "ipmTemp": {
+      "address": 71,
+      "raw": 40,
+      "value": 40,
+      "unit": "°C",
+      "label": "Compressor IPM Temp"
+     },
+     "hpSatTemp": {
+      "address": 72,
+      "raw": 45,
+      "value": 45,
+      "unit": "°C",
+      "label": "High Pressure Saturation Temp"
+     },
+     "lpSatTemp": {
+      "address": 73,
+      "raw": 2,
+      "value": 2,
+      "unit": "°C",
+      "label": "Low Pressure Saturation Temp"
+     },
+     "ambientT1": {
+      "address": 74,
+      "raw": 8,
+      "value": 8,
+      "unit": "°C",
+      "label": "Ambient Temp (T1)"
+     },
+     "outerCoilT2": {
+      "address": 75,
+      "raw": 3,
+      "value": 3,
+      "unit": "°C",
+      "label": "Outer Coil Temp (T2)"
+     },
+     "innerCoilT3": {
+      "address": 76,
+      "raw": 30,
+      "value": 30,
+      "unit": "°C",
+      "label": "Inner Coil Temp (T3)"
+     },
+     "suctionT4": {
+      "address": 77,
+      "raw": 5,
+      "value": 5,
+      "unit": "°C",
+      "label": "Suction Temp (T4)"
+     },
+     "exhaustT5": {
+      "address": 78,
+      "raw": 70,
+      "value": 70,
+      "unit": "°C",
+      "label": "Exhaust Temp (T5)"
+     },
+     "inletT6": {
+      "address": 79,
+      "raw": 30,
+      "value": 30,
+      "unit": "°C",
+      "label": "Water Inlet Temp (T6)"
+     },
+     "outletT7": {
+      "address": 80,
+      "raw": 35,
+      "value": 35,
+      "unit": "°C",
+      "label": "Water Outlet Temp (T7)"
+     },
+     "econInT8": {
+      "address": 81,
+      "raw": 20,
+      "value": 20,
+      "unit": "°C",
+      "label": "Economizer Inlet Temp (T8)"
+     },
+     "econOutT9": {
+      "address": 82,
+      "raw": 18,
+      "value": 18,
+      "unit": "°C",
+      "label": "Economizer Outlet Temp (T9)"
+     },
+     "dhwTankTemp": {
+      "address": 84,
+      "raw": 48,
+      "value": 48,
+      "unit": "°C",
+      "label": "DHW Tank Temperature"
+     },
+     "plateHxTemp": {
+      "address": 85,
+      "raw": 33,
+      "value": 33,
+      "unit": "°C",
+      "label": "Plate HX Exhaust Temp"
+     },
+     "dhwReturnTemp": {
+      "address": 89,
+      "raw": 40,
+      "value": 40,
+      "unit": "°C",
+      "label": "DHW Return Water Temp"
+     },
+     "bufferTankTemp": {
+      "address": 116,
+      "raw": 36,
+      "value": 36,
+      "unit": "°C",
+      "label": "Buffer Tank Temp"
+     },
+     "totalOutlet": {
+      "address": 117,
+      "raw": 35,
+      "value": 35,
+      "unit": "°C",
+      "label": "Total Water Outlet Temp"
+     },
+     "zone1MixTemp": {
+      "address": 124,
+      "raw": 32,
+      "value": 32,
+      "unit": "°C",
+      "label": "Zone 1 Mixing Temp"
+     },
+     "zone2Temp": {
+      "address": 115,
+      "raw": 21,
+      "value": 21,
+      "unit": "°C",
+      "label": "Zone 2 Temp"
+     },
+     "bPhaseVoltage": {
+      "address": 118,
+      "raw": 231,
+      "value": 231,
+      "unit": "V",
+      "label": "B Phase Input Voltage"
+     },
+     "bPhaseCurrent": {
+      "address": 119,
+      "raw": 310,
+      "value": 3.1,
+      "unit": "A",
+      "label": "B Phase Input Current"
+     },
+     "cPhaseVoltage": {
+      "address": 120,
+      "raw": 229,
+      "value": 229,
+      "unit": "V",
+      "label": "C Phase Input Voltage"
+     },
+     "cPhaseCurrent": {
+      "address": 121,
+      "raw": 305,
+      "value": 3.0500000000000003,
+      "unit": "A",
+      "label": "C Phase Input Current"
+     }
+    },
+    "diy": {
+     "active": false,
+     "slopeK": -0.5,
+     "interceptB": 55,
+     "calcSetpoint": [
+      51,
+      47.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "power_ac_derived",
+   "snapshot": {
+    "sourcePollGroup": "manual",
+    "status": {
+     "running": true,
+     "waiting": false,
+     "defrosting": false,
+     "antifreeze": false,
+     "sterilization": false,
+     "compressorOn": true,
+     "faultAlarm": false,
+     "faultShutdown": false,
+     "activeFaults": []
+    },
+    "control": {
+     "on": true,
+     "mode": 1,
+     "modeName": "Heating",
+     "userMode": 0,
+     "heatingSetpointC": 45,
+     "coolingSetpointC": 12,
+     "dhwSetpointC": 50,
+     "floorSetpointC": 35,
+     "heatingCurve": 3,
+     "hotWaterCurve": 2,
+     "backwaterMode": 1,
+     "protocolVersion": 143,
+     "coilsAvailable": true,
+     "tempControlMode": 1,
+     "acReturnDiffC": 5,
+     "floorReturnDiffC": 3,
+     "dhwReturnDiffC": 5,
+     "hotWaterHeatSourceReturnDiffC": 4,
+     "heatingHeatSourceReturnDiffC": 6,
+     "heatingLimits": {
+      "min": 15,
+      "max": 50
+     }
+    },
+    "power": {
+     "inputPowerKw": 0.723,
+     "inputCurrentA": 3.15,
+     "inputVoltageV": 229.7,
+     "totalEnergyKwh": 4321,
+     "derivedPowerKw": 0.723,
+     "acVoltageV": 229.7,
+     "acCurrentA": 3.15,
+     "powerSource": "ac-derived"
+    },
+    "cop": {
+     "thermalPowerKw": 6.977,
+     "electricalPowerKw": 0.723,
+     "deltaTc": 5,
+     "flowLpm": 20,
+     "ambientTempC": 8,
+     "cop": 9.65,
+     "valid": true
+    },
+    "version": {
+     "programVersionRaw": 433,
+     "programVersion": "v4.3.3",
+     "deviceToolingNo": 7,
+     "productType": 1,
+     "productTypeId": 2,
+     "protocolVersion": 143,
+     "protocolVersionFormatted": "v1.4.3"
+    },
+    "sensors": {
+     "compRunningFreq": {
+      "address": 64,
+      "raw": 45,
+      "value": 45,
+      "unit": "Hz",
+      "label": "Compressor Running Frequency"
+     },
+     "compTargetFreq": {
+      "address": 39,
+      "raw": 50,
+      "value": 50,
+      "unit": "Hz",
+      "label": "Compressor Target Frequency"
+     },
+     "fanSpeed": {
+      "address": 65,
+      "raw": 600,
+      "value": 600,
+      "unit": "RPM",
+      "label": "Fan Running Speed"
+     },
+     "eevStep": {
+      "address": 66,
+      "raw": 300,
+      "value": 300,
+      "unit": "P",
+      "label": "EEV Open Step"
+     },
+     "eviStep": {
+      "address": 67,
+      "raw": 100,
+      "value": 100,
+      "unit": "P",
+      "label": "EVI Valve Open Step"
+     },
+     "pumpPwm": {
+      "address": 87,
+      "raw": 80,
+      "value": 80,
+      "unit": "%",
+      "label": "Water Pump Speed PWM"
+     },
+     "waterFlow": {
+      "address": 88,
+      "raw": 20,
+      "value": 20,
+      "unit": "L/min",
+      "label": "Water Flow"
+     },
+     "acVoltage": {
+      "address": 68,
+      "raw": 232,
+      "value": 229.68,
+      "unit": "V",
+      "label": "AC Input Voltage"
+     },
+     "acCurrent": {
+      "address": 69,
+      "raw": 45,
+      "value": 3.15,
+      "unit": "A",
+      "label": "AC Input Current"
+     },
+     "compPhaseI": {
+      "address": 70,
+      "raw": 60,
+      "value": 6,
+      "unit": "A",
+      "label": "Compressor Phase Current"
+     },
+     "unitVoltage": {
+      "address": 90,
+      "raw": 0,
+      "value": 0,
+      "unit": "V",
+      "label": "Unit Input Voltage"
+     },
+     "unitCurrent": {
+      "address": 91,
+      "raw": 0,
+      "value": 0,
+      "unit": "A",
+      "label": "Unit Input Current"
+     },
+     "unitPower": {
+      "address": 92,
+      "raw": 0,
+      "value": 0,
+      "unit": "kW",
+      "label": "Unit Input Power"
+     },
+     "totalEnergy": {
+      "address": 93,
+      "raw": 4321,
+      "value": 4321,
+      "unit": "kWh",
+      "label": "Total Energy Consumption"
+     },
+     "ipmTemp": {
+      "address": 71,
+      "raw": 40,
+      "value": 40,
+      "unit": "°C",
+      "label": "Compressor IPM Temp"
+     },
+     "hpSatTemp": {
+      "address": 72,
+      "raw": 45,
+      "value": 45,
+      "unit": "°C",
+      "label": "High Pressure Saturation Temp"
+     },
+     "lpSatTemp": {
+      "address": 73,
+      "raw": 2,
+      "value": 2,
+      "unit": "°C",
+      "label": "Low Pressure Saturation Temp"
+     },
+     "ambientT1": {
+      "address": 74,
+      "raw": 8,
+      "value": 8,
+      "unit": "°C",
+      "label": "Ambient Temp (T1)"
+     },
+     "outerCoilT2": {
+      "address": 75,
+      "raw": 3,
+      "value": 3,
+      "unit": "°C",
+      "label": "Outer Coil Temp (T2)"
+     },
+     "innerCoilT3": {
+      "address": 76,
+      "raw": 30,
+      "value": 30,
+      "unit": "°C",
+      "label": "Inner Coil Temp (T3)"
+     },
+     "suctionT4": {
+      "address": 77,
+      "raw": 5,
+      "value": 5,
+      "unit": "°C",
+      "label": "Suction Temp (T4)"
+     },
+     "exhaustT5": {
+      "address": 78,
+      "raw": 70,
+      "value": 70,
+      "unit": "°C",
+      "label": "Exhaust Temp (T5)"
+     },
+     "inletT6": {
+      "address": 79,
+      "raw": 30,
+      "value": 30,
+      "unit": "°C",
+      "label": "Water Inlet Temp (T6)"
+     },
+     "outletT7": {
+      "address": 80,
+      "raw": 35,
+      "value": 35,
+      "unit": "°C",
+      "label": "Water Outlet Temp (T7)"
+     },
+     "econInT8": {
+      "address": 81,
+      "raw": 20,
+      "value": 20,
+      "unit": "°C",
+      "label": "Economizer Inlet Temp (T8)"
+     },
+     "econOutT9": {
+      "address": 82,
+      "raw": 18,
+      "value": 18,
+      "unit": "°C",
+      "label": "Economizer Outlet Temp (T9)"
+     },
+     "dhwTankTemp": {
+      "address": 84,
+      "raw": 48,
+      "value": 48,
+      "unit": "°C",
+      "label": "DHW Tank Temperature"
+     },
+     "plateHxTemp": {
+      "address": 85,
+      "raw": 33,
+      "value": 33,
+      "unit": "°C",
+      "label": "Plate HX Exhaust Temp"
+     },
+     "dhwReturnTemp": {
+      "address": 89,
+      "raw": 40,
+      "value": 40,
+      "unit": "°C",
+      "label": "DHW Return Water Temp"
+     },
+     "bufferTankTemp": {
+      "address": 116,
+      "raw": 36,
+      "value": 36,
+      "unit": "°C",
+      "label": "Buffer Tank Temp"
+     },
+     "totalOutlet": {
+      "address": 117,
+      "raw": 35,
+      "value": 35,
+      "unit": "°C",
+      "label": "Total Water Outlet Temp"
+     },
+     "zone1MixTemp": {
+      "address": 124,
+      "raw": 32,
+      "value": 32,
+      "unit": "°C",
+      "label": "Zone 1 Mixing Temp"
+     },
+     "zone2Temp": {
+      "address": 115,
+      "raw": 21,
+      "value": 21,
+      "unit": "°C",
+      "label": "Zone 2 Temp"
+     },
+     "bPhaseVoltage": {
+      "address": 118,
+      "raw": 231,
+      "value": 231,
+      "unit": "V",
+      "label": "B Phase Input Voltage"
+     },
+     "bPhaseCurrent": {
+      "address": 119,
+      "raw": 310,
+      "value": 3.1,
+      "unit": "A",
+      "label": "B Phase Input Current"
+     },
+     "cPhaseVoltage": {
+      "address": 120,
+      "raw": 229,
+      "value": 229,
+      "unit": "V",
+      "label": "C Phase Input Voltage"
+     },
+     "cPhaseCurrent": {
+      "address": 121,
+      "raw": 305,
+      "value": 3.0500000000000003,
+      "unit": "A",
+      "label": "C Phase Input Current"
+     }
+    },
+    "diy": {
+     "active": false,
+     "slopeK": -0.5,
+     "interceptB": 55,
+     "calcSetpoint": [
+      51,
+      47.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "power_none",
+   "snapshot": {
+    "sourcePollGroup": "manual",
+    "status": {
+     "running": true,
+     "waiting": false,
+     "defrosting": false,
+     "antifreeze": false,
+     "sterilization": false,
+     "compressorOn": true,
+     "faultAlarm": false,
+     "faultShutdown": false,
+     "activeFaults": []
+    },
+    "control": {
+     "on": true,
+     "mode": 1,
+     "modeName": "Heating",
+     "userMode": 0,
+     "heatingSetpointC": 45,
+     "coolingSetpointC": 12,
+     "dhwSetpointC": 50,
+     "floorSetpointC": 35,
+     "heatingCurve": 3,
+     "hotWaterCurve": 2,
+     "backwaterMode": 1,
+     "protocolVersion": 143,
+     "coilsAvailable": true,
+     "tempControlMode": 1,
+     "acReturnDiffC": 5,
+     "floorReturnDiffC": 3,
+     "dhwReturnDiffC": 5,
+     "hotWaterHeatSourceReturnDiffC": 4,
+     "heatingHeatSourceReturnDiffC": 6,
+     "heatingLimits": {
+      "min": 15,
+      "max": 50
+     }
+    },
+    "power": {
+     "inputPowerKw": 0,
+     "inputCurrentA": 0,
+     "inputVoltageV": 0,
+     "totalEnergyKwh": 4321,
+     "derivedPowerKw": 0,
+     "acVoltageV": 0,
+     "acCurrentA": 0,
+     "powerSource": "none"
+    },
+    "cop": {
+     "thermalPowerKw": 6.977,
+     "electricalPowerKw": 0,
+     "deltaTc": 5,
+     "flowLpm": 20,
+     "ambientTempC": 8,
+     "cop": 0,
+     "valid": false,
+     "reason": "Elektrisch vermogen niet beschikbaar (0x005C=0). Externe kWh meter aanbevolen."
+    },
+    "version": {
+     "programVersionRaw": 433,
+     "programVersion": "v4.3.3",
+     "deviceToolingNo": 7,
+     "productType": 1,
+     "productTypeId": 2,
+     "protocolVersion": 143,
+     "protocolVersionFormatted": "v1.4.3"
+    },
+    "sensors": {
+     "compRunningFreq": {
+      "address": 64,
+      "raw": 45,
+      "value": 45,
+      "unit": "Hz",
+      "label": "Compressor Running Frequency"
+     },
+     "compTargetFreq": {
+      "address": 39,
+      "raw": 50,
+      "value": 50,
+      "unit": "Hz",
+      "label": "Compressor Target Frequency"
+     },
+     "fanSpeed": {
+      "address": 65,
+      "raw": 600,
+      "value": 600,
+      "unit": "RPM",
+      "label": "Fan Running Speed"
+     },
+     "eevStep": {
+      "address": 66,
+      "raw": 300,
+      "value": 300,
+      "unit": "P",
+      "label": "EEV Open Step"
+     },
+     "eviStep": {
+      "address": 67,
+      "raw": 100,
+      "value": 100,
+      "unit": "P",
+      "label": "EVI Valve Open Step"
+     },
+     "pumpPwm": {
+      "address": 87,
+      "raw": 80,
+      "value": 80,
+      "unit": "%",
+      "label": "Water Pump Speed PWM"
+     },
+     "waterFlow": {
+      "address": 88,
+      "raw": 20,
+      "value": 20,
+      "unit": "L/min",
+      "label": "Water Flow"
+     },
+     "acVoltage": {
+      "address": 68,
+      "raw": 0,
+      "value": 0,
+      "unit": "V",
+      "label": "AC Input Voltage"
+     },
+     "acCurrent": {
+      "address": 69,
+      "raw": 0,
+      "value": 0,
+      "unit": "A",
+      "label": "AC Input Current"
+     },
+     "compPhaseI": {
+      "address": 70,
+      "raw": 60,
+      "value": 6,
+      "unit": "A",
+      "label": "Compressor Phase Current"
+     },
+     "unitVoltage": {
+      "address": 90,
+      "raw": 0,
+      "value": 0,
+      "unit": "V",
+      "label": "Unit Input Voltage"
+     },
+     "unitCurrent": {
+      "address": 91,
+      "raw": 0,
+      "value": 0,
+      "unit": "A",
+      "label": "Unit Input Current"
+     },
+     "unitPower": {
+      "address": 92,
+      "raw": 0,
+      "value": 0,
+      "unit": "kW",
+      "label": "Unit Input Power"
+     },
+     "totalEnergy": {
+      "address": 93,
+      "raw": 4321,
+      "value": 4321,
+      "unit": "kWh",
+      "label": "Total Energy Consumption"
+     },
+     "ipmTemp": {
+      "address": 71,
+      "raw": 40,
+      "value": 40,
+      "unit": "°C",
+      "label": "Compressor IPM Temp"
+     },
+     "hpSatTemp": {
+      "address": 72,
+      "raw": 45,
+      "value": 45,
+      "unit": "°C",
+      "label": "High Pressure Saturation Temp"
+     },
+     "lpSatTemp": {
+      "address": 73,
+      "raw": 2,
+      "value": 2,
+      "unit": "°C",
+      "label": "Low Pressure Saturation Temp"
+     },
+     "ambientT1": {
+      "address": 74,
+      "raw": 8,
+      "value": 8,
+      "unit": "°C",
+      "label": "Ambient Temp (T1)"
+     },
+     "outerCoilT2": {
+      "address": 75,
+      "raw": 3,
+      "value": 3,
+      "unit": "°C",
+      "label": "Outer Coil Temp (T2)"
+     },
+     "innerCoilT3": {
+      "address": 76,
+      "raw": 30,
+      "value": 30,
+      "unit": "°C",
+      "label": "Inner Coil Temp (T3)"
+     },
+     "suctionT4": {
+      "address": 77,
+      "raw": 5,
+      "value": 5,
+      "unit": "°C",
+      "label": "Suction Temp (T4)"
+     },
+     "exhaustT5": {
+      "address": 78,
+      "raw": 70,
+      "value": 70,
+      "unit": "°C",
+      "label": "Exhaust Temp (T5)"
+     },
+     "inletT6": {
+      "address": 79,
+      "raw": 30,
+      "value": 30,
+      "unit": "°C",
+      "label": "Water Inlet Temp (T6)"
+     },
+     "outletT7": {
+      "address": 80,
+      "raw": 35,
+      "value": 35,
+      "unit": "°C",
+      "label": "Water Outlet Temp (T7)"
+     },
+     "econInT8": {
+      "address": 81,
+      "raw": 20,
+      "value": 20,
+      "unit": "°C",
+      "label": "Economizer Inlet Temp (T8)"
+     },
+     "econOutT9": {
+      "address": 82,
+      "raw": 18,
+      "value": 18,
+      "unit": "°C",
+      "label": "Economizer Outlet Temp (T9)"
+     },
+     "dhwTankTemp": {
+      "address": 84,
+      "raw": 48,
+      "value": 48,
+      "unit": "°C",
+      "label": "DHW Tank Temperature"
+     },
+     "plateHxTemp": {
+      "address": 85,
+      "raw": 33,
+      "value": 33,
+      "unit": "°C",
+      "label": "Plate HX Exhaust Temp"
+     },
+     "dhwReturnTemp": {
+      "address": 89,
+      "raw": 40,
+      "value": 40,
+      "unit": "°C",
+      "label": "DHW Return Water Temp"
+     },
+     "bufferTankTemp": {
+      "address": 116,
+      "raw": 36,
+      "value": 36,
+      "unit": "°C",
+      "label": "Buffer Tank Temp"
+     },
+     "totalOutlet": {
+      "address": 117,
+      "raw": 35,
+      "value": 35,
+      "unit": "°C",
+      "label": "Total Water Outlet Temp"
+     },
+     "zone1MixTemp": {
+      "address": 124,
+      "raw": 32,
+      "value": 32,
+      "unit": "°C",
+      "label": "Zone 1 Mixing Temp"
+     },
+     "zone2Temp": {
+      "address": 115,
+      "raw": 21,
+      "value": 21,
+      "unit": "°C",
+      "label": "Zone 2 Temp"
+     },
+     "bPhaseVoltage": {
+      "address": 118,
+      "raw": 231,
+      "value": 231,
+      "unit": "V",
+      "label": "B Phase Input Voltage"
+     },
+     "bPhaseCurrent": {
+      "address": 119,
+      "raw": 310,
+      "value": 3.1,
+      "unit": "A",
+      "label": "B Phase Input Current"
+     },
+     "cPhaseVoltage": {
+      "address": 120,
+      "raw": 229,
+      "value": 229,
+      "unit": "V",
+      "label": "C Phase Input Voltage"
+     },
+     "cPhaseCurrent": {
+      "address": 121,
+      "raw": 305,
+      "value": 3.0500000000000003,
+      "unit": "A",
+      "label": "C Phase Input Current"
+     }
+    },
+    "diy": {
+     "active": false,
+     "slopeK": -0.5,
+     "interceptB": 55,
+     "calcSetpoint": [
+      51,
+      47.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "cop_external_flow",
+   "snapshot": {
+    "sourcePollGroup": "manual",
+    "status": {
+     "running": true,
+     "waiting": false,
+     "defrosting": false,
+     "antifreeze": false,
+     "sterilization": false,
+     "compressorOn": true,
+     "faultAlarm": false,
+     "faultShutdown": false,
+     "activeFaults": []
+    },
+    "control": {
+     "on": true,
+     "mode": 1,
+     "modeName": "Heating",
+     "userMode": 0,
+     "heatingSetpointC": 45,
+     "coolingSetpointC": 12,
+     "dhwSetpointC": 50,
+     "floorSetpointC": 35,
+     "heatingCurve": 3,
+     "hotWaterCurve": 2,
+     "backwaterMode": 1,
+     "protocolVersion": 143,
+     "coilsAvailable": true,
+     "tempControlMode": 1,
+     "acReturnDiffC": 5,
+     "floorReturnDiffC": 3,
+     "dhwReturnDiffC": 5,
+     "hotWaterHeatSourceReturnDiffC": 4,
+     "heatingHeatSourceReturnDiffC": 6,
+     "heatingLimits": {
+      "min": 15,
+      "max": 50
+     }
+    },
+    "power": {
+     "inputPowerKw": 1.2,
+     "inputCurrentA": 5.2,
+     "inputVoltageV": 230,
+     "totalEnergyKwh": 4321,
+     "derivedPowerKw": 1.2,
+     "acVoltageV": 227.7,
+     "acCurrentA": 4,
+     "powerSource": "unit-direct"
+    },
+    "cop": {
+     "thermalPowerKw": 8.721,
+     "electricalPowerKw": 1.2,
+     "deltaTc": 5,
+     "flowLpm": 25,
+     "ambientTempC": 8,
+     "cop": 7.27,
+     "valid": true
+    },
+    "version": {
+     "programVersionRaw": 433,
+     "programVersion": "v4.3.3",
+     "deviceToolingNo": 7,
+     "productType": 1,
+     "productTypeId": 2,
+     "protocolVersion": 143,
+     "protocolVersionFormatted": "v1.4.3"
+    },
+    "sensors": {
+     "compRunningFreq": {
+      "address": 64,
+      "raw": 45,
+      "value": 45,
+      "unit": "Hz",
+      "label": "Compressor Running Frequency"
+     },
+     "compTargetFreq": {
+      "address": 39,
+      "raw": 50,
+      "value": 50,
+      "unit": "Hz",
+      "label": "Compressor Target Frequency"
+     },
+     "fanSpeed": {
+      "address": 65,
+      "raw": 600,
+      "value": 600,
+      "unit": "RPM",
+      "label": "Fan Running Speed"
+     },
+     "eevStep": {
+      "address": 66,
+      "raw": 300,
+      "value": 300,
+      "unit": "P",
+      "label": "EEV Open Step"
+     },
+     "eviStep": {
+      "address": 67,
+      "raw": 100,
+      "value": 100,
+      "unit": "P",
+      "label": "EVI Valve Open Step"
+     },
+     "pumpPwm": {
+      "address": 87,
+      "raw": 80,
+      "value": 80,
+      "unit": "%",
+      "label": "Water Pump Speed PWM"
+     },
+     "waterFlow": {
+      "address": 88,
+      "raw": 0,
+      "value": 0,
+      "unit": "L/min",
+      "label": "Water Flow"
+     },
+     "acVoltage": {
+      "address": 68,
+      "raw": 230,
+      "value": 227.7,
+      "unit": "V",
+      "label": "AC Input Voltage"
+     },
+     "acCurrent": {
+      "address": 69,
+      "raw": 55,
+      "value": 4,
+      "unit": "A",
+      "label": "AC Input Current"
+     },
+     "compPhaseI": {
+      "address": 70,
+      "raw": 60,
+      "value": 6,
+      "unit": "A",
+      "label": "Compressor Phase Current"
+     },
+     "unitVoltage": {
+      "address": 90,
+      "raw": 230,
+      "value": 230,
+      "unit": "V",
+      "label": "Unit Input Voltage"
+     },
+     "unitCurrent": {
+      "address": 91,
+      "raw": 520,
+      "value": 5.2,
+      "unit": "A",
+      "label": "Unit Input Current"
+     },
+     "unitPower": {
+      "address": 92,
+      "raw": 120,
+      "value": 1.2,
+      "unit": "kW",
+      "label": "Unit Input Power"
+     },
+     "totalEnergy": {
+      "address": 93,
+      "raw": 4321,
+      "value": 4321,
+      "unit": "kWh",
+      "label": "Total Energy Consumption"
+     },
+     "ipmTemp": {
+      "address": 71,
+      "raw": 40,
+      "value": 40,
+      "unit": "°C",
+      "label": "Compressor IPM Temp"
+     },
+     "hpSatTemp": {
+      "address": 72,
+      "raw": 45,
+      "value": 45,
+      "unit": "°C",
+      "label": "High Pressure Saturation Temp"
+     },
+     "lpSatTemp": {
+      "address": 73,
+      "raw": 2,
+      "value": 2,
+      "unit": "°C",
+      "label": "Low Pressure Saturation Temp"
+     },
+     "ambientT1": {
+      "address": 74,
+      "raw": 8,
+      "value": 8,
+      "unit": "°C",
+      "label": "Ambient Temp (T1)"
+     },
+     "outerCoilT2": {
+      "address": 75,
+      "raw": 3,
+      "value": 3,
+      "unit": "°C",
+      "label": "Outer Coil Temp (T2)"
+     },
+     "innerCoilT3": {
+      "address": 76,
+      "raw": 30,
+      "value": 30,
+      "unit": "°C",
+      "label": "Inner Coil Temp (T3)"
+     },
+     "suctionT4": {
+      "address": 77,
+      "raw": 5,
+      "value": 5,
+      "unit": "°C",
+      "label": "Suction Temp (T4)"
+     },
+     "exhaustT5": {
+      "address": 78,
+      "raw": 70,
+      "value": 70,
+      "unit": "°C",
+      "label": "Exhaust Temp (T5)"
+     },
+     "inletT6": {
+      "address": 79,
+      "raw": 30,
+      "value": 30,
+      "unit": "°C",
+      "label": "Water Inlet Temp (T6)"
+     },
+     "outletT7": {
+      "address": 80,
+      "raw": 35,
+      "value": 35,
+      "unit": "°C",
+      "label": "Water Outlet Temp (T7)"
+     },
+     "econInT8": {
+      "address": 81,
+      "raw": 20,
+      "value": 20,
+      "unit": "°C",
+      "label": "Economizer Inlet Temp (T8)"
+     },
+     "econOutT9": {
+      "address": 82,
+      "raw": 18,
+      "value": 18,
+      "unit": "°C",
+      "label": "Economizer Outlet Temp (T9)"
+     },
+     "dhwTankTemp": {
+      "address": 84,
+      "raw": 48,
+      "value": 48,
+      "unit": "°C",
+      "label": "DHW Tank Temperature"
+     },
+     "plateHxTemp": {
+      "address": 85,
+      "raw": 33,
+      "value": 33,
+      "unit": "°C",
+      "label": "Plate HX Exhaust Temp"
+     },
+     "dhwReturnTemp": {
+      "address": 89,
+      "raw": 40,
+      "value": 40,
+      "unit": "°C",
+      "label": "DHW Return Water Temp"
+     },
+     "bufferTankTemp": {
+      "address": 116,
+      "raw": 36,
+      "value": 36,
+      "unit": "°C",
+      "label": "Buffer Tank Temp"
+     },
+     "totalOutlet": {
+      "address": 117,
+      "raw": 35,
+      "value": 35,
+      "unit": "°C",
+      "label": "Total Water Outlet Temp"
+     },
+     "zone1MixTemp": {
+      "address": 124,
+      "raw": 32,
+      "value": 32,
+      "unit": "°C",
+      "label": "Zone 1 Mixing Temp"
+     },
+     "zone2Temp": {
+      "address": 115,
+      "raw": 21,
+      "value": 21,
+      "unit": "°C",
+      "label": "Zone 2 Temp"
+     },
+     "bPhaseVoltage": {
+      "address": 118,
+      "raw": 231,
+      "value": 231,
+      "unit": "V",
+      "label": "B Phase Input Voltage"
+     },
+     "bPhaseCurrent": {
+      "address": 119,
+      "raw": 310,
+      "value": 3.1,
+      "unit": "A",
+      "label": "B Phase Input Current"
+     },
+     "cPhaseVoltage": {
+      "address": 120,
+      "raw": 229,
+      "value": 229,
+      "unit": "V",
+      "label": "C Phase Input Voltage"
+     },
+     "cPhaseCurrent": {
+      "address": 121,
+      "raw": 305,
+      "value": 3.0500000000000003,
+      "unit": "A",
+      "label": "C Phase Input Current"
+     }
+    },
+    "diy": {
+     "active": false,
+     "slopeK": -0.5,
+     "interceptB": 55,
+     "calcSetpoint": [
+      51,
+      47.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "cop_small_delta",
+   "snapshot": {
+    "sourcePollGroup": "manual",
+    "status": {
+     "running": true,
+     "waiting": false,
+     "defrosting": false,
+     "antifreeze": false,
+     "sterilization": false,
+     "compressorOn": true,
+     "faultAlarm": false,
+     "faultShutdown": false,
+     "activeFaults": []
+    },
+    "control": {
+     "on": true,
+     "mode": 1,
+     "modeName": "Heating",
+     "userMode": 0,
+     "heatingSetpointC": 45,
+     "coolingSetpointC": 12,
+     "dhwSetpointC": 50,
+     "floorSetpointC": 35,
+     "heatingCurve": 3,
+     "hotWaterCurve": 2,
+     "backwaterMode": 1,
+     "protocolVersion": 143,
+     "coilsAvailable": true,
+     "tempControlMode": 1,
+     "acReturnDiffC": 5,
+     "floorReturnDiffC": 3,
+     "dhwReturnDiffC": 5,
+     "hotWaterHeatSourceReturnDiffC": 4,
+     "heatingHeatSourceReturnDiffC": 6,
+     "heatingLimits": {
+      "min": 15,
+      "max": 50
+     }
+    },
+    "power": {
+     "inputPowerKw": 1.2,
+     "inputCurrentA": 5.2,
+     "inputVoltageV": 230,
+     "totalEnergyKwh": 4321,
+     "derivedPowerKw": 1.2,
+     "acVoltageV": 227.7,
+     "acCurrentA": 4,
+     "powerSource": "unit-direct"
+    },
+    "cop": {
+     "thermalPowerKw": 0,
+     "electricalPowerKw": 1.2,
+     "deltaTc": 0,
+     "flowLpm": 20,
+     "ambientTempC": 8,
+     "cop": 0,
+     "valid": false,
+     "reason": "ΔT=0.0°C < 0.5°C — compressor inactief."
+    },
+    "version": {
+     "programVersionRaw": 433,
+     "programVersion": "v4.3.3",
+     "deviceToolingNo": 7,
+     "productType": 1,
+     "productTypeId": 2,
+     "protocolVersion": 143,
+     "protocolVersionFormatted": "v1.4.3"
+    },
+    "sensors": {
+     "compRunningFreq": {
+      "address": 64,
+      "raw": 45,
+      "value": 45,
+      "unit": "Hz",
+      "label": "Compressor Running Frequency"
+     },
+     "compTargetFreq": {
+      "address": 39,
+      "raw": 50,
+      "value": 50,
+      "unit": "Hz",
+      "label": "Compressor Target Frequency"
+     },
+     "fanSpeed": {
+      "address": 65,
+      "raw": 600,
+      "value": 600,
+      "unit": "RPM",
+      "label": "Fan Running Speed"
+     },
+     "eevStep": {
+      "address": 66,
+      "raw": 300,
+      "value": 300,
+      "unit": "P",
+      "label": "EEV Open Step"
+     },
+     "eviStep": {
+      "address": 67,
+      "raw": 100,
+      "value": 100,
+      "unit": "P",
+      "label": "EVI Valve Open Step"
+     },
+     "pumpPwm": {
+      "address": 87,
+      "raw": 80,
+      "value": 80,
+      "unit": "%",
+      "label": "Water Pump Speed PWM"
+     },
+     "waterFlow": {
+      "address": 88,
+      "raw": 20,
+      "value": 20,
+      "unit": "L/min",
+      "label": "Water Flow"
+     },
+     "acVoltage": {
+      "address": 68,
+      "raw": 230,
+      "value": 227.7,
+      "unit": "V",
+      "label": "AC Input Voltage"
+     },
+     "acCurrent": {
+      "address": 69,
+      "raw": 55,
+      "value": 4,
+      "unit": "A",
+      "label": "AC Input Current"
+     },
+     "compPhaseI": {
+      "address": 70,
+      "raw": 60,
+      "value": 6,
+      "unit": "A",
+      "label": "Compressor Phase Current"
+     },
+     "unitVoltage": {
+      "address": 90,
+      "raw": 230,
+      "value": 230,
+      "unit": "V",
+      "label": "Unit Input Voltage"
+     },
+     "unitCurrent": {
+      "address": 91,
+      "raw": 520,
+      "value": 5.2,
+      "unit": "A",
+      "label": "Unit Input Current"
+     },
+     "unitPower": {
+      "address": 92,
+      "raw": 120,
+      "value": 1.2,
+      "unit": "kW",
+      "label": "Unit Input Power"
+     },
+     "totalEnergy": {
+      "address": 93,
+      "raw": 4321,
+      "value": 4321,
+      "unit": "kWh",
+      "label": "Total Energy Consumption"
+     },
+     "ipmTemp": {
+      "address": 71,
+      "raw": 40,
+      "value": 40,
+      "unit": "°C",
+      "label": "Compressor IPM Temp"
+     },
+     "hpSatTemp": {
+      "address": 72,
+      "raw": 45,
+      "value": 45,
+      "unit": "°C",
+      "label": "High Pressure Saturation Temp"
+     },
+     "lpSatTemp": {
+      "address": 73,
+      "raw": 2,
+      "value": 2,
+      "unit": "°C",
+      "label": "Low Pressure Saturation Temp"
+     },
+     "ambientT1": {
+      "address": 74,
+      "raw": 8,
+      "value": 8,
+      "unit": "°C",
+      "label": "Ambient Temp (T1)"
+     },
+     "outerCoilT2": {
+      "address": 75,
+      "raw": 3,
+      "value": 3,
+      "unit": "°C",
+      "label": "Outer Coil Temp (T2)"
+     },
+     "innerCoilT3": {
+      "address": 76,
+      "raw": 30,
+      "value": 30,
+      "unit": "°C",
+      "label": "Inner Coil Temp (T3)"
+     },
+     "suctionT4": {
+      "address": 77,
+      "raw": 5,
+      "value": 5,
+      "unit": "°C",
+      "label": "Suction Temp (T4)"
+     },
+     "exhaustT5": {
+      "address": 78,
+      "raw": 70,
+      "value": 70,
+      "unit": "°C",
+      "label": "Exhaust Temp (T5)"
+     },
+     "inletT6": {
+      "address": 79,
+      "raw": 35,
+      "value": 35,
+      "unit": "°C",
+      "label": "Water Inlet Temp (T6)"
+     },
+     "outletT7": {
+      "address": 80,
+      "raw": 35,
+      "value": 35,
+      "unit": "°C",
+      "label": "Water Outlet Temp (T7)"
+     },
+     "econInT8": {
+      "address": 81,
+      "raw": 20,
+      "value": 20,
+      "unit": "°C",
+      "label": "Economizer Inlet Temp (T8)"
+     },
+     "econOutT9": {
+      "address": 82,
+      "raw": 18,
+      "value": 18,
+      "unit": "°C",
+      "label": "Economizer Outlet Temp (T9)"
+     },
+     "dhwTankTemp": {
+      "address": 84,
+      "raw": 48,
+      "value": 48,
+      "unit": "°C",
+      "label": "DHW Tank Temperature"
+     },
+     "plateHxTemp": {
+      "address": 85,
+      "raw": 33,
+      "value": 33,
+      "unit": "°C",
+      "label": "Plate HX Exhaust Temp"
+     },
+     "dhwReturnTemp": {
+      "address": 89,
+      "raw": 40,
+      "value": 40,
+      "unit": "°C",
+      "label": "DHW Return Water Temp"
+     },
+     "bufferTankTemp": {
+      "address": 116,
+      "raw": 36,
+      "value": 36,
+      "unit": "°C",
+      "label": "Buffer Tank Temp"
+     },
+     "totalOutlet": {
+      "address": 117,
+      "raw": 35,
+      "value": 35,
+      "unit": "°C",
+      "label": "Total Water Outlet Temp"
+     },
+     "zone1MixTemp": {
+      "address": 124,
+      "raw": 32,
+      "value": 32,
+      "unit": "°C",
+      "label": "Zone 1 Mixing Temp"
+     },
+     "zone2Temp": {
+      "address": 115,
+      "raw": 21,
+      "value": 21,
+      "unit": "°C",
+      "label": "Zone 2 Temp"
+     },
+     "bPhaseVoltage": {
+      "address": 118,
+      "raw": 231,
+      "value": 231,
+      "unit": "V",
+      "label": "B Phase Input Voltage"
+     },
+     "bPhaseCurrent": {
+      "address": 119,
+      "raw": 310,
+      "value": 3.1,
+      "unit": "A",
+      "label": "B Phase Input Current"
+     },
+     "cPhaseVoltage": {
+      "address": 120,
+      "raw": 229,
+      "value": 229,
+      "unit": "V",
+      "label": "C Phase Input Voltage"
+     },
+     "cPhaseCurrent": {
+      "address": 121,
+      "raw": 305,
+      "value": 3.0500000000000003,
+      "unit": "A",
+      "label": "C Phase Input Current"
+     }
+    },
+    "diy": {
+     "active": false,
+     "slopeK": -0.5,
+     "interceptB": 55,
+     "calcSetpoint": [
+      51,
+      47.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "unknown_mode_implausible_limits",
+   "snapshot": {
+    "sourcePollGroup": "manual",
+    "status": {
+     "running": true,
+     "waiting": false,
+     "defrosting": false,
+     "antifreeze": false,
+     "sterilization": false,
+     "compressorOn": true,
+     "faultAlarm": false,
+     "faultShutdown": false,
+     "activeFaults": []
+    },
+    "control": {
+     "on": true,
+     "mode": 6,
+     "modeName": "Reserve",
+     "userMode": 0,
+     "heatingSetpointC": 45,
+     "coolingSetpointC": 12,
+     "dhwSetpointC": 50,
+     "floorSetpointC": 35,
+     "heatingCurve": 3,
+     "hotWaterCurve": 2,
+     "backwaterMode": 1,
+     "protocolVersion": 143,
+     "coilsAvailable": true,
+     "tempControlMode": 1,
+     "acReturnDiffC": 5,
+     "floorReturnDiffC": 3,
+     "dhwReturnDiffC": 5,
+     "hotWaterHeatSourceReturnDiffC": 4,
+     "heatingHeatSourceReturnDiffC": 6,
+     "heatingLimits": null
+    },
+    "power": {
+     "inputPowerKw": 1.2,
+     "inputCurrentA": 5.2,
+     "inputVoltageV": 230,
+     "totalEnergyKwh": 4321,
+     "derivedPowerKw": 1.2,
+     "acVoltageV": 227.7,
+     "acCurrentA": 4,
+     "powerSource": "unit-direct"
+    },
+    "cop": {
+     "thermalPowerKw": 6.977,
+     "electricalPowerKw": 1.2,
+     "deltaTc": 5,
+     "flowLpm": 20,
+     "ambientTempC": 8,
+     "cop": 5.81,
+     "valid": true
+    },
+    "version": {
+     "programVersionRaw": 433,
+     "programVersion": "v4.3.3",
+     "deviceToolingNo": 7,
+     "productType": 1,
+     "productTypeId": 2,
+     "protocolVersion": 143,
+     "protocolVersionFormatted": "v1.4.3"
+    },
+    "sensors": {
+     "compRunningFreq": {
+      "address": 64,
+      "raw": 45,
+      "value": 45,
+      "unit": "Hz",
+      "label": "Compressor Running Frequency"
+     },
+     "compTargetFreq": {
+      "address": 39,
+      "raw": 50,
+      "value": 50,
+      "unit": "Hz",
+      "label": "Compressor Target Frequency"
+     },
+     "fanSpeed": {
+      "address": 65,
+      "raw": 600,
+      "value": 600,
+      "unit": "RPM",
+      "label": "Fan Running Speed"
+     },
+     "eevStep": {
+      "address": 66,
+      "raw": 300,
+      "value": 300,
+      "unit": "P",
+      "label": "EEV Open Step"
+     },
+     "eviStep": {
+      "address": 67,
+      "raw": 100,
+      "value": 100,
+      "unit": "P",
+      "label": "EVI Valve Open Step"
+     },
+     "pumpPwm": {
+      "address": 87,
+      "raw": 80,
+      "value": 80,
+      "unit": "%",
+      "label": "Water Pump Speed PWM"
+     },
+     "waterFlow": {
+      "address": 88,
+      "raw": 20,
+      "value": 20,
+      "unit": "L/min",
+      "label": "Water Flow"
+     },
+     "acVoltage": {
+      "address": 68,
+      "raw": 230,
+      "value": 227.7,
+      "unit": "V",
+      "label": "AC Input Voltage"
+     },
+     "acCurrent": {
+      "address": 69,
+      "raw": 55,
+      "value": 4,
+      "unit": "A",
+      "label": "AC Input Current"
+     },
+     "compPhaseI": {
+      "address": 70,
+      "raw": 60,
+      "value": 6,
+      "unit": "A",
+      "label": "Compressor Phase Current"
+     },
+     "unitVoltage": {
+      "address": 90,
+      "raw": 230,
+      "value": 230,
+      "unit": "V",
+      "label": "Unit Input Voltage"
+     },
+     "unitCurrent": {
+      "address": 91,
+      "raw": 520,
+      "value": 5.2,
+      "unit": "A",
+      "label": "Unit Input Current"
+     },
+     "unitPower": {
+      "address": 92,
+      "raw": 120,
+      "value": 1.2,
+      "unit": "kW",
+      "label": "Unit Input Power"
+     },
+     "totalEnergy": {
+      "address": 93,
+      "raw": 4321,
+      "value": 4321,
+      "unit": "kWh",
+      "label": "Total Energy Consumption"
+     },
+     "ipmTemp": {
+      "address": 71,
+      "raw": 40,
+      "value": 40,
+      "unit": "°C",
+      "label": "Compressor IPM Temp"
+     },
+     "hpSatTemp": {
+      "address": 72,
+      "raw": 45,
+      "value": 45,
+      "unit": "°C",
+      "label": "High Pressure Saturation Temp"
+     },
+     "lpSatTemp": {
+      "address": 73,
+      "raw": 2,
+      "value": 2,
+      "unit": "°C",
+      "label": "Low Pressure Saturation Temp"
+     },
+     "ambientT1": {
+      "address": 74,
+      "raw": 8,
+      "value": 8,
+      "unit": "°C",
+      "label": "Ambient Temp (T1)"
+     },
+     "outerCoilT2": {
+      "address": 75,
+      "raw": 3,
+      "value": 3,
+      "unit": "°C",
+      "label": "Outer Coil Temp (T2)"
+     },
+     "innerCoilT3": {
+      "address": 76,
+      "raw": 30,
+      "value": 30,
+      "unit": "°C",
+      "label": "Inner Coil Temp (T3)"
+     },
+     "suctionT4": {
+      "address": 77,
+      "raw": 5,
+      "value": 5,
+      "unit": "°C",
+      "label": "Suction Temp (T4)"
+     },
+     "exhaustT5": {
+      "address": 78,
+      "raw": 70,
+      "value": 70,
+      "unit": "°C",
+      "label": "Exhaust Temp (T5)"
+     },
+     "inletT6": {
+      "address": 79,
+      "raw": 30,
+      "value": 30,
+      "unit": "°C",
+      "label": "Water Inlet Temp (T6)"
+     },
+     "outletT7": {
+      "address": 80,
+      "raw": 35,
+      "value": 35,
+      "unit": "°C",
+      "label": "Water Outlet Temp (T7)"
+     },
+     "econInT8": {
+      "address": 81,
+      "raw": 20,
+      "value": 20,
+      "unit": "°C",
+      "label": "Economizer Inlet Temp (T8)"
+     },
+     "econOutT9": {
+      "address": 82,
+      "raw": 18,
+      "value": 18,
+      "unit": "°C",
+      "label": "Economizer Outlet Temp (T9)"
+     },
+     "dhwTankTemp": {
+      "address": 84,
+      "raw": 48,
+      "value": 48,
+      "unit": "°C",
+      "label": "DHW Tank Temperature"
+     },
+     "plateHxTemp": {
+      "address": 85,
+      "raw": 33,
+      "value": 33,
+      "unit": "°C",
+      "label": "Plate HX Exhaust Temp"
+     },
+     "dhwReturnTemp": {
+      "address": 89,
+      "raw": 40,
+      "value": 40,
+      "unit": "°C",
+      "label": "DHW Return Water Temp"
+     },
+     "bufferTankTemp": {
+      "address": 116,
+      "raw": 36,
+      "value": 36,
+      "unit": "°C",
+      "label": "Buffer Tank Temp"
+     },
+     "totalOutlet": {
+      "address": 117,
+      "raw": 35,
+      "value": 35,
+      "unit": "°C",
+      "label": "Total Water Outlet Temp"
+     },
+     "zone1MixTemp": {
+      "address": 124,
+      "raw": 32,
+      "value": 32,
+      "unit": "°C",
+      "label": "Zone 1 Mixing Temp"
+     },
+     "zone2Temp": {
+      "address": 115,
+      "raw": 21,
+      "value": 21,
+      "unit": "°C",
+      "label": "Zone 2 Temp"
+     },
+     "bPhaseVoltage": {
+      "address": 118,
+      "raw": 231,
+      "value": 231,
+      "unit": "V",
+      "label": "B Phase Input Voltage"
+     },
+     "bPhaseCurrent": {
+      "address": 119,
+      "raw": 310,
+      "value": 3.1,
+      "unit": "A",
+      "label": "B Phase Input Current"
+     },
+     "cPhaseVoltage": {
+      "address": 120,
+      "raw": 229,
+      "value": 229,
+      "unit": "V",
+      "label": "C Phase Input Voltage"
+     },
+     "cPhaseCurrent": {
+      "address": 121,
+      "raw": 305,
+      "value": 3.0500000000000003,
+      "unit": "A",
+      "label": "C Phase Input Current"
+     }
+    },
+    "diy": {
+     "active": false,
+     "slopeK": -0.5,
+     "interceptB": 55,
+     "calcSetpoint": [
+      51,
+      47.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "x10_read_as_x1",
+   "snapshot": {
+    "sourcePollGroup": "manual",
+    "status": {
+     "running": true,
+     "waiting": false,
+     "defrosting": false,
+     "antifreeze": false,
+     "sterilization": false,
+     "compressorOn": true,
+     "faultAlarm": false,
+     "faultShutdown": false,
+     "activeFaults": []
+    },
+    "control": {
+     "on": true,
+     "mode": 1,
+     "modeName": "Heating",
+     "userMode": 0,
+     "heatingSetpointC": 450,
+     "coolingSetpointC": 120,
+     "dhwSetpointC": 500,
+     "floorSetpointC": 350,
+     "heatingCurve": 3,
+     "hotWaterCurve": 2,
+     "backwaterMode": 1,
+     "protocolVersion": 143,
+     "coilsAvailable": true,
+     "tempControlMode": 1,
+     "acReturnDiffC": 5,
+     "floorReturnDiffC": 3,
+     "dhwReturnDiffC": 5,
+     "hotWaterHeatSourceReturnDiffC": 4,
+     "heatingHeatSourceReturnDiffC": 6,
+     "heatingLimits": null
+    },
+    "power": {
+     "inputPowerKw": 1.2,
+     "inputCurrentA": 5.2,
+     "inputVoltageV": 230,
+     "totalEnergyKwh": 4321,
+     "derivedPowerKw": 1.2,
+     "acVoltageV": 227.7,
+     "acCurrentA": 4,
+     "powerSource": "unit-direct"
+    },
+    "cop": {
+     "thermalPowerKw": 69.767,
+     "electricalPowerKw": 1.2,
+     "deltaTc": 50,
+     "flowLpm": 20,
+     "ambientTempC": 80,
+     "cop": 15,
+     "valid": true
+    },
+    "version": {
+     "programVersionRaw": 433,
+     "programVersion": "v4.3.3",
+     "deviceToolingNo": 7,
+     "productType": 1,
+     "productTypeId": 2,
+     "protocolVersion": 143,
+     "protocolVersionFormatted": "v1.4.3"
+    },
+    "sensors": {
+     "compRunningFreq": {
+      "address": 64,
+      "raw": 45,
+      "value": 45,
+      "unit": "Hz",
+      "label": "Compressor Running Frequency"
+     },
+     "compTargetFreq": {
+      "address": 39,
+      "raw": 50,
+      "value": 50,
+      "unit": "Hz",
+      "label": "Compressor Target Frequency"
+     },
+     "fanSpeed": {
+      "address": 65,
+      "raw": 600,
+      "value": 600,
+      "unit": "RPM",
+      "label": "Fan Running Speed"
+     },
+     "eevStep": {
+      "address": 66,
+      "raw": 300,
+      "value": 300,
+      "unit": "P",
+      "label": "EEV Open Step"
+     },
+     "eviStep": {
+      "address": 67,
+      "raw": 100,
+      "value": 100,
+      "unit": "P",
+      "label": "EVI Valve Open Step"
+     },
+     "pumpPwm": {
+      "address": 87,
+      "raw": 80,
+      "value": 80,
+      "unit": "%",
+      "label": "Water Pump Speed PWM"
+     },
+     "waterFlow": {
+      "address": 88,
+      "raw": 20,
+      "value": 20,
+      "unit": "L/min",
+      "label": "Water Flow"
+     },
+     "acVoltage": {
+      "address": 68,
+      "raw": 230,
+      "value": 227.7,
+      "unit": "V",
+      "label": "AC Input Voltage"
+     },
+     "acCurrent": {
+      "address": 69,
+      "raw": 55,
+      "value": 4,
+      "unit": "A",
+      "label": "AC Input Current"
+     },
+     "compPhaseI": {
+      "address": 70,
+      "raw": 60,
+      "value": 6,
+      "unit": "A",
+      "label": "Compressor Phase Current"
+     },
+     "unitVoltage": {
+      "address": 90,
+      "raw": 230,
+      "value": 230,
+      "unit": "V",
+      "label": "Unit Input Voltage"
+     },
+     "unitCurrent": {
+      "address": 91,
+      "raw": 520,
+      "value": 5.2,
+      "unit": "A",
+      "label": "Unit Input Current"
+     },
+     "unitPower": {
+      "address": 92,
+      "raw": 120,
+      "value": 1.2,
+      "unit": "kW",
+      "label": "Unit Input Power"
+     },
+     "totalEnergy": {
+      "address": 93,
+      "raw": 4321,
+      "value": 4321,
+      "unit": "kWh",
+      "label": "Total Energy Consumption"
+     },
+     "ipmTemp": {
+      "address": 71,
+      "raw": 400,
+      "value": 400,
+      "unit": "°C",
+      "label": "Compressor IPM Temp"
+     },
+     "hpSatTemp": {
+      "address": 72,
+      "raw": 450,
+      "value": 450,
+      "unit": "°C",
+      "label": "High Pressure Saturation Temp"
+     },
+     "lpSatTemp": {
+      "address": 73,
+      "raw": 20,
+      "value": 20,
+      "unit": "°C",
+      "label": "Low Pressure Saturation Temp"
+     },
+     "ambientT1": {
+      "address": 74,
+      "raw": 80,
+      "value": 80,
+      "unit": "°C",
+      "label": "Ambient Temp (T1)"
+     },
+     "outerCoilT2": {
+      "address": 75,
+      "raw": 30,
+      "value": 30,
+      "unit": "°C",
+      "label": "Outer Coil Temp (T2)"
+     },
+     "innerCoilT3": {
+      "address": 76,
+      "raw": 300,
+      "value": 300,
+      "unit": "°C",
+      "label": "Inner Coil Temp (T3)"
+     },
+     "suctionT4": {
+      "address": 77,
+      "raw": 50,
+      "value": 50,
+      "unit": "°C",
+      "label": "Suction Temp (T4)"
+     },
+     "exhaustT5": {
+      "address": 78,
+      "raw": 700,
+      "value": 700,
+      "unit": "°C",
+      "label": "Exhaust Temp (T5)"
+     },
+     "inletT6": {
+      "address": 79,
+      "raw": 300,
+      "value": 300,
+      "unit": "°C",
+      "label": "Water Inlet Temp (T6)"
+     },
+     "outletT7": {
+      "address": 80,
+      "raw": 350,
+      "value": 350,
+      "unit": "°C",
+      "label": "Water Outlet Temp (T7)"
+     },
+     "econInT8": {
+      "address": 81,
+      "raw": 200,
+      "value": 200,
+      "unit": "°C",
+      "label": "Economizer Inlet Temp (T8)"
+     },
+     "econOutT9": {
+      "address": 82,
+      "raw": 180,
+      "value": 180,
+      "unit": "°C",
+      "label": "Economizer Outlet Temp (T9)"
+     },
+     "dhwTankTemp": {
+      "address": 84,
+      "raw": 480,
+      "value": 480,
+      "unit": "°C",
+      "label": "DHW Tank Temperature"
+     },
+     "plateHxTemp": {
+      "address": 85,
+      "raw": 330,
+      "value": 330,
+      "unit": "°C",
+      "label": "Plate HX Exhaust Temp"
+     },
+     "dhwReturnTemp": {
+      "address": 89,
+      "raw": 400,
+      "value": 400,
+      "unit": "°C",
+      "label": "DHW Return Water Temp"
+     },
+     "bufferTankTemp": {
+      "address": 116,
+      "raw": 360,
+      "value": 360,
+      "unit": "°C",
+      "label": "Buffer Tank Temp"
+     },
+     "totalOutlet": {
+      "address": 117,
+      "raw": 350,
+      "value": 350,
+      "unit": "°C",
+      "label": "Total Water Outlet Temp"
+     },
+     "zone1MixTemp": {
+      "address": 124,
+      "raw": 320,
+      "value": 320,
+      "unit": "°C",
+      "label": "Zone 1 Mixing Temp"
+     },
+     "zone2Temp": {
+      "address": 115,
+      "raw": 210,
+      "value": 210,
+      "unit": "°C",
+      "label": "Zone 2 Temp"
+     },
+     "bPhaseVoltage": {
+      "address": 118,
+      "raw": 231,
+      "value": 231,
+      "unit": "V",
+      "label": "B Phase Input Voltage"
+     },
+     "bPhaseCurrent": {
+      "address": 119,
+      "raw": 310,
+      "value": 3.1,
+      "unit": "A",
+      "label": "B Phase Input Current"
+     },
+     "cPhaseVoltage": {
+      "address": 120,
+      "raw": 229,
+      "value": 229,
+      "unit": "V",
+      "label": "C Phase Input Voltage"
+     },
+     "cPhaseCurrent": {
+      "address": 121,
+      "raw": 305,
+      "value": 3.0500000000000003,
+      "unit": "A",
+      "label": "C Phase Input Current"
+     }
+    },
+    "diy": {
+     "active": false,
+     "slopeK": -0.5,
+     "interceptB": 55,
+     "calcSetpoint": [
+      51,
+      47.5
+     ]
+    }
+   }
+  }
+ ]
+}
