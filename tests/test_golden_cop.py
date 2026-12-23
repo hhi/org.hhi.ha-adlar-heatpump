@@ -27,7 +27,7 @@ from custom_components.adlar_heatpump.lib.shared.cop_diagnostics import describe
 from custom_components.adlar_heatpump.lib.shared.measured_power import select_measured_power
 from custom_components.adlar_heatpump.lib.shared.services import cop_calculator
 from custom_components.adlar_heatpump.lib.shared.services.cop_calculator import COPCalculator
-from custom_components.adlar_heatpump.lib.shared.services.rolling_cop_calculator import RollingCOPCalculator
+from custom_components.adlar_heatpump.lib.shared.services.rolling_cop_calculator import RollingCOPCalculator, to_cop_sample
 from custom_components.adlar_heatpump.lib.shared.utils.cop_method_display import format_cop_method_display
 
 GOLDEN = Path(__file__).parent / "golden"
@@ -123,39 +123,46 @@ class TriggerDevice:
         return 3.456
 
 
-@pytest.mark.parametrize("index", range(len(INPUT["rolling"]["configs"])),
-                         ids=[json.dumps(c) for c in INPUT["rolling"]["configs"]])
-async def test_rolling_cop_matches_hoofdrepo(index, clock):
-    config = INPUT["rolling"]["configs"][index]
-    expected = EXPECTED["rolling"][index]
+@pytest.mark.parametrize("index", range(len(INPUT["sampleCases"])), ids=[c[0] for c in INPUT["sampleCases"]])
+def test_cop_sample_matches_hoofdrepo(index, clock, monkeypatch):
+    _name, data, config = INPUT["sampleCases"][index]
+    clock.now = int(datetime(2026, 12, 10, 12, tzinfo=UTC).timestamp() * 1000)
+    rng = Lcg()
+    rng.seed = index + 1
+    monkeypatch.setattr(cop_calculator, "random_source", rng)
+    data = {k: v for k, v in data.items() if v is not None}
+    same(to_cop_sample(COPCalculator.calculate_cop(data, config), data), EXPECTED["sampleCases"][index])
+
+
+async def test_rolling_cop_matches_hoofdrepo(clock):
+    expected = EXPECTED["rolling"]
     device = TriggerDevice()
-    logs: list[str] = []
-    calc = RollingCOPCalculator({**config, "logger": lambda msg, *a: logs.append(msg), "device": device})
+    calc = RollingCOPCalculator({"device": device})
     checks = []
-    for i, point in enumerate(INPUT["rolling"]["points"]):
-        clock.now = point["timestamp"] + 60_000
-        calc.add_data_point(dict(point))
+    clock.now = INPUT["rolling"]["start"]
+    samples = [rest for count, *rest in INPUT["rolling"]["samples"] for _ in range(count)]
+    for i, (step, sample, max_gap) in enumerate(samples):
+        clock.now += step
+        calc.add_sample(sample, max_gap)
         if (i + 1) % INPUT["rolling"]["checkEvery"] == 0:
-            checks.append({
-                "index": i,
-                "rolling": calc.calculate_rolling_cop(),
-                "daily": calc.get_daily_cop(),
-                "dailyIdle": calc.get_daily_cop_with_idle_awareness(),
-                "hourly": calc.get_hourly_cop(),
-                "weekly": calc.get_weekly_cop(),
-                "monthly": calc.get_monthly_cop(),
-                "trend": calc.get_trend_analysis(6),
-                "diagnostics": calc.get_diagnostic_info(),
-            })
+            daily, monthly, trend = calc.get_daily_cop(), calc.get_monthly_cop(), calc.get_trend_analysis()
+            checks.append({"index": i, "daily": daily, "weekly": calc.get_weekly_cop(), "monthly": monthly,
+                           "trend": trend, "shortTrend": calc.get_trend_analysis(6),
+                           "unsaved": calc.has_unsaved_data()})
+            calc.check_and_trigger_trend_change(trend)
+            calc.check_and_trigger_cop_changes(daily["averageCOP"] if daily else None,
+                                               monthly["averageCOP"] if monthly else None)
+            if len(checks) % 10 == 0:
+                calc.export_data()
     same(checks, expected["checks"])
     same(device.triggers, expected["triggers"])
-    same(logs, expected["logs"])
     exported = json.loads(json.dumps(calc.export_data()))
     same(exported, expected["exported"])
     clock.now += 2 * 60 * 60 * 1000
     restored = RollingCOPCalculator()
     restored.import_data(copy.deepcopy(exported))
-    same(restored.get_daily_cop(), expected["restoredDaily"])
+    same([restored.get_daily_cop(), restored.get_weekly_cop(), restored.get_monthly_cop(),
+          restored.get_trend_analysis()], expected["restored"])
 
 
 # ── SCOPCalculator ───────────────────────────────────────────────────────────

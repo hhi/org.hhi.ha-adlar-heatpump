@@ -620,7 +620,8 @@ was `true` terwijl de compressor stilstond, en werd nooit `false`. Daardoor leer
 en gaf de voorwaarde *compressor draait* altijd "ja". `adlar_state_compressor_state` volgt nu de frequentie (DPS 20,
 boven 0 is aan), zoals in de Modbus-driver; DPS 27 telt alleen zolang er geen frequentie is
 (`drivers/intelligent_heat_pump/dps.py`). Gevolg: na meer dan een uur stilstand krijgt de rolling COP een meetpunt met
-COP 0, zoals de code bedoelt, zodat de dag-COP lager kan uitvallen. Drie tests in `tests/test_tuya_device.py`.
+COP 0, zoals de code bedoelt, zodat de dag-COP lager kan uitvallen (vervallen op 2026-12-23, zie *Gemiddelde COP*).
+Drie tests in `tests/test_tuya_device.py`.
 
 ## PI-geschiedenis over een herstart heen (2026-12-20)
 
@@ -632,3 +633,21 @@ klassieke regelronde opgeslagen als `{errors, savedAt}` en bij het starten allee
 regelrondes oud is; een kale lijst zonder tijdstip niet. Uitzetten maakt de lijst leeg
 (`lib/{tuya,modbus}/services/adaptive_control_service.py`, Aurora III erft van Modbus). Twaalf tests in
 `tests/test_pi_history_persistence.py`.
+
+## Gemiddelde COP (2026-12-23)
+
+Overgenomen uit hoofdrepo 3.17.0, los van de vaste basis 3.16.5: `tools/gemiddelde-cop.patch` zet de drie gewijzigde
+bestanden in `build/hoofdrepo` en vervalt als `HOOFDREPO_VERSIE` op v3.17.0 of nieuwer staat.
+
+De dag-, week- en maand-COP waren een gemiddelde van losse COP-waarden, met COP 0 bij stilstand en hooguit 48 uur aan
+meetpunten. Nu is het de totale warmte gedeeld door de totale stroom (`lib/shared/services/rolling_cop_calculator.py`):
+
+- elke meting telt voor de tijd tot de volgende, hooguit een minuut (of twee keer een langer ingesteld interval);
+- ontdooien telt mee; stilstand, koelen, meetfouten en een verbroken verbinding niet;
+- gemeten waarden gaan voor; schattingen gelden als minder dan de helft van de draaitijd gemeten is;
+- de dag-COP verschijnt na een halfuur draaien, de week-COP na 3 dagen en de maand-COP na 14 dagen. Tot die tijd en na
+  een periode zonder draaien is de sensor *onbekend*.
+
+De store houdt totalen per klokuur over 30 dagen (`rolling_cop_data`, versie 2) en wordt elke vijf minuten bijgewerkt.
+Meetpunten van oudere versies vervallen: het gemiddelde begint na de update opnieuw. De golden test vergelijkt een
+gesimuleerde periode van ruim een maand en 75 losse berekeningen met de TypeScript.

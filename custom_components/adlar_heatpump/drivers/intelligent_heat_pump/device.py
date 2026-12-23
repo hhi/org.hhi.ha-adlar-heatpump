@@ -175,7 +175,7 @@ class AdlarTuyaDevice(TuyaCOPMixin, TuyaDpsMixin, HomeyDevice):
             await self._initialize_connection_status_tracking()
             await self._initialize_cop()
             await self._initialize_rolling_cop()
-            self.force_refresh_trend_capability()
+            self._update_rolling_cop_capabilities()  # de bewaarde gemiddelden meteen tonen, trend in de huidige taal
             self._schedule_daily_connection_reset()
             self.log("✅ Device initialization completed")
         except Exception as err:
@@ -521,10 +521,8 @@ class AdlarTuyaDevice(TuyaCOPMixin, TuyaDpsMixin, HomeyDevice):
                                                               "Failed to auto-disable cop_optimizer_enabled:"))
             self._load_cop_settings()
             self._stop_cop_calculation_interval()
-            self._stop_idle_monitoring()
             if self.cop_settings["enableCOP"] and self.has_capability("adlar_cop"):
                 self._start_cop_calculation_interval()
-                self._start_idle_monitoring()
                 if self.has_capability("adlar_scop") and self.scop_calculator:
                     self._stop_scop_update_interval()
                     self._start_scop_update_interval()

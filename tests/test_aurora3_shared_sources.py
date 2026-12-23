@@ -30,7 +30,7 @@ KNOWN = {
         "modbus/services/scop-calculator.ts", ("6ba470e02a8e3424", "70804e3f88ac19f2"),
         "geen refrigerant_circuit"),
     "services/modbus-cop-service.ts": (
-        "modbus/services/modbus-cop-service.ts", ("9c3112c1d7dcabfc", "a49ad501a0094ff9"),
+        "modbus/services/modbus-cop-service.ts", ("771d6843c61ecbfd", "18d1117e7eb0c3be"),
         "COP uitgeschakeld wist de capabilities, geen cop_max_threshold, databronnen van Aurora III (ventilator in RPM)"),
     "services/building-model-service.ts": (
         "modbus/services/building-model-service.ts", ("c62d022cd72f7847", "1ee859d7d8599cc4"),

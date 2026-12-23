@@ -3,7 +3,7 @@
 // Homey-apps draaien in UTC; de klok en Math.random zijn vast, zodat de Python-port hetzelfde kan narekenen.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { COPCalculator } from '../build/hoofdrepo/lib/shared/services/cop-calculator.ts';
-import { RollingCOPCalculator } from '../build/hoofdrepo/lib/shared/services/rolling-cop-calculator.ts';
+import { RollingCOPCalculator, toCOPSample } from '../build/hoofdrepo/lib/shared/services/rolling-cop-calculator.ts';
 import { SCOPCalculator } from '../build/hoofdrepo/lib/modbus/services/scop-calculator.ts';
 import { describeCOP } from '../build/hoofdrepo/lib/shared/cop-diagnostics.ts';
 import { formatCopMethodDisplay } from '../build/hoofdrepo/lib/shared/utils/cop-method-display.ts';
@@ -58,42 +58,47 @@ const copCases = input.copCases.map(([name, data, config]: [string, any, any], i
 });
 
 // ── RollingCOPCalculator ─────────────────────────────────────────────────────
-function rollingRun(config: any) {
+now = Date.UTC(2026, 11, 10, 12);
+const sampleCases = input.sampleCases.map(([, data, config]: [string, any, any], index: number) => {
+  seed = index + 1;
+  return toCOPSample(COPCalculator.calculateCOP(undef(data) as any, config), undef(data) as any);
+});
+
+function rollingRun() {
   const triggers: unknown[] = [];
-  const logs: string[] = [];
   const calc = new RollingCOPCalculator({
-    ...config,
-    logger: (msg: string) => logs.push(msg),
     device: {
       triggerFlowCard: async (cardId: string, tokens: unknown, state?: unknown) => { triggers.push([cardId, tokens, state ?? null]); },
       getCapabilityValue: () => 3.456,
     },
   });
   const checks: unknown[] = [];
-  input.rolling.points.forEach((point: any, i: number) => {
-    now = point.timestamp + 60_000;
-    calc.addDataPoint({ ...point });
+  now = input.rolling.start;
+  const samples = input.rolling.samples.flatMap(([count, ...rest]: [number, ...unknown[]]) => Array(count).fill(rest));
+  samples.forEach(([step, sample, maxGap]: [number, any, number], i: number) => {
+    now += step;
+    calc.addSample(sample, maxGap);
     if ((i + 1) % input.rolling.checkEvery === 0) {
+      const daily = calc.getDailyCOP();
+      const monthly = calc.getMonthlyCOP();
+      const trend = calc.getTrendAnalysis();
       checks.push({
-        index: i,
-        rolling: calc.calculateRollingCOP(),
-        daily: calc.getDailyCOP(),
-        dailyIdle: calc.getDailyCOPWithIdleAwareness(),
-        hourly: calc.getHourlyCOP(),
-        weekly: calc.getWeeklyCOP(),
-        monthly: calc.getMonthlyCOP(),
-        trend: calc.getTrendAnalysis(6),
-        diagnostics: calc.getDiagnosticInfo(),
+        index: i, daily, weekly: calc.getWeeklyCOP(), monthly, trend, shortTrend: calc.getTrendAnalysis(6), unsaved: calc.hasUnsavedData(),
       });
+      calc.checkAndTriggerTrendChange(trend);
+      calc.checkAndTriggerCOPChanges(daily?.averageCOP, monthly?.averageCOP);
+      if (checks.length % 10 === 0) calc.exportData();
     }
   });
   const exported: any = JSON.parse(JSON.stringify(calc.exportData()));
   now += 2 * 60 * 60 * 1000;
   const restored = new RollingCOPCalculator();
   restored.importData(JSON.parse(JSON.stringify(exported)));
-  return { config, checks, triggers, logs, exported, restoredDaily: restored.getDailyCOP() };
+  return {
+    checks, triggers, exported, restored: [restored.getDailyCOP(), restored.getWeeklyCOP(), restored.getMonthlyCOP(), restored.getTrendAnalysis()],
+  };
 }
-const rolling = input.rolling.configs.map(rollingRun);
+const rolling = rollingRun();
 
 // ── SCOPCalculator ───────────────────────────────────────────────────────────
 now = input.scop.now;
@@ -166,7 +171,7 @@ const copService = [];
 for (const run of input.copService.runs) copService.push(await copServiceRun(run));
 
 writeFileSync('tests/golden/cop.json', `${JSON.stringify({
-  copCases, rolling, scop, measuredPower, copService,
+  copCases, sampleCases, rolling, scop, measuredPower, copService,
 }, null, 1)}\n`);
-console.log(`${copCases.length} COP-gevallen, ${rolling.length} rolling-runs, ${scop.added.length} SCOP-metingen, `
+console.log(`${copCases.length} COP-gevallen, ${sampleCases.length} bijdragen, ${rolling.checks.length} controles van het gemiddelde, ${scop.added.length} SCOP-metingen, `
   + `${measuredPower.length} vermogenskeuzes, ${copService.length} COP-service-runs`);

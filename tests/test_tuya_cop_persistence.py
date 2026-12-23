@@ -1,5 +1,6 @@
-"""Port van test/unit/tuya-cop-persistence.test.js (hoofdrepo 3.16.3/3.16.4): het Tuya-device bewaart elk rolling-COP-punt
-direct en de SCOP-uurmetingen gebundeld, en schrijft bij afsluiten weg wat nog openstaat."""
+"""Port van test/unit/tuya-cop-persistence.test.js: het Tuya-device bewaart de
+totalen van de gemiddelde COP elke vijf minuten en de SCOP-uurmetingen gebundeld, en schrijft bij afsluiten weg wat nog
+openstaat."""
 from __future__ import annotations
 
 import asyncio
@@ -14,8 +15,9 @@ from custom_components.adlar_heatpump.drivers.intelligent_heat_pump.device impor
 from custom_components.adlar_heatpump.lib.shared import node_compat
 from custom_components.adlar_heatpump.lib.tuya.services.scop_calculator import SCOPCalculator
 
-SAMPLE = {"cop": 3.2, "method": "direct_thermal", "confidence": "high"}
-MEASURED = {"ambientTemperature": 5, "compressorFrequency": 40}
+HEATING = {"electricalPower": 1000, "waterFlowRate": 10, "inletTemperature": 30, "outletTemperature": 35,
+           "ambientTemperature": 5, "compressorFrequency": 40, "systemMode": "heating"}
+COP = 3.49
 START = int(datetime(2026, 12, 16, 11, tzinfo=UTC).timestamp() * 1000)
 
 
@@ -39,7 +41,14 @@ class Rig:
         device.set_store_value = self.write
         device.homey.set_timeout = self.set_timeout
         device.homey.clear_timeout = lambda handle: self.timers.pop(handle, None)
-        device._update_rolling_cop_capabilities = lambda: None
+        device._check_cop_efficiency_triggers = lambda _result: None
+        device._trigger = lambda *_args: None
+        device.cop_settings = {"enableCOP": True}
+        device._is_device_connected = lambda: self.connected
+        self.connected = True
+        self.measured: dict[str, Any] = {**HEATING}
+        device._gather_device_data_sources = lambda: dict(self.measured)
+        device._get_external_device_data = dict
 
     async def write(self, key: str, value: Any) -> None:
         self.writes.append(key)
@@ -62,43 +71,94 @@ class Rig:
         callback()
         return ms
 
+    async def run(self, clock: Clock, minutes: float) -> None:
+        """De COP-berekening loopt elke 30 seconden."""
+        for _ in range(int(minutes * 2)):
+            await self.device._calculate_and_update_cop()
+            clock.now += 30_000
 
-async def measure(device: AdlarTuyaDevice) -> None:
-    await device._add_cop_measurement_to_rolling(SAMPLE, MEASURED)
-    device._add_cop_measurement_to_scop(SAMPLE, MEASURED)
+    def value(self, capability: str) -> Any:
+        return self.device.get_capability_value(capability)
 
 
-async def test_restores_the_last_rolling_point_without_shutdown_and_checkpoints_scop_separately(monkeypatch):
+async def test_stores_the_totals_every_five_minutes_and_scop_separately(monkeypatch):
     clock = Clock(monkeypatch)
     rig = await Rig().start()
-    await measure(rig.device)
-    clock.now += 30_000
-    await measure(rig.device)
-
+    await rig.run(clock, 11)
     assert rig.writes == ["rolling_cop_data", "rolling_cop_data"]
     restarted = (await Rig(rig.store).start()).device
     assert restarted.rolling_cop_calculator.export_data() == rig.store["rolling_cop_data"]
-    assert [p["timestamp"] for p in rig.store["rolling_cop_data"]["dataPoints"]] == [clock.now, clock.now - 30_000]
+    assert rig.store["rolling_cop_data"]["hours"][0][3] == 600
 
     assert len(rig.timers) == 1
     assert rig.fire_timer() == 60_000
     await rig.device._cop_save_in_progress
-
-    assert rig.writes == ["rolling_cop_data", "rolling_cop_data", "scop_daily_data"]
+    assert rig.writes[2:] == ["scop_daily_data"]
     assert len(rig.store["scop_daily_data"]["dailyData"][0][1]["measurements"]) == 1
     after_checkpoint = (await Rig(rig.store).start()).device
     assert after_checkpoint.scop_calculator.export_data() == rig.store["scop_daily_data"]
 
 
-async def test_uninit_cancels_the_queued_scop_timer_and_saves_scop_before_releasing_the_calculators(monkeypatch):
-    Clock(monkeypatch)
+async def test_averages_count_defrosting_but_not_standstill_or_a_lost_connection(monkeypatch):
+    clock = Clock(monkeypatch)
     rig = await Rig().start()
-    await measure(rig.device)
+    await rig.run(clock, 20)
+    assert rig.value("adlar_cop_daily") is None
+    await rig.run(clock, 40)
+    assert rig.value("adlar_cop_daily") == pytest.approx(COP, abs=0.01)
+    assert rig.value("adlar_cop_weekly") is None
+    assert rig.value("adlar_cop_trend") is None
+
+    rig.connected = False
+    rig.measured["outletTemperature"] = 32
+    await rig.run(clock, 30)
+    rig.connected = True
+    rig.measured["compressorFrequency"] = 0
+    await rig.run(clock, 120)
+    assert rig.value("adlar_cop_daily") == pytest.approx(COP, abs=0.01)
+    writes = len(rig.writes)
+    await rig.run(clock, 30)
+    assert len(rig.writes) == writes
+
+    rig.measured.update(compressorFrequency=40, outletTemperature=28, isDefrosting=True)
+    await rig.run(clock, 10)
+    rig.measured.update(outletTemperature=35, isDefrosting=False)
+    await rig.run(clock, 6)
+    assert rig.value("adlar_cop_daily") < COP - 0.5
+
+
+async def test_averages_older_than_the_period_become_unknown_during_standstill(monkeypatch):
+    clock = Clock(monkeypatch)
+    rig = await Rig().start()
+    await rig.run(clock, 60)
+    rig.measured["compressorFrequency"] = 0
+    await rig.run(clock, 6)
+    assert rig.value("adlar_cop_daily") is not None
+    clock.now += 25 * 60 * 60 * 1000
+    await rig.run(clock, 1)
+    assert rig.value("adlar_cop_daily") is None
+
+
+async def test_restored_averages_are_shown_after_a_restart(monkeypatch):
+    clock = Clock(monkeypatch)
+    rig = await Rig().start()
+    await rig.run(clock, 61)
+    await rig.device.on_uninit()
+    restarted = await Rig(rig.store).start()
+    restarted.device._update_rolling_cop_capabilities()
+    assert restarted.value("adlar_cop_daily") == pytest.approx(COP, abs=0.01)
+
+
+async def test_uninit_cancels_the_queued_scop_timer_and_saves_scop_before_releasing_the_calculators(monkeypatch):
+    clock = Clock(monkeypatch)
+    rig = await Rig().start()
+    await rig.run(clock, 1)
+    assert rig.writes == []
     stops = []
 
     class Coordinator:
         async def destroy(self) -> None:
-            assert len(rig.store["rolling_cop_data"]["dataPoints"]) == 1
+            assert rig.store["rolling_cop_data"]["hours"][0][3] == 30
             assert len(rig.store["scop_daily_data"]["dailyData"][0][1]["measurements"]) == 1
             stops.append(1)
 
@@ -106,13 +166,13 @@ async def test_uninit_cancels_the_queued_scop_timer_and_saves_scop_before_releas
     await asyncio.gather(rig.device.on_uninit(), rig.device.on_deleted())
     assert stops == [1]
     assert rig.timers == {}
-    assert rig.writes == ["rolling_cop_data", "scop_daily_data"]
+    assert sorted(rig.writes) == ["rolling_cop_data", "scop_daily_data"]
     assert rig.device.rolling_cop_calculator is None
     assert rig.device.scop_calculator is None
 
 
 async def test_retries_a_failed_checkpoint_while_retaining_the_other_series(monkeypatch):
-    Clock(monkeypatch)
+    clock = Clock(monkeypatch)
     rig = await Rig().start()
 
     async def failing(key: str, value: Any) -> None:
@@ -121,7 +181,7 @@ async def test_retries_a_failed_checkpoint_while_retaining_the_other_series(monk
         await rig.write(key, value)
 
     rig.device.set_store_value = failing
-    await measure(rig.device)
+    await rig.run(clock, 6)
     assert rig.writes == []
     rig.fire_timer()
     await rig.device._cop_save_in_progress
@@ -132,13 +192,13 @@ async def test_retries_a_failed_checkpoint_while_retaining_the_other_series(monk
     await rig.device.on_uninit()
     assert rig.timers == {}
     assert rig.writes == ["scop_daily_data", "rolling_cop_data"]
-    assert len(rig.store["rolling_cop_data"]["dataPoints"]) == 1
+    assert rig.store["rolling_cop_data"]["hours"][0][3] == 330
 
 
-async def test_writes_overlapping_rolling_measurements_in_order_with_separate_snapshots(monkeypatch):
+async def test_writes_overlapping_totals_in_order_with_separate_snapshots(monkeypatch):
     clock = Clock(monkeypatch)
-    first_time = clock.now
     rig = await Rig().start()
+    calculator = rig.device.rolling_cop_calculator
     release = asyncio.Event()
     snapshots: list[dict] = []
 
@@ -148,59 +208,25 @@ async def test_writes_overlapping_rolling_measurements_in_order_with_separate_sn
             await release.wait()
         await rig.write(key, value)
 
+    def heat() -> None:
+        calculator.add_sample({"thermalOutput": 4000, "electricalPower": 1000})
+        clock.now += 30_000
+
     rig.device.set_store_value = slow_first
-    first = asyncio.ensure_future(rig.device._add_cop_measurement_to_rolling(SAMPLE, MEASURED))
+    heat()
+    heat()
+    first = rig.device._save_rolling_cop_data()
     await asyncio.sleep(0)
-    clock.now += 1
-    second = asyncio.ensure_future(rig.device._add_cop_measurement_to_rolling(SAMPLE, MEASURED))
+    heat()
+    second = rig.device._save_rolling_cop_data()
     await asyncio.sleep(0)
     queued = list(snapshots)
     release.set()
     await asyncio.gather(first, second)
 
     assert len(queued) == 1
-    assert [p["timestamp"] for p in queued[0]["dataPoints"]] == [first_time]
-    assert [p["timestamp"] for p in rig.store["rolling_cop_data"]["dataPoints"]] == [clock.now, first_time]
-
-
-async def test_waits_for_the_rolling_write_before_publishing_a_valid_cop(monkeypatch):
-    clock = Clock(monkeypatch)
-    rig = await Rig().start()
-    device = rig.device
-    device.cop_settings = {"enableCOP": True}
-    device._gather_device_data_sources = lambda: {**MEASURED, "electricalPower": 1_000, "waterFlowRate": 10,
-                                                  "inletTemperature": 30, "outletTemperature": 35}
-    device._get_external_device_data = lambda: {}
-    device._check_cop_efficiency_triggers = lambda _result: None
-    published: list[float] = []
-    set_value = device.set_capability_value
-
-    def capture(capability: str, value: Any) -> None:
-        if capability == "adlar_cop":
-            published.append(value)
-        set_value(capability, value)
-
-    device.set_capability_value = capture
-    release, started = asyncio.Event(), asyncio.Event()
-
-    async def slow(key: str, value: Any) -> None:
-        started.set()
-        await release.wait()
-        await rig.write(key, value)
-
-    device.set_store_value = slow
-    measurement = asyncio.ensure_future(device._calculate_and_update_cop())
-    try:
-        await asyncio.wait({asyncio.ensure_future(started.wait()), measurement},
-                           return_when=asyncio.FIRST_COMPLETED)
-        assert published == []
-        assert "rolling_cop_data" not in rig.store
-    finally:
-        release.set()
-        await measurement
-    [stored] = rig.store["rolling_cop_data"]["dataPoints"]
-    assert published == [round(stored["cop"] * 100) / 100]
-    assert stored["timestamp"] == clock.now
+    assert queued[0]["hours"][0][3] == 30
+    assert rig.store["rolling_cop_data"]["hours"][0][3] == 60
 
 
 def test_the_save_delay_matches_the_hoofdrepo():

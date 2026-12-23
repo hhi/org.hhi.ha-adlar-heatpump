@@ -151,7 +151,9 @@ async def test_cop_and_energy_like_homey(hass: HomeAssistant, adlar: FakeAdlar, 
 
     assert await hass.config_entries.async_unload(entry.entry_id)
     stored = hass_storage[f"{DOMAIN}.{entry.entry_id}"]["data"]
-    assert len(stored["rolling_cop_data"]["dataPoints"]) == 1
+    rolling = stored["rolling_cop_data"]
+    assert rolling["version"] == 2
+    assert sum(hour[1] for hour in rolling["hours"]) > sum(hour[2] for hour in rolling["hours"]) > 0
     assert stored["scop_data"]["dailyData"][0][1]["totalHours"] == 1
     assert stored["energy_tracking_day"]
     assert stored["last_energy_update"] > 0
