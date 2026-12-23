@@ -119,10 +119,11 @@ class ServiceCoordinator(_ModbusServiceCoordinator):
         self._on_external_flow = on_external_flow
         self.device.on("external-data:flow", on_external_flow)
 
+        # Meteen, zoals in de hoofdrepo: na het afsluiten zou een wachtende taak opnieuw timers starten
         def update_flow_cards(_event: Any = None) -> None:
             node_compat.spawn(self.flow_card_manager.update_flow_cards(),
                               lambda err: self.logger("ServiceCoordinator: updateFlowCards after health change failed",
-                                                      err))
+                                                      err), eager=True)
 
         self._on_health_changed = update_flow_cards
         self.device.on("capability:health-degraded", update_flow_cards)

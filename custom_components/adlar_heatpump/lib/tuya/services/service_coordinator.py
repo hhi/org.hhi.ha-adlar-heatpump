@@ -101,11 +101,12 @@ class ServiceCoordinator:
         self.logger("ServiceCoordinator: Setting up inter-service event handlers")
         self._remove_event_handlers()
 
+        # Meteen, zoals in de hoofdrepo: na het afsluiten zou een wachtende taak opnieuw timers starten
         def update_flow_cards(after: str) -> Callable[[dict], None]:
             def handler(event: dict) -> None:
                 self.logger(f"ServiceCoordinator: Capability health {after}", event.get("capability"))
                 node_compat.spawn(self.flow_card_manager.update_flow_cards(), lambda err: self.logger(
-                    f"ServiceCoordinator: Error updating flow cards after health {after}", err))
+                    f"ServiceCoordinator: Error updating flow cards after health {after}", err), eager=True)
             return handler
 
         def health_report(report: Any) -> None:
