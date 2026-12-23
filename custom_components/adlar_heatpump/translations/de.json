@@ -977,7 +977,7 @@
         "name": "Kompressor-Sollfrequenz"
       },
       "adlar_fan_speed": {
-        "name": "Lüftergeschwindigkeit"
+        "name": "Lüfterfrequenz"
       },
       "adlar_eev_step": {
         "name": "EEV-Öffnungsschritte"
@@ -1373,6 +1373,9 @@
       },
       "adlar_low_pressure": {
         "name": "Niederdruck"
+      },
+      "aurora3_adlar_fan_speed": {
+        "name": "Lüftergeschwindigkeit"
       }
     },
     "binary_sensor": {

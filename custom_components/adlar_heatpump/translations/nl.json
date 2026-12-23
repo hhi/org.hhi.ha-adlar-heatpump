@@ -977,7 +977,7 @@
         "name": "Compressor doelfrequentie"
       },
       "adlar_fan_speed": {
-        "name": "Ventilatorsnelheid"
+        "name": "Ventilatorfrequentie"
       },
       "adlar_eev_step": {
         "name": "EEV-openingsstappen"
@@ -1373,6 +1373,9 @@
       },
       "adlar_low_pressure": {
         "name": "Lagedruk"
+      },
+      "aurora3_adlar_fan_speed": {
+        "name": "Ventilatorsnelheid"
       }
     },
     "binary_sensor": {

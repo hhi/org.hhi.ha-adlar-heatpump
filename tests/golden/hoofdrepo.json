@@ -990,9 +990,9 @@
      },
      "fanSpeed": {
       "address": 65,
-      "raw": 600,
-      "value": 600,
-      "unit": "RPM",
+      "raw": 40,
+      "value": 40,
+      "unit": "Hz",
       "label": "Fan Running Speed"
      },
      "eevStep": {
@@ -1330,9 +1330,9 @@
      },
      "fanSpeed": {
       "address": 65,
-      "raw": 600,
-      "value": 600,
-      "unit": "RPM",
+      "raw": 40,
+      "value": 40,
+      "unit": "Hz",
       "label": "Fan Running Speed"
      },
      "eevStep": {
@@ -1674,9 +1674,9 @@
      },
      "fanSpeed": {
       "address": 65,
-      "raw": 600,
-      "value": 600,
-      "unit": "RPM",
+      "raw": 40,
+      "value": 40,
+      "unit": "Hz",
       "label": "Fan Running Speed"
      },
      "eevStep": {
@@ -2014,9 +2014,9 @@
      },
      "fanSpeed": {
       "address": 65,
-      "raw": 600,
-      "value": 600,
-      "unit": "RPM",
+      "raw": 40,
+      "value": 40,
+      "unit": "Hz",
       "label": "Fan Running Speed"
      },
      "eevStep": {
@@ -2354,9 +2354,9 @@
      },
      "fanSpeed": {
       "address": 65,
-      "raw": 600,
-      "value": 600,
-      "unit": "RPM",
+      "raw": 40,
+      "value": 40,
+      "unit": "Hz",
       "label": "Fan Running Speed"
      },
      "eevStep": {
@@ -2695,9 +2695,9 @@
      },
      "fanSpeed": {
       "address": 65,
-      "raw": 600,
-      "value": 600,
-      "unit": "RPM",
+      "raw": 40,
+      "value": 40,
+      "unit": "Hz",
       "label": "Fan Running Speed"
      },
      "eevStep": {
@@ -3035,9 +3035,9 @@
      },
      "fanSpeed": {
       "address": 65,
-      "raw": 600,
-      "value": 600,
-      "unit": "RPM",
+      "raw": 40,
+      "value": 40,
+      "unit": "Hz",
       "label": "Fan Running Speed"
      },
      "eevStep": {
@@ -3376,9 +3376,9 @@
      },
      "fanSpeed": {
       "address": 65,
-      "raw": 600,
-      "value": 600,
-      "unit": "RPM",
+      "raw": 40,
+      "value": 40,
+      "unit": "Hz",
       "label": "Fan Running Speed"
      },
      "eevStep": {
@@ -3713,9 +3713,9 @@
      },
      "fanSpeed": {
       "address": 65,
-      "raw": 600,
-      "value": 600,
-      "unit": "RPM",
+      "raw": 40,
+      "value": 40,
+      "unit": "Hz",
       "label": "Fan Running Speed"
      },
      "eevStep": {
@@ -4050,9 +4050,9 @@
      },
      "fanSpeed": {
       "address": 65,
-      "raw": 600,
-      "value": 600,
-      "unit": "RPM",
+      "raw": 40,
+      "value": 40,
+      "unit": "Hz",
       "label": "Fan Running Speed"
      },
      "eevStep": {

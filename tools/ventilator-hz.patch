@@ -1,0 +1,74 @@
+Register 0x0041 (ventilator van Aurora I/II) is in Hz, niet in RPM. Vervalt zodra HOOFDREPO_VERSIE v3.16.9 of nieuwer is.
+
+--- a/lib/modbus/protocol/adlar-modbus-registers.ts
++++ b/lib/modbus/protocol/adlar-modbus-registers.ts
+@@ -450,8 +450,9 @@
+   compressorRunningFreq: {
+     address: 0x0040, unit: 'Hz', multiply: 1, name: 'Compressor Running Frequency',
+   },
++  // Hz, not RPM: per-minute readings equal Tuya DPS 40 of the same heat pump (23 Dec 2026).
+   fanRunningSpeed: {
+-    address: 0x0041, unit: 'RPM', multiply: 1, name: 'Fan Running Speed',
++    address: 0x0041, unit: 'Hz', multiply: 1, name: 'Fan Running Speed',
+   },
+   eevOpenStep: {
+     address: 0x0042, unit: 'P', multiply: 1, name: 'EEV Open Step',
+--- a/lib/modbus/services/modbus-cop-service.ts
++++ b/lib/modbus/services/modbus-cop-service.ts
+@@ -6,7 +6,6 @@
+ import { COPDiagnostic, describeCOP } from '../../shared/cop-diagnostics';
+ import { DeviceConstants } from '../constants';
+ import { DataSnapshot } from '../protocol/adlar2-modbus-service';
+-import { FAN_RPM_MULTIPLIER } from '../protocol/adlar-modbus-registers';
+ import {
+   COPCalculator,
+   type COPCalculationResult,
+@@ -166,9 +165,7 @@
+       outletTemperature: sensors.outletT7?.value,
+       compressorFrequency: sensors.compRunningFreq?.value,
+       ambientTemperature: this.firstDefined(externalAmbient, sensors.ambientT1?.value),
+-      fanMotorFrequency: sensors.fanSpeed?.value !== undefined
+-        ? sensors.fanSpeed.value / FAN_RPM_MULTIPLIER
+-        : undefined,
++      fanMotorFrequency: sensors.fanSpeed?.value,
+       highPressureTemperature: sensors.hpSatTemp?.value,
+       lowPressureTemperature: sensors.lpSatTemp?.value,
+       suctionTemperature: sensors.suctionT4?.value,
+--- a/drivers/intelligent-heatpump-modbus/driver.compose.json
++++ b/drivers/intelligent-heatpump-modbus/driver.compose.json
+@@ -129,6 +129,35 @@
+     "onoff": {
+       "uiQuickAction": false
+     },
++    "adlar_fan_speed": {
++      "title": {
++        "en": "Fan frequency",
++        "nl": "Ventilatorfrequentie",
++        "de": "Lüfterfrequenz",
++        "fr": "Fréquence du ventilateur"
++      },
++      "units": {
++        "en": "Hz",
++        "nl": "Hz",
++        "de": "Hz",
++        "fr": "Hz"
++      },
++      "min": 0,
++      "max": 100,
++      "insights": true,
++      "insightsTitle": {
++        "en": "Fan frequency",
++        "nl": "Ventilatorfrequentie",
++        "de": "Lüfterfrequenz",
++        "fr": "Fréquence du ventilateur"
++      },
++      "description": {
++        "en": "Frequency of the outdoor unit fan, in Hz.",
++        "nl": "Frequentie van de ventilator in de buitenunit, in Hz.",
++        "de": "Frequenz des Ventilators der Außeneinheit, in Hz.",
++        "fr": "Fréquence du ventilateur de l'unité extérieure, en Hz."
++      }
++    },
+     "measure_frequency.compressor_freq": {
+       "title": {
+         "en": "Compressor frequency",

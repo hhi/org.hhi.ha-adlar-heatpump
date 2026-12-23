@@ -12,7 +12,6 @@ from ...shared.services.cop_calculator import COPCalculator
 from ...shared.services.rolling_cop_calculator import RollingCOPCalculator
 from ...shared.utils.cop_method_display import format_cop_method_display
 from ..constants_data import DEVICE_CONSTANTS
-from ..protocol.adlar_modbus_registers import FAN_RPM_MULTIPLIER
 from .scop_calculator import SCOPCalculator
 
 CapabilitySetter = Callable[[str, Any], None]
@@ -153,7 +152,6 @@ class ModbusCOPService:
         current_b = _first_positive(_sensor(snap, "bPhaseCurrent"))
         voltage_c = _first_positive(_sensor(snap, "cPhaseVoltage"))
         current_c = _first_positive(_sensor(snap, "cPhaseCurrent"))
-        fan_speed = _sensor(snap, "fanSpeed")
         return {
             "electricalPower": external_power if external_power is not None and external_power >= 0
             else internal_power_w,
@@ -162,7 +160,7 @@ class ModbusCOPService:
             "outletTemperature": _sensor(snap, "outletT7"),
             "compressorFrequency": _sensor(snap, "compRunningFreq"),
             "ambientTemperature": _first_defined(external_ambient, _sensor(snap, "ambientT1")),
-            "fanMotorFrequency": fan_speed / FAN_RPM_MULTIPLIER if fan_speed is not None else None,
+            "fanMotorFrequency": _sensor(snap, "fanSpeed"),
             "highPressureTemperature": _sensor(snap, "hpSatTemp"),
             "lowPressureTemperature": _sensor(snap, "lpSatTemp"),
             "suctionTemperature": _sensor(snap, "suctionT4"),

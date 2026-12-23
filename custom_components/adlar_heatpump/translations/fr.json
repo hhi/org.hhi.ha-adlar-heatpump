@@ -977,7 +977,7 @@
         "name": "Fréquence cible du compresseur"
       },
       "adlar_fan_speed": {
-        "name": "Vitesse du ventilateur"
+        "name": "Fréquence du ventilateur"
       },
       "adlar_eev_step": {
         "name": "Pas d'ouverture EEV"
@@ -1373,6 +1373,9 @@
       },
       "adlar_low_pressure": {
         "name": "Basse pression"
+      },
+      "aurora3_adlar_fan_speed": {
+        "name": "Vitesse du ventilateur"
       }
     },
     "binary_sensor": {
