@@ -977,7 +977,7 @@
         "name": "Compressor target frequency"
       },
       "adlar_fan_speed": {
-        "name": "Fan speed"
+        "name": "Fan frequency"
       },
       "adlar_eev_step": {
         "name": "EEV opening steps"
@@ -1373,6 +1373,9 @@
       },
       "adlar_low_pressure": {
         "name": "Low pressure"
+      },
+      "aurora3_adlar_fan_speed": {
+        "name": "Fan speed"
       }
     },
     "binary_sensor": {

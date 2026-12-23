@@ -8,4 +8,5 @@ VERSIE="${2:-$(cat tools/HOOFDREPO_VERSIE)}"
 rm -rf build/hoofdrepo && mkdir -p build/hoofdrepo
 git -C "$SRC" archive "$VERSIE" lib drivers .homeycompose locales package.json "docs/Heatpump specs/DPsettings2one.csv" \
   | tar -x -C build/hoofdrepo
+patch -s -p1 -d build/hoofdrepo < tools/ventilator-hz.patch
 echo "hoofdrepo $VERSIE uitgepakt in build/hoofdrepo"

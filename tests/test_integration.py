@@ -112,6 +112,27 @@ async def test_entities_follow_the_heat_pump(hass: HomeAssistant, adlar: FakeAdl
     assert entry.state is ConfigEntryState.NOT_LOADED
 
 
+async def test_fan_is_a_frequency_and_replaces_the_old_rpm_label(hass: HomeAssistant, adlar: FakeAdlar):
+    """Register 0x0041 is in Hz. Een bestaande sensor houdt haar entity-ID en krijgt de nieuwe eenheid en naam."""
+    entry = make_entry(adlar)
+    entry.add_to_hass(hass)
+    registry = er.async_get(hass)
+    entity_id = "sensor.adlar_heatpump_modbus_adlar_fan_speed"
+    registry.async_get_or_create("sensor", DOMAIN, f"{entry.entry_id}_adlar_fan_speed", config_entry=entry,
+                                 suggested_object_id="adlar_heatpump_modbus_adlar_fan_speed",
+                                 unit_of_measurement="RPM", translation_key="adlar_fan_speed")
+    adlar.set(0x0041, 34)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await wait_for(hass, entity_id, "34")
+
+    state = hass.states.get(entity_id)
+    assert state.attributes["unit_of_measurement"] == "Hz"
+    assert state.attributes["device_class"] == "frequency"
+    assert state.attributes["friendly_name"].endswith("Fan frequency")
+    assert registry.async_get(entity_id).unit_of_measurement == "Hz"
+    await hass.config_entries.async_unload(entry.entry_id)
+
+
 async def test_cop_and_energy_like_homey(hass: HomeAssistant, adlar: FakeAdlar, hass_storage):
     """COP per poll (direct thermisch: 20 l/min, 30 → 35 °C, 1200 W), gemeten vermogen en opslag bij unload."""
     entry = make_entry(adlar)
