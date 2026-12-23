@@ -1,15 +1,17 @@
-"""Port van lib/modbus/services/modbus-cop-service.ts: COP per snapshot, rolling COP en SCOP voor de Modbus-driver."""
+"""Port van lib/modbus/services/modbus-cop-service.ts: COP per snapshot, gemiddelden en SCOP voor de Modbus-driver."""
 from __future__ import annotations
 
+import asyncio
 import math
 from collections.abc import Callable
+from copy import deepcopy
 from typing import Any
 
 from ...shared import node_compat
 from ...shared.cop_diagnostics import describe_cop
-from ...shared.js_compat import js_to_fixed
+from ...shared.js_compat import js_number, js_to_fixed
 from ...shared.services.cop_calculator import COPCalculator
-from ...shared.services.rolling_cop_calculator import RollingCOPCalculator
+from ...shared.services.rolling_cop_calculator import RollingCOPCalculator, to_cop_sample
 from ...shared.utils.cop_method_display import format_cop_method_display
 from ..constants_data import DEVICE_CONSTANTS
 from .scop_calculator import SCOPCalculator
@@ -17,7 +19,7 @@ from .scop_calculator import SCOPCalculator
 CapabilitySetter = Callable[[str, Any], None]
 
 COP_CAPABILITY_UPDATE_INTERVAL_MS = 5 * 60 * 1000
-ROLLING_COP_MEASUREMENT_INTERVAL_MS = 30 * 60 * 1000
+MIN_ROLLING_GAP_MS = 60 * 1000
 SCOP_MEASUREMENT_INTERVAL_MS = 60 * 60 * 1000
 SINGLE_PHASE_POWER_MODULE = 1
 THREE_PHASE_POWER_MODULE = 2
@@ -71,9 +73,10 @@ class ModbusCOPService:
         self.rolling_cop = RollingCOPCalculator({"logger": self._logger, "device": _RollingDevice(self)})
         self.scop_calc = self.scop_calculator_class(device)
         self._last_capability_update_ms = 0
-        self._last_rolling_measurement_ms = 0
         self._last_scop_measurement_ms = 0
         self._diagnostic: dict | None = None
+        self._store_lock = asyncio.Lock()
+        self._stopped = False
 
     def get_cop_diagnostic(self) -> dict | None:
         return self._diagnostic
@@ -95,13 +98,26 @@ class ModbusCOPService:
             self._logger("Failed to restore COP data:", str(err))
 
     async def save(self) -> None:
-        try:
-            await self.device.set_store_value("rolling_cop_data", self.rolling_cop.export_data())
-            await self.device.set_store_value("scop_data", self.scop_calc.export_data())
-        except Exception as err:  # noqa: BLE001
-            self._logger("Failed to save COP data:", str(err))
+        await self._save_series(rolling=True, scop=True)
+
+    async def _save_series(self, *, rolling: bool, scop: bool) -> None:
+        # Eén schrijver tegelijk, ook als het Homey SDK-verzoek wacht of de app nu stopt.
+        async with self._store_lock:
+            if self._stopped:
+                return
+            snapshots = {}
+            if rolling:
+                snapshots["rolling_cop_data"] = self.rolling_cop.export_data()
+            if scop:
+                snapshots["scop_data"] = deepcopy(self.scop_calc.export_data())
+            for key, snapshot in snapshots.items():
+                try:
+                    await self.device.set_store_value(key, snapshot)
+                except Exception as err:  # noqa: BLE001
+                    self._logger(f"Failed to save {key}:", str(err))
 
     def destroy(self) -> None:
+        self._stopped = True
         self.rolling_cop.destroy()
         self.scop_calc.destroy()
 
@@ -114,6 +130,8 @@ class ModbusCOPService:
             set_value("adlar_cop", None)
             set_value("adlar_cop_method", format_cop_method_display(
                 {"cop": 0, "method": "insufficient_data", "confidence": "low", "isOutlier": False}, translate))
+            self._add_rolling_sample(None)
+            self._maybe_update_rolling_cop_capabilities(set_value)
             return
         max_cop = self.device.get_setting("cop_max_threshold")
         valid_max = isinstance(max_cop, (int, float)) and not isinstance(max_cop, bool) and 4 <= max_cop <= 12
@@ -125,15 +143,16 @@ class ModbusCOPService:
             },
         })
         self._diagnostic = describe_cop(result, data)
+        self._add_rolling_sample(to_cop_sample(result, data))
         method_display = format_cop_method_display(result, translate)
         if result["cop"] > 0 and not result["isOutlier"]:
             set_value("adlar_cop", js_to_fixed(result["cop"], 2))
             set_value("adlar_cop_method", method_display)
-            self._add_cop_measurement(result, data, snap)
-            self._maybe_update_rolling_cop_capabilities(set_value)
-            return
-        set_value("adlar_cop", self._diagnostic["acceptedCOP"])
-        set_value("adlar_cop_method", method_display)
+            self._add_scop_measurement(result, data, snap)
+        else:
+            set_value("adlar_cop", self._diagnostic["acceptedCOP"])
+            set_value("adlar_cop_method", method_display)
+        self._maybe_update_rolling_cop_capabilities(set_value)
 
     def _gather_device_data_sources(self, snap: Any) -> dict:
         fresh = self._is_external_capability_fresh
@@ -179,52 +198,48 @@ class ModbusCOPService:
             "systemMode": snap.control.modeName,
         }
 
-    def _add_cop_measurement(self, result: dict, data: dict, snap: Any) -> None:
+    def _add_rolling_sample(self, sample: dict | None) -> None:
+        """Een meting telt tot de volgende; een langer interval dat de gebruiker instelt is geen gat."""
+        interval = js_number(self.device.get_setting("poll_superfast_s"))
+        self.rolling_cop.add_sample(sample, max(MIN_ROLLING_GAP_MS, interval * 2000 if interval > 0 else 0))
+
+    def _add_scop_measurement(self, result: dict, data: dict, snap: Any) -> None:
         now = node_compat.now_ms()
-        ambient = data.get("ambientTemperature")
-        ambient = 0 if ambient is None else ambient
-        method = result["method"]
-        if now - self._last_rolling_measurement_ms >= ROLLING_COP_MEASUREMENT_INTERVAL_MS:
-            self._last_rolling_measurement_ms = now
-            point = {"timestamp": now, "cop": result["cop"], "method": method, "confidence": result["confidence"],
-                     "electricalPower": data.get("electricalPower"), "ambientTemperature": ambient}
-            thermal = (result.get("calculationDetails") or {}).get("thermalOutput")
-            if thermal is not None:
-                point["thermalOutput"] = thermal
-            if point["electricalPower"] is None:
-                del point["electricalPower"]
-            self.rolling_cop.add_data_point(point)
-        if method not in self.scop_supported_methods:
-            return
-        if now - self._last_scop_measurement_ms < SCOP_MEASUREMENT_INTERVAL_MS:
+        if result["method"] not in self.scop_supported_methods \
+                or now - self._last_scop_measurement_ms < SCOP_MEASUREMENT_INTERVAL_MS:
             return
         self._last_scop_measurement_ms = now
+        ambient = data.get("ambientTemperature")
         freq = _sensor(snap, "compRunningFreq")
-        freq = 0 if freq is None else freq
-        self.scop_calc.add_cop_measurement({
-            "cop": result["cop"], "method": method, "timestamp": now, "ambientTemperature": ambient,
-            "loadRatio": min(1, freq / 60), "confidence": result["confidence"],
-        })
+        if self.scop_calc.add_cop_measurement({
+            "cop": result["cop"], "method": result["method"], "timestamp": now,
+            "ambientTemperature": 0 if ambient is None else ambient,
+            "loadRatio": min(1, (0 if freq is None else freq) / 60), "confidence": result["confidence"],
+        }):
+            self._save_in_background(rolling=False, scop=True)
+
+    def _save_in_background(self, *, rolling: bool, scop: bool) -> None:
+        # De app kan onverwacht stoppen: de gemiddelden gaan elke 5 minuten naar de store, SCOP per nieuwe meting
+        node_compat.spawn(self._save_series(rolling=rolling, scop=scop),
+                          lambda err: self._logger("Failed to save COP data:", str(err)), eager=True)
 
     def _maybe_update_rolling_cop_capabilities(self, set_value: CapabilitySetter) -> None:
         now = node_compat.now_ms()
         if now - self._last_capability_update_ms < COP_CAPABILITY_UPDATE_INTERVAL_MS:
             return
         self._last_capability_update_ms = now
-        daily = self.rolling_cop.get_daily_cop()
-        if daily:
-            set_value("adlar_cop_daily", js_to_fixed(daily["averageCOP"], 2))
-            trend = self.rolling_cop.get_trend_analysis(24)
-            if trend:
-                set_value("adlar_cop_trend", trend["trend"])
-        weekly = self.rolling_cop.get_weekly_cop()
-        if weekly:
-            set_value("adlar_cop_weekly", js_to_fixed(weekly["averageCOP"], 2))
-        monthly = self.rolling_cop.get_monthly_cop()
-        if monthly:
-            set_value("adlar_cop_monthly", js_to_fixed(monthly["averageCOP"], 2))
-        self.rolling_cop.check_and_trigger_cop_changes(
-            daily["averageCOP"] if daily else None, monthly["averageCOP"] if monthly else None)
+        # Een gemiddelde dat er (nog) niet is, is onbekend en niet de laatst bekende waarde
+        averages = {"daily": self.rolling_cop.get_daily_cop(), "weekly": self.rolling_cop.get_weekly_cop(),
+                    "monthly": self.rolling_cop.get_monthly_cop()}
+        cops = {period: average["averageCOP"] if average else None for period, average in averages.items()}
+        trend = self.rolling_cop.get_trend_analysis()
+        for period, cop in cops.items():
+            set_value(f"adlar_cop_{period}", cop)
+        set_value("adlar_cop_trend", trend["trend"] if trend else None)
+        self.rolling_cop.check_and_trigger_trend_change(trend)
+        self.rolling_cop.check_and_trigger_cop_changes(cops["daily"], cops["monthly"])
+        if self.rolling_cop.has_unsaved_data():
+            self._save_in_background(rolling=True, scop=False)
         scop = self.scop_calc.calculate_scop()
         if scop:
             set_value("adlar_scop", js_to_fixed(scop["scop"], 2))

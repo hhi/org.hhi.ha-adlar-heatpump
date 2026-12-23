@@ -12,7 +12,7 @@ import pytest
 from homeassistant.const import EVENT_HOMEASSISTANT_FINAL_WRITE, EVENT_HOMEASSISTANT_STOP
 from homeassistant.core import CoreState, HomeAssistant
 
-from custom_components.adlar_heatpump import values_store_key
+from custom_components.adlar_heatpump import _async_stop_device, values_store_key
 from custom_components.adlar_heatpump.const import DOMAIN
 from custom_components.adlar_heatpump.drivers.intelligent_heat_pump.device import AdlarTuyaDevice
 from custom_components.adlar_heatpump.lib.modbus.services import modbus_connection_service
@@ -71,6 +71,30 @@ async def test_tuya_keeps_what_it_learned(hass: HomeAssistant, fake: FakeTuyaDev
 
 async def test_modbus_keeps_what_it_learned(hass: HomeAssistant, adlar: FakeAdlar, hass_storage):
     await learn_and_stop(hass, make_entry(adlar), hass_storage, "number.adlar_heatpump_modbus_target_temperature")
+
+
+async def recover_and_unload(hass: HomeAssistant, entry, setpoint: str) -> None:
+    """Een capability herstelt vlak voor het uitladen. De flowkaarten zijn dan al opnieuw geregistreerd; gebeurde dat pas
+    na het afsluiten, dan bleef de uurtimer van het prestatierapport lopen."""
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await wait_for(hass, setpoint, "45")
+    runtime = entry.runtime_data
+    if runtime.init_task:
+        await runtime.init_task
+    runtime.device.emit("capability:health-recovered", {"capability": "measure_power"})
+    await _async_stop_device(runtime)
+    await asyncio.sleep(0)
+    assert runtime.device.homey.timer_provider._intervals == []
+    assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_tuya_starts_no_timer_after_unloading(hass: HomeAssistant, fake: FakeTuyaDevice, monkeypatch):
+    await recover_and_unload(hass, tuya_entry(fake, monkeypatch), "number.adlar_heatpump_tuya_target_temperature")
+
+
+async def test_modbus_starts_no_timer_after_unloading(hass: HomeAssistant, adlar: FakeAdlar):
+    await recover_and_unload(hass, make_entry(adlar), "number.adlar_heatpump_modbus_target_temperature")
 
 
 async def test_stopping_during_startup_leaves_the_saved_state_alone(

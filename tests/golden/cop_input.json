@@ -471,480 +471,3172 @@
    }
   ]
  ],
- "rolling": {
-  "points": [
-   {
-    "timestamp": 1796860800000,
-    "cop": 3.0,
-    "method": "carnot_estimation",
-    "confidence": "high",
-    "thermalOutput": 4000
-   },
-   {
-    "timestamp": 1796862600000,
-    "cop": 3.1,
-    "method": "direct_thermal",
-    "confidence": "medium",
-    "compressorRuntime": 21
-   },
-   {
-    "timestamp": 1796864400000,
-    "cop": 3.2,
-    "method": "direct_thermal",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796866200000,
-    "cop": 3.3,
-    "method": "carnot_estimation",
-    "confidence": "low"
-   },
-   {
-    "timestamp": 1796868000000,
-    "cop": 3.4,
-    "method": "direct_thermal",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796869800000,
-    "cop": 3.5,
-    "method": "direct_thermal",
-    "confidence": "medium",
-    "thermalOutput": 4050,
-    "compressorRuntime": 25
-   },
-   {
-    "timestamp": 1796871600000,
-    "cop": 3.6,
-    "method": "carnot_estimation",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796873400000,
-    "cop": 3.0,
-    "method": "direct_thermal",
-    "confidence": "low"
-   },
-   {
-    "timestamp": 1796875200000,
-    "cop": 3.1,
-    "method": "direct_thermal",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796877000000,
-    "cop": 3.2,
-    "method": "carnot_estimation",
-    "confidence": "medium",
-    "compressorRuntime": 20
-   },
-   {
-    "timestamp": 1796878800000,
-    "cop": 3.3,
-    "method": "direct_thermal",
-    "confidence": "high",
-    "thermalOutput": 4100
-   },
-   {
-    "timestamp": 1796880600000,
-    "cop": 3.4,
-    "method": "direct_thermal",
-    "confidence": "low"
-   },
-   {
-    "timestamp": 1796882400000,
-    "cop": 3.5,
-    "method": "carnot_estimation",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796884200000,
-    "cop": 3.6,
-    "method": "direct_thermal",
-    "confidence": "medium",
-    "compressorRuntime": 24
-   },
-   {
-    "timestamp": 1796886000000,
-    "cop": 3.0,
-    "method": "direct_thermal",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796887800000,
-    "cop": 3.1,
-    "method": "carnot_estimation",
-    "confidence": "low",
-    "thermalOutput": 4150
-   },
-   {
-    "timestamp": 1796889600000,
-    "cop": 3.2,
-    "method": "direct_thermal",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796891400000,
-    "cop": 3.3,
-    "method": "direct_thermal",
-    "confidence": "medium",
-    "compressorRuntime": 28
-   },
-   {
-    "timestamp": 1796893200000,
-    "cop": 3.4,
-    "method": "carnot_estimation",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796895000000,
-    "cop": 3.5,
-    "method": "direct_thermal",
-    "confidence": "low"
-   },
-   {
-    "timestamp": 1796896800000,
-    "cop": 3.6,
-    "method": "direct_thermal",
-    "confidence": "high",
-    "thermalOutput": 4200
-   },
-   {
-    "timestamp": 1796898600000,
-    "cop": 3.0,
-    "method": "carnot_estimation",
-    "confidence": "medium",
-    "compressorRuntime": 23
-   },
-   {
-    "timestamp": 1796900400000,
-    "cop": 3.1,
-    "method": "direct_thermal",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796902200000,
-    "cop": 3.2,
-    "method": "direct_thermal",
-    "confidence": "low"
-   },
-   {
-    "timestamp": 1796904000000,
-    "cop": 3.3,
-    "method": "carnot_estimation",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796905800000,
-    "cop": 3.4,
-    "method": "direct_thermal",
-    "confidence": "medium",
-    "thermalOutput": 4250,
-    "compressorRuntime": 27
-   },
-   {
-    "timestamp": 1796907600000,
-    "cop": 3.5,
-    "method": "direct_thermal",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796909400000,
-    "cop": 3.6,
-    "method": "carnot_estimation",
-    "confidence": "low"
-   },
-   {
-    "timestamp": 1796911200000,
-    "cop": 3.0,
-    "method": "direct_thermal",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796913000000,
-    "cop": 3.1,
-    "method": "direct_thermal",
-    "confidence": "medium",
-    "compressorRuntime": 22
-   },
-   {
-    "timestamp": 1796914800000,
-    "cop": 3.2,
-    "method": "carnot_estimation",
-    "confidence": "high",
-    "thermalOutput": 4300
-   },
-   {
-    "timestamp": 1796916600000,
-    "cop": 3.3,
-    "method": "direct_thermal",
-    "confidence": "low"
-   },
-   {
-    "timestamp": 1796918400000,
-    "cop": 3.4,
-    "method": "direct_thermal",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796920200000,
-    "cop": 12,
-    "method": "carnot_estimation",
-    "confidence": "medium",
-    "compressorRuntime": 26
-   },
-   {
-    "timestamp": 1796922000000,
-    "cop": 3.6,
-    "method": "direct_thermal",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796923800000,
-    "cop": 3.0,
-    "method": "direct_thermal",
-    "confidence": "low",
-    "thermalOutput": 4350
-   },
-   {
-    "timestamp": 1796925600000,
-    "cop": 3.1,
-    "method": "carnot_estimation",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796927400000,
-    "cop": 3.2,
-    "method": "direct_thermal",
-    "confidence": "medium",
-    "compressorRuntime": 21
-   },
-   {
-    "timestamp": 1796929200000,
-    "cop": 3.3,
-    "method": "direct_thermal",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796931000000,
-    "cop": 3.4,
-    "method": "carnot_estimation",
-    "confidence": "low"
-   },
-   {
-    "timestamp": 1796932800000,
-    "cop": 3.5,
-    "method": "direct_thermal",
-    "confidence": "high",
-    "thermalOutput": 4400
-   },
-   {
-    "timestamp": 1796934600000,
-    "cop": 4.4,
-    "method": "direct_thermal",
-    "confidence": "medium",
-    "compressorRuntime": 25
-   },
-   {
-    "timestamp": 1796936400000,
-    "cop": 3.8,
-    "method": "carnot_estimation",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796938200000,
-    "cop": 3.9,
-    "method": "direct_thermal",
-    "confidence": "low"
-   },
-   {
-    "timestamp": 1796940000000,
-    "cop": 4.0,
-    "method": "direct_thermal",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796941800000,
-    "cop": 4.1,
-    "method": "carnot_estimation",
-    "confidence": "medium",
-    "thermalOutput": 4450,
-    "compressorRuntime": 20
-   },
-   {
-    "timestamp": 1796943600000,
-    "cop": 4.2,
-    "method": "direct_thermal",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796945400000,
-    "cop": 4.3,
-    "method": "direct_thermal",
-    "confidence": "low"
-   },
-   {
-    "timestamp": 1796947200000,
-    "cop": 4.4,
-    "method": "carnot_estimation",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796949000000,
-    "cop": 3.8,
-    "method": "direct_thermal",
-    "confidence": "medium",
-    "compressorRuntime": 24
-   },
-   {
-    "timestamp": 1796950800000,
-    "cop": 0,
-    "method": "idle_period",
-    "confidence": "low",
-    "isIdlePeriod": true
-   },
-   {
-    "timestamp": 1796952600000,
-    "cop": 0,
-    "method": "idle_period",
-    "confidence": "low",
-    "isIdlePeriod": true
-   },
-   {
-    "timestamp": 1796954400000,
-    "cop": 0,
-    "method": "idle_period",
-    "confidence": "low",
-    "isIdlePeriod": true
-   },
-   {
-    "timestamp": 1796956200000,
-    "cop": 0,
-    "method": "idle_period",
-    "confidence": "low",
-    "isIdlePeriod": true
-   },
-   {
-    "timestamp": 1796958000000,
-    "cop": 0,
-    "method": "idle_period",
-    "confidence": "low",
-    "isIdlePeriod": true
-   },
-   {
-    "timestamp": 1796959800000,
-    "cop": 0,
-    "method": "idle_period",
-    "confidence": "low",
-    "isIdlePeriod": true
-   },
-   {
-    "timestamp": 1796961600000,
-    "cop": 0,
-    "method": "idle_period",
-    "confidence": "low",
-    "isIdlePeriod": true
-   },
-   {
-    "timestamp": 1796963400000,
-    "cop": 0,
-    "method": "idle_period",
-    "confidence": "low",
-    "isIdlePeriod": true
-   },
-   {
-    "timestamp": 1796965200000,
-    "cop": 0,
-    "method": "idle_period",
-    "confidence": "low",
-    "isIdlePeriod": true
-   },
-   {
-    "timestamp": 1796967000000,
-    "cop": 4.1,
-    "method": "direct_thermal",
-    "confidence": "low"
-   },
-   {
-    "timestamp": 1796968800000,
-    "cop": 4.2,
-    "method": "carnot_estimation",
-    "confidence": "high",
-    "thermalOutput": 4600
-   },
-   {
-    "timestamp": 1796970600000,
-    "cop": 4.3,
-    "method": "direct_thermal",
-    "confidence": "medium",
-    "compressorRuntime": 27
-   },
-   {
-    "timestamp": 1796972400000,
-    "cop": 4.4,
-    "method": "direct_thermal",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796974200000,
-    "cop": 3.8,
-    "method": "carnot_estimation",
-    "confidence": "low"
-   },
-   {
-    "timestamp": 1796976000000,
-    "cop": 3.9,
-    "method": "direct_thermal",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796977800000,
-    "cop": 4.0,
-    "method": "direct_thermal",
-    "confidence": "medium",
-    "thermalOutput": 4650,
-    "compressorRuntime": 22
-   },
-   {
-    "timestamp": 1796979600000,
-    "cop": 4.1,
-    "method": "carnot_estimation",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796981400000,
-    "cop": 4.2,
-    "method": "direct_thermal",
-    "confidence": "low"
-   },
-   {
-    "timestamp": 1796983200000,
-    "cop": 4.3,
-    "method": "direct_thermal",
-    "confidence": "high"
-   },
-   {
-    "timestamp": 1796985000000,
-    "cop": 4.4,
-    "method": "carnot_estimation",
-    "confidence": "medium",
-    "compressorRuntime": 26
+ "sampleCases": [
+  [
+   "direct_thermal",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 35,
+    "compressorFrequency": 50,
+    "electricalPower": 1500
+   },
+   {}
+  ],
+  [
+   "direct_thermal_outlier_high",
+   {
+    "waterFlowRate": 60,
+    "inletTemperature": 30,
+    "outletTemperature": 40,
+    "compressorFrequency": 50,
+    "electricalPower": 500
+   },
+   {}
+  ],
+  [
+   "direct_thermal_below_min",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 30.2,
+    "compressorFrequency": 50,
+    "electricalPower": 2000
+   },
+   {}
+  ],
+  [
+   "direct_thermal_negative_delta",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "electricalPower": 1500
+   },
+   {}
+  ],
+  [
+   "direct_thermal_no_outlier_detection",
+   {
+    "waterFlowRate": 60,
+    "inletTemperature": 30,
+    "outletTemperature": 40,
+    "compressorFrequency": 50,
+    "electricalPower": 500
+   },
+   {
+    "enableOutlierDetection": false
    }
   ],
-  "checkEvery": 5,
-  "configs": [
-   {},
+  [
+   "direct_thermal_custom_thresholds",
    {
-    "weightingMethod": "simple"
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 35,
+    "compressorFrequency": 50,
+    "electricalPower": 1500
    },
    {
-    "weightingMethod": "time_weighted"
-   },
-   {
-    "weightingMethod": "thermal_weighted",
-    "minDataPoints": 6
+    "customOutlierThresholds": {
+     "minCOP": 1,
+     "maxCOP": 3
+    }
    }
+  ],
+  [
+   "forced_direct_thermal_idle",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 35,
+    "compressorFrequency": 0,
+    "electricalPower": 1500
+   },
+   {
+    "forceMethod": "direct_thermal"
+   }
+  ],
+  [
+   "power_module_single",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 35,
+    "compressorFrequency": 45,
+    "internalPower": 1600,
+    "powerModuleType": 1
+   },
+   {}
+  ],
+  [
+   "power_module_three_phase",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 35,
+    "compressorFrequency": 50,
+    "powerModuleType": 2,
+    "voltageA": 400,
+    "voltageB": 401,
+    "voltageC": 399,
+    "currentA": 3,
+    "currentB": 3.2,
+    "currentC": 2.9
+   },
+   {}
+  ],
+  [
+   "power_module_three_phase_missing",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 35,
+    "compressorFrequency": 50,
+    "powerModuleType": 2,
+    "voltageA": 400,
+    "voltageB": 401,
+    "currentA": 3,
+    "currentB": 3.2,
+    "currentC": 2.9,
+    "ambientTemperature": 6
+   },
+   {}
+  ],
+  [
+   "forced_power_module_idle",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 35,
+    "compressorFrequency": 0,
+    "internalPower": 1600,
+    "powerModuleType": 1
+   },
+   {
+    "forceMethod": "power_module"
+   }
+  ],
+  [
+   "power_estimation",
+   {
+    "waterFlowRate": 18,
+    "inletTemperature": 32,
+    "outletTemperature": 37,
+    "compressorFrequency": 60,
+    "fanMotorFrequency": 40
+   },
+   {}
+  ],
+  [
+   "power_estimation_defrost",
+   {
+    "waterFlowRate": 70,
+    "inletTemperature": 30,
+    "outletTemperature": 35,
+    "compressorFrequency": 95,
+    "fanMotorFrequency": 5,
+    "isDefrosting": true
+   },
+   {}
+  ],
+  [
+   "refrigerant_circuit",
+   {
+    "highPressureTemperature": 45,
+    "lowPressureTemperature": 0,
+    "suctionTemperature": 5,
+    "dischargeTemperature": 70,
+    "compressorFrequency": 55
+   },
+   {}
+  ],
+  [
+   "refrigerant_circuit_high_span",
+   {
+    "highPressureTemperature": 50,
+    "lowPressureTemperature": -5,
+    "suctionTemperature": 0,
+    "dischargeTemperature": 85,
+    "compressorFrequency": 90
+   },
+   {}
+  ],
+  [
+   "refrigerant_circuit_low_span",
+   {
+    "highPressureTemperature": 35.5,
+    "lowPressureTemperature": 8,
+    "suctionTemperature": 10,
+    "dischargeTemperature": 30,
+    "compressorFrequency": 20
+   },
+   {}
+  ],
+  [
+   "refrigerant_circuit_idle",
+   {
+    "highPressureTemperature": 45,
+    "lowPressureTemperature": 0,
+    "suctionTemperature": 5,
+    "dischargeTemperature": 70
+   },
+   {}
+  ],
+  [
+   "carnot_estimation",
+   {
+    "outletTemperature": 40,
+    "ambientTemperature": 5,
+    "compressorFrequency": 60
+   },
+   {}
+  ],
+  [
+   "carnot_estimation_low_freq",
+   {
+    "outletTemperature": 50,
+    "ambientTemperature": -10,
+    "compressorFrequency": 10
+   },
+   {}
+  ],
+  [
+   "forced_carnot_idle",
+   {
+    "outletTemperature": 40,
+    "ambientTemperature": 5,
+    "compressorFrequency": 0
+   },
+   {
+    "forceMethod": "carnot_estimation"
+   }
+  ],
+  [
+   "valve_correlation_idle",
+   {
+    "eevPulseSteps": 300,
+    "eviPulseSteps": 200,
+    "inletTemperature": 30,
+    "outletTemperature": 38
+   },
+   {}
+  ],
+  [
+   "forced_valve_correlation",
+   {
+    "eevPulseSteps": 300,
+    "eviPulseSteps": 200,
+    "inletTemperature": 30,
+    "outletTemperature": 38,
+    "compressorFrequency": 50
+   },
+   {
+    "forceMethod": "valve_correlation"
+   }
+  ],
+  [
+   "forced_valve_correlation_extremes",
+   {
+    "eevPulseSteps": 50,
+    "eviPulseSteps": 400,
+    "inletTemperature": 30,
+    "outletTemperature": 33,
+    "compressorFrequency": 70
+   },
+   {
+    "forceMethod": "valve_correlation"
+   }
+  ],
+  [
+   "forced_valve_correlation_extremes2",
+   {
+    "eevPulseSteps": 500,
+    "eviPulseSteps": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 50,
+    "compressorFrequency": 30
+   },
+   {
+    "forceMethod": "valve_correlation"
+   }
+  ],
+  [
+   "temperature_difference",
+   {
+    "inletTemperature": 30,
+    "outletTemperature": 35,
+    "compressorFrequency": 50
+   },
+   {}
+  ],
+  [
+   "unknown_method",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 35,
+    "compressorFrequency": 50,
+    "electricalPower": 1500
+   },
+   {
+    "forceMethod": "foo"
+   }
+  ],
+  [
+   "insufficient_empty",
+   {},
+   {}
+  ],
+  [
+   "insufficient_power_only",
+   {
+    "electricalPower": 1000
+   },
+   {}
+  ],
+  [
+   "insufficient_power_flow",
+   {
+    "electricalPower": 1000,
+    "waterFlowRate": 10
+   },
+   {}
+  ],
+  [
+   "insufficient_power_temps",
+   {
+    "electricalPower": 1000,
+    "inletTemperature": 30,
+    "outletTemperature": 35,
+    "ambientTemperature": 7,
+    "fanMotorFrequency": 30
+   },
+   {}
+  ],
+  [
+   "insufficient_no_compressor",
+   {
+    "electricalPower": 1000,
+    "waterFlowRate": 10,
+    "inletTemperature": 30,
+    "outletTemperature": 35,
+    "highPressureTemperature": 40,
+    "lowPressureTemperature": 2
+   },
+   {}
+  ],
+  [
+   "insufficient_compressor_off",
+   {
+    "electricalPower": 1000,
+    "waterFlowRate": 10,
+    "inletTemperature": 30,
+    "outletTemperature": 35,
+    "compressorFrequency": 0
+   },
+   {}
+  ],
+  [
+   "forced_temperature_difference_0",
+   {
+    "inletTemperature": 30.0,
+    "outletTemperature": 30.5,
+    "ambientTemperature": -20,
+    "compressorFrequency": 50,
+    "isDefrosting": false
+   },
+   {
+    "forceMethod": "temperature_difference"
+   }
+  ],
+  [
+   "forced_temperature_difference_1",
+   {
+    "inletTemperature": 30,
+    "outletTemperature": 32,
+    "ambientTemperature": -10,
+    "compressorFrequency": 20,
+    "isDefrosting": false
+   },
+   {
+    "forceMethod": "temperature_difference"
+   }
+  ],
+  [
+   "forced_temperature_difference_2",
+   {
+    "inletTemperature": 35,
+    "outletTemperature": 40,
+    "ambientTemperature": 0,
+    "compressorFrequency": 50,
+    "isDefrosting": false
+   },
+   {
+    "forceMethod": "temperature_difference"
+   }
+  ],
+  [
+   "forced_temperature_difference_3",
+   {
+    "inletTemperature": 30,
+    "outletTemperature": 38,
+    "ambientTemperature": 10,
+    "compressorFrequency": 80,
+    "isDefrosting": false
+   },
+   {
+    "forceMethod": "temperature_difference"
+   }
+  ],
+  [
+   "forced_temperature_difference_4",
+   {
+    "inletTemperature": 40,
+    "outletTemperature": 52,
+    "ambientTemperature": 20,
+    "compressorFrequency": 100,
+    "isDefrosting": false
+   },
+   {
+    "forceMethod": "temperature_difference"
+   }
+  ],
+  [
+   "forced_temperature_difference_5",
+   {
+    "inletTemperature": 30,
+    "outletTemperature": 50,
+    "ambientTemperature": 30,
+    "compressorFrequency": 60,
+    "isDefrosting": true
+   },
+   {
+    "forceMethod": "temperature_difference"
+   }
+  ],
+  [
+   "forced_temperature_difference_6",
+   {
+    "inletTemperature": 30,
+    "outletTemperature": 34,
+    "ambientTemperature": 7,
+    "compressorFrequency": 0,
+    "isDefrosting": false
+   },
+   {
+    "forceMethod": "temperature_difference"
+   }
+  ],
+  [
+   "forced_temperature_difference_7",
+   {
+    "inletTemperature": 59,
+    "outletTemperature": 60,
+    "ambientTemperature": 0,
+    "compressorFrequency": 50,
+    "isDefrosting": false
+   },
+   {
+    "forceMethod": "temperature_difference"
+   }
+  ],
+  [
+   "cold_water_None_False_True",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": null,
+    "isDefrosting": false,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": true
+   }
+  ],
+  [
+   "cold_water_None_False_False",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": null,
+    "isDefrosting": false,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": false
+   }
+  ],
+  [
+   "cold_water_None_True_True",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": null,
+    "isDefrosting": true,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": true
+   }
+  ],
+  [
+   "cold_water_None_True_False",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": null,
+    "isDefrosting": true,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": false
+   }
+  ],
+  [
+   "cold_water_Heat_False_True",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Heat",
+    "isDefrosting": false,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": true
+   }
+  ],
+  [
+   "cold_water_Heat_False_False",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Heat",
+    "isDefrosting": false,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": false
+   }
+  ],
+  [
+   "cold_water_Heat_True_True",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Heat",
+    "isDefrosting": true,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": true
+   }
+  ],
+  [
+   "cold_water_Heat_True_False",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Heat",
+    "isDefrosting": true,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": false
+   }
+  ],
+  [
+   "cold_water_Heating_False_True",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Heating",
+    "isDefrosting": false,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": true
+   }
+  ],
+  [
+   "cold_water_Heating_False_False",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Heating",
+    "isDefrosting": false,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": false
+   }
+  ],
+  [
+   "cold_water_Heating_True_True",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Heating",
+    "isDefrosting": true,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": true
+   }
+  ],
+  [
+   "cold_water_Heating_True_False",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Heating",
+    "isDefrosting": true,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": false
+   }
+  ],
+  [
+   "cold_water_Cool_False_True",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Cool",
+    "isDefrosting": false,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": true
+   }
+  ],
+  [
+   "cold_water_Cool_False_False",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Cool",
+    "isDefrosting": false,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": false
+   }
+  ],
+  [
+   "cold_water_Cool_True_True",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Cool",
+    "isDefrosting": true,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": true
+   }
+  ],
+  [
+   "cold_water_Cool_True_False",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Cool",
+    "isDefrosting": true,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": false
+   }
+  ],
+  [
+   "cold_water_Cooling_False_True",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Cooling",
+    "isDefrosting": false,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": true
+   }
+  ],
+  [
+   "cold_water_Cooling_False_False",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Cooling",
+    "isDefrosting": false,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": false
+   }
+  ],
+  [
+   "cold_water_Cooling_True_True",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Cooling",
+    "isDefrosting": true,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": true
+   }
+  ],
+  [
+   "cold_water_Cooling_True_False",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Cooling",
+    "isDefrosting": true,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": false
+   }
+  ],
+  [
+   "cold_water_cold_floor_False_True",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "cold_floor",
+    "isDefrosting": false,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": true
+   }
+  ],
+  [
+   "cold_water_cold_floor_False_False",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "cold_floor",
+    "isDefrosting": false,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": false
+   }
+  ],
+  [
+   "cold_water_cold_floor_True_True",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "cold_floor",
+    "isDefrosting": true,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": true
+   }
+  ],
+  [
+   "cold_water_cold_floor_True_False",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "cold_floor",
+    "isDefrosting": true,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": false
+   }
+  ],
+  [
+   "cold_water_Auto_False_True",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Auto",
+    "isDefrosting": false,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": true
+   }
+  ],
+  [
+   "cold_water_Auto_False_False",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Auto",
+    "isDefrosting": false,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": false
+   }
+  ],
+  [
+   "cold_water_Auto_True_True",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Auto",
+    "isDefrosting": true,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": true
+   }
+  ],
+  [
+   "cold_water_Auto_True_False",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "Auto",
+    "isDefrosting": true,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": false
+   }
+  ],
+  [
+   "cold_water_heating_dhw_False_True",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "heating_dhw",
+    "isDefrosting": false,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": true
+   }
+  ],
+  [
+   "cold_water_heating_dhw_False_False",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "heating_dhw",
+    "isDefrosting": false,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": false
+   }
+  ],
+  [
+   "cold_water_heating_dhw_True_True",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "heating_dhw",
+    "isDefrosting": true,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": true
+   }
+  ],
+  [
+   "cold_water_heating_dhw_True_False",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 28,
+    "compressorFrequency": 50,
+    "systemMode": "heating_dhw",
+    "isDefrosting": true,
+    "electricalPower": 1500
+   },
+   {
+    "enableOutlierDetection": false
+   }
+  ],
+  [
+   "implausible_heat",
+   {
+    "waterFlowRate": 300,
+    "inletTemperature": 30,
+    "outletTemperature": 60,
+    "compressorFrequency": 50,
+    "electricalPower": 9000
+   },
+   {}
+  ],
+  [
+   "implausible_cold",
+   {
+    "waterFlowRate": 300,
+    "inletTemperature": 30,
+    "outletTemperature": 0,
+    "compressorFrequency": 50,
+    "electricalPower": 9000,
+    "isDefrosting": true
+   },
+   {}
+  ],
+  [
+   "start_low_cop",
+   {
+    "waterFlowRate": 20,
+    "inletTemperature": 30,
+    "outletTemperature": 30.3,
+    "compressorFrequency": 50,
+    "electricalPower": 1500,
+    "systemMode": "Heating"
+   },
+   {}
   ]
+ ],
+ "rolling": {
+  "start": 1796083201234,
+  "samples": [
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3000,
+     "electricalPower": 900
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4234.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    120,
+    300000,
+    {
+     "estimatedCOP": 2.5
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3000,
+     "electricalPower": 700
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 2100.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3150,
+     "electricalPower": 925
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4384.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 2.81
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3150,
+     "electricalPower": 1500
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 5040.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3300,
+     "electricalPower": 950
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4534.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 3.12
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3300,
+     "electricalPower": 700
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 5280.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3450,
+     "electricalPower": 975
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4684.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 3.43
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3450,
+     "electricalPower": 1500
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 2415.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3600,
+     "electricalPower": 1000
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4834.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    120,
+    300000,
+    {
+     "estimatedCOP": 3.74
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3600,
+     "electricalPower": 700
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 5760.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3750,
+     "electricalPower": 1025
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4984.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 2.5
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3750,
+     "electricalPower": 1500
+    },
+    60000
+   ],
+   [
+    26,
+    3600000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3900,
+     "electricalPower": 1050
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 5134.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 2.81
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3900,
+     "electricalPower": 700
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 2730.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 4050,
+     "electricalPower": 900
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 5284.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 3.12
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 4050,
+     "electricalPower": 1500
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 6480.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 4200,
+     "electricalPower": 925
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 5434.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    120,
+    300000,
+    {
+     "estimatedCOP": 3.43
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 4200,
+     "electricalPower": 700
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 6720.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3000,
+     "electricalPower": 950
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4234.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 3.74
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3000,
+     "electricalPower": 1500
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 2100.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3150,
+     "electricalPower": 975
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4384.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 2.5
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3150,
+     "electricalPower": 700
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 5040.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3300,
+     "electricalPower": 1000
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4534.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 2.81
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3300,
+     "electricalPower": 1500
+    },
+    60000
+   ],
+   [
+    26,
+    3600000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3450,
+     "electricalPower": 1025
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4684.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    120,
+    300000,
+    {
+     "estimatedCOP": 3.12
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3450,
+     "electricalPower": 700
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 2415.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3600,
+     "electricalPower": 1050
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4834.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 3.43
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3600,
+     "electricalPower": 1500
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 5760.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3750,
+     "electricalPower": 900
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4984.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 3.74
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3750,
+     "electricalPower": 700
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 6000.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3900,
+     "electricalPower": 925
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 5134.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 2.5
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3900,
+     "electricalPower": 1500
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 2730.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 4050,
+     "electricalPower": 950
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 5284.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    120,
+    300000,
+    {
+     "estimatedCOP": 2.81
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 4050,
+     "electricalPower": 700
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 6480.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 4200,
+     "electricalPower": 975
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 5434.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 3.12
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 4200,
+     "electricalPower": 1500
+    },
+    60000
+   ],
+   [
+    26,
+    3600000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3000,
+     "electricalPower": 1000
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4234.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 3.43
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3000,
+     "electricalPower": 700
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 2100.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3150,
+     "electricalPower": 1025
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4384.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 3.74
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3150,
+     "electricalPower": 1500
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 5040.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3300,
+     "electricalPower": 1050
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4534.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    120,
+    300000,
+    {
+     "estimatedCOP": 2.5
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3300,
+     "electricalPower": 700
+    },
+    60000
+   ],
+   [
+    1,
+    -7200000,
+    {
+     "thermalOutput": 3300,
+     "electricalPower": 1000
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 5280.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3450,
+     "electricalPower": 900
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4684.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 2.81
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3450,
+     "electricalPower": 1500
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 2415.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3600,
+     "electricalPower": 925
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4834.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 3.12
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3600,
+     "electricalPower": 700
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 5760.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3750,
+     "electricalPower": 950
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4984.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 3.43
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3750,
+     "electricalPower": 1500
+    },
+    60000
+   ],
+   [
+    26,
+    3600000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3900,
+     "electricalPower": 975
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 5134.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    120,
+    300000,
+    {
+     "estimatedCOP": 3.74
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3900,
+     "electricalPower": 700
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 2730.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 4050,
+     "electricalPower": 1000
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 5284.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 2.5
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 4050,
+     "electricalPower": 1500
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 6480.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 4200,
+     "electricalPower": 1025
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 5434.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 2.81
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 4200,
+     "electricalPower": 700
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 6720.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3000,
+     "electricalPower": 1050
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4234.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 3.12
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3000,
+     "electricalPower": 1500
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 2100.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3150,
+     "electricalPower": 900
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4384.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    120,
+    300000,
+    {
+     "estimatedCOP": 3.43
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3150,
+     "electricalPower": 700
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 5040.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3300,
+     "electricalPower": 925
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4534.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 3.74
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3300,
+     "electricalPower": 1500
+    },
+    60000
+   ],
+   [
+    26,
+    3600000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3450,
+     "electricalPower": 950
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4684.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 2.5
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3450,
+     "electricalPower": 700
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 2415.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3600,
+     "electricalPower": 975
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4834.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 2.81
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3600,
+     "electricalPower": 1500
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 5760.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3750,
+     "electricalPower": 1000
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 4984.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    120,
+    300000,
+    {
+     "estimatedCOP": 3.12
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3750,
+     "electricalPower": 700
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 6000.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    36,
+    300000,
+    {
+     "thermalOutput": 3900,
+     "electricalPower": 1025
+    },
+    300000
+   ],
+   [
+    5,
+    120000,
+    {
+     "thermalOutput": -2500,
+     "electricalPower": 700
+    },
+    300000
+   ],
+   [
+    24,
+    300000,
+    {
+     "thermalOutput": 5134.5,
+     "electricalPower": 1033.3
+    },
+    300000
+   ],
+   [
+    6,
+    1800000,
+    null,
+    300000
+   ],
+   [
+    12,
+    300000,
+    {
+     "estimatedCOP": 3.43
+    },
+    300000
+   ],
+   [
+    1,
+    10800000,
+    {
+     "thermalOutput": 3900,
+     "electricalPower": 1500
+    },
+    60000
+   ],
+   [
+    48,
+    300000,
+    {
+     "thermalOutput": 2730.0,
+     "electricalPower": 1200
+    },
+    300000
+   ],
+   [
+    10,
+    1800000,
+    null,
+    300000
+   ]
+  ],
+  "checkEvery": 29
  },
  "scop": {
   "now": 1768910400000,
@@ -2589,40 +5281,64 @@
  ],
  "copService": {
   "start": 1796882400000,
-  "stepMs": 1860000,
-  "steps": 14,
+  "stepMs": 300000,
+  "steps": 40,
   "runs": [
    {
     "scenario": "running_x1",
-    "external": {}
+    "external": {},
+    "settings": {
+     "poll_superfast_s": 150
+    }
    },
    {
     "scenario": "power_unit_derived",
-    "external": {}
+    "external": {},
+    "settings": {
+     "poll_superfast_s": 150
+    }
    },
    {
     "scenario": "power_ac_derived",
-    "external": {}
+    "external": {},
+    "settings": {
+     "poll_superfast_s": 150
+    }
    },
    {
     "scenario": "power_none",
-    "external": {}
+    "external": {},
+    "settings": {
+     "poll_superfast_s": 150
+    }
    },
    {
     "scenario": "negative_faults_diy",
-    "external": {}
+    "external": {},
+    "settings": {
+     "poll_superfast_s": 150
+    }
    },
    {
     "scenario": "cop_small_delta",
-    "external": {}
+    "external": {},
+    "settings": {
+     "poll_superfast_s": 150
+    }
    },
    {
     "scenario": "x10_read_as_x1",
-    "external": {}
+    "external": {},
+    "settings": {
+     "poll_superfast_s": 150
+    }
    },
    {
     "scenario": "empty",
-    "external": {}
+    "external": {},
+    "settings": {
+     "poll_superfast_s": 150
+    }
    },
    {
     "scenario": "running_x1",
@@ -2639,6 +5355,9 @@
       3,
       false
      ]
+    },
+    "settings": {
+     "poll_superfast_s": 150
     }
    },
    {
@@ -2648,6 +5367,9 @@
       0,
       true
      ]
+    },
+    "settings": {
+     "poll_superfast_s": 150
     }
    },
    {
@@ -2661,27 +5383,40 @@
       25,
       false
      ]
+    },
+    "settings": {
+     "poll_superfast_s": 150
     }
    },
    {
     "scenario": "running_x1",
     "external": {},
     "settings": {
-     "cop_max_threshold": 5
+     "cop_max_threshold": 5,
+     "poll_superfast_s": 150
     }
    },
    {
     "scenario": "running_x1",
     "external": {},
     "settings": {
-     "cop_max_threshold": 3
+     "cop_max_threshold": 3,
+     "poll_superfast_s": 150
     }
    },
    {
     "scenario": "running_x1",
     "external": {},
     "settings": {
-     "cop_max_threshold": 12
+     "cop_max_threshold": 12,
+     "poll_superfast_s": 150
+    }
+   },
+   {
+    "scenario": "running_x1",
+    "external": {},
+    "settings": {
+     "poll_superfast_s": 5
     }
    }
   ]

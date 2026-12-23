@@ -68,7 +68,9 @@ Wat de Homey-app per driver biedt, met dezelfde namen:
   input registers. Ongeveer 125 entiteiten bij Aurora I/II via Modbus, 110 bij Aurora III en 105 bij Tuya.
 - **Bediening**: aan/uit, modus, setpoints van verwarming en tapwater, stooklijn, werkstand. Aurora III: tapwater,
   stille modus en geforceerde bijverwarming; aan/uit van de zone alleen met de experimentele instelling.
-- **COP en energie**: COP nu en per periode (rolling), SCOP volgens EN 14825, energie en kosten, externe kWh-meter.
+- **COP en energie**: COP nu en gemiddeld per dag, week en maand, SCOP volgens EN 14825, energie en kosten, externe
+  kWh-meter. Het gemiddelde is de totale warmte gedeeld door de totale stroom, inclusief ontdooien en zonder stilstand
+  en koelen. De dag-COP verschijnt na een halfuur draaien, de week-COP na 3 dagen en de maand-COP na 14 dagen.
 - **Adaptieve regeling** op de binnentemperatuur: stooklijn met positionele PI of klassiek stapsgewijs, zelflerend
   gebouwmodel, voorverwarmen, afgiftevertraging, wind- en zoncorrectie, optimalisatie op energieprijs en COP.
 - **Inzichten**: gebouwinzichten met aanbevelingen, gezondheidscheck van de capabilities, prestatierapport.

@@ -84,23 +84,47 @@ for i, (delta, ambient, freq, defrost, outlet) in enumerate([
         "inletTemperature": out - delta, "outletTemperature": out, "ambientTemperature": ambient,
         "compressorFrequency": freq, "isDefrosting": defrost}, {"forceMethod": "temperature_difference"}])
 
-# Rolling COP: een punt per 30 minuten
-rolling_start = ms(2026, 12, 10, 0)
-rolling_points = []
-for i in range(70):
-    point = {"timestamp": rolling_start + i * 30 * 60_000, "cop": round(3 + (i % 7) * 0.1 + (0.8 if i > 40 else 0), 2),
-             "method": "direct_thermal" if i % 3 else "carnot_estimation",
-             "confidence": ["high", "medium", "high", "low"][i % 4]}
-    if i % 5 == 0:
-        point["thermalOutput"] = 4000 + i * 10
-    if i % 4 == 1:
-        point["compressorRuntime"] = 20 + i % 9
-    if i == 33:
-        point["cop"] = 12
-    if i in (50, 51, 52, 53, 54, 55, 56, 57, 58):
-        point = {"timestamp": point["timestamp"], "cop": 0, "method": "idle_period", "confidence": "low",
-                 "isIdlePeriod": True}
-    rolling_points.append(point)
+# Wat een berekening aan het gemiddelde bijdraagt: ontdooien, koelen, starten, meetfouten en standen
+sample_cases = [[name, data, config] for name, data, config in cop_cases]
+cold = {"outletTemperature": 28, "electricalPower": 1500}
+for mode in (None, "Heat", "Heating", "Cool", "Cooling", "cold_floor", "Auto", "heating_dhw"):
+    for defrosting in (False, True):
+        for detection in (True, False):
+            sample_cases.append([f"cold_water_{mode}_{defrosting}_{detection}",
+                                 base(systemMode=mode, isDefrosting=defrosting, **cold),
+                                 {"enableOutlierDetection": detection}])
+sample_cases += [
+    ["implausible_heat", base(waterFlowRate=300, outletTemperature=60, electricalPower=9000), {}],
+    ["implausible_cold", base(waterFlowRate=300, outletTemperature=0, electricalPower=9000, isDefrosting=True), {}],
+    ["start_low_cop", base(outletTemperature=30.3, electricalPower=1500, systemMode="Heating"), {}],
+]
+
+# Gemiddelde COP: [aantal, milliseconden sinds de vorige meting, meting, langste gat]. 34 dagen, met per dag een patroon van
+# draaien, ontdooien, stilstand, schattingen, een verbroken verbinding en een klok die terugspringt.
+rolling_start = ms(2026, 12, 1, 0) + 1234
+minute = 60_000
+rolling_samples: list[list] = []
+
+
+def run(minutes: int, sample: dict | None, step: int = 5, gap: int = 5) -> None:
+    rolling_samples.append([minutes // step, step * minute, sample, gap * minute])
+
+
+for day in range(34):
+    heat = 3000 + 150 * (day % 9)
+    run(180, {"thermalOutput": heat, "electricalPower": 900 + 25 * (day % 7)})
+    run(10, {"thermalOutput": -2500, "electricalPower": 700}, step=2)
+    run(120, {"thermalOutput": heat + 1234.5, "electricalPower": 1033.3})
+    run(180, None, step=30)
+    run(60 if day % 4 else 600, {"estimatedCOP": round(2.5 + (day % 5) * 0.31, 2)})
+    rolling_samples.append([1, 3 * HOUR, {"thermalOutput": heat, "electricalPower": 1500 if day % 2 else 700}, minute])
+    if day == 20:
+        rolling_samples.append([1, -2 * HOUR, {"thermalOutput": heat, "electricalPower": 1000}, minute])
+    if day % 6 == 5:
+        run(26 * 60, None, step=60)
+    else:
+        run(240, {"thermalOutput": heat * (1.6 if day % 3 else 0.7), "electricalPower": 1200})
+        run(300, None, step=30)
 
 # SCOP: metingen in december 2025 en januari 2026, klok in januari 2026
 scop_now = ms(2026, 1, 20, 12)
@@ -126,9 +150,8 @@ scop_measurements.append({"cop": 3, "method": "direct_thermal", "timestamp": ms(
 
 data = {
     "copCases": cop_cases,
-    "rolling": {"points": rolling_points, "checkEvery": 5,
-                "configs": [{}, {"weightingMethod": "simple"}, {"weightingMethod": "time_weighted"},
-                            {"weightingMethod": "thermal_weighted", "minDataPoints": 6}]},
+    "sampleCases": sample_cases,
+    "rolling": {"start": rolling_start, "samples": rolling_samples, "checkEvery": 29},
     "scop": {"now": scop_now, "measurements": scop_measurements},
     "measuredPower": [
         [1500, 1000, 3600000, None, 60000, 2000],
@@ -141,7 +164,7 @@ data = {
         [None, 0, 3600000, {"value": 0, "timestamp": 1500}, 60000, 1400],
     ],
     "copService": {
-        "start": ms(2026, 12, 10, 6), "stepMs": 31 * 60_000, "steps": 14,
+        "start": ms(2026, 12, 10, 6), "stepMs": 5 * 60_000, "steps": 40,
         "runs": [
             {"scenario": "running_x1", "external": {}},
             {"scenario": "power_unit_derived", "external": {}},
@@ -161,8 +184,12 @@ data = {
             {"scenario": "running_x1", "external": {}, "settings": {"cop_max_threshold": 5}},
             {"scenario": "running_x1", "external": {}, "settings": {"cop_max_threshold": 3}},
             {"scenario": "running_x1", "external": {}, "settings": {"cop_max_threshold": 12}},
+            # Een meting telt hooguit een minuut, tenzij de gebruiker een langer interval instelt
+            {"scenario": "running_x1", "external": {}, "settings": {"poll_superfast_s": 5}},
         ],
     },
 }
+for run_config in data["copService"]["runs"]:
+    run_config.setdefault("settings", {}).setdefault("poll_superfast_s", 150)
 (ROOT / "tests" / "golden" / "cop_input.json").write_text(json.dumps(data, indent=1) + "\n")
-print(f"{len(cop_cases)} COP-gevallen, {len(rolling_points)} rolling-punten, {len(scop_measurements)} SCOP-metingen")
+print(f"{len(cop_cases)} COP-gevallen, {sum(s[0] for s in rolling_samples)} metingen voor het gemiddelde, {len(scop_measurements)} SCOP-metingen")

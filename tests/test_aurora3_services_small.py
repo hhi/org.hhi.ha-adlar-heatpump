@@ -110,7 +110,7 @@ def test_cop_service_clears_capabilities_when_disabled():
     assert type(service.scop_calc).__module__.endswith("aurora3.services.scop_calculator")
 
 
-def test_cop_service_data_sources_use_aurora3_sensors_and_flow_in_m3h():
+async def test_cop_service_data_sources_use_aurora3_sensors_and_flow_in_m3h():
     service = ModbusCOPService(device=_Device())
     data = service._gather_device_data_sources(_snapshot({
         "waterFlow": (1.2, "m³/h"), "retourTE1": (30.0, "°C"), "aanvoerTA": (35.0, "°C"), "ambientT4": (5.0, "°C"),

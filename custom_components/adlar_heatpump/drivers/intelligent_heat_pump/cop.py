@@ -1,12 +1,12 @@
-"""Port van het COP-deel van drivers/intelligent-heat-pump/device.ts: COP, SCOP, rolling COP, idle-perioden,
-externe invoer en de ontdooistatistiek over 24 uur.
+"""Port van het COP-deel van drivers/intelligent-heat-pump/device.ts: COP, SCOP, gemiddelde COP, externe
+invoer en de ontdooistatistiek over 24 uur.
 
 Een mixin voor het Tuya-device. Vervallen: de debugmethoden die alleen loggen (debugCOPCapabilityStatus,
 debugDailyCOPIssue, debugExternalEnergyAccumulation, logDataAvailabilityForMethods, logCOPMethodSelection,
 logCOPCalculationResult). Ze loggen in Homey alleen met DEBUG_LEVEL, dat standaard uit staat.
 
-Opslag (3.16.3/3.16.4): elk geldig rolling-COP-punt wordt direct en op volgorde opgeslagen, vóór de COP getoond
-wordt; de SCOP-uurmetingen gaan gebundeld na één minuut. Een mislukte schrijfactie wordt opnieuw geprobeerd.
+Opslag: de totalen van de gemiddelde COP gaan elke vijf minuten op volgorde naar de store, de SCOP-uurmetingen
+gebundeld na één minuut. Een mislukte schrijfactie wordt opnieuw geprobeerd.
 
 De 24-uurs ontdooistatistiek gebruikt `Defrost24hCounter` (lib/shared, ook door de Modbus-driver gebruikt); dezelfde
 store-sleutel en dezelfde afronding als device.ts.
@@ -22,9 +22,9 @@ from typing import Any, Literal
 from ...lib.shared import node_compat
 from ...lib.shared.cop_diagnostics import describe_cop
 from ...lib.shared.defrost_24h_counter import Defrost24hCounter
-from ...lib.shared.js_compat import js_round, js_to_fixed_str
+from ...lib.shared.js_compat import js_round
 from ...lib.shared.services.cop_calculator import COPCalculator
-from ...lib.shared.services.rolling_cop_calculator import RollingCOPCalculator
+from ...lib.shared.services.rolling_cop_calculator import RollingCOPCalculator, to_cop_sample
 from ...lib.shared.utils.cop_method_display import format_cop_method_display
 from ...lib.shared.utils.external_value_age import is_external_value_fresh
 from ...lib.tuya.constants_data import DEVICE_CONSTANTS
@@ -65,11 +65,8 @@ class TuyaCOPMixin:
         self.rolling_cop_calculator: RollingCOPCalculator | None = None
         self._cop_calculation_interval: Any = None
         self._scop_update_interval: Any = None
-        self._idle_check_interval: Any = None
         self._defrost24h_refresh_interval: Any = None
         self._last_rolling_cop_update = 0
-        self._last_cop_data_point_time = 0
-        self._compressor_state_history: list[dict] = []
         self._last_cop_outlier_status = False
         self._last_cop_value: float = 0
         self.defrost24h = Defrost24hCounter()
@@ -170,10 +167,7 @@ class TuyaCOPMixin:
 
     async def _initialize_rolling_cop(self) -> None:
         try:
-            self.rolling_cop_calculator = RollingCOPCalculator({
-                "timeWindow": 24 * 60, "minDataPoints": 12, "weightingMethod": "runtime_weighted",
-                "trendSensitivity": 0.15, "logger": self.log, "device": _RollingDevice(self),
-            })
+            self.rolling_cop_calculator = RollingCOPCalculator({"logger": self.log, "device": _RollingDevice(self)})
             saved = self.get_store_value("rolling_cop_data")
             if saved:
                 try:
@@ -187,10 +181,9 @@ class TuyaCOPMixin:
 
     def _save_rolling_cop_data(self) -> Awaitable[bool]:
         """Schrijfacties op volgorde, elk met een eigen kopie: een oudere stand overschrijft nooit een nieuwere."""
-        data = self.rolling_cop_calculator.export_data() if self.rolling_cop_calculator else None
-        if not data:
+        if not self.rolling_cop_calculator:
             return self._rolling_cop_write if self._rolling_cop_write is not None else _resolved(True)
-        snapshot = {"dataPoints": list(data["dataPoints"])}
+        snapshot = self.rolling_cop_calculator.export_data()
         previous = self._rolling_cop_write
 
         async def write() -> bool:
@@ -246,38 +239,13 @@ class TuyaCOPMixin:
 
         await asyncio.gather(*(save(key) for key in pending))
 
-    async def _add_cop_measurement_to_rolling(self, cop_result: dict, combined: dict) -> bool:
-        if self._stopping or not self.rolling_cop_calculator:
-            return False
-        try:
-            cop = cop_result.get("cop")
-            if not cop or cop <= 0 or not math.isfinite(cop):
-                self._category_log("cop", "⚠️ Rolling COP: Skipping sample — invalid COP value", cop)
-                return False
-            point = {
-                "timestamp": node_compat.now_ms(), "cop": cop, "method": cop_result["method"],
-                "confidence": cop_result["confidence"], "electricalPower": combined.get("electricalPower"),
-                "thermalOutput": (cop_result.get("calculationDetails") or {}).get("thermalOutput"),
-                "ambientTemperature": combined.get("ambientTemperature"),
-                "compressorRuntime": self._get_compressor_runtime(),
-            }
-            self.rolling_cop_calculator.add_data_point(point)
-            self._last_cop_data_point_time = point["timestamp"]
-            saved = await self._save_rolling_cop_data()
-            if not saved or self._stopping:
-                return False
-            total = len(self.rolling_cop_calculator.export_data()["dataPoints"])
-            self._category_log("cop", "📈 Rolling COP: Added data point with COP", cop, f"(total points: {total})")
-            return True
-        except Exception as err:  # noqa: BLE001
-            self.error("Failed to add COP measurement to rolling calculator:", err)
-            return False
-
     async def _settle_cop_writes(self) -> None:
         """Bij afsluiten: lopende en openstaande schrijfacties afmaken."""
         for task in (self._cop_save_in_progress, self._rolling_cop_write):
             if task is not None:
                 await asyncio.wait({task})
+        if self.rolling_cop_calculator and self.rolling_cop_calculator.has_unsaved_data():
+            self._pending_cop_data.add("rolling_cop_data")
         await self._save_pending_cop_data()
 
     def _cancel_cop_save_timeout(self) -> None:
@@ -285,118 +253,29 @@ class TuyaCOPMixin:
             self.homey.clear_timeout(self._cop_save_timeout)
             self._cop_save_timeout = None
 
-    def _trend_text(self, trend_key: str) -> str:
-        return self.homey.__(f"trend_descriptions.{trend_key}")
-
-    def force_refresh_trend_capability(self) -> None:
-        try:
-            if not self.has_capability("adlar_cop_trend"):
-                self._category_log("cop", "⚠️ adlar_cop_trend capability not available")
-                return
-            analysis = self.rolling_cop_calculator.get_trend_analysis(24) if self.rolling_cop_calculator else None
-            key = analysis["trendKey"] if analysis else "stable"
-            self.set_capability_value("adlar_cop_trend", self._trend_text(key))
-        except Exception as err:  # noqa: BLE001
-            self.error("Failed to force refresh trend capability:", err)
-
     def _update_rolling_cop_capabilities(self) -> None:
         calc = self.rolling_cop_calculator
         if not calc:
             return
         try:
-            daily = calc.get_daily_cop_with_idle_awareness() or calc.get_daily_cop()
-            diagnostics = calc.get_diagnostic_info()
-            if daily and self.has_capability("adlar_cop_daily"):
-                self.set_capability_value("adlar_cop_daily", daily["averageCOP"])
-                self._category_log("cop", "📅 Daily COP updated:", daily["averageCOP"])
-            elif not daily:
-                if self.has_capability("adlar_cop_daily"):
-                    self.set_capability_value("adlar_cop_daily", None)
-                reason = (f"idle ratio: {js_to_fixed_str(diagnostics['idleRatio'] * 100, 1)}%, data age: "
-                          f"{js_to_fixed_str(diagnostics['dataFreshness'], 1)}h") if diagnostics \
-                    else "no data points in rolling window"
-                self._category_log("cop", f"⚠️ Daily COP set to null - {reason}")
-
-            weekly = calc.get_weekly_cop()
-            if weekly and self.has_capability("adlar_cop_weekly"):
-                self.set_capability_value("adlar_cop_weekly", weekly["averageCOP"])
-            monthly = calc.get_monthly_cop()
-            if monthly and self.has_capability("adlar_cop_monthly"):
-                self.set_capability_value("adlar_cop_monthly", monthly["averageCOP"])
-
-            calc.check_and_trigger_cop_changes(daily["averageCOP"] if daily else None,
-                                               monthly["averageCOP"] if monthly else None)
-
-            trend = calc.get_trend_analysis(24)
-            if trend and self.has_capability("adlar_cop_trend"):
-                self.set_capability_value("adlar_cop_trend", self._trend_text(trend["trendKey"]))
+            daily, weekly, monthly = (average["averageCOP"] if average else None for average in
+                                      (calc.get_daily_cop(), calc.get_weekly_cop(), calc.get_monthly_cop()))
+            trend = calc.get_trend_analysis()
+            # Een gemiddelde dat er (nog) niet is, is onbekend en niet de laatst bekende waarde
+            values = {"adlar_cop_daily": daily, "adlar_cop_weekly": weekly, "adlar_cop_monthly": monthly,
+                      "adlar_cop_trend": self.homey.__(f"trend_descriptions.{trend['trendKey']}") if trend else None}
+            for capability, value in values.items():
+                if self.has_capability(capability):
+                    self.set_capability_value(capability, value)
+            self._category_log("cop", "📅 Average COP updated:", values)
+            calc.check_and_trigger_trend_change(trend)
+            calc.check_and_trigger_cop_changes(daily, monthly)
         except Exception as err:  # noqa: BLE001
             self.error("Failed to update rolling COP capabilities:", err)
 
-    def _get_compressor_runtime(self) -> int:
-        """Looptijd van de compressor in de laatste 30 minuten (0–30)."""
-        state = self.get_capability_value("adlar_state_compressor_state")
-        now = node_compat.now_ms()
-        history = self._compressor_state_history
-        if not history or history[-1]["running"] != state:
-            history.append({"timestamp": now, "running": state})
-            cutoff = now - 48 * 60 * 60 * 1000
-            self._compressor_state_history = history = [e for e in history if e["timestamp"] >= cutoff]
-        period_start = now - 30 * 60 * 1000
-        minutes = 0.0
-        for i in range(len(history) - 1, -1, -1):
-            entry = history[i]
-            if entry["timestamp"] < period_start:
-                break
-            end = history[i + 1]["timestamp"] if i + 1 < len(history) else now
-            duration = (end - max(entry["timestamp"], period_start)) / 60000
-            if entry["running"] and duration > 0:
-                minutes += duration
-        return js_round(max(0, min(30, minutes)))
-
-    # ── Idle-perioden ──────────────────────────────────────────────────────────
-
-    def _start_idle_monitoring(self) -> None:
-        def check() -> None:
-            self.homey.spawn(self._idle_tracking_safely())
-
-        self._idle_check_interval = self.homey.set_interval(check, 30 * 60 * 1000)
-        self.log("Started idle period monitoring (30 minute intervals)")
-
-    async def _idle_tracking_safely(self) -> None:
-        try:
-            await self._handle_idle_period_tracking()
-        except Exception as err:  # noqa: BLE001
-            self.error("Error during idle period tracking:", err)
-
-    def _stop_idle_monitoring(self) -> None:
-        if self._idle_check_interval:
-            self.homey.clear_interval(self._idle_check_interval)
-            self._idle_check_interval = None
-            self.log("Stopped idle period monitoring")
-
-    async def _handle_idle_period_tracking(self) -> None:
-        if self._stopping or not self.rolling_cop_calculator:
-            return
-        now = node_compat.now_ms()
-        since_last = now - self._last_cop_data_point_time if self._last_cop_data_point_time > 0 else 0
-        if not self.get_capability_value("adlar_state_compressor_state") and since_last > 60 * 60 * 1000:
-            self.rolling_cop_calculator.add_data_point({
-                "timestamp": now, "cop": 0, "method": "idle_period", "confidence": "high",
-                "compressorRuntime": 0, "electricalPower": self._get_idle_power_consumption(),
-                "isIdlePeriod": True,
-            })
-            self._last_cop_data_point_time = now
-            if not await self._save_rolling_cop_data() or self._stopping:
-                return
-            self._category_log("cop", "🕒 Added idle period data point (COP: 0) - compressor idle for > 1 hour")
-            self._update_rolling_cop_capabilities()
-
-    def _get_idle_power_consumption(self) -> float:
-        power = self.get_capability_value("measure_power")
-        if power and power < 500:
-            return power
-        return 50  # pompen, regeling en elektronica
+    def _is_device_connected(self) -> bool:
+        connection = self.coordinator.get_tuya_connection() if self.coordinator else None
+        return connection is not None and connection.is_device_connected()
 
     # ── Externe invoer ─────────────────────────────────────────────────────────
 
@@ -490,7 +369,6 @@ class TuyaCOPMixin:
             if self.has_capability("adlar_cop"):
                 if self.cop_settings["enableCOP"]:
                     self._start_cop_calculation_interval()
-                    self._start_idle_monitoring()
                     if self.has_capability("adlar_scop_quality"):
                         self.set_capability_value("adlar_scop_quality", self._scop_status_message("collecting"))
                 elif self.has_capability("adlar_scop_quality"):
@@ -652,6 +530,10 @@ class TuyaCOPMixin:
             }
             result = COPCalculator.calculate_cop(combined, config)
             self.cop_diagnostic = describe_cop(result, combined)
+            # Zonder verbinding houden de capabilities hun laatste waarde; die mag niet meetellen
+            if self.rolling_cop_calculator:
+                self.rolling_cop_calculator.add_sample(
+                    to_cop_sample(result, combined) if self._is_device_connected() else None)
 
             if result["isOutlier"] and not self._last_cop_outlier_status:
                 self._trigger("cop_outlier_detected", {
@@ -661,9 +543,6 @@ class TuyaCOPMixin:
             self._last_cop_outlier_status = result["isOutlier"]
 
             if result["cop"] > 0 and not result["isOutlier"]:
-                # Homey kan herstarten zonder onUninit: eerst het punt bewaren, dan de COP tonen
-                if not await self._add_cop_measurement_to_rolling(result, combined) or self._stopping:
-                    return
                 rounded = js_round(result["cop"] * 100) / 100
                 self.set_capability_value("adlar_cop", rounded)
                 if self._last_cop_value > 0 and abs(rounded - self._last_cop_value) >= COP_CHANGE_THRESHOLD:
@@ -676,10 +555,6 @@ class TuyaCOPMixin:
                 self._last_cop_value = rounded
                 self.set_capability_value("adlar_cop_method", self._cop_method_text(result))
                 self._add_cop_measurement_to_scop(result, combined)
-                now = node_compat.now_ms()
-                if now - self._last_rolling_cop_update >= ROLLING_UPDATE_MS:
-                    self._update_rolling_cop_capabilities()
-                    self._last_rolling_cop_update = now
             elif result["isOutlier"]:
                 # Een ontbrekende meting is geen gemeten nul
                 self.set_capability_value("adlar_cop", None)
@@ -695,6 +570,14 @@ class TuyaCOPMixin:
                 self.set_capability_value("adlar_cop_method", self._cop_method_text(result))
 
             self._check_cop_efficiency_triggers(result)
+
+            # Ook bij stilstand, zodat uren die buiten de periode vallen uit de gemiddelden verdwijnen
+            now = node_compat.now_ms()
+            if not self._stopping and now - self._last_rolling_cop_update >= ROLLING_UPDATE_MS:
+                self._last_rolling_cop_update = now
+                self._update_rolling_cop_capabilities()
+                if self.rolling_cop_calculator and self.rolling_cop_calculator.has_unsaved_data():
+                    await self._save_rolling_cop_data()
         except Exception as err:  # noqa: BLE001
             self.error("❌ Error calculating COP:", err)
 
@@ -720,7 +603,6 @@ class TuyaCOPMixin:
 
     def _stop_cop_timers(self) -> None:
         self._stop_cop_calculation_interval()
-        self._stop_idle_monitoring()
         self._stop_defrost24h_refresh()
         self._stop_scop_update_interval()
         self._cancel_cop_save_timeout()

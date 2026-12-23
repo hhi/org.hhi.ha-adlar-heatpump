@@ -1,4 +1,4 @@
-"""Port van lib/aurora3/services/modbus-cop-service.ts: COP per snapshot, rolling COP en SCOP voor de Aurora III.
+"""Port van lib/aurora3/services/modbus-cop-service.ts: COP per snapshot, gemiddelden en SCOP voor de Aurora III.
 
 Subklasse van de Modbus-port met de verschillen van de hoofdrepo:
   - De COP- en SCOP-calculator van Aurora III (zonder methode `refrigerant_circuit`).
@@ -15,6 +15,7 @@ from typing import Any
 
 from ...shared.cop_diagnostics import describe_cop
 from ...shared.js_compat import js_to_fixed
+from ...shared.services.rolling_cop_calculator import to_cop_sample
 from ...shared.utils.cop_method_display import format_cop_method_disabled, format_cop_method_display
 from ...modbus.services.modbus_cop_service import (
     CapabilitySetter,
@@ -40,6 +41,7 @@ class ModbusCOPService(_ModbusCOPService):
 
     def process_snapshot(self, snap: Any, set_value: CapabilitySetter) -> None:
         if self.device.get_setting("cop_calculation_enabled") is False:
+            self._add_rolling_sample(None)
             self._clear_cop_capabilities(set_value)
             return
         data = self._gather_device_data_sources(snap)
@@ -50,18 +52,21 @@ class ModbusCOPService(_ModbusCOPService):
             set_value("adlar_cop", None)
             set_value("adlar_cop_method", format_cop_method_display(
                 {"cop": 0, "method": "insufficient_data", "confidence": "low", "isOutlier": False}, translate))
+            self._add_rolling_sample(None)
+            self._maybe_update_rolling_cop_capabilities(set_value)
             return
         result = COPCalculator.calculate_cop(data, {"enableOutlierDetection": True})
         self._diagnostic = describe_cop(result, data)
+        self._add_rolling_sample(to_cop_sample(result, data))
         method_display = format_cop_method_display(result, translate)
         if result["cop"] > 0 and not result["isOutlier"]:
             set_value("adlar_cop", js_to_fixed(result["cop"], 2))
             set_value("adlar_cop_method", method_display)
-            self._add_cop_measurement(result, data, snap)
-            self._maybe_update_rolling_cop_capabilities(set_value)
-            return
-        set_value("adlar_cop", self._diagnostic["acceptedCOP"])
-        set_value("adlar_cop_method", method_display)
+            self._add_scop_measurement(result, data, snap)
+        else:
+            set_value("adlar_cop", self._diagnostic["acceptedCOP"])
+            set_value("adlar_cop_method", method_display)
+        self._maybe_update_rolling_cop_capabilities(set_value)
 
     def _clear_cop_capabilities(self, set_value: CapabilitySetter) -> None:
         self._diagnostic = None
