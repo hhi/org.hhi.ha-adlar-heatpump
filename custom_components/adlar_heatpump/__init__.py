@@ -92,10 +92,9 @@ def _follow_connection_in_id(hass: HomeAssistant, entry: ConfigEntry) -> None:
         _LOGGER.warning("%s: deze warmtepomp is twee keer gekoppeld; verwijder een van de twee koppelingen",
                         entry.title)
         return
-    registry = dr.async_get(hass)
-    device = registry.async_get_device(identifiers=device_info(entry)["identifiers"])
     hass.config_entries.async_update_entry(entry, unique_id=new_id)
-    if device is not None:
+    registry = dr.async_get(hass)
+    for device in dr.async_entries_for_config_entry(registry, entry.entry_id):  # één warmtepomp per koppeling
         registry.async_update_device(device.id, new_identifiers=device_info(entry)["identifiers"])
 
 
