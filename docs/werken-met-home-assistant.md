@@ -40,7 +40,8 @@ underscore. Zo wordt `measure_temperature.outlet` van een Aurora I/II via Modbus
 - **Metingen** zijn sensoren en binaire sensoren, met de eenheden van de Homey-app.
 - **Bediening** (de capabilities die je in Homey kunt instellen) zijn nummers, keuzelijsten en schakelaars, zoals
   het setpoint, de stooklijn, de bedrijfsmodus en *Binnentemperatuur gewenst*.
-- **Energie**: de kWh-sensoren lopen alleen op en kun je kiezen in het energiedashboard van Home Assistant.
+- **Energie**: de kWh-sensoren lopen alleen op en kun je kiezen in het energiedashboard van Home Assistant. Kies daar
+  niet *Geleverde warmte*: dat is warmte, geen stroom.
 - Capabilities die de Homey-app pas toevoegt als een functie aan staat, verschijnen in Home Assistant op dezelfde
   manier pas later.
 
@@ -48,6 +49,23 @@ Welke capabilities er per driver zijn, staat in de
 [flowkaartcatalogus](https://github.com/hhi/org.hhi.adlar-heatpump/blob/main/docs/setup/guide/FLOW_CARDS_CATALOG.nl.md)
 en de [instellingencatalogus](https://github.com/hhi/org.hhi.adlar-heatpump/blob/main/docs/setup/guide/SETTINGS_CATALOG.nl.md)
 van de Homey-app.
+
+### Compressor en warmte
+
+Deze sensoren heeft de Homey-app niet. De warmtepomp houdt ze zelf niet bij; de integratie telt vanaf de eerste start
+met deze versie, dus niet over de hele levensduur van de pomp.
+
+| Sensor | Telling |
+| --- | --- |
+| Compressorstarts (totaal) en (24u) | Een start telt als de compressor minstens een minuut stilstond. Een korte stop tijdens het ontdooien telt niet |
+| Draaiuren compressor (totaal) | Alleen de tijd met verbinding |
+| Gemiddelde looptijd (24u) | Hoelang de compressor per keer draaide, van de looptijden die in de laatste 24 uur eindigden; onbekend als dat er geen zijn |
+| Geleverde warmte (totaal) | Uit dezelfde metingen als de gemiddelde COP. Warmte voor het ontdooien gaat eraf, koelen telt niet mee |
+
+Zonder verbinding of terwijl Home Assistant opnieuw start, telt er niets. Draait de compressor ervoor en erna, dan is dat
+geen nieuwe start. De geleverde warmte vraagt een gemeten debiet en vermogen; zonder die metingen blijft ze onbekend. Ze
+staat stil als de COP-berekening uit staat. Bij Tuya staat de interne vermogensmeting standaard uit, zoals in de
+Homey-app: zet die aan bij de instellingen, of geef het vermogen van een externe meter door.
 
 ## Instellingen
 

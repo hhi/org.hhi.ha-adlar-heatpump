@@ -43,6 +43,7 @@ from ...lib.shared.adaptive.setpoint_range import (
     resolve_max_setpoint,
 )
 from ...lib.shared.js_compat import js_to_fixed_str
+from ...lib.shared.services.compressor_tracker import CompressorTracker
 from ...lib.shared.services.rolling_cop_calculator import RollingCOPCalculator
 from ...lib.shared.power_threshold_monitor import register_power_threshold_trigger
 
@@ -73,6 +74,7 @@ class AdlarModbusDevice(HomeyDevice):
         super().__init__(**kwargs)
         # Tijdstip van de laatste externe waarde per capability (flowkaarten, fase 6)
         self.external_data_timestamps: dict[str, int] = {}
+        self.compressor_tracker = CompressorTracker(self)
 
     # ── Levensloop ─────────────────────────────────────────────────────────────
 
@@ -90,6 +92,7 @@ class AdlarModbusDevice(HomeyDevice):
 
         self._init_cop_calculators()
         await self._restore_cop_data()
+        await self.compressor_tracker.start()
 
         # app.ts registerCustomCards: in de vertaallaag heeft elk device een eigen homey.flow
         register_power_threshold_trigger(self.homey.flow)
@@ -171,6 +174,7 @@ class AdlarModbusDevice(HomeyDevice):
     async def on_uninit(self) -> None:
         self.log("Device uninitializing")
         await self._save_cop_data()
+        await self.compressor_tracker.stop()
         await self._destroy_coordinator()
         self._destroy_cop_calculators()
 
@@ -405,6 +409,8 @@ class AdlarModbusDevice(HomeyDevice):
                     self.set_capability_value(cap, val)
 
             self.cop_service.process_snapshot(snap, set_null_allowed)
+            self.compressor_tracker.observe(snap.status.compressorOn, snap.status.defrosting,
+                                            self.cop_service.max_gap_ms())
 
         # Mechanische sensoren
         if from_("superfast", "fast"):
@@ -468,7 +474,8 @@ class AdlarModbusDevice(HomeyDevice):
             timestamp = self._get_external_data_timestamp(cap)
             return timestamp > 0 and node_compat.now_ms() - timestamp <= self.external_data_ttl_ms
 
-        self.cop_service = self.cop_service_class(device=self, is_external_capability_fresh=fresh, logger=self.log)
+        self.cop_service = self.cop_service_class(device=self, is_external_capability_fresh=fresh, logger=self.log,
+                                                  on_heat=self.compressor_tracker.add_heat)
         self.log("COP service initialized")
 
     def _destroy_cop_calculators(self) -> None:

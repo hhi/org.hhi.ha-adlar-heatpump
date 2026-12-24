@@ -100,6 +100,8 @@ class RollingCOPCalculator:
         config = config or {}
         self._logger: Callable[..., None] = config.get("logger") or (lambda *args: None)
         self._device = config.get("device")
+        # Eigen toevoeging: elke gemeten hoeveelheid warmte (Wh) ook naar de teller van de geleverde warmte
+        self._on_heat: Callable[[float], None] | None = config.get("onHeat")
         self._hours: list[_HourTotals] = []  # oudste uur eerst, hooguit 30 dagen
         self._recording_since: int | None = None
         self._changed = False
@@ -132,7 +134,10 @@ class RollingCOPCalculator:
             totals.estimated_cop_seconds += values["estimatedCOP"] * seconds
         else:
             totals.measured_seconds += seconds
-            totals.heat_wh += (values["thermalOutput"] * seconds) / 3600
+            heat_wh = (values["thermalOutput"] * seconds) / 3600
+            totals.heat_wh += heat_wh
+            if self._on_heat:
+                self._on_heat(heat_wh)
             totals.electricity_wh += (values["electricalPower"] * seconds) / 3600
 
     def get_daily_cop(self) -> dict | None:

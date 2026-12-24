@@ -66,11 +66,13 @@ class ModbusCOPService:
     scop_supported_methods: frozenset[str] = SCOP_SUPPORTED_METHODS
 
     def __init__(self, *, device: Any, is_external_capability_fresh: Callable[[str], bool] | None = None,
-                 logger: Callable[..., None] | None = None) -> None:
+                 logger: Callable[..., None] | None = None,
+                 on_heat: Callable[[float], None] | None = None) -> None:
         self.device = device
         self._is_external_capability_fresh = is_external_capability_fresh or (lambda _cap: True)
         self._logger = logger or (lambda *args: None)
-        self.rolling_cop = RollingCOPCalculator({"logger": self._logger, "device": _RollingDevice(self)})
+        self.rolling_cop = RollingCOPCalculator({"logger": self._logger, "device": _RollingDevice(self),
+                                                 "onHeat": on_heat})
         self.scop_calc = self.scop_calculator_class(device)
         self._last_capability_update_ms = 0
         self._last_scop_measurement_ms = 0
@@ -198,10 +200,13 @@ class ModbusCOPService:
             "systemMode": snap.control.modeName,
         }
 
-    def _add_rolling_sample(self, sample: dict | None) -> None:
+    def max_gap_ms(self) -> float:
         """Een meting telt tot de volgende; een langer interval dat de gebruiker instelt is geen gat."""
         interval = js_number(self.device.get_setting("poll_superfast_s"))
-        self.rolling_cop.add_sample(sample, max(MIN_ROLLING_GAP_MS, interval * 2000 if interval > 0 else 0))
+        return max(MIN_ROLLING_GAP_MS, interval * 2000 if interval > 0 else 0)
+
+    def _add_rolling_sample(self, sample: dict | None) -> None:
+        self.rolling_cop.add_sample(sample, self.max_gap_ms())
 
     def _add_scop_measurement(self, result: dict, data: dict, snap: Any) -> None:
         now = node_compat.now_ms()

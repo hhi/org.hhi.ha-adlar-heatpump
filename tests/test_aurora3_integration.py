@@ -17,6 +17,7 @@ from custom_components.adlar_heatpump.drivers.intelligent_heatpump_aurora3 impor
 from custom_components.adlar_heatpump.drivers.intelligent_heatpump_aurora3.capabilities_data import CAPABILITIES
 from custom_components.adlar_heatpump.drivers.intelligent_heatpump_aurora3.device import AdlarAurora3Device
 from custom_components.adlar_heatpump.drivers.intelligent_heatpump_aurora3.settings_data import CONFIG_ENTITIES
+from custom_components.adlar_heatpump.homey.own_capabilities import OWN_CAPABILITIES
 from custom_components.adlar_heatpump.lib.aurora3.protocol.adlar3_modbus_registers import SENSOR_REGISTERS
 from custom_components.adlar_heatpump.lib.modbus.services import modbus_connection_service
 
@@ -91,7 +92,7 @@ async def test_entities_follow_the_aurora3(hass: HomeAssistant, adlar3: FakeAdla
 
     registry = er.async_get(hass)
     entities = er.async_entries_for_config_entry(registry, entry.entry_id)
-    assert len(entities) == len(CAPABILITIES) + len(CONFIG_ENTITIES)
+    assert len(entities) == len(CAPABILITIES) + len(OWN_CAPABILITIES) + len(CONFIG_ENTITIES)
 
     await wait_for(hass, "sensor.adlar_heatpump_aurora3_measure_temperature_outlet", "35.0")
     outlet = hass.states.get("sensor.adlar_heatpump_aurora3_measure_temperature_outlet")

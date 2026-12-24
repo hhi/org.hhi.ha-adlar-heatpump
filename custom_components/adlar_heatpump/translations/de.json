@@ -1377,6 +1377,21 @@
       },
       "aurora3_adlar_fan_speed": {
         "name": "Lüftergeschwindigkeit"
+      },
+      "adlar_compressor_starts_total": {
+        "name": "Kompressorstarts (gesamt)"
+      },
+      "adlar_compressor_starts_24h": {
+        "name": "Kompressorstarts (24h)"
+      },
+      "adlar_compressor_hours_total": {
+        "name": "Kompressor-Betriebsstunden (gesamt)"
+      },
+      "adlar_compressor_average_run_24h": {
+        "name": "Mittlere Laufzeit (24h)"
+      },
+      "adlar_heat_total": {
+        "name": "Gelieferte Wärme (gesamt)"
       }
     },
     "binary_sensor": {

@@ -312,6 +312,8 @@ class AdlarAurora3Device(AdlarModbusDevice):
         # COP
         if from_("superfast", "fast") and self.cop_service:
             self.cop_service.process_snapshot(snap, set_null_allowed)
+            self.compressor_tracker.observe(snap.status.compressorOn, snap.status.defrosting,
+                                            self.cop_service.max_gap_ms())
         if from_("fast"):
             clear_if_stale("adlar_external_ambient")
 

@@ -114,8 +114,8 @@ def format_firmware(value: Any) -> Any:
 
 
 class TuyaDpsMixin:
-    """Verwacht HomeyDevice, `coordinator`, `trigger_flow_card`, `update_defrost_active_power` en
-    `_record_defrost_event`."""
+    """Verwacht HomeyDevice, `coordinator`, `trigger_flow_card`, `update_defrost_active_power`,
+    `observe_compressor` en `_record_defrost_event`."""
 
     def _init_dps_state(self) -> None:
         self._last_fault_code: Any = 0
@@ -149,6 +149,9 @@ class TuyaDpsMixin:
                         self._process_dps_capability(dps_id, capability, value)
                     except Exception as err:  # noqa: BLE001
                         self.error(f"Error processing DPS {dps_id} -> {capability}:", err)
+            if any(dps_id in (20, 27) for dps_id, _value in entries):
+                self._compressor_reported = True
+            self.observe_compressor()
         except Exception as err:  # noqa: BLE001
             self.error("❌ Critical error in updateCapabilitiesFromDps:", err)
 
