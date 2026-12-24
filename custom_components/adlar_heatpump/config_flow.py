@@ -37,6 +37,8 @@ from .const import (
     DRIVER_MODBUS,
     DRIVER_TUYA,
     TUYA_PROTOCOL_VERSIONS,
+    connection_id,
+    modbus_title,
 )
 from .driver_registry import DRIVERS, driver_of
 from .homey.device import SettingsError
@@ -82,20 +84,19 @@ class AdlarHeatpumpConfigFlow(ConfigFlow, domain=DOMAIN):
             else:
                 data[CONF_PROTOCOL_VERSION] = data.get(CONF_PROTOCOL_VERSION) or "3.3"
                 # Zelfde id en naam als de Homey-driver bij het koppelen: het apparaat-ID en 'Intelligent Heat Pump'
-                await self.async_set_unique_id(f"tuya-{data[CONF_DEVICE_ID]}")
+                await self.async_set_unique_id(connection_id(DRIVER_TUYA, data))
                 self._abort_if_unique_id_configured()
                 return self.async_create_entry(title="Intelligent Heat Pump", data={CONF_DRIVER: DRIVER_TUYA, **data})
         return self.async_show_form(step_id="tuya", data_schema=_tuya_schema(user_input or {}), errors=errors)
 
     async def async_step_modbus(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        return await self._async_step_modbus_driver(DRIVER_MODBUS, "Aurora I/II", user_input)
+        return await self._async_step_modbus_driver(DRIVER_MODBUS, user_input)
 
     async def async_step_aurora3(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Het koppelscherm van Aurora III is dat van Modbus (pair/enter_modbus_info.html)."""
-        return await self._async_step_modbus_driver(DRIVER_AURORA3, "Aurora III", user_input)
+        return await self._async_step_modbus_driver(DRIVER_AURORA3, user_input)
 
-    async def _async_step_modbus_driver(self, driver: str, name: str,
-                                        user_input: dict[str, Any] | None) -> ConfigFlowResult:
+    async def _async_step_modbus_driver(self, driver: str, user_input: dict[str, Any] | None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:
             host = user_input[CONF_HOST].strip()
@@ -105,9 +106,9 @@ class AdlarHeatpumpConfigFlow(ConfigFlow, domain=DOMAIN):
                 data = {CONF_DRIVER: driver, **CONNECTION_DEFAULTS, **user_input, CONF_HOST: host}
                 # Zelfde id en naam als de Homey-driver bij het koppelen (list_devices); beide Modbus-drivers geven
                 # hetzelfde id, dus één warmtepomp op een adres
-                await self.async_set_unique_id(f"modbus-{host}-{data[CONF_UNIT_ID]}")
+                await self.async_set_unique_id(connection_id(driver, data))
                 self._abort_if_unique_id_configured()
-                return self.async_create_entry(title=f"{name} Modbus ({host})", data=data)
+                return self.async_create_entry(title=modbus_title(driver, host), data=data)
         return self.async_show_form(step_id=driver, data_schema=_connection_schema(user_input or {}),
                                     errors=errors)
 
@@ -155,6 +156,8 @@ class AdlarHeatpumpOptionsFlow(OptionsFlow):
                     values[key] = str(values[key] or "").strip()
                 if not all(values[key] for key in TUYA_REQUIRED):
                     errors["base"] = "credentials_required"
+            if not errors and self._used_by_another_heat_pump(current, {**current, **values}):
+                errors["base"] = "already_configured"
             if not errors:
                 errors = _validate(entry, {**current, **values},
                                    [key for key, value in values.items() if current.get(key) != value])
@@ -164,6 +167,15 @@ class AdlarHeatpumpOptionsFlow(OptionsFlow):
         fields = {vol.Required(item["id"], default=current.get(item["id"])): _selector(item)
                   for item in group["settings"]}
         return self.async_show_form(step_id=group["id"], data_schema=vol.Schema(fields), errors=errors)
+
+    def _used_by_another_heat_pump(self, current: dict[str, Any], new: dict[str, Any]) -> bool:
+        """Een gewijzigde verbinding die al van een andere koppeling is, zoals bij het koppelen."""
+        driver = driver_of(self.config_entry).key
+        new_id = connection_id(driver, new)
+        if new_id == connection_id(driver, current):
+            return False
+        other = self.hass.config_entries.async_entry_for_domain_unique_id(DOMAIN, new_id)
+        return other is not None and other.entry_id != self.config_entry.entry_id
 
 
 MIN_SELECTOR_STEP = 0.001

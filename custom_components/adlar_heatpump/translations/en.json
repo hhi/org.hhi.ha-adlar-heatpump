@@ -899,7 +899,8 @@
       "diy_curve_not_read": "The DIY heating curve (L28/L29) has not been read yet. Try again in a minute.",
       "diy_curve_unusable": "The DIY heating curve (L28/L29) cannot be used: the slope L28 is not negative, or the values fall outside the app curve (20–65 °C at −15 °C, 15–50 °C at +15 °C).",
       "host_required": "IP address is required",
-      "credentials_required": "Please enter Device ID, Local Key, and IP Address."
+      "credentials_required": "Please enter Device ID, Local Key, and IP Address.",
+      "already_configured": "This heat pump is already configured"
     }
   },
   "entity": {

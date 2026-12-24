@@ -13,13 +13,23 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EVENT_HOMEASSISTANT_STOP
 from homeassistant.core import Event, HomeAssistant
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.typing import ConfigType
 
-from .const import CONF_DRIVER, DOMAIN, DRIVER_TUYA, PLATFORMS, TUYA_CREDENTIALS
+from .const import (
+    CONF_DRIVER,
+    CONF_HOST,
+    DOMAIN,
+    DRIVER_TUYA,
+    PLATFORMS,
+    TUYA_CREDENTIALS,
+    connection_id,
+    modbus_title,
+)
 from .driver_registry import Driver, driver_of
-from .entity import async_migrate_entity_ids
+from .entity import async_migrate_entity_ids, device_info
 from .flows import flow_registry
 from .homey.device import HomeyDevice
 from .services import async_setup_services
@@ -52,6 +62,43 @@ def build_settings(entry: ConfigEntry) -> dict:
     return {**driver_of(entry).setting_defaults, **data, **entry.options}
 
 
+def _follow_host_in_title(hass: HomeAssistant, entry: ConfigEntry, previous_host: str) -> None:
+    """Het IP-adres in de naam volgt de instelling, zolang de naam nog die van het koppelen is.
+
+    Een zelf gekozen naam blijft staan: alleen de letterlijke naam met het vorige adres wordt vervangen. De entity_id's
+    hangen niet van de naam af.
+    """
+    driver = driver_of(entry)
+    if driver.key == DRIVER_TUYA or entry.title != modbus_title(driver.key, previous_host):
+        return
+    title = modbus_title(driver.key, build_settings(entry)[CONF_HOST])
+    if title != entry.title:
+        hass.config_entries.async_update_entry(entry, title=title)
+        # Home Assistant leest de naam van het apparaat anders pas bij de volgende start
+        dr.async_get(hass).async_get_or_create(config_entry_id=entry.entry_id, **device_info(entry))
+
+
+def _follow_connection_in_id(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Het id volgt het adres en Unit ID (of het apparaat-ID van Tuya), zodat dezelfde warmtepomp niet twee keer te
+    koppelen is en het oude adres vrijkomt.
+
+    Het apparaat in Home Assistant hangt aan dit id en gaat mee; anders ontstaat een tweede apparaat en raken ruimte,
+    eigen naam en automatiseringen hun apparaat kwijt.
+    """
+    new_id = connection_id(driver_of(entry).key, build_settings(entry))
+    if new_id == entry.unique_id:
+        return
+    if hass.config_entries.async_entry_for_domain_unique_id(DOMAIN, new_id) is not None:
+        _LOGGER.warning("%s: deze warmtepomp is twee keer gekoppeld; verwijder een van de twee koppelingen",
+                        entry.title)
+        return
+    registry = dr.async_get(hass)
+    device = registry.async_get_device(identifiers=device_info(entry)["identifiers"])
+    hass.config_entries.async_update_entry(entry, unique_id=new_id)
+    if device is not None:
+        registry.async_update_device(device.id, new_identifiers=device_info(entry)["identifiers"])
+
+
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """De acties (de routes van het Homey-expertdashboard) horen bij de koppeling, niet bij één warmtepomp."""
     async_setup_services(hass)
@@ -60,6 +107,11 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 async def async_setup_entry(hass: HomeAssistant, entry: AdlarConfigEntry) -> bool:
     driver = driver_of(entry)
+    # Verbinding gewijzigd met een versie die het id nog niet liet meegaan (0.2.0 en eerder)
+    _follow_connection_in_id(hass, entry)
+    if CONF_HOST in entry.data:
+        # Adres gewijzigd met een versie die de naam nog niet liet meegaan (0.2.0 en eerder)
+        _follow_host_in_title(hass, entry, entry.data[CONF_HOST])
     store: Store = Store(hass, STORE_VERSION, f"{DOMAIN}.{entry.entry_id}")
     data = await store.async_load() or {}
     if driver.key == DRIVER_TUYA and not data.get("device_id"):
@@ -165,6 +217,7 @@ async def _async_options_updated(hass: HomeAssistant, entry: AdlarConfigEntry) -
             await asyncio.shield(runtime.init_task)
     device = runtime.device
     new_settings = build_settings(entry)
+    previous_host = device.get_settings().get(CONF_HOST)
     try:
         changed = await device.apply_settings(new_settings)
     except Exception as err:  # noqa: BLE001 - onSettings gooit gewone fouten, zoals in Homey
@@ -175,6 +228,10 @@ async def _async_options_updated(hass: HomeAssistant, entry: AdlarConfigEntry) -
         return
     if changed:
         _LOGGER.debug("%s: instellingen toegepast: %s", entry.title, changed)
+    _follow_connection_in_id(hass, entry)
+    if CONF_HOST in changed:
+        _follow_host_in_title(hass, entry, previous_host)
+    device.set_name(entry.title)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: AdlarConfigEntry) -> bool:

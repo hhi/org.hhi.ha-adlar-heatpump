@@ -899,7 +899,8 @@
       "diy_curve_not_read": "La courbe de chauffe DIY (L28/L29) n'a pas encore été lue. Réessayez dans une minute.",
       "diy_curve_unusable": "La courbe de chauffe DIY (L28/L29) n'est pas utilisable : la pente L28 n'est pas négative, ou les valeurs sont hors de la courbe de l'app (20–65 °C à −15 °C, 15–50 °C à +15 °C).",
       "host_required": "L'adresse IP est requise",
-      "credentials_required": "Veuillez saisir l'ID de l'appareil, la clé locale et l'adresse IP."
+      "credentials_required": "Veuillez saisir l'ID de l'appareil, la clé locale et l'adresse IP.",
+      "already_configured": "Cette pompe à chaleur est déjà configurée"
     }
   },
   "entity": {

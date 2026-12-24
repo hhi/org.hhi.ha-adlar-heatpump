@@ -899,7 +899,8 @@
       "diy_curve_not_read": "De DIY-stooklijn (L28/L29) is nog niet uitgelezen. Probeer het over een minuut opnieuw.",
       "diy_curve_unusable": "De DIY-stooklijn (L28/L29) is niet te gebruiken: de helling L28 is niet negatief, of de waarden vallen buiten de app-stooklijn (20–65 °C bij −15 °C, 15–50 °C bij +15 °C).",
       "host_required": "IP-adres is verplicht",
-      "credentials_required": "Vul apparaat-ID, lokale sleutel en IP-adres in."
+      "credentials_required": "Vul apparaat-ID, lokale sleutel en IP-adres in.",
+      "already_configured": "Deze warmtepomp is al ingesteld"
     }
   },
   "entity": {

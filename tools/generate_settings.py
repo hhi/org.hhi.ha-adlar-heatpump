@@ -302,6 +302,8 @@ def write_translations() -> None:
         data["config"] = config_section(data, lang, locales)
         errors["host_required"] = data["config"]["error"]["host_required"]
         errors["credentials_required"] = data["config"]["error"]["credentials_required"]
+        # Een gewijzigde verbinding die al van een andere koppeling is
+        errors["already_configured"] = data["config"]["abort"]["already_configured"]
         data["options"] = {"step": steps, "error": errors}
         data["selector"] = selector
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")

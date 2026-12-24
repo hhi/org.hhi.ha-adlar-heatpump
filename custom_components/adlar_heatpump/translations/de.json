@@ -899,7 +899,8 @@
       "diy_curve_not_read": "Die DIY-Heizkurve (L28/L29) wurde noch nicht ausgelesen. Versuchen Sie es in einer Minute erneut.",
       "diy_curve_unusable": "Die DIY-Heizkurve (L28/L29) ist nicht verwendbar: die Steigung L28 ist nicht negativ, oder die Werte liegen außerhalb der App-Kurve (20–65 °C bei −15 °C, 15–50 °C bei +15 °C).",
       "host_required": "IP-Adresse ist erforderlich",
-      "credentials_required": "Bitte Geräte-ID, lokalen Schlüssel und IP-Adresse eingeben."
+      "credentials_required": "Bitte Geräte-ID, lokalen Schlüssel und IP-Adresse eingeben.",
+      "already_configured": "Diese Wärmepumpe ist bereits eingerichtet"
     }
   },
   "entity": {

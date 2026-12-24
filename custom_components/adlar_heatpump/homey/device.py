@@ -390,6 +390,10 @@ class HomeyDevice(EventEmitter):
     def get_name(self) -> str:
         return self._name
 
+    def set_name(self, name: str) -> None:
+        """De gebruiker of de koppeling heeft het apparaat hernoemd; in Homey geeft getName dan de nieuwe naam."""
+        self._name = name
+
     def get_settings(self) -> dict[str, Any]:
         return dict(self._settings)
 
