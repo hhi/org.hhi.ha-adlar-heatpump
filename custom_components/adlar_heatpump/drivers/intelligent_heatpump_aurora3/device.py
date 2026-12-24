@@ -35,6 +35,7 @@ from ...lib.shared.adaptive.setpoint_range import (
     is_setpoint_range_valid,
     resolve_max_setpoint,
 )
+from ...lib.shared.services.water_heat import update_water_heat
 from ..intelligent_heatpump_modbus.device import AdlarModbusDevice, _num, _or, connection_fields
 from .capabilities_data import CAPABILITIES
 
@@ -312,6 +313,9 @@ class AdlarAurora3Device(AdlarModbusDevice):
         # COP
         if from_("superfast", "fast") and self.cop_service:
             self.cop_service.process_snapshot(snap, set_null_allowed)
+            self.compressor_tracker.observe(snap.status.compressorOn, snap.status.defrosting,
+                                            self.cop_service.max_gap_ms())
+            update_water_heat(self, self.cop_service.device_data(snap))
         if from_("fast"):
             clear_if_stale("adlar_external_ambient")
 

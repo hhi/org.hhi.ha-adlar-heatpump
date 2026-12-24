@@ -23,8 +23,10 @@ from ...lib.shared import node_compat
 from ...lib.shared.cop_diagnostics import describe_cop
 from ...lib.shared.defrost_24h_counter import Defrost24hCounter
 from ...lib.shared.js_compat import js_round
+from ...lib.shared.services.compressor_tracker import CompressorTracker
 from ...lib.shared.services.cop_calculator import COPCalculator
 from ...lib.shared.services.rolling_cop_calculator import RollingCOPCalculator, to_cop_sample
+from ...lib.shared.services.water_heat import add_water_heat_capabilities, update_water_heat
 from ...lib.shared.utils.cop_method_display import format_cop_method_display
 from ...lib.shared.utils.external_value_age import is_external_value_fresh
 from ...lib.tuya.constants_data import DEVICE_CONSTANTS
@@ -34,6 +36,7 @@ DEFROST_24H_STORE_KEY = "defrost_24h_history"
 COP_CHANGE_THRESHOLD = 0.3
 ROLLING_UPDATE_MS = 5 * 60 * 1000
 COP_SAVE_DELAY_MS = 60 * 1000
+COMPRESSOR_OBSERVE_INTERVAL_MS = 30 * 1000
 
 COPStoreKey = Literal["rolling_cop_data", "scop_daily_data"]
 
@@ -70,6 +73,9 @@ class TuyaCOPMixin:
         self._last_cop_outlier_status = False
         self._last_cop_value: float = 0
         self.defrost24h = Defrost24hCounter()
+        self.compressor_tracker = CompressorTracker(self)
+        self._compressor_reported = False  # sinds de start gemeld, niet teruggezet van vóór een herstart
+        self._compressor_observe_interval: Any = None
         self._stopping = False
         self._rolling_cop_write: asyncio.Future | None = None
         self._pending_cop_data: set[str] = set()
@@ -167,7 +173,8 @@ class TuyaCOPMixin:
 
     async def _initialize_rolling_cop(self) -> None:
         try:
-            self.rolling_cop_calculator = RollingCOPCalculator({"logger": self.log, "device": _RollingDevice(self)})
+            self.rolling_cop_calculator = RollingCOPCalculator({
+                "logger": self.log, "device": _RollingDevice(self), "onHeat": self.compressor_tracker.add_heat})
             saved = self.get_store_value("rolling_cop_data")
             if saved:
                 try:
@@ -466,6 +473,27 @@ class TuyaCOPMixin:
             self.homey.clear_interval(self._defrost24h_refresh_interval)
             self._defrost24h_refresh_interval = None
 
+    # ── Compressorstarts en draaitijd ──────────────────────────────────────────
+
+    async def _start_compressor_tracker(self) -> None:
+        await self.compressor_tracker.start()
+        await add_water_heat_capabilities(self)
+        self._compressor_observe_interval = self.homey.set_interval(self.observe_compressor,
+                                                                    COMPRESSOR_OBSERVE_INTERVAL_MS)
+
+    def observe_compressor(self) -> None:
+        """Tuya meldt alleen wijzigingen; tussendoor geldt de laatste stand, zolang er verbinding is."""
+        if not self._compressor_reported or not self._is_device_connected():
+            return
+        self.compressor_tracker.observe(self.get_capability_value("adlar_state_compressor_state") is True,
+                                        self.get_capability_value("adlar_state_defrost_state") is True)
+        update_water_heat(self, {**self._gather_device_data_sources(), **self._get_external_device_data()})
+
+    def _stop_compressor_observe(self) -> None:
+        if self._compressor_observe_interval:
+            self.homey.clear_interval(self._compressor_observe_interval)
+            self._compressor_observe_interval = None
+
     def update_defrost_active_power(self) -> None:
         """Bij ontdooien het externe vermogen tonen, anders 0."""
         if not self.has_capability("defrost_active_power"):
@@ -604,6 +632,7 @@ class TuyaCOPMixin:
     def _stop_cop_timers(self) -> None:
         self._stop_cop_calculation_interval()
         self._stop_defrost24h_refresh()
+        self._stop_compressor_observe()
         self._stop_scop_update_interval()
         self._cancel_cop_save_timeout()
 

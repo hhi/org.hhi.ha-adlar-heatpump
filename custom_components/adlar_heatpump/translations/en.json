@@ -899,7 +899,8 @@
       "diy_curve_not_read": "The DIY heating curve (L28/L29) has not been read yet. Try again in a minute.",
       "diy_curve_unusable": "The DIY heating curve (L28/L29) cannot be used: the slope L28 is not negative, or the values fall outside the app curve (20–65 °C at −15 °C, 15–50 °C at +15 °C).",
       "host_required": "IP address is required",
-      "credentials_required": "Please enter Device ID, Local Key, and IP Address."
+      "credentials_required": "Please enter Device ID, Local Key, and IP Address.",
+      "already_configured": "This heat pump is already configured"
     }
   },
   "entity": {
@@ -1376,6 +1377,27 @@
       },
       "aurora3_adlar_fan_speed": {
         "name": "Fan speed"
+      },
+      "adlar_compressor_starts_total": {
+        "name": "Compressor starts (total)"
+      },
+      "adlar_compressor_starts_24h": {
+        "name": "Compressor starts (24h)"
+      },
+      "adlar_compressor_hours_total": {
+        "name": "Compressor running hours (total)"
+      },
+      "adlar_compressor_average_run_24h": {
+        "name": "Average run time (24h)"
+      },
+      "adlar_heat_total": {
+        "name": "Heat delivered (total)"
+      },
+      "adlar_water_delta_t": {
+        "name": "Supply/return difference (ΔT)"
+      },
+      "adlar_thermal_power": {
+        "name": "Heat output"
       }
     },
     "binary_sensor": {

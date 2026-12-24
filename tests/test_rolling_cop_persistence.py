@@ -142,3 +142,14 @@ async def test_flow_cards_fire_after_a_restart_only_when_something_changes(clock
         ("monthly_cop_efficiency_changed", {"current_monthly_cop": 3.4, "previous_monthly_cop": 3.6, "change": -0.2},
          {"condition": "below", "cop_value": 3.4}),
     ]
+
+
+def test_measured_heat_goes_to_the_heat_counter(clock):
+    """Zelfde metingen als het gemiddelde: ontdooien gaat eraf, een schatting telt niet mee."""
+    heat: list[float] = []
+    calculator = RollingCOPCalculator({"onHeat": heat.append})
+    run(calculator, clock, 3600, HEATING)
+    run(calculator, clock, 360, {"thermalOutput": -5000, "electricalPower": 1000})
+    run(calculator, clock, 3600, {"estimatedCOP": 3})
+
+    assert sum(heat) == pytest.approx(3500)

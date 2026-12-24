@@ -899,7 +899,8 @@
       "diy_curve_not_read": "De DIY-stooklijn (L28/L29) is nog niet uitgelezen. Probeer het over een minuut opnieuw.",
       "diy_curve_unusable": "De DIY-stooklijn (L28/L29) is niet te gebruiken: de helling L28 is niet negatief, of de waarden vallen buiten de app-stooklijn (20–65 °C bij −15 °C, 15–50 °C bij +15 °C).",
       "host_required": "IP-adres is verplicht",
-      "credentials_required": "Vul apparaat-ID, lokale sleutel en IP-adres in."
+      "credentials_required": "Vul apparaat-ID, lokale sleutel en IP-adres in.",
+      "already_configured": "Deze warmtepomp is al ingesteld"
     }
   },
   "entity": {
@@ -1376,6 +1377,27 @@
       },
       "aurora3_adlar_fan_speed": {
         "name": "Ventilatorsnelheid"
+      },
+      "adlar_compressor_starts_total": {
+        "name": "Compressorstarts (totaal)"
+      },
+      "adlar_compressor_starts_24h": {
+        "name": "Compressorstarts (24u)"
+      },
+      "adlar_compressor_hours_total": {
+        "name": "Draaiuren compressor (totaal)"
+      },
+      "adlar_compressor_average_run_24h": {
+        "name": "Gemiddelde looptijd (24u)"
+      },
+      "adlar_heat_total": {
+        "name": "Geleverde warmte (totaal)"
+      },
+      "adlar_water_delta_t": {
+        "name": "Verschil aanvoer/retour (ΔT)"
+      },
+      "adlar_thermal_power": {
+        "name": "Warmteafgifte"
       }
     },
     "binary_sensor": {

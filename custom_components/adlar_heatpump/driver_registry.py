@@ -24,6 +24,7 @@ from .drivers.intelligent_heatpump_aurora3 import settings_data as aurora3_setti
 from .drivers.intelligent_heatpump_aurora3.device import AdlarAurora3Device
 from .drivers.intelligent_heatpump_modbus.device import DRIVER_COMPOSE_CAPABILITIES, AdlarModbusDevice
 from .homey import capabilities_data as modbus_capabilities
+from .homey.own_capabilities import OWN_CAPABILITIES
 
 
 @dataclass(frozen=True)
@@ -52,7 +53,7 @@ class Driver:
 DRIVERS: dict[str, Driver] = {
     DRIVER_MODBUS: Driver(
         key=DRIVER_MODBUS, homey_id="intelligent-heatpump-modbus", model="Aurora I/II via Modbus",
-        device_class=AdlarModbusDevice, capabilities=modbus_capabilities.CAPABILITIES,
+        device_class=AdlarModbusDevice, capabilities={**modbus_capabilities.CAPABILITIES, **OWN_CAPABILITIES},
         initial_capabilities=DRIVER_COMPOSE_CAPABILITIES,
         settings_groups=modbus_settings.SETTINGS_GROUPS, setting_defaults=modbus_settings.SETTING_DEFAULTS,
         config_entities=modbus_settings.CONFIG_ENTITIES, config_entity_keys=modbus_settings.CONFIG_ENTITY_KEYS,
@@ -61,7 +62,7 @@ DRIVERS: dict[str, Driver] = {
     ),
     DRIVER_TUYA: Driver(
         key=DRIVER_TUYA, homey_id="intelligent-heat-pump", model="Aurora I/II via Tuya",
-        device_class=AdlarTuyaDevice, capabilities=tuya_capabilities.CAPABILITIES,
+        device_class=AdlarTuyaDevice, capabilities={**tuya_capabilities.CAPABILITIES, **OWN_CAPABILITIES},
         initial_capabilities=[cap for cap, entry in tuya_capabilities.CAPABILITIES.items() if not entry["dynamic"]],
         settings_groups=tuya_settings.SETTINGS_GROUPS, setting_defaults=tuya_settings.SETTING_DEFAULTS,
         config_entities=tuya_settings.CONFIG_ENTITIES, config_entity_keys=tuya_settings.CONFIG_ENTITY_KEYS,
@@ -70,7 +71,8 @@ DRIVERS: dict[str, Driver] = {
     ),
     DRIVER_AURORA3: Driver(
         key=DRIVER_AURORA3, homey_id="intelligent-heatpump-aurora3", model="Aurora III via Modbus",
-        device_class=AdlarAurora3Device, capabilities=aurora3_capabilities.CAPABILITIES,
+        device_class=AdlarAurora3Device,
+        capabilities={**aurora3_capabilities.CAPABILITIES, **OWN_CAPABILITIES},
         initial_capabilities=AdlarAurora3Device.driver_compose_capabilities,
         settings_groups=aurora3_settings.SETTINGS_GROUPS, setting_defaults=aurora3_settings.SETTING_DEFAULTS,
         config_entities=aurora3_settings.CONFIG_ENTITIES, config_entity_keys=aurora3_settings.CONFIG_ENTITY_KEYS,

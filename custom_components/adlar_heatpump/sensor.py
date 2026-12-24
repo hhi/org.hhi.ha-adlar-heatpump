@@ -49,8 +49,9 @@ class CapabilitySensor(CapabilityEntity, SensorEntity):
             unit = definition["units"]
             self._attr_native_unit_of_measurement = unit
             device_class, state_class = UNIT_CLASSES.get(unit or "", (None, SensorStateClass.MEASUREMENT))
-            self._attr_device_class = device_class
-            self._attr_state_class = state_class
+            # Eigen capabilities (homey/own_capabilities.py) geven de klassen zelf op
+            self._attr_device_class = definition.get("deviceClass", device_class)
+            self._attr_state_class = definition.get("stateClass", state_class)
             if definition["decimals"] is not None:
                 self._attr_suggested_display_precision = definition["decimals"]
 

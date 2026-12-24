@@ -15,6 +15,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.adlar_heatpump.const import DOMAIN
 from custom_components.adlar_heatpump.homey.capabilities_data import CAPABILITIES
+from custom_components.adlar_heatpump.homey.own_capabilities import OWN_CAPABILITIES
 from custom_components.adlar_heatpump.lib.modbus.services import modbus_connection_service
 from custom_components.adlar_heatpump.settings_data import CONFIG_ENTITIES
 
@@ -92,9 +93,10 @@ async def test_entities_follow_the_heat_pump(hass: HomeAssistant, adlar: FakeAdl
 
     registry = er.async_get(hass)
     entities = er.async_entries_for_config_entry(registry, entry.entry_id)
-    # alle 117 + 7 interne vermogenscapabilities, en de twee instellingen die ook entiteit zijn
-    assert len(entities) == len(CAPABILITIES) + len(CONFIG_ENTITIES)
-    assert {e.unique_id for e in entities} == {f"{entry.entry_id}_{key}" for key in [*CAPABILITIES, *CONFIG_ENTITIES]}
+    # alle 117 + 7 interne vermogenscapabilities, die van de koppeling zelf, en de twee instellingen met een entiteit
+    assert len(entities) == len(CAPABILITIES) + len(OWN_CAPABILITIES) + len(CONFIG_ENTITIES)
+    assert {e.unique_id for e in entities} == {
+        f"{entry.entry_id}_{key}" for key in [*CAPABILITIES, *OWN_CAPABILITIES, *CONFIG_ENTITIES]}
 
     outlet = hass.states.get("sensor.adlar_heatpump_modbus_measure_temperature_outlet")
     assert outlet.attributes["unit_of_measurement"] == "°C"

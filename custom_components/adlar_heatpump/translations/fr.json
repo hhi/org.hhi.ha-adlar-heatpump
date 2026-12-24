@@ -899,7 +899,8 @@
       "diy_curve_not_read": "La courbe de chauffe DIY (L28/L29) n'a pas encore été lue. Réessayez dans une minute.",
       "diy_curve_unusable": "La courbe de chauffe DIY (L28/L29) n'est pas utilisable : la pente L28 n'est pas négative, ou les valeurs sont hors de la courbe de l'app (20–65 °C à −15 °C, 15–50 °C à +15 °C).",
       "host_required": "L'adresse IP est requise",
-      "credentials_required": "Veuillez saisir l'ID de l'appareil, la clé locale et l'adresse IP."
+      "credentials_required": "Veuillez saisir l'ID de l'appareil, la clé locale et l'adresse IP.",
+      "already_configured": "Cette pompe à chaleur est déjà configurée"
     }
   },
   "entity": {
@@ -1376,6 +1377,27 @@
       },
       "aurora3_adlar_fan_speed": {
         "name": "Vitesse du ventilateur"
+      },
+      "adlar_compressor_starts_total": {
+        "name": "Démarrages du compresseur (total)"
+      },
+      "adlar_compressor_starts_24h": {
+        "name": "Démarrages du compresseur (24h)"
+      },
+      "adlar_compressor_hours_total": {
+        "name": "Heures de marche du compresseur (total)"
+      },
+      "adlar_compressor_average_run_24h": {
+        "name": "Durée moyenne de marche (24h)"
+      },
+      "adlar_heat_total": {
+        "name": "Chaleur fournie (total)"
+      },
+      "adlar_water_delta_t": {
+        "name": "Écart départ/retour (ΔT)"
+      },
+      "adlar_thermal_power": {
+        "name": "Puissance thermique"
       }
     },
     "binary_sensor": {

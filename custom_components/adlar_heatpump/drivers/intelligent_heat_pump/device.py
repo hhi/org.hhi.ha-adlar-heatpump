@@ -159,6 +159,7 @@ class AdlarTuyaDevice(TuyaCOPMixin, TuyaDpsMixin, HomeyDevice):
                 self.set_unavailable("Missing Tuya credentials")
                 return
 
+            await self._start_compressor_tracker()
             dashboard = self.dashboard_state
             self.coordinator = ServiceCoordinator(
                 device=self, logger=self.log,
@@ -707,6 +708,7 @@ class AdlarTuyaDevice(TuyaCOPMixin, TuyaDpsMixin, HomeyDevice):
             self._connection_status_interval = None
 
         await self._settle_cop_writes()
+        await self.compressor_tracker.stop()
 
         if self.dashboard_state:
             self.dashboard_state.destroy()
