@@ -71,8 +71,8 @@ Wat de Homey-app per driver biedt, met dezelfde namen:
 - **COP en energie**: COP nu en gemiddeld per dag, week en maand, SCOP volgens EN 14825, energie en kosten, externe
   kWh-meter. Het gemiddelde is de totale warmte gedeeld door de totale stroom, inclusief ontdooien en zonder stilstand
   en koelen. De dag-COP verschijnt na een halfuur draaien, de week-COP na 3 dagen en de maand-COP na 14 dagen.
-- **Compressor en warmte** (niet in de Homey-app): starts, draaiuren, gemiddelde looptijd en geleverde warmte, geteld
-  vanaf de installatie van deze versie. Uitleg in
+- **Compressor en warmte** (niet in de Homey-app): warmteafgifte en ΔT van nu, en starts, draaiuren, gemiddelde
+  looptijd en geleverde warmte, geteld vanaf de installatie van deze versie. Uitleg in
   [Werken met de integratie](docs/werken-met-home-assistant.md#compressor-en-warmte).
 - **Adaptieve regeling** op de binnentemperatuur: stooklijn met positionele PI of klassiek stapsgewijs, zelflerend
   gebouwmodel, voorverwarmen, afgiftevertraging, wind- en zoncorrectie, optimalisatie op energieprijs en COP.

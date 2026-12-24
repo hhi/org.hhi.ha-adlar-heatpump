@@ -34,12 +34,35 @@ async def start_after_standstill(hass: HomeAssistant, driver: str, set_frequency
     prefix = f"adlar_heatpump_{driver}"
     await wait_for(hass, f"binary_sensor.{prefix}_adlar_state_compressor_state", "off", timeout=12)
     assert hass.states.get(f"sensor.{prefix}_adlar_compressor_starts_total").state == "0"
+    # Er kan nog water stromen, maar zonder compressor geeft de warmtepomp geen warmte
+    await wait_for(hass, f"sensor.{prefix}_adlar_thermal_power", "0.0", timeout=12)
     set_frequency(45)
     await wait_for(hass, f"binary_sensor.{prefix}_adlar_state_compressor_state", "on", timeout=12)
     await wait_for(hass, f"sensor.{prefix}_adlar_compressor_starts_total", "1", timeout=12)
     await wait_for(hass, f"sensor.{prefix}_adlar_compressor_starts_24h", "1")
+    await check_water_heat(hass, prefix)
     # Nog geen afgeronde looptijd: onbekend, geen 0
     assert hass.states.get(f"sensor.{prefix}_adlar_compressor_average_run_24h").state == "unknown"
+
+
+async def check_water_heat(hass: HomeAssistant, prefix: str) -> None:
+    """ΔT en warmteafgifte horen bij de aanvoer, de retour en het debiet die de driver toont."""
+    supply, ret = (("temp_bottom", "temp_top") if prefix.endswith("tuya") else ("outlet", "inlet"))
+
+    def matches() -> bool:
+        try:
+            outlet, inlet, flow, shown_delta, shown_power = (
+                float(hass.states.get(f"sensor.{prefix}_{entity}").state)
+                for entity in (f"measure_temperature_{supply}", f"measure_temperature_{ret}", "measure_water",
+                               "adlar_water_delta_t", "adlar_thermal_power"))
+        except ValueError:  # nog niet alle waarden gelezen
+            return False
+        power = flow / 60 * 4.186 * abs(outlet - inlet)
+        return (power > 0 and shown_power == pytest.approx(power, abs=0.02)
+                and shown_delta == pytest.approx(outlet - inlet, abs=0.06))
+
+    await test_aurora3_integration.wait_until(hass, matches, timeout=12)
+    assert hass.states.get(f"sensor.{prefix}_adlar_water_delta_t").attributes["unit_of_measurement"] == "K"
 
 
 async def restart(hass: HomeAssistant, entry, driver: str) -> None:
@@ -82,7 +105,7 @@ async def test_aurora3_counts_starts(hass: HomeAssistant, adlar3: FakeAdlar3):
 
 async def test_tuya_counts_starts(hass: HomeAssistant, fake: FakeTuyaDevice, monkeypatch):
     # DPS 27 staat op een echte warmtepomp ook bij stilstand op `true`; de frequentie (DPS 20) telt
-    fake.dps.update({"20": 0, "27": True})
+    fake.dps.update({"20": 0, "27": True, "39": 20})
     entry = tuya_entry(fake, monkeypatch)
     entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry.entry_id)

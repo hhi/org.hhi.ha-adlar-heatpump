@@ -1392,6 +1392,12 @@
       },
       "adlar_heat_total": {
         "name": "Gelieferte Wärme (gesamt)"
+      },
+      "adlar_water_delta_t": {
+        "name": "Differenz Vorlauf/Rücklauf (ΔT)"
+      },
+      "adlar_thermal_power": {
+        "name": "Wärmeabgabe"
       }
     },
     "binary_sensor": {

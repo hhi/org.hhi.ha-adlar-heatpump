@@ -200,6 +200,10 @@ class ModbusCOPService:
             "systemMode": snap.control.modeName,
         }
 
+    def device_data(self, snap: Any) -> dict:
+        """De meetwaarden van de COP-berekening; ook als die uit staat."""
+        return self._gather_device_data_sources(snap)
+
     def max_gap_ms(self) -> float:
         """Een meting telt tot de volgende; een langer interval dat de gebruiker instelt is geen gat."""
         interval = js_number(self.device.get_setting("poll_superfast_s"))

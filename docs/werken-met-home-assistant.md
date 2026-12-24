@@ -52,8 +52,8 @@ van de Homey-app.
 
 ### Compressor en warmte
 
-Deze sensoren heeft de Homey-app niet. De warmtepomp houdt ze zelf niet bij; de integratie telt vanaf de eerste start
-met deze versie, dus niet over de hele levensduur van de pomp.
+Deze sensoren heeft de Homey-app niet. De warmtepomp houdt de tellers zelf niet bij; de integratie telt vanaf de eerste
+start met deze versie, dus niet over de hele levensduur van de pomp.
 
 | Sensor | Telling |
 | --- | --- |
@@ -61,6 +61,8 @@ met deze versie, dus niet over de hele levensduur van de pomp.
 | Draaiuren compressor (totaal) | Alleen de tijd met verbinding |
 | Gemiddelde looptijd (24u) | Hoelang de compressor per keer draaide, van de looptijden die in de laatste 24 uur eindigden; onbekend als dat er geen zijn |
 | Geleverde warmte (totaal) | Uit dezelfde metingen als de gemiddelde COP. Warmte voor het ontdooien gaat eraf, koelen telt niet mee |
+| Warmteafgifte | Het vermogen aan het water nu, bij verwarmen en bij koelen; 0 als de compressor stilstaat en tijdens het ontdooien |
+| Verschil aanvoer/retour (ΔT) | Aanvoer min retour, in K; negatief bij koelen en ontdooien |
 
 Zonder verbinding of terwijl Home Assistant opnieuw start, telt er niets. Draait de compressor ervoor en erna, dan is dat
 geen nieuwe start. De geleverde warmte vraagt een gemeten debiet en vermogen; zonder die metingen blijft ze onbekend. Ze

@@ -1392,6 +1392,12 @@
       },
       "adlar_heat_total": {
         "name": "Geleverde warmte (totaal)"
+      },
+      "adlar_water_delta_t": {
+        "name": "Verschil aanvoer/retour (ΔT)"
+      },
+      "adlar_thermal_power": {
+        "name": "Warmteafgifte"
       }
     },
     "binary_sensor": {

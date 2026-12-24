@@ -45,6 +45,7 @@ from ...lib.shared.adaptive.setpoint_range import (
 from ...lib.shared.js_compat import js_to_fixed_str
 from ...lib.shared.services.compressor_tracker import CompressorTracker
 from ...lib.shared.services.rolling_cop_calculator import RollingCOPCalculator
+from ...lib.shared.services.water_heat import add_water_heat_capabilities, update_water_heat
 from ...lib.shared.power_threshold_monitor import register_power_threshold_trigger
 
 INTERNAL_POWER_CAPABILITIES = [cap for cap, entry in CAPABILITIES.items() if entry["internalPower"]]
@@ -93,6 +94,7 @@ class AdlarModbusDevice(HomeyDevice):
         self._init_cop_calculators()
         await self._restore_cop_data()
         await self.compressor_tracker.start()
+        await add_water_heat_capabilities(self)
 
         # app.ts registerCustomCards: in de vertaallaag heeft elk device een eigen homey.flow
         register_power_threshold_trigger(self.homey.flow)
@@ -411,6 +413,7 @@ class AdlarModbusDevice(HomeyDevice):
             self.cop_service.process_snapshot(snap, set_null_allowed)
             self.compressor_tracker.observe(snap.status.compressorOn, snap.status.defrosting,
                                             self.cop_service.max_gap_ms())
+            update_water_heat(self, self.cop_service.device_data(snap))
 
         # Mechanische sensoren
         if from_("superfast", "fast"):

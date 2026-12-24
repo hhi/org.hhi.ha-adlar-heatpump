@@ -1392,6 +1392,12 @@
       },
       "adlar_heat_total": {
         "name": "Chaleur fournie (total)"
+      },
+      "adlar_water_delta_t": {
+        "name": "Écart départ/retour (ΔT)"
+      },
+      "adlar_thermal_power": {
+        "name": "Puissance thermique"
       }
     },
     "binary_sensor": {

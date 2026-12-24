@@ -26,6 +26,7 @@ from ...lib.shared.js_compat import js_round
 from ...lib.shared.services.compressor_tracker import CompressorTracker
 from ...lib.shared.services.cop_calculator import COPCalculator
 from ...lib.shared.services.rolling_cop_calculator import RollingCOPCalculator, to_cop_sample
+from ...lib.shared.services.water_heat import add_water_heat_capabilities, update_water_heat
 from ...lib.shared.utils.cop_method_display import format_cop_method_display
 from ...lib.shared.utils.external_value_age import is_external_value_fresh
 from ...lib.tuya.constants_data import DEVICE_CONSTANTS
@@ -476,6 +477,7 @@ class TuyaCOPMixin:
 
     async def _start_compressor_tracker(self) -> None:
         await self.compressor_tracker.start()
+        await add_water_heat_capabilities(self)
         self._compressor_observe_interval = self.homey.set_interval(self.observe_compressor,
                                                                     COMPRESSOR_OBSERVE_INTERVAL_MS)
 
@@ -485,6 +487,7 @@ class TuyaCOPMixin:
             return
         self.compressor_tracker.observe(self.get_capability_value("adlar_state_compressor_state") is True,
                                         self.get_capability_value("adlar_state_defrost_state") is True)
+        update_water_heat(self, {**self._gather_device_data_sources(), **self._get_external_device_data()})
 
     def _stop_compressor_observe(self) -> None:
         if self._compressor_observe_interval:

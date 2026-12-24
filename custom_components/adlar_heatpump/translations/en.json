@@ -1392,6 +1392,12 @@
       },
       "adlar_heat_total": {
         "name": "Heat delivered (total)"
+      },
+      "adlar_water_delta_t": {
+        "name": "Supply/return difference (ΔT)"
+      },
+      "adlar_thermal_power": {
+        "name": "Heat output"
       }
     },
     "binary_sensor": {
