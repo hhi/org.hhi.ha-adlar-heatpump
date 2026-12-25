@@ -10,6 +10,8 @@ import json
 import re
 from pathlib import Path
 
+import eigen_teksten
+
 ROOT = Path(__file__).resolve().parent.parent
 CARDS = ROOT / "build" / "hoofdrepo" / ".homeycompose" / "flow" / "actions"
 COMPONENT = ROOT / "custom_components" / "adlar_heatpump"
@@ -46,7 +48,7 @@ def localized(value, lang: str) -> str:
 
 
 def card(action: str) -> dict:
-    return json.loads((CARDS / f"{action}_modbus.json").read_text())
+    return eigen_teksten.apply_to_action(action, json.loads((CARDS / f"{action}_modbus.json").read_text()))
 
 
 def args(definition: dict) -> list[dict]:
