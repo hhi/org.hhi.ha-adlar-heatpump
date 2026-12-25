@@ -216,7 +216,6 @@ class AdlarModbusDevice(HomeyDevice):
             if not self.coordinator:
                 return
             await self.coordinator.set_temperature("heating", value)
-            await self.coordinator.get_adaptive_control().store_target_value(value, "target_temperature")
 
         async def target_temperature_indoor(value: float) -> None:
             self.log("Set desired indoor temperature for adaptive control:", value)
@@ -246,7 +245,6 @@ class AdlarModbusDevice(HomeyDevice):
             if not self.coordinator:
                 return
             await self.coordinator.set_temperature("floor", value)
-            await self.coordinator.get_adaptive_control().store_target_value(value, "target_temperature.floor")
 
         async def adlar_mode(value: str) -> None:
             self.log("Set mode:", value)

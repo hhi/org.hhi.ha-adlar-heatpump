@@ -135,11 +135,6 @@ class AdlarAurora3Device(AdlarModbusDevice):
             if not self.coordinator:
                 return
             await self.coordinator.set_temperature("heating", value)
-            # Bewaard voor adlar_simulated_target na een herstart; een fout telt niet (.catch(() => {}))
-            try:
-                await self.coordinator.get_adaptive_control().store_target_value(value)
-            except Exception:  # noqa: BLE001
-                pass
 
         async def target_temperature_indoor(value: float) -> None:
             self.log("Set desired indoor temperature for adaptive control:", value)

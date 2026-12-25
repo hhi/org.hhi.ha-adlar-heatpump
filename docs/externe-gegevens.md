@@ -66,7 +66,9 @@ minuut met `trigger: time_pattern` en `minutes: "/1"`, en de waarde lezen met `s
 
 ## Binnentemperatuur
 
-De adaptieve regeling werkt alleen met een binnentemperatuur; stuur die bij elke verandering door. Een sensor die
+De adaptieve regeling werkt alleen met een binnentemperatuur; stuur die bij elke verandering door. Zet je de regeling
+aan voordat er een binnentemperatuur is, dan gaat de schakelaar weer uit en zegt een melding waarom. Een waarde van
+precies 0 °C wordt geweigerd: dat is vrijwel altijd een ontbrekende meting, bijvoorbeeld door `float(0)`. Een sensor die
 gestopt is, herkent de app aan een waarde die niet meer verandert: blijft de ontvangen binnentemperatuur 12 uur
 gelijk, dan krijg je een melding (in Home Assistant onder *Meldingen*); na 24 uur gebruiken de regeling en het
 leren hem niet meer, tot er weer een andere waarde binnenkomt.
@@ -98,6 +100,9 @@ De temperatuur die de adaptieve regeling nastreeft, zet je op één van twee man
   dashboard of met `number.set_value`;
 - met de actie `adlar_heatpump.set_desired_indoor_temperature`, bijvoorbeeld in een automatisering voor dag en
   nacht.
+
+Is de gewenste binnentemperatuur leeg terwijl de regeling aanstaat, dan is er geen advies en krijg je daar één melding
+van.
 
 ## Energieprijzen
 

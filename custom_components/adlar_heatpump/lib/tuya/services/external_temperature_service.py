@@ -36,13 +36,16 @@ class ExternalTemperatureService:
         self._logger("ExternalTemperatureService: Initialized (flow card pattern)")
 
     def get_indoor_temperature(self) -> float | None:
-        """De binnentemperatuur uit ``measure_temperature.indoor``, of None (geen waarde of buiten −10…50 °C)."""
+        """De binnentemperatuur uit ``measure_temperature.indoor``, of None (geen waarde, 0 of buiten −10…50 °C)."""
         if not self._device.has_capability("measure_temperature.indoor"):
             self._logger("ExternalTemperatureService: Capability measure_temperature.indoor not available")
             return None
         temperature = self._device.get_capability_value("measure_temperature.indoor")
         if temperature is None:
             self._logger("ExternalTemperatureService: No external indoor temperature received yet")
+            return None
+        if temperature == 0:  # bewaard door een eerdere versie: een ontbrekende meetwaarde, geen ijskoude kamer
+            self._logger("ExternalTemperatureService: Indoor temperature 0°C ignored (missing reading)")
             return None
         if temperature < -10 or temperature > 50:
             self._logger("ExternalTemperatureService: Temperature out of valid range",
@@ -56,6 +59,9 @@ class ExternalTemperatureService:
         try:
             if not js_is_number(temperature) or temperature != temperature:
                 raise ValueError(f"Invalid temperature value: {js_str(temperature)}")
+            # Een mislukte omrekening of ontbrekende sensor geeft 0; het advies zou tot 8 °C te hoog worden
+            if temperature == 0:
+                raise ValueError(self._device.homey.__("errors.indoor_temperature_zero"))
             if temperature < -10 or temperature > 50:
                 raise ValueError(f"Temperature out of valid range: {js_str(temperature)}°C (must be -10°C to +50°C)")
             previous = (self._device.get_capability_value("measure_temperature.indoor")
