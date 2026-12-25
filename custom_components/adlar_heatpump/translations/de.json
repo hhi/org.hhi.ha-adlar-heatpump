@@ -304,10 +304,10 @@
         },
         "data_description": {
           "price_optimizer_enabled": "Optimieren Sie die Heizung basierend auf Day-Ahead-Energiepreisen (empfangen über die Flow-Karte 'Energiepreise an Wärmepumpe senden'). Vorheizen während niedriger Preisperioden, Reduzierung während hoher Preisperioden. Erfordert dynamischen Energievertrag. Geschätzte Einsparungen: €400–600/Jahr. ⚠️ Voraussetzung: 'Adaptive Regelung ein' (Gruppe 'Adaptive Regelung').",
-          "price_calculation_mode": "Markt: Spotpreis + MwSt. Markt+: plus Lieferantengebühr. All-in: plus Energiesteuer (Gesamtkosten).",
-          "supplier_fee_inc_vat": "Lieferantengebühr pro kWh, inklusive MwSt. Überprüfen Sie Ihren Energievertrag auf diesen Wert.",
-          "electricity_tax_inc_vat": "Energiesteuer pro kWh, inklusive MwSt. Niederlande 2024: ~€0.11085. Überprüfen Sie Ihre Rechnung für aktuelle Rate.",
-          "vat_percentage": "MwSt-Prozentsatz auf Marktpreis. Niederlande: 21% (Standard), 9% (ermäßigter Satz für einige Situationen).",
+          "price_calculation_mode": "Die übermittelten Preise gelten als reine Marktpreise. Die Integration rechnet hinzu: Markt: MwSt. Markt+: MwSt und Lieferantengebühr. All-in: MwSt, Lieferantengebühr und Energiesteuer. Übermitteln Sie bereits All-in-Preise? Setzen Sie dann MwSt, Lieferantengebühr und Energiesteuer auf 0, sonst zählen sie doppelt.",
+          "supplier_fee_inc_vat": "Lieferantengebühr pro kWh, inklusive MwSt. Überprüfen Sie Ihren Energievertrag auf diesen Wert. Auf 0 setzen, wenn Sie All-in-Preise übermitteln.",
+          "electricity_tax_inc_vat": "Energiesteuer pro kWh, inklusive MwSt. Niederlande 2024: ~€0.11085. Überprüfen Sie Ihre Rechnung für aktuelle Rate. Auf 0 setzen, wenn Sie All-in-Preise übermitteln.",
+          "vat_percentage": "MwSt-Prozentsatz auf Marktpreis. Niederlande: 21% (Standard), 9% (ermäßigter Satz für einige Situationen). Auf 0 setzen, wenn Sie All-in-Preise übermitteln.",
           "price_threshold_mode": "Automatisch: Von den Stunden 12 Stunden zurück bis 12 Stunden voraus gelten die günstigsten 10% als 'sehr niedrig', die nächsten 20% als 'niedrig', die teuersten 10% als 'sehr hoch' und die 20% darunter als 'hoch'. Mit weniger als 12 bekannten Preisen gelten die festen Beträge; bei weniger als €0,03/kWh Unterschied gilt jede Stunde als 'normal'. Fest: die vier Beträge unten.",
           "price_threshold_very_low": "Maximaler Preis als 'sehr niedrig' für maximales Vorheizen (+1.5°C). Marktpreis ohne MwSt. und Aufschläge, nur bei 'Fest' verwendet. Standard: €0.04/kWh",
           "price_threshold_low": "Maximaler Preis als 'niedrig' für mäßiges Vorheizen (+0.75°C). Marktpreis ohne MwSt. und Aufschläge, nur bei 'Fest' verwendet. Standard: €0.06/kWh",
@@ -568,10 +568,10 @@
         },
         "data_description": {
           "price_optimizer_enabled": "Optimieren Sie die Heizung basierend auf Day-Ahead-Energiepreisen (empfangen über die Flow-Karte 'Energiepreise an Wärmepumpe senden'). Vorheizen während niedriger Preisperioden, Reduzierung während hoher Preisperioden. Erfordert dynamischen Energievertrag. Geschätzte Einsparungen: €400-600/Jahr. ⚠️ Voraussetzung: 'Adaptive Regelung ein' (Gruppe 'Adaptive Regelung').",
-          "price_calculation_mode": "Markt: Spotpreis + MwSt. Markt+: plus Lieferantengebühr. All-in: plus Energiesteuer (Gesamtkosten).",
-          "supplier_fee_inc_vat": "Lieferantengebühr pro kWh, inklusive MwSt. Überprüfen Sie Ihren Energievertrag auf diesen Wert.",
-          "electricity_tax_inc_vat": "Energiesteuer pro kWh, inklusive MwSt. Niederlande 2024: ~€0.11085. Überprüfen Sie Ihre Rechnung für aktuelle Rate.",
-          "vat_percentage": "MwSt-Prozentsatz auf Marktpreis. Niederlande: 21% (Standard), 9% (ermäßigter Satz für einige Situationen).",
+          "price_calculation_mode": "Die übermittelten Preise gelten als reine Marktpreise. Die Integration rechnet hinzu: Markt: MwSt. Markt+: MwSt und Lieferantengebühr. All-in: MwSt, Lieferantengebühr und Energiesteuer. Übermitteln Sie bereits All-in-Preise? Setzen Sie dann MwSt, Lieferantengebühr und Energiesteuer auf 0, sonst zählen sie doppelt.",
+          "supplier_fee_inc_vat": "Lieferantengebühr pro kWh, inklusive MwSt. Überprüfen Sie Ihren Energievertrag auf diesen Wert. Auf 0 setzen, wenn Sie All-in-Preise übermitteln.",
+          "electricity_tax_inc_vat": "Energiesteuer pro kWh, inklusive MwSt. Niederlande 2024: ~€0.11085. Überprüfen Sie Ihre Rechnung für aktuelle Rate. Auf 0 setzen, wenn Sie All-in-Preise übermitteln.",
+          "vat_percentage": "MwSt-Prozentsatz auf Marktpreis. Niederlande: 21% (Standard), 9% (ermäßigter Satz für einige Situationen). Auf 0 setzen, wenn Sie All-in-Preise übermitteln.",
           "price_threshold_mode": "Automatisch: Von den Stunden 12 Stunden zurück bis 12 Stunden voraus gelten die günstigsten 10% als 'sehr niedrig', die nächsten 20% als 'niedrig', die teuersten 10% als 'sehr hoch' und die 20% darunter als 'hoch'. Mit weniger als 12 bekannten Preisen gelten die festen Beträge; bei weniger als €0,03/kWh Unterschied gilt jede Stunde als 'normal'. Fest: die vier Beträge unten.",
           "price_threshold_very_low": "Maximaler Preis als 'sehr niedrig' für maximales Vorheizen (+1.5°C). Marktpreis ohne MwSt. und Aufschläge, nur bei 'Fest' verwendet. Standard: €0.04/kWh",
           "price_threshold_low": "Maximaler Preis als 'niedrig' für mäßiges Vorheizen (+0.75°C). Marktpreis ohne MwSt. und Aufschläge, nur bei 'Fest' verwendet. Standard: €0.06/kWh",
@@ -837,10 +837,10 @@
         },
         "data_description": {
           "price_optimizer_enabled": "Optimieren Sie die Heizung basierend auf Day-Ahead-Energiepreisen (empfangen über die Flow-Karte 'Energiepreise an Wärmepumpe senden'). Vorheizen während niedriger Preisperioden, Reduzierung während hoher Preisperioden. Erfordert dynamischen Energievertrag. Geschätzte Einsparungen: €400–600/Jahr. ⚠️ Voraussetzung: 'Adaptive Regelung ein' (Gruppe 'Adaptive Regelung').",
-          "price_calculation_mode": "Markt: Spotpreis + MwSt. Markt+: plus Lieferantengebühr. All-in: plus Energiesteuer (Gesamtkosten).",
-          "supplier_fee_inc_vat": "Lieferantengebühr pro kWh, inklusive MwSt. Überprüfen Sie Ihren Energievertrag auf diesen Wert.",
-          "electricity_tax_inc_vat": "Energiesteuer pro kWh, inklusive MwSt. Niederlande 2024: ~€0.11085. Überprüfen Sie Ihre Rechnung für aktuelle Rate.",
-          "vat_percentage": "MwSt-Prozentsatz auf Marktpreis. Niederlande: 21% (Standard), 9% (ermäßigter Satz für einige Situationen).",
+          "price_calculation_mode": "Die übermittelten Preise gelten als reine Marktpreise. Die Integration rechnet hinzu: Markt: MwSt. Markt+: MwSt und Lieferantengebühr. All-in: MwSt, Lieferantengebühr und Energiesteuer. Übermitteln Sie bereits All-in-Preise? Setzen Sie dann MwSt, Lieferantengebühr und Energiesteuer auf 0, sonst zählen sie doppelt.",
+          "supplier_fee_inc_vat": "Lieferantengebühr pro kWh, inklusive MwSt. Überprüfen Sie Ihren Energievertrag auf diesen Wert. Auf 0 setzen, wenn Sie All-in-Preise übermitteln.",
+          "electricity_tax_inc_vat": "Energiesteuer pro kWh, inklusive MwSt. Niederlande 2024: ~€0.11085. Überprüfen Sie Ihre Rechnung für aktuelle Rate. Auf 0 setzen, wenn Sie All-in-Preise übermitteln.",
+          "vat_percentage": "MwSt-Prozentsatz auf Marktpreis. Niederlande: 21% (Standard), 9% (ermäßigter Satz für einige Situationen). Auf 0 setzen, wenn Sie All-in-Preise übermitteln.",
           "price_threshold_mode": "Automatisch: Von den Stunden 12 Stunden zurück bis 12 Stunden voraus gelten die günstigsten 10% als 'sehr niedrig', die nächsten 20% als 'niedrig', die teuersten 10% als 'sehr hoch' und die 20% darunter als 'hoch'. Mit weniger als 12 bekannten Preisen gelten die festen Beträge; bei weniger als €0,03/kWh Unterschied gilt jede Stunde als 'normal'. Fest: die vier Beträge unten.",
           "price_threshold_very_low": "Maximaler Preis als 'sehr niedrig' für maximales Vorheizen (+1.5°C). Marktpreis ohne MwSt. und Aufschläge, nur bei 'Fest' verwendet. Standard: €0.04/kWh",
           "price_threshold_low": "Maximaler Preis als 'niedrig' für mäßiges Vorheizen (+0.75°C). Marktpreis ohne MwSt. und Aufschläge, nur bei 'Fest' verwendet. Standard: €0.06/kWh",
@@ -1086,10 +1086,10 @@
         "name": "Letzte Windgeschwindigkeit (Flow-Karte)"
       },
       "adlar_energy_price_current": {
-        "name": "Aktueller Energiepreis"
+        "name": "Energiepreis (diese Stunde)"
       },
       "adlar_energy_price_next": {
-        "name": "Energiepreis Nächste Stunde"
+        "name": "Energiepreis (nächste Stunde)"
       },
       "adlar_energy_price_category": {
         "name": "Energiepreis-Kategorie",
@@ -1848,7 +1848,7 @@
     },
     "receive_external_energy_prices": {
       "name": "Energiepreise an Wärmepumpe senden",
-      "description": "Sendet stündliche Energiepreise (€/kWh) von externer Quelle zur preisbasierten Optimierung. Akzeptiert zwei Formate: Array [0.11,0.10,...] wobei Index=Stundenoffset (0=aktuelle Stunde), oder Objekt {prices_object} mit Stundenschlüsseln.",
+      "description": "Sendet stündliche Energiepreise (€/kWh) von externer Quelle zur preisbasierten Optimierung. Akzeptiert zwei Formate: Array [0.11,0.10,...] wobei Index=Stundenoffset (0=aktuelle Stunde), oder Objekt {prices_object} mit Stundenschlüsseln. Übermitteln Sie einen Preis pro Stunde; mitteln Sie Viertelstundenpreise zuerst pro Stunde. Verwenden Sie reine Marktpreise, oder setzen Sie MwSt, Lieferantengebühr und Energiesteuer in den Optionen auf 0.",
       "fields": {
         "config_entry_id": {
           "name": "Wärmepumpe",
@@ -2519,7 +2519,7 @@
       "options": {
         "market": "Marktpreis (Spot + MwSt)",
         "market_plus": "Markt+ (Spot + Gebühr + MwSt)",
-        "all_in": "All-in Preis (Gesamtkosten)"
+        "all_in": "All-in Preis (Spot + Gebühr + Steuer + MwSt)"
       }
     },
     "setting_price_threshold_mode": {

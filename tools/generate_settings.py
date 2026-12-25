@@ -25,6 +25,8 @@ import pprint
 import re
 from pathlib import Path
 
+import eigen_teksten
+
 ROOT = Path(__file__).resolve().parent.parent
 HOOFDREPO = ROOT / "build" / "hoofdrepo"
 COMPONENT = ROOT / "custom_components" / "adlar_heatpump"
@@ -113,7 +115,8 @@ def option_key(value_id: str) -> str:
 
 
 def source_of(driver: dict) -> list[dict]:
-    return json.loads((HOOFDREPO / "drivers" / driver["homey"] / "driver.settings.compose.json").read_text())
+    path = HOOFDREPO / "drivers" / driver["homey"] / "driver.settings.compose.json"
+    return eigen_teksten.apply_to_settings(json.loads(path.read_text()))
 
 
 def skipped(driver: dict, child: dict) -> bool:

@@ -19,6 +19,8 @@ import re
 import runpy
 from pathlib import Path
 
+import eigen_teksten
+
 ROOT = Path(__file__).resolve().parent.parent
 HOOFDREPO = ROOT / "build" / "hoofdrepo"
 DRIVER = HOOFDREPO / "drivers" / "intelligent-heatpump-modbus"
@@ -145,7 +147,7 @@ def build(driver: Path = DRIVER, dynamic: list[str] | None = None, internal: lis
                 raise SystemExit(f"Enumwaarden van {cap_id} vallen samen na omzetten: {keys}")
             entry["values"] = values
         result[cap_id] = entry
-    return result
+    return eigen_teksten.apply_to_capabilities(result)
 
 
 def entity_key(cap_id: str) -> str:
