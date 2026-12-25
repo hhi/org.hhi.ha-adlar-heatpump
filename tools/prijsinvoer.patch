@@ -1,0 +1,809 @@
+Prijzen per kwartier en all-in prijzen (hoofdrepo 3.17.0). Vervalt zodra HOOFDREPO_VERSIE v3.17.0 of nieuwer is.
+
+--- a/.homeycompose/flow/actions/receive_external_energy_prices.json
++++ b/.homeycompose/flow/actions/receive_external_energy_prices.json
+@@ -13,10 +13,10 @@
+     "fr": "Envoyer les prix de l'énergie externes [[prices_json]] pour l'optimisation des prix"
+   },
+   "hint": {
+-    "en": "Sends hourly energy prices (€/kWh) from external source to enable price-based optimization. Accepts two formats: Array [0.11,0.10,...] where index=hour offset (0=current hour), or Object {\"0\":0.11,\"1\":0.10,...} with hour keys.",
+-    "nl": "Stuurt uurlijkse energieprijzen (€/kWh) van externe bron om prijsgebaseerde optimalisatie mogelijk te maken. Accepteert twee formaten: Array [0.11,0.10,...] waarbij index=uur offset (0=huidig uur), of Object {\"0\":0.11,\"1\":0.10,...} met uur-keys.",
+-    "de": "Sendet stündliche Energiepreise (€/kWh) von externer Quelle zur preisbasierten Optimierung. Akzeptiert zwei Formate: Array [0.11,0.10,...] wobei Index=Stundenoffset (0=aktuelle Stunde), oder Objekt {\"0\":0.11,\"1\":0.10,...} mit Stundenschlüsseln.",
+-    "fr": "Envoie les prix horaires de l'énergie (€/kWh) depuis une source externe pour l'optimisation basée sur les prix. Accepte deux formats: Array [0.11,0.10,...] où index=décalage horaire (0=heure actuelle), ou Objet {\"0\":0.11,\"1\":0.10,...} avec clés horaires."
++    "en": "Sends hourly energy prices (€/kWh) from external source to enable price-based optimization. Accepts two formats: Array [0.11,0.10,...] where index=hour offset (0=current hour), or Object {\"0\":0.11,\"1\":0.10,...} with hour keys. Do you send prices per quarter of an hour or all-in prices? Then choose that in the device settings, under 'Supplied prices'.",
++    "nl": "Stuurt uurlijkse energieprijzen (€/kWh) van externe bron om prijsgebaseerde optimalisatie mogelijk te maken. Accepteert twee formaten: Array [0.11,0.10,...] waarbij index=uur offset (0=huidig uur), of Object {\"0\":0.11,\"1\":0.10,...} met uur-keys. Stuurt u prijzen per kwartier of all-in prijzen? Kies dat dan in de apparaatinstellingen, bij 'Aangeleverde prijzen'.",
++    "de": "Sendet stündliche Energiepreise (€/kWh) von externer Quelle zur preisbasierten Optimierung. Akzeptiert zwei Formate: Array [0.11,0.10,...] wobei Index=Stundenoffset (0=aktuelle Stunde), oder Objekt {\"0\":0.11,\"1\":0.10,...} mit Stundenschlüsseln. Senden Sie Preise pro Viertelstunde oder All-in-Preise? Wählen Sie das dann in den Geräteeinstellungen unter 'Übermittelte Preise'.",
++    "fr": "Envoie les prix horaires de l'énergie (€/kWh) depuis une source externe pour l'optimisation basée sur les prix. Accepte deux formats: Array [0.11,0.10,...] où index=décalage horaire (0=heure actuelle), ou Objet {\"0\":0.11,\"1\":0.10,...} avec clés horaires. Vous envoyez des prix par quart d'heure ou des prix all-in ? Choisissez-le alors dans les réglages de l'appareil, sous 'Prix fournis'."
+   },
+   "highlight": true,
+   "args": [
+--- a/.homeycompose/flow/actions/receive_external_energy_prices_aurora3.json
++++ b/.homeycompose/flow/actions/receive_external_energy_prices_aurora3.json
+@@ -13,10 +13,10 @@
+     "fr": "Envoyer les prix de l'énergie externes [[prices_json]] pour l'optimisation des prix"
+   },
+   "hint": {
+-    "en": "Sends hourly energy prices (€/kWh) from external source to enable price-based optimization. Accepts two formats: Array [0.11,0.10,...] where index=hour offset (0=current hour), or Object {\"0\":0.11,\"1\":0.10,...} with hour keys.",
+-    "nl": "Stuurt uurlijkse energieprijzen (€/kWh) van externe bron om prijsgebaseerde optimalisatie mogelijk te maken. Accepteert twee formaten: Array [0.11,0.10,...] waarbij index=uur offset (0=huidig uur), of Object {\"0\":0.11,\"1\":0.10,...} met uur-keys.",
+-    "de": "Sendet stündliche Energiepreise (€/kWh) von externer Quelle zur preisbasierten Optimierung. Akzeptiert zwei Formate: Array [0.11,0.10,...] wobei Index=Stundenoffset (0=aktuelle Stunde), oder Objekt {\"0\":0.11,\"1\":0.10,...} mit Stundenschlüsseln.",
+-    "fr": "Envoie les prix horaires de l'énergie (€/kWh) depuis une source externe pour l'optimisation basée sur les prix. Accepte deux formats: Array [0.11,0.10,...] où index=décalage horaire (0=heure actuelle), ou Objet {\"0\":0.11,\"1\":0.10,...} avec clés horaires."
++    "en": "Sends hourly energy prices (€/kWh) from external source to enable price-based optimization. Accepts two formats: Array [0.11,0.10,...] where index=hour offset (0=current hour), or Object {\"0\":0.11,\"1\":0.10,...} with hour keys. Do you send prices per quarter of an hour or all-in prices? Then choose that in the device settings, under 'Supplied prices'.",
++    "nl": "Stuurt uurlijkse energieprijzen (€/kWh) van externe bron om prijsgebaseerde optimalisatie mogelijk te maken. Accepteert twee formaten: Array [0.11,0.10,...] waarbij index=uur offset (0=huidig uur), of Object {\"0\":0.11,\"1\":0.10,...} met uur-keys. Stuurt u prijzen per kwartier of all-in prijzen? Kies dat dan in de apparaatinstellingen, bij 'Aangeleverde prijzen'.",
++    "de": "Sendet stündliche Energiepreise (€/kWh) von externer Quelle zur preisbasierten Optimierung. Akzeptiert zwei Formate: Array [0.11,0.10,...] wobei Index=Stundenoffset (0=aktuelle Stunde), oder Objekt {\"0\":0.11,\"1\":0.10,...} mit Stundenschlüsseln. Senden Sie Preise pro Viertelstunde oder All-in-Preise? Wählen Sie das dann in den Geräteeinstellungen unter 'Übermittelte Preise'.",
++    "fr": "Envoie les prix horaires de l'énergie (€/kWh) depuis une source externe pour l'optimisation basée sur les prix. Accepte deux formats: Array [0.11,0.10,...] où index=décalage horaire (0=heure actuelle), ou Objet {\"0\":0.11,\"1\":0.10,...} avec clés horaires. Vous envoyez des prix par quart d'heure ou des prix all-in ? Choisissez-le alors dans les réglages de l'appareil, sous 'Prix fournis'."
+   },
+   "highlight": true,
+   "args": [
+--- a/.homeycompose/flow/actions/receive_external_energy_prices_modbus.json
++++ b/.homeycompose/flow/actions/receive_external_energy_prices_modbus.json
+@@ -13,10 +13,10 @@
+     "fr": "Envoyer les prix de l'énergie externes [[prices_json]] pour l'optimisation des prix"
+   },
+   "hint": {
+-    "en": "Sends hourly energy prices (€/kWh) from external source to enable price-based optimization. Accepts two formats: Array [0.11,0.10,...] where index=hour offset (0=current hour), or Object {\"0\":0.11,\"1\":0.10,...} with hour keys.",
+-    "nl": "Stuurt uurlijkse energieprijzen (€/kWh) van externe bron om prijsgebaseerde optimalisatie mogelijk te maken. Accepteert twee formaten: Array [0.11,0.10,...] waarbij index=uur offset (0=huidig uur), of Object {\"0\":0.11,\"1\":0.10,...} met uur-keys.",
+-    "de": "Sendet stündliche Energiepreise (€/kWh) von externer Quelle zur preisbasierten Optimierung. Akzeptiert zwei Formate: Array [0.11,0.10,...] wobei Index=Stundenoffset (0=aktuelle Stunde), oder Objekt {\"0\":0.11,\"1\":0.10,...} mit Stundenschlüsseln.",
+-    "fr": "Envoie les prix horaires de l'énergie (€/kWh) depuis une source externe pour l'optimisation basée sur les prix. Accepte deux formats: Array [0.11,0.10,...] où index=décalage horaire (0=heure actuelle), ou Objet {\"0\":0.11,\"1\":0.10,...} avec clés horaires."
++    "en": "Sends hourly energy prices (€/kWh) from external source to enable price-based optimization. Accepts two formats: Array [0.11,0.10,...] where index=hour offset (0=current hour), or Object {\"0\":0.11,\"1\":0.10,...} with hour keys. Do you send prices per quarter of an hour or all-in prices? Then choose that in the device settings, under 'Supplied prices'.",
++    "nl": "Stuurt uurlijkse energieprijzen (€/kWh) van externe bron om prijsgebaseerde optimalisatie mogelijk te maken. Accepteert twee formaten: Array [0.11,0.10,...] waarbij index=uur offset (0=huidig uur), of Object {\"0\":0.11,\"1\":0.10,...} met uur-keys. Stuurt u prijzen per kwartier of all-in prijzen? Kies dat dan in de apparaatinstellingen, bij 'Aangeleverde prijzen'.",
++    "de": "Sendet stündliche Energiepreise (€/kWh) von externer Quelle zur preisbasierten Optimierung. Akzeptiert zwei Formate: Array [0.11,0.10,...] wobei Index=Stundenoffset (0=aktuelle Stunde), oder Objekt {\"0\":0.11,\"1\":0.10,...} mit Stundenschlüsseln. Senden Sie Preise pro Viertelstunde oder All-in-Preise? Wählen Sie das dann in den Geräteeinstellungen unter 'Übermittelte Preise'.",
++    "fr": "Envoie les prix horaires de l'énergie (€/kWh) depuis une source externe pour l'optimisation basée sur les prix. Accepte deux formats: Array [0.11,0.10,...] où index=décalage horaire (0=heure actuelle), ou Objet {\"0\":0.11,\"1\":0.10,...} avec clés horaires. Vous envoyez des prix par quart d'heure ou des prix all-in ? Choisissez-le alors dans les réglages de l'appareil, sous 'Prix fournis'."
+   },
+   "highlight": true,
+   "args": [
+--- a/drivers/intelligent-heat-pump/driver.settings.compose.json
++++ b/drivers/intelligent-heat-pump/driver.settings.compose.json
+@@ -1730,6 +1730,80 @@
+         },
+         "value": false
+       },
++      {
++        "id": "price_input_interval",
++        "type": "dropdown",
++        "label": {
++          "en": "Supplied prices: period",
++          "nl": "Aangeleverde prijzen: tijdvak",
++          "de": "Übermittelte Preise: Zeitraum",
++          "fr": "Prix fournis : période"
++        },
++        "hint": {
++          "en": "Period of each price you send with the flow card 'Send energy prices to heat pump'. Per quarter: the app averages the prices per hour. The first price belongs to the start of the current hour; if your list starts at midnight, leave out the past hours. A change applies from the next prices you send. Default: Per hour.",
++          "nl": "Tijdvak van elke prijs die u stuurt met de flowkaart 'Stuur energieprijzen naar warmtepomp'. Per kwartier: de app middelt de prijzen per uur. De eerste prijs hoort bij het begin van het huidige uur; begint uw lijst om middernacht, laat dan de voorbije uren weg. Een wijziging geldt vanaf de volgende prijzen die u stuurt. Standaard: Per uur.",
++          "de": "Zeitraum jedes Preises, den Sie mit der Flow-Karte 'Energiepreise an Wärmepumpe senden' senden. Pro Viertelstunde: Die App mittelt die Preise pro Stunde. Der erste Preis gehört zum Beginn der aktuellen Stunde; beginnt Ihre Liste um Mitternacht, lassen Sie die vergangenen Stunden weg. Eine Änderung gilt ab den nächsten Preisen, die Sie senden. Standard: Pro Stunde.",
++          "fr": "Période de chaque prix envoyé avec la carte flow 'Envoyer les prix de l'énergie à la pompe à chaleur'. Par quart d'heure : l'app calcule la moyenne par heure. Le premier prix correspond au début de l'heure en cours ; si votre liste commence à minuit, omettez les heures passées. Une modification s'applique à partir des prochains prix envoyés. Par défaut : Par heure."
++        },
++        "value": "hour",
++        "values": [
++          {
++            "id": "hour",
++            "label": {
++              "en": "Per hour",
++              "nl": "Per uur",
++              "de": "Pro Stunde",
++              "fr": "Par heure"
++            }
++          },
++          {
++            "id": "quarter",
++            "label": {
++              "en": "Per quarter of an hour",
++              "nl": "Per kwartier",
++              "de": "Pro Viertelstunde",
++              "fr": "Par quart d'heure"
++            }
++          }
++        ]
++      },
++      {
++        "id": "price_input_type",
++        "type": "dropdown",
++        "label": {
++          "en": "Supplied prices: type",
++          "nl": "Aangeleverde prijzen: soort",
++          "de": "Übermittelte Preise: Art",
++          "fr": "Prix fournis : type"
++        },
++        "hint": {
++          "en": "Bare market price: without VAT, supplier fee and energy tax. All-in: with all three; the app first takes off the amounts filled in below, so they are not counted twice. A change applies from the next prices you send. Default: Bare market price.",
++          "nl": "Kale marktprijs: zonder BTW, inkoopvergoeding en energiebelasting. All-in: met alle drie; de app haalt er eerst de bedragen af die hieronder zijn ingevuld, zodat ze niet dubbel tellen. Een wijziging geldt vanaf de volgende prijzen die u stuurt. Standaard: Kale marktprijs.",
++          "de": "Reiner Marktpreis: ohne MwSt, Lieferantengebühr und Energiesteuer. All-in: mit allen dreien; die App zieht zuerst die unten eingetragenen Beträge ab, damit sie nicht doppelt zählen. Eine Änderung gilt ab den nächsten Preisen, die Sie senden. Standard: Reiner Marktpreis.",
++          "fr": "Prix de marché brut : sans TVA, frais fournisseur ni taxe énergie. All-in : avec les trois ; l'app déduit d'abord les montants indiqués ci-dessous afin qu'ils ne soient pas comptés deux fois. Une modification s'applique à partir des prochains prix envoyés. Par défaut : Prix de marché brut."
++        },
++        "value": "market",
++        "values": [
++          {
++            "id": "market",
++            "label": {
++              "en": "Bare market price",
++              "nl": "Kale marktprijs",
++              "de": "Reiner Marktpreis",
++              "fr": "Prix de marché brut"
++            }
++          },
++          {
++            "id": "all_in",
++            "label": {
++              "en": "All-in (incl. VAT, supplier fee and energy tax)",
++              "nl": "All-in (incl. BTW, inkoopvergoeding en energiebelasting)",
++              "de": "All-in (inkl. MwSt, Lieferantengebühr und Energiesteuer)",
++              "fr": "All-in (TVA, frais fournisseur et taxe énergie compris)"
++            }
++          }
++        ]
++      },
+       {
+         "id": "price_calculation_mode",
+         "type": "dropdown",
+@@ -1740,10 +1814,10 @@
+           "fr": "Mode de calcul du prix"
+         },
+         "hint": {
+-          "en": "Market: spot price + VAT only. Market+: adds supplier fee. All-in: adds energy tax (complete cost).",
+-          "nl": "Marktprijs: spotprijs + BTW. Marktprijs+: incl. leveranciersopslag. All-in: incl. energiebelasting (complete kosten).",
+-          "de": "Markt: Spotpreis + MwSt. Markt+: plus Lieferantengebühr. All-in: plus Energiesteuer (Gesamtkosten).",
+-          "fr": "Marché: prix spot + TVA. Marché+: ajoute frais fournisseur. All-in: ajoute taxe énergie (coût complet)."
++          "en": "The price the app shows and calculates costs with. It adds to the bare market price: Market: VAT. Market+: VAT and supplier fee. All-in: VAT, supplier fee and energy tax. Do you send all-in prices? Then choose that under 'Supplied prices: type'.",
++          "nl": "De prijs die de app toont en waarmee de app de kosten berekent. Bij de kale marktprijs komt: Marktprijs: BTW. Marktprijs+: BTW en inkoopvergoeding. All-in: BTW, inkoopvergoeding en energiebelasting. Stuurt u all-in prijzen? Kies dat dan bij 'Aangeleverde prijzen: soort'.",
++          "de": "Der Preis, den die App anzeigt und mit dem sie die Kosten berechnet. Zum reinen Marktpreis kommt hinzu: Markt: MwSt. Markt+: MwSt und Lieferantengebühr. All-in: MwSt, Lieferantengebühr und Energiesteuer. Senden Sie All-in-Preise? Wählen Sie das dann unter 'Übermittelte Preise: Art'.",
++          "fr": "Le prix que l'app affiche et avec lequel elle calcule les coûts. Au prix de marché brut s'ajoute : Marché : TVA. Marché+ : TVA et frais fournisseur. All-in : TVA, frais fournisseur et taxe énergie. Vous envoyez des prix all-in ? Choisissez-le alors sous 'Prix fournis : type'."
+         },
+         "value": "all_in",
+         "values": [
+@@ -1786,10 +1860,10 @@
+           "fr": "Frais fournisseur (€/kWh TTC)"
+         },
+         "hint": {
+-          "en": "Supplier/trading fee per kWh, including VAT. Check your energy contract for this value.",
+-          "nl": "Leveranciersopslag per kWh, inclusief BTW. Controleer uw energiecontract voor deze waarde.De huidige waarde hier is die van Frank Energie",
+-          "de": "Lieferantengebühr pro kWh, inklusive MwSt. Überprüfen Sie Ihren Energievertrag auf diesen Wert.",
+-          "fr": "Frais de fournisseur/négoce par kWh, TTC. Vérifiez votre contrat d'énergie pour cette valeur."
++          "en": "Supplier/trading fee per kWh, including VAT. Check your energy contract for this value. Also needed if you send all-in prices.",
++          "nl": "Leveranciersopslag per kWh, inclusief BTW. Controleer uw energiecontract voor deze waarde. De standaardwaarde is die van Frank Energie. Ook nodig als u all-in prijzen stuurt.",
++          "de": "Lieferantengebühr pro kWh, inklusive MwSt. Überprüfen Sie Ihren Energievertrag auf diesen Wert. Auch nötig, wenn Sie All-in-Preise senden.",
++          "fr": "Frais de fournisseur/négoce par kWh, TTC. Vérifiez votre contrat d'énergie pour cette valeur. Nécessaire aussi si vous envoyez des prix all-in."
+         },
+         "value": 0.0182,
+         "min": 0,
+@@ -1806,10 +1880,10 @@
+           "fr": "Taxe énergie (€/kWh TTC)"
+         },
+         "hint": {
+-          "en": "Energy tax per kWh, including VAT. Netherlands 2024: ~€0.11085. Check your invoice for current rate.",
+-          "nl": "Energiebelasting per kWh, inclusief BTW. Nederland 2024: ~€0.11085. Controleer uw factuur voor actueel tarief.",
+-          "de": "Energiesteuer pro kWh, inklusive MwSt. Niederlande 2024: ~€0.11085. Überprüfen Sie Ihre Rechnung für aktuelle Rate.",
+-          "fr": "Taxe sur l'énergie par kWh, TTC. Pays-Bas 2024: ~€0.11085. Vérifiez votre facture pour le taux actuel."
++          "en": "Energy tax per kWh, including VAT. Netherlands 2024: ~€0.11085. Check your invoice for current rate. Also needed if you send all-in prices.",
++          "nl": "Energiebelasting per kWh, inclusief BTW. Nederland 2024: ~€0.11085. Controleer uw factuur voor actueel tarief. Ook nodig als u all-in prijzen stuurt.",
++          "de": "Energiesteuer pro kWh, inklusive MwSt. Niederlande 2024: ~€0.11085. Überprüfen Sie Ihre Rechnung für aktuelle Rate. Auch nötig, wenn Sie All-in-Preise senden.",
++          "fr": "Taxe sur l'énergie par kWh, TTC. Pays-Bas 2024: ~€0.11085. Vérifiez votre facture pour le taux actuel. Nécessaire aussi si vous envoyez des prix all-in."
+         },
+         "value": 0.11085,
+         "min": 0,
+@@ -1826,10 +1900,10 @@
+           "fr": "Pourcentage TVA (%)"
+         },
+         "hint": {
+-          "en": "VAT percentage applied to market price. Netherlands: 21% (standard), 9% (reduced rate for some situations).",
+-          "nl": "BTW-percentage toegepast op marktprijs. Nederland: 21% (standaard), 9% (verlaagd tarief voor sommige situaties).",
+-          "de": "MwSt-Prozentsatz auf Marktpreis. Niederlande: 21% (Standard), 9% (ermäßigter Satz für einige Situationen).",
+-          "fr": "Pourcentage de TVA appliqué au prix du marché. Pays-Bas: 21% (standard), 9% (taux réduit pour certaines situations)."
++          "en": "VAT percentage applied to market price. Netherlands: 21% (standard), 9% (reduced rate for some situations). Also needed if you send all-in prices.",
++          "nl": "BTW-percentage toegepast op marktprijs. Nederland: 21% (standaard), 9% (verlaagd tarief voor sommige situaties). Ook nodig als u all-in prijzen stuurt.",
++          "de": "MwSt-Prozentsatz auf Marktpreis. Niederlande: 21% (Standard), 9% (ermäßigter Satz für einige Situationen). Auch nötig, wenn Sie All-in-Preise senden.",
++          "fr": "Pourcentage de TVA appliqué au prix du marché. Pays-Bas: 21% (standard), 9% (taux réduit pour certaines situations). Nécessaire aussi si vous envoyez des prix all-in."
+         },
+         "value": 21,
+         "min": 0,
+--- a/drivers/intelligent-heatpump-aurora3/driver.settings.compose.json
++++ b/drivers/intelligent-heatpump-aurora3/driver.settings.compose.json
+@@ -1252,6 +1252,80 @@
+         },
+         "value": false
+       },
++      {
++        "id": "price_input_interval",
++        "type": "dropdown",
++        "label": {
++          "en": "Supplied prices: period",
++          "nl": "Aangeleverde prijzen: tijdvak",
++          "de": "Übermittelte Preise: Zeitraum",
++          "fr": "Prix fournis : période"
++        },
++        "hint": {
++          "en": "Period of each price you send with the flow card 'Send energy prices to heat pump'. Per quarter: the app averages the prices per hour. The first price belongs to the start of the current hour; if your list starts at midnight, leave out the past hours. A change applies from the next prices you send. Default: Per hour.",
++          "nl": "Tijdvak van elke prijs die u stuurt met de flowkaart 'Stuur energieprijzen naar warmtepomp'. Per kwartier: de app middelt de prijzen per uur. De eerste prijs hoort bij het begin van het huidige uur; begint uw lijst om middernacht, laat dan de voorbije uren weg. Een wijziging geldt vanaf de volgende prijzen die u stuurt. Standaard: Per uur.",
++          "de": "Zeitraum jedes Preises, den Sie mit der Flow-Karte 'Energiepreise an Wärmepumpe senden' senden. Pro Viertelstunde: Die App mittelt die Preise pro Stunde. Der erste Preis gehört zum Beginn der aktuellen Stunde; beginnt Ihre Liste um Mitternacht, lassen Sie die vergangenen Stunden weg. Eine Änderung gilt ab den nächsten Preisen, die Sie senden. Standard: Pro Stunde.",
++          "fr": "Période de chaque prix envoyé avec la carte flow 'Envoyer les prix de l'énergie à la pompe à chaleur'. Par quart d'heure : l'app calcule la moyenne par heure. Le premier prix correspond au début de l'heure en cours ; si votre liste commence à minuit, omettez les heures passées. Une modification s'applique à partir des prochains prix envoyés. Par défaut : Par heure."
++        },
++        "value": "hour",
++        "values": [
++          {
++            "id": "hour",
++            "label": {
++              "en": "Per hour",
++              "nl": "Per uur",
++              "de": "Pro Stunde",
++              "fr": "Par heure"
++            }
++          },
++          {
++            "id": "quarter",
++            "label": {
++              "en": "Per quarter of an hour",
++              "nl": "Per kwartier",
++              "de": "Pro Viertelstunde",
++              "fr": "Par quart d'heure"
++            }
++          }
++        ]
++      },
++      {
++        "id": "price_input_type",
++        "type": "dropdown",
++        "label": {
++          "en": "Supplied prices: type",
++          "nl": "Aangeleverde prijzen: soort",
++          "de": "Übermittelte Preise: Art",
++          "fr": "Prix fournis : type"
++        },
++        "hint": {
++          "en": "Bare market price: without VAT, supplier fee and energy tax. All-in: with all three; the app first takes off the amounts filled in below, so they are not counted twice. A change applies from the next prices you send. Default: Bare market price.",
++          "nl": "Kale marktprijs: zonder BTW, inkoopvergoeding en energiebelasting. All-in: met alle drie; de app haalt er eerst de bedragen af die hieronder zijn ingevuld, zodat ze niet dubbel tellen. Een wijziging geldt vanaf de volgende prijzen die u stuurt. Standaard: Kale marktprijs.",
++          "de": "Reiner Marktpreis: ohne MwSt, Lieferantengebühr und Energiesteuer. All-in: mit allen dreien; die App zieht zuerst die unten eingetragenen Beträge ab, damit sie nicht doppelt zählen. Eine Änderung gilt ab den nächsten Preisen, die Sie senden. Standard: Reiner Marktpreis.",
++          "fr": "Prix de marché brut : sans TVA, frais fournisseur ni taxe énergie. All-in : avec les trois ; l'app déduit d'abord les montants indiqués ci-dessous afin qu'ils ne soient pas comptés deux fois. Une modification s'applique à partir des prochains prix envoyés. Par défaut : Prix de marché brut."
++        },
++        "value": "market",
++        "values": [
++          {
++            "id": "market",
++            "label": {
++              "en": "Bare market price",
++              "nl": "Kale marktprijs",
++              "de": "Reiner Marktpreis",
++              "fr": "Prix de marché brut"
++            }
++          },
++          {
++            "id": "all_in",
++            "label": {
++              "en": "All-in (incl. VAT, supplier fee and energy tax)",
++              "nl": "All-in (incl. BTW, inkoopvergoeding en energiebelasting)",
++              "de": "All-in (inkl. MwSt, Lieferantengebühr und Energiesteuer)",
++              "fr": "All-in (TVA, frais fournisseur et taxe énergie compris)"
++            }
++          }
++        ]
++      },
+       {
+         "id": "price_calculation_mode",
+         "type": "dropdown",
+@@ -1262,10 +1336,10 @@
+           "fr": "Mode de calcul du prix"
+         },
+         "hint": {
+-          "en": "Market: spot price + VAT only. Market+: adds supplier fee. All-in: adds energy tax (complete cost).",
+-          "nl": "Marktprijs: spotprijs + BTW. Marktprijs+: incl. leveranciersopslag. All-in: incl. energiebelasting (complete kosten).",
+-          "de": "Markt: Spotpreis + MwSt. Markt+: plus Lieferantengebühr. All-in: plus Energiesteuer (Gesamtkosten).",
+-          "fr": "Marché: prix spot + TVA. Marché+: ajoute frais fournisseur. All-in: ajoute taxe énergie (coût complet)."
++          "en": "The price the app shows and calculates costs with. It adds to the bare market price: Market: VAT. Market+: VAT and supplier fee. All-in: VAT, supplier fee and energy tax. Do you send all-in prices? Then choose that under 'Supplied prices: type'.",
++          "nl": "De prijs die de app toont en waarmee de app de kosten berekent. Bij de kale marktprijs komt: Marktprijs: BTW. Marktprijs+: BTW en inkoopvergoeding. All-in: BTW, inkoopvergoeding en energiebelasting. Stuurt u all-in prijzen? Kies dat dan bij 'Aangeleverde prijzen: soort'.",
++          "de": "Der Preis, den die App anzeigt und mit dem sie die Kosten berechnet. Zum reinen Marktpreis kommt hinzu: Markt: MwSt. Markt+: MwSt und Lieferantengebühr. All-in: MwSt, Lieferantengebühr und Energiesteuer. Senden Sie All-in-Preise? Wählen Sie das dann unter 'Übermittelte Preise: Art'.",
++          "fr": "Le prix que l'app affiche et avec lequel elle calcule les coûts. Au prix de marché brut s'ajoute : Marché : TVA. Marché+ : TVA et frais fournisseur. All-in : TVA, frais fournisseur et taxe énergie. Vous envoyez des prix all-in ? Choisissez-le alors sous 'Prix fournis : type'."
+         },
+         "value": "all_in",
+         "values": [
+@@ -1308,10 +1382,10 @@
+           "fr": "Frais fournisseur (€/kWh TTC)"
+         },
+         "hint": {
+-          "en": "Supplier/trading fee per kWh, including VAT. Check your energy contract for this value.",
+-          "nl": "Leveranciersopslag per kWh, inclusief BTW. Controleer uw energiecontract voor deze waarde.",
+-          "de": "Lieferantengebühr pro kWh, inklusive MwSt. Überprüfen Sie Ihren Energievertrag auf diesen Wert.",
+-          "fr": "Frais de fournisseur/négoce par kWh, TTC. Vérifiez votre contrat d'énergie pour cette valeur."
++          "en": "Supplier/trading fee per kWh, including VAT. Check your energy contract for this value. Also needed if you send all-in prices.",
++          "nl": "Leveranciersopslag per kWh, inclusief BTW. Controleer uw energiecontract voor deze waarde. Ook nodig als u all-in prijzen stuurt.",
++          "de": "Lieferantengebühr pro kWh, inklusive MwSt. Überprüfen Sie Ihren Energievertrag auf diesen Wert. Auch nötig, wenn Sie All-in-Preise senden.",
++          "fr": "Frais de fournisseur/négoce par kWh, TTC. Vérifiez votre contrat d'énergie pour cette valeur. Nécessaire aussi si vous envoyez des prix all-in."
+         },
+         "value": 0.0182,
+         "attr": {
+@@ -1330,10 +1404,10 @@
+           "fr": "Taxe énergie (€/kWh TTC)"
+         },
+         "hint": {
+-          "en": "Energy tax per kWh, including VAT. Netherlands 2024: ~€0.11085. Check your invoice for current rate.",
+-          "nl": "Energiebelasting per kWh, inclusief BTW. Nederland 2024: ~€0.11085. Controleer uw factuur voor actueel tarief.",
+-          "de": "Energiesteuer pro kWh, inklusive MwSt. Niederlande 2024: ~€0.11085. Überprüfen Sie Ihre Rechnung für aktuelle Rate.",
+-          "fr": "Taxe sur l'énergie par kWh, TTC. Pays-Bas 2024: ~€0.11085. Vérifiez votre facture pour le taux actuel."
++          "en": "Energy tax per kWh, including VAT. Netherlands 2024: ~€0.11085. Check your invoice for current rate. Also needed if you send all-in prices.",
++          "nl": "Energiebelasting per kWh, inclusief BTW. Nederland 2024: ~€0.11085. Controleer uw factuur voor actueel tarief. Ook nodig als u all-in prijzen stuurt.",
++          "de": "Energiesteuer pro kWh, inklusive MwSt. Niederlande 2024: ~€0.11085. Überprüfen Sie Ihre Rechnung für aktuelle Rate. Auch nötig, wenn Sie All-in-Preise senden.",
++          "fr": "Taxe sur l'énergie par kWh, TTC. Pays-Bas 2024: ~€0.11085. Vérifiez votre facture pour le taux actuel. Nécessaire aussi si vous envoyez des prix all-in."
+         },
+         "value": 0.11085,
+         "attr": {
+@@ -1352,10 +1426,10 @@
+           "fr": "Pourcentage TVA (%)"
+         },
+         "hint": {
+-          "en": "VAT percentage applied to market price. Netherlands: 21% (standard), 9% (reduced rate for some situations).",
+-          "nl": "BTW-percentage toegepast op marktprijs. Nederland: 21% (standaard), 9% (verlaagd tarief voor sommige situaties).",
+-          "de": "MwSt-Prozentsatz auf Marktpreis. Niederlande: 21% (Standard), 9% (ermäßigter Satz für einige Situationen).",
+-          "fr": "Pourcentage de TVA appliqué au prix du marché. Pays-Bas: 21% (standard), 9% (taux réduit pour certaines situations)."
++          "en": "VAT percentage applied to market price. Netherlands: 21% (standard), 9% (reduced rate for some situations). Also needed if you send all-in prices.",
++          "nl": "BTW-percentage toegepast op marktprijs. Nederland: 21% (standaard), 9% (verlaagd tarief voor sommige situaties). Ook nodig als u all-in prijzen stuurt.",
++          "de": "MwSt-Prozentsatz auf Marktpreis. Niederlande: 21% (Standard), 9% (ermäßigter Satz für einige Situationen). Auch nötig, wenn Sie All-in-Preise senden.",
++          "fr": "Pourcentage de TVA appliqué au prix du marché. Pays-Bas: 21% (standard), 9% (taux réduit pour certaines situations). Nécessaire aussi si vous envoyez des prix all-in."
+         },
+         "value": 21,
+         "attr": {
+--- a/drivers/intelligent-heatpump-modbus/driver.settings.compose.json
++++ b/drivers/intelligent-heatpump-modbus/driver.settings.compose.json
+@@ -1358,6 +1358,80 @@
+         },
+         "value": false
+       },
++      {
++        "id": "price_input_interval",
++        "type": "dropdown",
++        "label": {
++          "en": "Supplied prices: period",
++          "nl": "Aangeleverde prijzen: tijdvak",
++          "de": "Übermittelte Preise: Zeitraum",
++          "fr": "Prix fournis : période"
++        },
++        "hint": {
++          "en": "Period of each price you send with the flow card 'Send energy prices to heat pump'. Per quarter: the app averages the prices per hour. The first price belongs to the start of the current hour; if your list starts at midnight, leave out the past hours. A change applies from the next prices you send. Default: Per hour.",
++          "nl": "Tijdvak van elke prijs die u stuurt met de flowkaart 'Stuur energieprijzen naar warmtepomp'. Per kwartier: de app middelt de prijzen per uur. De eerste prijs hoort bij het begin van het huidige uur; begint uw lijst om middernacht, laat dan de voorbije uren weg. Een wijziging geldt vanaf de volgende prijzen die u stuurt. Standaard: Per uur.",
++          "de": "Zeitraum jedes Preises, den Sie mit der Flow-Karte 'Energiepreise an Wärmepumpe senden' senden. Pro Viertelstunde: Die App mittelt die Preise pro Stunde. Der erste Preis gehört zum Beginn der aktuellen Stunde; beginnt Ihre Liste um Mitternacht, lassen Sie die vergangenen Stunden weg. Eine Änderung gilt ab den nächsten Preisen, die Sie senden. Standard: Pro Stunde.",
++          "fr": "Période de chaque prix envoyé avec la carte flow 'Envoyer les prix de l'énergie à la pompe à chaleur'. Par quart d'heure : l'app calcule la moyenne par heure. Le premier prix correspond au début de l'heure en cours ; si votre liste commence à minuit, omettez les heures passées. Une modification s'applique à partir des prochains prix envoyés. Par défaut : Par heure."
++        },
++        "value": "hour",
++        "values": [
++          {
++            "id": "hour",
++            "label": {
++              "en": "Per hour",
++              "nl": "Per uur",
++              "de": "Pro Stunde",
++              "fr": "Par heure"
++            }
++          },
++          {
++            "id": "quarter",
++            "label": {
++              "en": "Per quarter of an hour",
++              "nl": "Per kwartier",
++              "de": "Pro Viertelstunde",
++              "fr": "Par quart d'heure"
++            }
++          }
++        ]
++      },
++      {
++        "id": "price_input_type",
++        "type": "dropdown",
++        "label": {
++          "en": "Supplied prices: type",
++          "nl": "Aangeleverde prijzen: soort",
++          "de": "Übermittelte Preise: Art",
++          "fr": "Prix fournis : type"
++        },
++        "hint": {
++          "en": "Bare market price: without VAT, supplier fee and energy tax. All-in: with all three; the app first takes off the amounts filled in below, so they are not counted twice. A change applies from the next prices you send. Default: Bare market price.",
++          "nl": "Kale marktprijs: zonder BTW, inkoopvergoeding en energiebelasting. All-in: met alle drie; de app haalt er eerst de bedragen af die hieronder zijn ingevuld, zodat ze niet dubbel tellen. Een wijziging geldt vanaf de volgende prijzen die u stuurt. Standaard: Kale marktprijs.",
++          "de": "Reiner Marktpreis: ohne MwSt, Lieferantengebühr und Energiesteuer. All-in: mit allen dreien; die App zieht zuerst die unten eingetragenen Beträge ab, damit sie nicht doppelt zählen. Eine Änderung gilt ab den nächsten Preisen, die Sie senden. Standard: Reiner Marktpreis.",
++          "fr": "Prix de marché brut : sans TVA, frais fournisseur ni taxe énergie. All-in : avec les trois ; l'app déduit d'abord les montants indiqués ci-dessous afin qu'ils ne soient pas comptés deux fois. Une modification s'applique à partir des prochains prix envoyés. Par défaut : Prix de marché brut."
++        },
++        "value": "market",
++        "values": [
++          {
++            "id": "market",
++            "label": {
++              "en": "Bare market price",
++              "nl": "Kale marktprijs",
++              "de": "Reiner Marktpreis",
++              "fr": "Prix de marché brut"
++            }
++          },
++          {
++            "id": "all_in",
++            "label": {
++              "en": "All-in (incl. VAT, supplier fee and energy tax)",
++              "nl": "All-in (incl. BTW, inkoopvergoeding en energiebelasting)",
++              "de": "All-in (inkl. MwSt, Lieferantengebühr und Energiesteuer)",
++              "fr": "All-in (TVA, frais fournisseur et taxe énergie compris)"
++            }
++          }
++        ]
++      },
+       {
+         "id": "price_calculation_mode",
+         "type": "dropdown",
+@@ -1368,10 +1442,10 @@
+           "fr": "Mode de calcul du prix"
+         },
+         "hint": {
+-          "en": "Market: spot price + VAT only. Market+: adds supplier fee. All-in: adds energy tax (complete cost).",
+-          "nl": "Marktprijs: spotprijs + BTW. Marktprijs+: incl. leveranciersopslag. All-in: incl. energiebelasting (complete kosten).",
+-          "de": "Markt: Spotpreis + MwSt. Markt+: plus Lieferantengebühr. All-in: plus Energiesteuer (Gesamtkosten).",
+-          "fr": "Marché: prix spot + TVA. Marché+: ajoute frais fournisseur. All-in: ajoute taxe énergie (coût complet)."
++          "en": "The price the app shows and calculates costs with. It adds to the bare market price: Market: VAT. Market+: VAT and supplier fee. All-in: VAT, supplier fee and energy tax. Do you send all-in prices? Then choose that under 'Supplied prices: type'.",
++          "nl": "De prijs die de app toont en waarmee de app de kosten berekent. Bij de kale marktprijs komt: Marktprijs: BTW. Marktprijs+: BTW en inkoopvergoeding. All-in: BTW, inkoopvergoeding en energiebelasting. Stuurt u all-in prijzen? Kies dat dan bij 'Aangeleverde prijzen: soort'.",
++          "de": "Der Preis, den die App anzeigt und mit dem sie die Kosten berechnet. Zum reinen Marktpreis kommt hinzu: Markt: MwSt. Markt+: MwSt und Lieferantengebühr. All-in: MwSt, Lieferantengebühr und Energiesteuer. Senden Sie All-in-Preise? Wählen Sie das dann unter 'Übermittelte Preise: Art'.",
++          "fr": "Le prix que l'app affiche et avec lequel elle calcule les coûts. Au prix de marché brut s'ajoute : Marché : TVA. Marché+ : TVA et frais fournisseur. All-in : TVA, frais fournisseur et taxe énergie. Vous envoyez des prix all-in ? Choisissez-le alors sous 'Prix fournis : type'."
+         },
+         "value": "all_in",
+         "values": [
+@@ -1414,10 +1488,10 @@
+           "fr": "Frais fournisseur (€/kWh TTC)"
+         },
+         "hint": {
+-          "en": "Supplier/trading fee per kWh, including VAT. Check your energy contract for this value.",
+-          "nl": "Leveranciersopslag per kWh, inclusief BTW. Controleer uw energiecontract voor deze waarde.",
+-          "de": "Lieferantengebühr pro kWh, inklusive MwSt. Überprüfen Sie Ihren Energievertrag auf diesen Wert.",
+-          "fr": "Frais de fournisseur/négoce par kWh, TTC. Vérifiez votre contrat d'énergie pour cette valeur."
++          "en": "Supplier/trading fee per kWh, including VAT. Check your energy contract for this value. Also needed if you send all-in prices.",
++          "nl": "Leveranciersopslag per kWh, inclusief BTW. Controleer uw energiecontract voor deze waarde. Ook nodig als u all-in prijzen stuurt.",
++          "de": "Lieferantengebühr pro kWh, inklusive MwSt. Überprüfen Sie Ihren Energievertrag auf diesen Wert. Auch nötig, wenn Sie All-in-Preise senden.",
++          "fr": "Frais de fournisseur/négoce par kWh, TTC. Vérifiez votre contrat d'énergie pour cette valeur. Nécessaire aussi si vous envoyez des prix all-in."
+         },
+         "value": 0.0182,
+         "attr": { "min": 0, "max": 0.5, "step": 0.0001 }
+@@ -1432,10 +1506,10 @@
+           "fr": "Taxe énergie (€/kWh TTC)"
+         },
+         "hint": {
+-          "en": "Energy tax per kWh, including VAT. Netherlands 2024: ~€0.11085. Check your invoice for current rate.",
+-          "nl": "Energiebelasting per kWh, inclusief BTW. Nederland 2024: ~€0.11085. Controleer uw factuur voor actueel tarief.",
+-          "de": "Energiesteuer pro kWh, inklusive MwSt. Niederlande 2024: ~€0.11085. Überprüfen Sie Ihre Rechnung für aktuelle Rate.",
+-          "fr": "Taxe sur l'énergie par kWh, TTC. Pays-Bas 2024: ~€0.11085. Vérifiez votre facture pour le taux actuel."
++          "en": "Energy tax per kWh, including VAT. Netherlands 2024: ~€0.11085. Check your invoice for current rate. Also needed if you send all-in prices.",
++          "nl": "Energiebelasting per kWh, inclusief BTW. Nederland 2024: ~€0.11085. Controleer uw factuur voor actueel tarief. Ook nodig als u all-in prijzen stuurt.",
++          "de": "Energiesteuer pro kWh, inklusive MwSt. Niederlande 2024: ~€0.11085. Überprüfen Sie Ihre Rechnung für aktuelle Rate. Auch nötig, wenn Sie All-in-Preise senden.",
++          "fr": "Taxe sur l'énergie par kWh, TTC. Pays-Bas 2024: ~€0.11085. Vérifiez votre facture pour le taux actuel. Nécessaire aussi si vous envoyez des prix all-in."
+         },
+         "value": 0.11085,
+         "attr": { "min": 0, "max": 0.5, "step": 0.0001 }
+@@ -1450,10 +1524,10 @@
+           "fr": "Pourcentage TVA (%)"
+         },
+         "hint": {
+-          "en": "VAT percentage applied to market price. Netherlands: 21% (standard), 9% (reduced rate for some situations).",
+-          "nl": "BTW-percentage toegepast op marktprijs. Nederland: 21% (standaard), 9% (verlaagd tarief voor sommige situaties).",
+-          "de": "MwSt-Prozentsatz auf Marktpreis. Niederlande: 21% (Standard), 9% (ermäßigter Satz für einige Situationen).",
+-          "fr": "Pourcentage de TVA appliqué au prix du marché. Pays-Bas: 21% (standard), 9% (taux réduit pour certaines situations)."
++          "en": "VAT percentage applied to market price. Netherlands: 21% (standard), 9% (reduced rate for some situations). Also needed if you send all-in prices.",
++          "nl": "BTW-percentage toegepast op marktprijs. Nederland: 21% (standaard), 9% (verlaagd tarief voor sommige situaties). Ook nodig als u all-in prijzen stuurt.",
++          "de": "MwSt-Prozentsatz auf Marktpreis. Niederlande: 21% (Standard), 9% (ermäßigter Satz für einige Situationen). Auch nötig, wenn Sie All-in-Preise senden.",
++          "fr": "Pourcentage de TVA appliqué au prix du marché. Pays-Bas: 21% (standard), 9% (taux réduit pour certaines situations). Nécessaire aussi si vous envoyez des prix all-in."
+         },
+         "value": 21,
+         "attr": { "min": 0, "max": 30, "step": 1 }
+--- a/lib/aurora3/services/flow-card-manager-service.ts
++++ b/lib/aurora3/services/flow-card-manager-service.ts
+@@ -5,6 +5,9 @@
+ import Homey from 'homey';
+ import type { RollingCOPCalculator } from '../../shared/services/rolling-cop-calculator';
+ import { TuyaErrorCategorizer } from '../../shared/error-types';
++import { reportUnexpectedPriceCount } from '../../shared/adaptive/external-price-count-notice';
++import { resolvePriceInput, toHourlyMarketPrices } from '../../shared/adaptive/external-price-input';
++import { EnergyPriceOptimizer } from '../../modbus/adaptive/energy-price-optimizer';
+ import { estimatePreHeatDuration } from '../../shared/utils/preheat-calculator';
+ import { clampIndoorTarget } from '../../shared/utils/indoor-target';
+ import type { BuildingInsightsService, InsightCategory } from './building-insights-service';
+@@ -1539,6 +1542,9 @@ export class FlowCardManagerService {
+    * - Array (primary):  [0.0829, 0.083, ...] where index = hour offset from current hour
+    * - Object (legacy):  {"0": 0.2747, "1": 0.2510, ...} with hour offsets as keys
+    *
++   * v3.17.0: the device settings price_input_interval and price_input_type tell whether the prices are
++   * per hour or per quarter, and bare or all-in.
++   *
+    * @param args.prices_json - JSON string with prices in either format
+    */
+   // eslint-disable-next-line camelcase
+@@ -1587,8 +1593,19 @@ export class FlowCardManagerService {
+         throw new Error('Price optimizer not available. Enable adaptive control and price optimization in settings.');
+       }
+ 
++      // v3.17.0: prices per quarter or all-in prices become bare market prices per hour
++      const { interval, type } = resolvePriceInput((key) => this.device.getSetting(key));
++      pricesObject = toHourlyMarketPrices(pricesObject, {
++        interval,
++        type,
++        surcharges: energyOptimizer.getFinancialComponents(),
++        range: EnergyPriceOptimizer.EXTERNAL_PRICE_RANGE,
++      });
++      this.logger(`FlowCardManagerService: Energy prices received per ${interval} as ${type} prices`);
++
+       // Update price optimizer with external prices
+       energyOptimizer.setExternalPrices(pricesObject);
++      await reportUnexpectedPriceCount(this.device, pricesJsonRaw, interval, this.logger);
+ 
+       const priceCount = Object.keys(pricesObject).length;
+       this.logger(`FlowCardManagerService: External energy prices updated: ${priceCount} hours received`);
+--- a/lib/modbus/services/flow-card-manager-service.ts
++++ b/lib/modbus/services/flow-card-manager-service.ts
+@@ -5,6 +5,9 @@
+ import Homey from 'homey';
+ import type { RollingCOPCalculator } from '../../shared/services/rolling-cop-calculator';
+ import { TuyaErrorCategorizer } from '../../shared/error-types';
++import { reportUnexpectedPriceCount } from '../../shared/adaptive/external-price-count-notice';
++import { resolvePriceInput, toHourlyMarketPrices } from '../../shared/adaptive/external-price-input';
++import { EnergyPriceOptimizer } from '../adaptive/energy-price-optimizer';
+ import { estimatePreHeatDuration } from '../../shared/utils/preheat-calculator';
+ import { clampIndoorTarget } from '../../shared/utils/indoor-target';
+ import { CapabilityCategories, UserFlowPreferences } from '../types/shared-interfaces';
+@@ -1906,6 +1909,9 @@ export class FlowCardManagerService {
+    * - Array (primary):  [0.0829, 0.083, ...] where index = hour offset from current hour
+    * - Object (legacy):  {"0": 0.2747, "1": 0.2510, ...} with hour offsets as keys
+    *
++   * v3.17.0: the device settings price_input_interval and price_input_type tell whether the prices are
++   * per hour or per quarter, and bare or all-in.
++   *
+    * @param args.prices_json - JSON string with prices in either format
+    */
+   // eslint-disable-next-line camelcase
+@@ -1954,8 +1960,19 @@ export class FlowCardManagerService {
+         throw new Error('Price optimizer not available. Enable adaptive control and price optimization in settings.');
+       }
+ 
++      // v3.17.0: prices per quarter or all-in prices become bare market prices per hour
++      const { interval, type } = resolvePriceInput((key) => this.device.getSetting(key));
++      pricesObject = toHourlyMarketPrices(pricesObject, {
++        interval,
++        type,
++        surcharges: energyOptimizer.getFinancialComponents(),
++        range: EnergyPriceOptimizer.EXTERNAL_PRICE_RANGE,
++      });
++      this.logger(`FlowCardManagerService: Energy prices received per ${interval} as ${type} prices`);
++
+       // Update price optimizer with external prices
+       energyOptimizer.setExternalPrices(pricesObject);
++      await reportUnexpectedPriceCount(this.device, pricesJsonRaw, interval, this.logger);
+ 
+       const priceCount = Object.keys(pricesObject).length;
+       this.logger(`FlowCardManagerService: External energy prices updated: ${priceCount} hours received`);
+--- /dev/null
++++ b/lib/shared/adaptive/external-price-count-notice.ts
+@@ -0,0 +1,63 @@
++/* eslint-disable import/no-unresolved */
++/* eslint-disable node/no-missing-import */
++/* eslint-disable import/extensions */
++import type { NoticeTarget } from '../deprecated-card-notice';
++import type { PriceInputInterval } from './external-price-input';
++
++/**
++ * v3.17.0: tells the user when the number of energy prices does not match the setting price_input_interval.
++ * The prices are used as they are: the number is a strong hint, not proof (at 16:00, 32 prices are the hours
++ * until the end of tomorrow or the quarters until the end of today).
++ */
++
++/** Store: the setting that was reported and when the last unexpected list came in. */
++export const PRICE_COUNT_NOTICE_STORE_KEY = 'external_price_count_notice';
++
++/** Day-ahead prices reach at most until the end of tomorrow: 49 hours on the day the clock goes back. */
++const MAX_HOURLY_PRICES = 50;
++const QUARTERS_PER_HOUR = 4;
++
++/** Two days without an unexpected list: a flow that sends a wrong list every day reports it once. */
++const REPEAT_AFTER_MS = 48 * 60 * 60 * 1000;
++
++/** The number of hours or quarters in the list as sent, empty places included. */
++export function countSentPrices(pricesJson: string): number {
++  const prices: unknown = JSON.parse(pricesJson);
++  if (Array.isArray(prices)) return prices.length;
++  const offsets = Object.keys(prices as object).map((key) => parseInt(key, 10)).filter((offset) => offset >= 0);
++  return offsets.length > 0 ? Math.max(...offsets) + 1 : 0;
++}
++
++/**
++ * Per hour: more prices than day-ahead prices can have. Per quarter: no whole number of hours, so the
++ * prices are per hour or the list does not start at the beginning of the hour.
++ */
++export function isUnexpectedPriceCount(count: number, interval: PriceInputInterval): boolean {
++  return interval === 'quarter' ? count % QUARTERS_PER_HOUR !== 0 : count > MAX_HOURLY_PRICES;
++}
++
++/** Shows one notice for an unexpected number of prices. Never throws: the prices have already been accepted. */
++export async function reportUnexpectedPriceCount(
++  target: NoticeTarget,
++  pricesJson: string,
++  interval: PriceInputInterval,
++  logger: (message: string, ...args: unknown[]) => void,
++): Promise<void> {
++  try {
++    const count = countSentPrices(pricesJson);
++    if (!isUnexpectedPriceCount(count, interval)) return;
++    logger(`Energy prices: ${count} prices do not match the setting 'per ${interval}'`);
++
++    const now = Date.now();
++    const last = target.getStoreValue(PRICE_COUNT_NOTICE_STORE_KEY) as { interval?: unknown; at?: unknown } | null;
++    const reported = last?.interval === interval && typeof last.at === 'number' && now - last.at < REPEAT_AFTER_MS;
++    if (!reported) {
++      await target.homey.notifications.createNotification({
++        excerpt: `${target.getName()}: ${target.homey.__(`flow_notices.price_count_per_${interval}`, { count })}`,
++      });
++    }
++    await target.setStoreValue(PRICE_COUNT_NOTICE_STORE_KEY, { interval, at: now });
++  } catch (error) {
++    logger('Energy prices: failed to report the number of prices', { error: (error as Error).message });
++  }
++}
+--- /dev/null
++++ b/lib/shared/adaptive/external-price-input.ts
+@@ -0,0 +1,80 @@
++/**
++ * v3.17.0: converts the energy prices a user sends to what the EnergyPriceOptimizer works with:
++ * one bare market price (€/kWh excl. VAT, supplier fee and energy tax) per hour.
++ *
++ * The device settings tell what is sent:
++ * - price_input_interval: 'hour' (default) or 'quarter' (the app averages the quarters per hour)
++ * - price_input_type: 'market' (default) or 'all_in' (VAT, supplier fee and energy tax are taken off
++ *   first, so calculateEffectivePrice() does not count them twice)
++ *
++ * With the defaults the prices pass unchanged.
++ */
++
++export type PriceInputInterval = 'hour' | 'quarter';
++export type PriceInputType = 'market' | 'all_in';
++
++export interface PriceInputOptions {
++  interval: PriceInputInterval;
++  type: PriceInputType;
++  /** The surcharges of the optimizer, so that adding them again gives the price that was sent */
++  surcharges: { storageFee: number; energyTax: number; vatPercentage: number };
++  /** Prices outside this range (€/kWh, as sent) are left out of the average of an hour */
++  range: { MIN: number; MAX: number };
++}
++
++const QUARTERS_PER_HOUR = 4;
++
++/** Missing or unknown values (devices added before v3.17.0) give the defaults. */
++export function resolvePriceInput(
++  getSetting: (key: string) => unknown,
++): { interval: PriceInputInterval; type: PriceInputType } {
++  return {
++    interval: getSetting('price_input_interval') === 'quarter' ? 'quarter' : 'hour',
++    type: getSetting('price_input_type') === 'all_in' ? 'all_in' : 'market',
++  };
++}
++
++/** Rounded to 6 decimals: a price of exactly a threshold must not end up just below it. */
++const round6 = (value: number): number => Math.round(value * 1e6) / 1e6;
++
++/** Average per hour; the first price belongs to the first quarter of the current hour. */
++function averagePerHour(prices: Record<string, number>, range: { MIN: number; MAX: number }): Record<string, number> {
++  const hours = new Map<number, number[]>();
++  for (const [key, price] of Object.entries(prices)) {
++    const quarter = parseInt(key, 10);
++    const valid = typeof price === 'number' && Number.isFinite(price) && price >= range.MIN && price <= range.MAX;
++    if (!Number.isNaN(quarter) && quarter >= 0 && valid) {
++      const hour = Math.floor(quarter / QUARTERS_PER_HOUR);
++      hours.set(hour, [...(hours.get(hour) ?? []), price]);
++    }
++  }
++  return Object.fromEntries(
++    [...hours.entries()].map(([hour, values]) => [
++      String(hour),
++      round6(values.reduce((sum, value) => sum + value, 0) / values.length),
++    ]),
++  );
++}
++
++/**
++ * @param prices - Prices as sent, with the hour or quarter offset as key (0 = start of the current hour)
++ * @returns Bare market prices with the hour offset as key
++ */
++export function toHourlyMarketPrices(
++  prices: Record<string, number>,
++  options: PriceInputOptions,
++): Record<string, number> {
++  const hourly = options.interval === 'quarter' ? averagePerHour(prices, options.range) : prices;
++  if (options.type !== 'all_in') return hourly;
++
++  const { storageFee, energyTax, vatPercentage } = options.surcharges;
++  return Object.fromEntries(
++    Object.entries(hourly).map(([hour, price]) => [
++      hour,
++      // Values that are not a number stay as they are; the optimizer skips and reports them
++      typeof price === 'number' && Number.isFinite(price)
++        ? round6((price - storageFee - energyTax) / (1 + vatPercentage / 100))
++        : price,
++    ]),
++  );
++}
+--- a/lib/tuya/services/flow-card-manager-service.ts
++++ b/lib/tuya/services/flow-card-manager-service.ts
+@@ -5,6 +5,9 @@
+ import Homey from 'homey';
+ import type { RollingCOPCalculator } from '../../shared/services/rolling-cop-calculator';
+ import { TuyaErrorCategorizer } from '../../shared/error-types';
++import { reportUnexpectedPriceCount } from '../../shared/adaptive/external-price-count-notice';
++import { resolvePriceInput, toHourlyMarketPrices } from '../../shared/adaptive/external-price-input';
++import { EnergyPriceOptimizer } from '../adaptive/energy-price-optimizer';
+ import { estimatePreHeatDuration, type PreHeatConditions } from '../../shared/utils/preheat-calculator';
+ import { CapabilityCategories } from '../types/shared-interfaces';
+ import { PerformanceReportService } from './performance-report-service';
+@@ -1322,6 +1325,9 @@ export class FlowCardManagerService {
+    * - Array (primary):  [0.0829, 0.083, ...] where index = hour offset from current hour
+    * - Object (legacy):  {"0": 0.2747, "1": 0.2510, ...} with hour offsets as keys
+    *
++   * v3.17.0: the device settings price_input_interval and price_input_type tell whether the prices are
++   * per hour or per quarter, and bare or all-in.
++   *
+    * @param args.prices_json - JSON string with prices in either format
+    */
+   // eslint-disable-next-line camelcase
+@@ -1370,8 +1376,19 @@ export class FlowCardManagerService {
+         throw new Error('Price optimizer not available. Enable adaptive control and price optimization in settings.');
+       }
+ 
++      // v3.17.0: prices per quarter or all-in prices become bare market prices per hour
++      const { interval, type } = resolvePriceInput((key) => device.getSetting(key));
++      pricesObject = toHourlyMarketPrices(pricesObject, {
++        interval,
++        type,
++        surcharges: energyOptimizer.getFinancialComponents(),
++        range: EnergyPriceOptimizer.EXTERNAL_PRICE_RANGE,
++      });
++      this.logger(`FlowCardManagerService: Energy prices received per ${interval} as ${type} prices`);
++
+       // Update price optimizer with external prices
+       energyOptimizer.setExternalPrices(pricesObject);
++      await reportUnexpectedPriceCount(device, pricesJsonRaw, interval, this.logger);
+ 
+       const priceCount = Object.keys(pricesObject).length;
+       this.logger(`FlowCardManagerService: External energy prices updated: ${priceCount} hours received`);
+--- a/locales/de.json
++++ b/locales/de.json
+@@ -189,7 +189,9 @@
+     }
+   },
+   "flow_notices": {
+-    "savings_above_deprecated": "Die Bedingung 'Erkenntniseinsparungen sind über Schwellenwert' funktioniert nicht mehr: Sie ist immer falsch und umgekehrt ('sind nicht über') immer wahr. Entfernen Sie sie aus Ihren Flows."
++    "savings_above_deprecated": "Die Bedingung 'Erkenntniseinsparungen sind über Schwellenwert' funktioniert nicht mehr: Sie ist immer falsch und umgekehrt ('sind nicht über') immer wahr. Entfernen Sie sie aus Ihren Flows.",
++    "price_count_per_hour": "__count__ Energiepreise empfangen, obwohl 'Pro Stunde' gewählt ist. Sind es Viertelstundenpreise? Wählen Sie dann 'Pro Viertelstunde' unter 'Übermittelte Preise: Zeitraum' in den Einstellungen.",
++    "price_count_per_quarter": "__count__ Energiepreise empfangen, obwohl 'Pro Viertelstunde' gewählt ist; das ist keine ganze Anzahl von Stunden. Sind es Stundenpreise? Wählen Sie dann 'Pro Stunde' unter 'Übermittelte Preise: Zeitraum' in den Einstellungen. Lassen Sie die Liste sonst am Beginn der aktuellen Stunde beginnen."
+   },
+   "live_monitoring": {
+     "not_available": "Nicht verfügbar: Port __port__ ist bereits belegt. Wählen Sie oben einen anderen Port.",
+--- a/locales/en.json
++++ b/locales/en.json
+@@ -304,7 +304,9 @@
+     "no_unit": "No unit"
+   },
+   "flow_notices": {
+-    "savings_above_deprecated": "The condition 'Insight savings are above threshold' no longer works: it is always false, and inverted ('aren't above') always true. Remove it from your flows."
++    "savings_above_deprecated": "The condition 'Insight savings are above threshold' no longer works: it is always false, and inverted ('aren't above') always true. Remove it from your flows.",
++    "price_count_per_hour": "__count__ energy prices received, while 'Per hour' is chosen. Are these prices per quarter of an hour? Then choose 'Per quarter of an hour' under 'Supplied prices: period' in the settings.",
++    "price_count_per_quarter": "__count__ energy prices received, while 'Per quarter of an hour' is chosen; that is not a whole number of hours. Are these hourly prices? Then choose 'Per hour' under 'Supplied prices: period' in the settings. Otherwise, let the list start at the beginning of the current hour."
+   },
+   "live_monitoring": {
+     "not_available": "Not available: port __port__ is already in use. Choose another port above.",
+--- a/locales/fr.json
++++ b/locales/fr.json
+@@ -189,7 +189,9 @@
+     }
+   },
+   "flow_notices": {
+-    "savings_above_deprecated": "La condition 'Les économies d'aperçu sont au-dessus du seuil' ne fonctionne plus : elle est toujours fausse, et inversée ('ne sont pas au-dessus') toujours vraie. Supprimez-la de vos flows."
++    "savings_above_deprecated": "La condition 'Les économies d'aperçu sont au-dessus du seuil' ne fonctionne plus : elle est toujours fausse, et inversée ('ne sont pas au-dessus') toujours vraie. Supprimez-la de vos flows.",
++    "price_count_per_hour": "__count__ prix de l'énergie reçus, alors que 'Par heure' est choisi. S'agit-il de prix par quart d'heure ? Choisissez alors 'Par quart d'heure' sous 'Prix fournis : période' dans les réglages.",
++    "price_count_per_quarter": "__count__ prix de l'énergie reçus, alors que 'Par quart d'heure' est choisi ; ce n'est pas un nombre entier d'heures. S'agit-il de prix par heure ? Choisissez alors 'Par heure' sous 'Prix fournis : période' dans les réglages. Sinon, faites commencer la liste au début de l'heure en cours."
+   },
+   "live_monitoring": {
+     "not_available": "Indisponible : le port __port__ est déjà utilisé. Choisissez un autre port ci-dessus.",
+--- a/locales/nl.json
++++ b/locales/nl.json
+@@ -304,7 +304,9 @@
+     "no_unit": "Geen eenheid"
+   },
+   "flow_notices": {
+-    "savings_above_deprecated": "De conditie 'Inzicht besparing boven drempel' werkt niet meer: ze is altijd onwaar, en omgekeerd ('is niet boven') altijd waar. Verwijder haar uit uw flows."
++    "savings_above_deprecated": "De conditie 'Inzicht besparing boven drempel' werkt niet meer: ze is altijd onwaar, en omgekeerd ('is niet boven') altijd waar. Verwijder haar uit uw flows.",
++    "price_count_per_hour": "__count__ energieprijzen ontvangen, terwijl 'Per uur' is gekozen. Zijn het kwartierprijzen? Kies dan 'Per kwartier' bij 'Aangeleverde prijzen: tijdvak' in de instellingen.",
++    "price_count_per_quarter": "__count__ energieprijzen ontvangen, terwijl 'Per kwartier' is gekozen; dat is geen heel aantal uren. Zijn het uurprijzen? Kies dan 'Per uur' bij 'Aangeleverde prijzen: tijdvak' in de instellingen. Laat de lijst anders beginnen bij het begin van het huidige uur."
+   },
+   "live_monitoring": {
+     "not_available": "Niet beschikbaar: poort __port__ is al in gebruik. Kies hierboven een andere poort.",

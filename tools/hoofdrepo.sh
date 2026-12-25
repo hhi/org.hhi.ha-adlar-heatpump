@@ -11,4 +11,5 @@ git -C "$SRC" archive "$VERSIE" lib drivers .homeycompose locales package.json "
 patch -s -p1 -d build/hoofdrepo < tools/ventilator-hz.patch
 patch -s -p1 -d build/hoofdrepo < tools/gemiddelde-cop.patch
 patch -s -p1 -d build/hoofdrepo < tools/adaptieve-meldingen.patch
+patch -s -p1 -d build/hoofdrepo < tools/prijsinvoer.patch
 echo "hoofdrepo $VERSIE uitgepakt in build/hoofdrepo"

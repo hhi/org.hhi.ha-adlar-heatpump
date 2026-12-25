@@ -6,6 +6,7 @@ import json
 
 import pytest
 from homeassistant import config_entries
+from homeassistant.components import persistent_notification
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
@@ -434,6 +435,27 @@ async def test_input_actions_feed_the_adaptive_control(hass: HomeAssistant, adla
     prices = json.loads(device.get_capability_value("energy_prices_data"))
     assert prices["hoursAvailable"] == 6
     assert prices["schedule"][0]["price"] == 0.21
+
+    # All-in prijzen per kwartier (opties): per uur gemiddeld, en de getoonde prijs is de aangeleverde
+    hass.config_entries.async_update_entry(entry, options={
+        **entry.options, "price_input_interval": "quarter", "price_input_type": "all_in"})
+    await hass.async_block_till_done()
+    device = entry.runtime_data.device
+    await call("receive_external_energy_prices", prices_json=json.dumps([0.20, 0.22, 0.24, 0.26] * 24))
+    prices = json.loads(device.get_capability_value("energy_prices_data"))
+    assert prices["hoursAvailable"] == 24
+    assert prices["schedule"][0]["price"] == round((0.23 - 0.0182 - 0.11085) / 1.21, 4)
+    assert device.get_capability_value("adlar_energy_price_current") == 0.23
+
+    # 35 prijzen is geen heel aantal uren aan kwartieren: één melding, de prijzen worden gebruikt
+    notices: list[str] = []
+    persistent_notification.async_register_callback(hass, lambda _type, items: notices.extend(
+        item["message"] for item in items.values()))
+    for _ in range(2):
+        await call("receive_external_energy_prices", prices_json=json.dumps([0.20] * 35))
+    assert len(notices) == 1
+    assert "35 energy prices received" in notices[0]
+    assert json.loads(device.get_capability_value("energy_prices_data"))["hoursAvailable"] == 9
 
     await call("receive_external_flow_data", flow_value=18.5)
     assert device.coordinator.modbus_connection._service.external_flow_lpm == 18.5

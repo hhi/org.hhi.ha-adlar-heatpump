@@ -288,6 +288,8 @@
         "title": "Optimisation du Prix de l'Énergie",
         "data": {
           "price_optimizer_enabled": "Activer l'optimisation des prix",
+          "price_input_interval": "Prix fournis : période",
+          "price_input_type": "Prix fournis : type",
           "price_calculation_mode": "Mode de calcul du prix",
           "supplier_fee_inc_vat": "Frais fournisseur (€/kWh TTC)",
           "electricity_tax_inc_vat": "Taxe énergie (€/kWh TTC)",
@@ -304,10 +306,12 @@
         },
         "data_description": {
           "price_optimizer_enabled": "Optimisez le chauffage en fonction des prix de l'énergie day-ahead (reçus via la carte de flux 'Envoyer les prix de l'énergie à la pompe à chaleur'). Préchauffe pendant les périodes à bas prix, réduit pendant les périodes à prix élevés. Nécessite un contrat d'énergie dynamique. Économies estimées: €400–600/an. ⚠️ Prérequis : 'Contrôle adaptatif activé' (groupe 'Contrôle adaptatif').",
-          "price_calculation_mode": "Les prix que vous envoyez sont considérés comme des prix de marché bruts. L'intégration y ajoute : Marché : TVA. Marché+ : TVA et frais fournisseur. All-in : TVA, frais fournisseur et taxe énergie. Vous envoyez déjà des prix all-in ? Mettez alors la TVA, les frais fournisseur et la taxe énergie à 0, sinon ils sont comptés deux fois.",
-          "supplier_fee_inc_vat": "Frais de fournisseur/négoce par kWh, TTC. Vérifiez votre contrat d'énergie pour cette valeur. Mettez à 0 si vous envoyez des prix all-in.",
-          "electricity_tax_inc_vat": "Taxe sur l'énergie par kWh, TTC. Pays-Bas 2024: ~€0.11085. Vérifiez votre facture pour le taux actuel. Mettez à 0 si vous envoyez des prix all-in.",
-          "vat_percentage": "Pourcentage de TVA appliqué au prix du marché. Pays-Bas: 21% (standard), 9% (taux réduit pour certaines situations). Mettez à 0 si vous envoyez des prix all-in.",
+          "price_input_interval": "Période de chaque prix envoyé avec l'action 'Envoyer les prix de l'énergie à la pompe à chaleur'. Par quart d'heure : l'intégration calcule la moyenne par heure. Le premier prix correspond au début de l'heure en cours ; si votre liste commence à minuit, omettez les heures passées. Une modification s'applique à partir des prochains prix envoyés. Par défaut : Par heure.",
+          "price_input_type": "Prix de marché brut : sans TVA, frais fournisseur ni taxe énergie. All-in : avec les trois ; l'intégration déduit d'abord les montants indiqués ci-dessous afin qu'ils ne soient pas comptés deux fois. Une modification s'applique à partir des prochains prix envoyés. Par défaut : Prix de marché brut.",
+          "price_calculation_mode": "Le prix que l'intégration affiche et avec lequel elle calcule les coûts. Au prix de marché brut s'ajoute : Marché : TVA. Marché+ : TVA et frais fournisseur. All-in : TVA, frais fournisseur et taxe énergie. Vous envoyez des prix all-in ? Choisissez-le alors sous 'Prix fournis : type'.",
+          "supplier_fee_inc_vat": "Frais de fournisseur/négoce par kWh, TTC. Vérifiez votre contrat d'énergie pour cette valeur. Nécessaire aussi si vous envoyez des prix all-in.",
+          "electricity_tax_inc_vat": "Taxe sur l'énergie par kWh, TTC. Pays-Bas 2024: ~€0.11085. Vérifiez votre facture pour le taux actuel. Nécessaire aussi si vous envoyez des prix all-in.",
+          "vat_percentage": "Pourcentage de TVA appliqué au prix du marché. Pays-Bas: 21% (standard), 9% (taux réduit pour certaines situations). Nécessaire aussi si vous envoyez des prix all-in.",
           "price_threshold_mode": "Automatique : parmi les heures de 12 heures avant à 12 heures après, les 10% les moins chères comptent comme 'très bas', les 20% suivantes comme 'bas', les 10% les plus chères comme 'très élevé' et les 20% en dessous comme 'élevé'. Avec moins de 12 prix connus, les montants fixes s'appliquent ; avec moins de €0,03/kWh d'écart, chaque heure compte comme 'normal'. Fixe : les quatre montants ci-dessous.",
           "price_threshold_very_low": "Prix maximum considéré comme 'très bas' pour préchauffage maximum (+1.5°C). Prix du marché hors TVA et frais, utilisé uniquement avec 'Fixe'. Défaut: €0.04/kWh",
           "price_threshold_low": "Prix maximum considéré comme 'bas' pour préchauffage modéré (+0.75°C). Prix du marché hors TVA et frais, utilisé uniquement avec 'Fixe'. Défaut: €0.06/kWh",
@@ -552,6 +556,8 @@
         "title": "Optimisation du Prix de l'Énergie (nouveaux capteurs, redémarrer app)",
         "data": {
           "price_optimizer_enabled": "Activer l'optimisation des prix",
+          "price_input_interval": "Prix fournis : période",
+          "price_input_type": "Prix fournis : type",
           "price_calculation_mode": "Mode de calcul du prix",
           "supplier_fee_inc_vat": "Frais fournisseur (€/kWh TTC)",
           "electricity_tax_inc_vat": "Taxe énergie (€/kWh TTC)",
@@ -568,10 +574,12 @@
         },
         "data_description": {
           "price_optimizer_enabled": "Optimisez le chauffage en fonction des prix de l'énergie day-ahead (reçus via la carte de flux 'Envoyer les prix de l'énergie à la pompe à chaleur'). Préchauffe pendant les périodes à bas prix, réduit pendant les périodes à prix élevés. Nécessite un contrat d'énergie dynamique. Économies estimées: €400-600/an. ⚠️ Prérequis : 'Contrôle adaptatif activé' (groupe 'Contrôle adaptatif').",
-          "price_calculation_mode": "Les prix que vous envoyez sont considérés comme des prix de marché bruts. L'intégration y ajoute : Marché : TVA. Marché+ : TVA et frais fournisseur. All-in : TVA, frais fournisseur et taxe énergie. Vous envoyez déjà des prix all-in ? Mettez alors la TVA, les frais fournisseur et la taxe énergie à 0, sinon ils sont comptés deux fois.",
-          "supplier_fee_inc_vat": "Frais de fournisseur/négoce par kWh, TTC. Vérifiez votre contrat d'énergie pour cette valeur. Mettez à 0 si vous envoyez des prix all-in.",
-          "electricity_tax_inc_vat": "Taxe sur l'énergie par kWh, TTC. Pays-Bas 2024: ~€0.11085. Vérifiez votre facture pour le taux actuel. Mettez à 0 si vous envoyez des prix all-in.",
-          "vat_percentage": "Pourcentage de TVA appliqué au prix du marché. Pays-Bas: 21% (standard), 9% (taux réduit pour certaines situations). Mettez à 0 si vous envoyez des prix all-in.",
+          "price_input_interval": "Période de chaque prix envoyé avec l'action 'Envoyer les prix de l'énergie à la pompe à chaleur'. Par quart d'heure : l'intégration calcule la moyenne par heure. Le premier prix correspond au début de l'heure en cours ; si votre liste commence à minuit, omettez les heures passées. Une modification s'applique à partir des prochains prix envoyés. Par défaut : Par heure.",
+          "price_input_type": "Prix de marché brut : sans TVA, frais fournisseur ni taxe énergie. All-in : avec les trois ; l'intégration déduit d'abord les montants indiqués ci-dessous afin qu'ils ne soient pas comptés deux fois. Une modification s'applique à partir des prochains prix envoyés. Par défaut : Prix de marché brut.",
+          "price_calculation_mode": "Le prix que l'intégration affiche et avec lequel elle calcule les coûts. Au prix de marché brut s'ajoute : Marché : TVA. Marché+ : TVA et frais fournisseur. All-in : TVA, frais fournisseur et taxe énergie. Vous envoyez des prix all-in ? Choisissez-le alors sous 'Prix fournis : type'.",
+          "supplier_fee_inc_vat": "Frais de fournisseur/négoce par kWh, TTC. Vérifiez votre contrat d'énergie pour cette valeur. Nécessaire aussi si vous envoyez des prix all-in.",
+          "electricity_tax_inc_vat": "Taxe sur l'énergie par kWh, TTC. Pays-Bas 2024: ~€0.11085. Vérifiez votre facture pour le taux actuel. Nécessaire aussi si vous envoyez des prix all-in.",
+          "vat_percentage": "Pourcentage de TVA appliqué au prix du marché. Pays-Bas: 21% (standard), 9% (taux réduit pour certaines situations). Nécessaire aussi si vous envoyez des prix all-in.",
           "price_threshold_mode": "Automatique : parmi les heures de 12 heures avant à 12 heures après, les 10% les moins chères comptent comme 'très bas', les 20% suivantes comme 'bas', les 10% les plus chères comme 'très élevé' et les 20% en dessous comme 'élevé'. Avec moins de 12 prix connus, les montants fixes s'appliquent ; avec moins de €0,03/kWh d'écart, chaque heure compte comme 'normal'. Fixe : les quatre montants ci-dessous.",
           "price_threshold_very_low": "Prix maximum considéré comme 'très bas' pour préchauffage maximum (+1.5°C). Prix du marché hors TVA et frais, utilisé uniquement avec 'Fixe'. Défaut: €0.04/kWh",
           "price_threshold_low": "Prix maximum considéré comme 'bas' pour préchauffage modéré (+0.75°C). Prix du marché hors TVA et frais, utilisé uniquement avec 'Fixe'. Défaut: €0.06/kWh",
@@ -821,6 +829,8 @@
         "title": "Optimisation du Prix de l'Énergie",
         "data": {
           "price_optimizer_enabled": "Activer l'optimisation des prix",
+          "price_input_interval": "Prix fournis : période",
+          "price_input_type": "Prix fournis : type",
           "price_calculation_mode": "Mode de calcul du prix",
           "supplier_fee_inc_vat": "Frais fournisseur (€/kWh TTC)",
           "electricity_tax_inc_vat": "Taxe énergie (€/kWh TTC)",
@@ -837,10 +847,12 @@
         },
         "data_description": {
           "price_optimizer_enabled": "Optimisez le chauffage en fonction des prix de l'énergie day-ahead (reçus via la carte de flux 'Envoyer les prix de l'énergie à la pompe à chaleur'). Préchauffe pendant les périodes à bas prix, réduit pendant les périodes à prix élevés. Nécessite un contrat d'énergie dynamique. Économies estimées: €400–600/an. ⚠️ Prérequis : 'Contrôle adaptatif activé' (groupe 'Contrôle adaptatif').",
-          "price_calculation_mode": "Les prix que vous envoyez sont considérés comme des prix de marché bruts. L'intégration y ajoute : Marché : TVA. Marché+ : TVA et frais fournisseur. All-in : TVA, frais fournisseur et taxe énergie. Vous envoyez déjà des prix all-in ? Mettez alors la TVA, les frais fournisseur et la taxe énergie à 0, sinon ils sont comptés deux fois.",
-          "supplier_fee_inc_vat": "Frais de fournisseur/négoce par kWh, TTC. Vérifiez votre contrat d'énergie pour cette valeur. Mettez à 0 si vous envoyez des prix all-in.",
-          "electricity_tax_inc_vat": "Taxe sur l'énergie par kWh, TTC. Pays-Bas 2024: ~€0.11085. Vérifiez votre facture pour le taux actuel. Mettez à 0 si vous envoyez des prix all-in.",
-          "vat_percentage": "Pourcentage de TVA appliqué au prix du marché. Pays-Bas: 21% (standard), 9% (taux réduit pour certaines situations). Mettez à 0 si vous envoyez des prix all-in.",
+          "price_input_interval": "Période de chaque prix envoyé avec l'action 'Envoyer les prix de l'énergie à la pompe à chaleur'. Par quart d'heure : l'intégration calcule la moyenne par heure. Le premier prix correspond au début de l'heure en cours ; si votre liste commence à minuit, omettez les heures passées. Une modification s'applique à partir des prochains prix envoyés. Par défaut : Par heure.",
+          "price_input_type": "Prix de marché brut : sans TVA, frais fournisseur ni taxe énergie. All-in : avec les trois ; l'intégration déduit d'abord les montants indiqués ci-dessous afin qu'ils ne soient pas comptés deux fois. Une modification s'applique à partir des prochains prix envoyés. Par défaut : Prix de marché brut.",
+          "price_calculation_mode": "Le prix que l'intégration affiche et avec lequel elle calcule les coûts. Au prix de marché brut s'ajoute : Marché : TVA. Marché+ : TVA et frais fournisseur. All-in : TVA, frais fournisseur et taxe énergie. Vous envoyez des prix all-in ? Choisissez-le alors sous 'Prix fournis : type'.",
+          "supplier_fee_inc_vat": "Frais de fournisseur/négoce par kWh, TTC. Vérifiez votre contrat d'énergie pour cette valeur. Nécessaire aussi si vous envoyez des prix all-in.",
+          "electricity_tax_inc_vat": "Taxe sur l'énergie par kWh, TTC. Pays-Bas 2024: ~€0.11085. Vérifiez votre facture pour le taux actuel. Nécessaire aussi si vous envoyez des prix all-in.",
+          "vat_percentage": "Pourcentage de TVA appliqué au prix du marché. Pays-Bas: 21% (standard), 9% (taux réduit pour certaines situations). Nécessaire aussi si vous envoyez des prix all-in.",
           "price_threshold_mode": "Automatique : parmi les heures de 12 heures avant à 12 heures après, les 10% les moins chères comptent comme 'très bas', les 20% suivantes comme 'bas', les 10% les plus chères comme 'très élevé' et les 20% en dessous comme 'élevé'. Avec moins de 12 prix connus, les montants fixes s'appliquent ; avec moins de €0,03/kWh d'écart, chaque heure compte comme 'normal'. Fixe : les quatre montants ci-dessous.",
           "price_threshold_very_low": "Prix maximum considéré comme 'très bas' pour préchauffage maximum (+1.5°C). Prix du marché hors TVA et frais, utilisé uniquement avec 'Fixe'. Défaut: €0.04/kWh",
           "price_threshold_low": "Prix maximum considéré comme 'bas' pour préchauffage modéré (+0.75°C). Prix du marché hors TVA et frais, utilisé uniquement avec 'Fixe'. Défaut: €0.06/kWh",
@@ -1848,7 +1860,7 @@
     },
     "receive_external_energy_prices": {
       "name": "Envoyer les prix de l'énergie à la pompe à chaleur",
-      "description": "Envoie les prix horaires de l'énergie (€/kWh) depuis une source externe pour l'optimisation basée sur les prix. Accepte deux formats: Array [0.11,0.10,...] où index=décalage horaire (0=heure actuelle), ou Objet {prices_object} avec clés horaires. Envoyez un prix par heure ; calculez d'abord la moyenne horaire des prix au quart d'heure. Utilisez des prix de marché bruts, ou mettez la TVA, les frais fournisseur et la taxe énergie à 0 dans les options.",
+      "description": "Envoie les prix horaires de l'énergie (€/kWh) depuis une source externe pour l'optimisation basée sur les prix. Accepte deux formats: Array [0.11,0.10,...] où index=décalage horaire (0=heure actuelle), ou Objet {prices_object} avec clés horaires. Vous envoyez des prix par quart d'heure ou des prix all-in ? Choisissez-le alors dans les options, sous 'Prix fournis'.",
       "fields": {
         "config_entry_id": {
           "name": "Pompe à chaleur",
@@ -2513,6 +2525,18 @@
         "auto": "Automatique",
         "radiator": "Radiateurs / convecteurs",
         "floor": "Plancher chauffant"
+      }
+    },
+    "setting_price_input_interval": {
+      "options": {
+        "hour": "Par heure",
+        "quarter": "Par quart d'heure"
+      }
+    },
+    "setting_price_input_type": {
+      "options": {
+        "market": "Prix de marché brut",
+        "all_in": "All-in (TVA, frais fournisseur et taxe énergie compris)"
       }
     },
     "setting_price_calculation_mode": {

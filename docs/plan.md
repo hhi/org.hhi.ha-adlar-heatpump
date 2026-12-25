@@ -651,3 +651,17 @@ meetpunten. Nu is het de totale warmte gedeeld door de totale stroom (`lib/share
 De store houdt totalen per klokuur over 30 dagen (`rolling_cop_data`, versie 2) en wordt elke vijf minuten bijgewerkt.
 Meetpunten van oudere versies vervallen: het gemiddelde begint na de update opnieuw. De golden test vergelijkt een
 gesimuleerde periode van ruim een maand en 75 losse berekeningen met de TypeScript.
+
+## Prijzen per kwartier en all-in prijzen (2026-12-25)
+
+Overgenomen uit hoofdrepo 3.17.0, los van de vaste basis 3.16.5: `tools/prijsinvoer.patch` zet de gewijzigde bestanden
+in `build/hoofdrepo` en vervalt als `HOOFDREPO_VERSIE` op v3.17.0 of nieuwer staat.
+
+Twee instellingen zeggen wat de gebruiker aanlevert: `price_input_interval` (`hour` of `quarter`) en `price_input_type`
+(`market` of `all_in`). `lib/shared/adaptive/external_price_input.py` zet de prijzen bij ontvangst om naar kale
+marktprijzen per uur; de rest van de prijsoptimalisatie en de opgeslagen prijzen veranderen niet. Met de
+standaardwaarden gaan de prijzen ongewijzigd door.
+
+`lib/shared/adaptive/external_price_count_notice.py` meldt een aantal prijzen dat niet bij `price_input_interval` past:
+bij `hour` meer dan 50, bij `quarter` een aantal dat niet deelbaar is door 4. Het aantal is een aanwijzing, geen bewijs,
+dus de prijzen worden wel gebruikt.
