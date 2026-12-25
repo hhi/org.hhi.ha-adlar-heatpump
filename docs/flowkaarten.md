@@ -196,9 +196,21 @@ actions:
 ```
 
 Het advies staat ook in de entiteit *Gesimuleerde Doeltemperatuur*
-(`sensor.adlar_heatpump_<driver>_adlar_simulated_target`). De trigger
-*Gesimuleerde temperatuur bijgewerkt* (`adaptive_simulation_update`) gaat elke regelronde (5 minuten) af, ook
-zonder aanpassing, en is bedoeld om te volgen of te loggen.
+(`sensor.adlar_heatpump_<driver>_adlar_simulated_target`). Die staat op *onbekend* zolang er geen advies berekend
+is:
+
+- de adaptieve regeling staat uit;
+- de gemeten of de gewenste binnentemperatuur ontbreekt;
+- de gemeten binnentemperatuur is 24 uur precies gelijk gebleven (alleen bij de regelmodus *Klassiek (stapsgewijs)*);
+- de warmtepomp staat niet in een verwarmingsmodus;
+- de berekening is mislukt; de volgende regelronde probeert het opnieuw.
+
+Lees je de entiteit zelf in een automatisering, controleer dan eerst met `has_value` of er een advies is; `float(0)`
+zou van *onbekend* 0 °C maken. De automatiseringen hierboven gebruiken de waarde uit de trigger en hebben hier geen
+last van.
+
+De trigger *Gesimuleerde temperatuur bijgewerkt* (`adaptive_simulation_update`) gaat elke regelronde (5 minuten)
+af, ook zonder aanpassing, en is bedoeld om te volgen of te loggen.
 
 Zet de adaptieve regeling aan met de schakelaar *Adaptieve regeling aan* op het apparaat of in *Configureren*.
 

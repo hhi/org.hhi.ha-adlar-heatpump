@@ -174,7 +174,6 @@ class TuyaDpsMixin:
             self._apply_capability(dps_id, COMPRESSOR_STATE, value > 0)
             self._track_compressor(value > 0)
 
-        coordinator = getattr(self, "coordinator", None)
         if dps_id == 15 and capability == "adlar_fault":
             self._handle_fault(value)
 
@@ -186,13 +185,6 @@ class TuyaDpsMixin:
 
         if dps_id == 31 and capability == "adlar_state_backwater":
             self._track_state("backwater", value, "💧 Backwater state changed to:", "flowing", "blocked")
-
-        # v2.5.1: DPS 4 bewaren voor het gelijkzetten van adlar_simulated_target na een herstart
-        if dps_id == 4 and capability == "target_temperature" and _is_number(value) and coordinator is not None:
-            adaptive = coordinator.get_adaptive_control()
-            if adaptive:
-                node_compat.spawn(adaptive.store_dps4_value(value),
-                                  lambda err: self.error("Failed to store DPS 4 value:", err))
 
         for mode_dps, mode_capability, trigger, label in MODE_TRIGGERS:
             if dps_id == mode_dps and capability == mode_capability:

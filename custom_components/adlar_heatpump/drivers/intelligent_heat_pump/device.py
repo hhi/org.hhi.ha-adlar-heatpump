@@ -136,11 +136,6 @@ class AdlarTuyaDevice(TuyaCOPMixin, TuyaDpsMixin, HomeyDevice):
 
             try:
                 await self.handle_optional_capabilities()
-                if self.get_setting("adaptive_control_enabled") is True \
-                        and self.has_capability("adlar_simulated_target"):
-                    current = self.get_capability_value("target_temperature")
-                    if current is not None:
-                        self.set_capability_value("adlar_simulated_target", current)
             except Exception as err:  # noqa: BLE001
                 self.error("Failed to sync optional capabilities with feature settings:", err)
 

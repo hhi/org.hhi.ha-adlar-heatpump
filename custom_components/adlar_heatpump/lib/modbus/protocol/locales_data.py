@@ -109,14 +109,19 @@ LOCALES = {
         "adaptive_control": {
             "indoor_unchanged_warn": "The indoor temperature has been the same value for 12 hours. Check the sensor and the flow that sends it.",
             "indoor_unchanged_stale": "The indoor temperature has not changed for 24 hours. The adaptive control no longer corrects on it and the building model has stopped learning, until a different value arrives.",
-            "indoor_changed_again": "The indoor temperature is changing again. The adaptive control and the building model use it again."
+            "indoor_changed_again": "The indoor temperature is changing again. The adaptive control and the building model use it again.",
+            "not_started_no_indoor": "Adaptive control is off again: no indoor temperature has been received yet. Send it first with 'Send indoor temperature to heat pump' and then switch control on.",
+            "not_started_no_setpoint": "Adaptive control is off again: the setpoint of the heat pump has not been read yet. Check the connection and try again.",
+            "no_advice_no_indoor": "There is no advice for the water temperature: no indoor temperature is coming in. Check the sensor and the flow or automation with 'Send indoor temperature to heat pump'.",
+            "no_advice_no_target": "There is no advice for the water temperature: 'Desired Indoor Temperature' has not been set. Set it to 15 to 25 °C."
         },
         "errors": {
             "zone_onoff_disabled": "On/off via zone control register 2101 is experimental. Enable 'On/off via zone control (experimental)' in the device settings to use it.",
             "silent_level2_r290_only": "Silent mode level 2 is only available on R290 heat pumps.",
             "adaptive_setpoint_range": "The maximum water temperature must be at least __gap__°C above the minimum water temperature.",
             "diy_curve_not_read": "The DIY heating curve (L28/L29) has not been read yet. Try again in a minute.",
-            "diy_curve_unusable": "The DIY heating curve (L28/L29) cannot be used: the slope L28 is not negative, or the values fall outside the app curve (20–65 °C at −15 °C, 15–50 °C at +15 °C)."
+            "diy_curve_unusable": "The DIY heating curve (L28/L29) cannot be used: the slope L28 is not negative, or the values fall outside the app curve (20–65 °C at −15 °C, 15–50 °C at +15 °C).",
+            "indoor_temperature_zero": "Indoor temperature 0 °C refused: this is almost always a missing reading. Check the sensor and the flow or automation that sends the value."
         },
         "widget": {
             "live_operation": {
@@ -466,14 +471,19 @@ LOCALES = {
         "adaptive_control": {
             "indoor_unchanged_warn": "De binnentemperatuur heeft al 12 uur dezelfde waarde. Controleer de sensor en de flow die de waarde stuurt.",
             "indoor_unchanged_stale": "De binnentemperatuur is 24 uur niet veranderd. De adaptieve regeling stuurt er niet meer op bij en het gebouwmodel leert niet meer, tot er een andere waarde binnenkomt.",
-            "indoor_changed_again": "De binnentemperatuur verandert weer. De adaptieve regeling en het gebouwmodel gebruiken de waarde weer."
+            "indoor_changed_again": "De binnentemperatuur verandert weer. De adaptieve regeling en het gebouwmodel gebruiken de waarde weer.",
+            "not_started_no_indoor": "De adaptieve regeling staat weer uit: er is nog geen binnentemperatuur ontvangen. Stuur die eerst met 'Stuur binnentemperatuur naar warmtepomp' en zet de regeling daarna aan.",
+            "not_started_no_setpoint": "De adaptieve regeling staat weer uit: het setpoint van de warmtepomp is nog niet uitgelezen. Controleer de verbinding en probeer het opnieuw.",
+            "no_advice_no_indoor": "Er is geen advies voor de watertemperatuur: er komt geen binnentemperatuur binnen. Controleer de sensor en de flow of automatisering met 'Stuur binnentemperatuur naar warmtepomp'.",
+            "no_advice_no_target": "Er is geen advies voor de watertemperatuur: 'Binnentemperatuur gewenst' is niet ingevuld. Stel die in op 15 tot 25 °C."
         },
         "errors": {
             "zone_onoff_disabled": "Aan/uit via zoneregister 2101 is experimenteel. Schakel 'Aan/uit via zonebesturing (experimenteel)' in bij de apparaatinstellingen om dit te gebruiken.",
             "silent_level2_r290_only": "Stille modus niveau 2 is alleen beschikbaar op R290-warmtepompen.",
             "adaptive_setpoint_range": "De maximale watertemperatuur moet minstens __gap__°C boven de minimale watertemperatuur liggen.",
             "diy_curve_not_read": "De DIY-stooklijn (L28/L29) is nog niet uitgelezen. Probeer het over een minuut opnieuw.",
-            "diy_curve_unusable": "De DIY-stooklijn (L28/L29) is niet te gebruiken: de helling L28 is niet negatief, of de waarden vallen buiten de app-stooklijn (20–65 °C bij −15 °C, 15–50 °C bij +15 °C)."
+            "diy_curve_unusable": "De DIY-stooklijn (L28/L29) is niet te gebruiken: de helling L28 is niet negatief, of de waarden vallen buiten de app-stooklijn (20–65 °C bij −15 °C, 15–50 °C bij +15 °C).",
+            "indoor_temperature_zero": "Binnentemperatuur 0 °C geweigerd: dat is vrijwel altijd een ontbrekende meetwaarde. Controleer de sensor en de flow of automatisering die de waarde stuurt."
         },
         "widget": {
             "live_operation": {
@@ -823,14 +833,19 @@ LOCALES = {
         "adaptive_control": {
             "indoor_unchanged_warn": "Die Innentemperatur hat seit 12 Stunden denselben Wert. Prüfen Sie den Sensor und den Flow, der den Wert sendet.",
             "indoor_unchanged_stale": "Die Innentemperatur hat sich seit 24 Stunden nicht geändert. Die adaptive Regelung korrigiert nicht mehr darauf und das Gebäudemodell lernt nicht mehr, bis ein anderer Wert eintrifft.",
-            "indoor_changed_again": "Die Innentemperatur ändert sich wieder. Die adaptive Regelung und das Gebäudemodell verwenden den Wert wieder."
+            "indoor_changed_again": "Die Innentemperatur ändert sich wieder. Die adaptive Regelung und das Gebäudemodell verwenden den Wert wieder.",
+            "not_started_no_indoor": "Die adaptive Regelung ist wieder ausgeschaltet: Es wurde noch keine Innentemperatur empfangen. Senden Sie diese zuerst mit 'Raumtemperatur an Wärmepumpe senden' und schalten Sie die Regelung danach ein.",
+            "not_started_no_setpoint": "Die adaptive Regelung ist wieder ausgeschaltet: Der Sollwert der Wärmepumpe wurde noch nicht ausgelesen. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
+            "no_advice_no_indoor": "Es gibt keine Empfehlung für die Wassertemperatur: Es kommt keine Innentemperatur an. Prüfen Sie den Sensor und den Flow oder die Automatisierung mit 'Raumtemperatur an Wärmepumpe senden'.",
+            "no_advice_no_target": "Es gibt keine Empfehlung für die Wassertemperatur: 'Gewünschte Innentemperatur' ist nicht eingestellt. Stellen Sie 15 bis 25 °C ein."
         },
         "errors": {
             "zone_onoff_disabled": "Ein/Aus über das Zonenregister 2101 ist experimentell. Aktivieren Sie 'Ein/Aus über Zonensteuerung (experimentell)' in den Geräteeinstellungen, um dies zu nutzen.",
             "silent_level2_r290_only": "Leisemodus Stufe 2 ist nur bei R290-Wärmepumpen verfügbar.",
             "adaptive_setpoint_range": "Die maximale Wassertemperatur muss mindestens __gap__°C über der minimalen Wassertemperatur liegen.",
             "diy_curve_not_read": "Die DIY-Heizkurve (L28/L29) wurde noch nicht ausgelesen. Versuchen Sie es in einer Minute erneut.",
-            "diy_curve_unusable": "Die DIY-Heizkurve (L28/L29) ist nicht verwendbar: die Steigung L28 ist nicht negativ, oder die Werte liegen außerhalb der App-Kurve (20–65 °C bei −15 °C, 15–50 °C bei +15 °C)."
+            "diy_curve_unusable": "Die DIY-Heizkurve (L28/L29) ist nicht verwendbar: die Steigung L28 ist nicht negativ, oder die Werte liegen außerhalb der App-Kurve (20–65 °C bei −15 °C, 15–50 °C bei +15 °C).",
+            "indoor_temperature_zero": "Innentemperatur 0 °C abgelehnt: Das ist fast immer ein fehlender Messwert. Prüfen Sie den Sensor und den Flow oder die Automatisierung, die den Wert sendet."
         },
         "widget": {
             "live_operation": {
@@ -1065,14 +1080,19 @@ LOCALES = {
         "adaptive_control": {
             "indoor_unchanged_warn": "La température intérieure a la même valeur depuis 12 heures. Vérifiez le capteur et le flow qui envoie la valeur.",
             "indoor_unchanged_stale": "La température intérieure n'a pas changé depuis 24 heures. La régulation adaptative ne corrige plus sur cette valeur et le modèle du bâtiment n'apprend plus, jusqu'à l'arrivée d'une autre valeur.",
-            "indoor_changed_again": "La température intérieure change à nouveau. La régulation adaptative et le modèle du bâtiment utilisent de nouveau la valeur."
+            "indoor_changed_again": "La température intérieure change à nouveau. La régulation adaptative et le modèle du bâtiment utilisent de nouveau la valeur.",
+            "not_started_no_indoor": "La régulation adaptative est de nouveau désactivée : aucune température intérieure n'a encore été reçue. Envoyez-la d'abord avec « Envoyer la température intérieure à la pompe à chaleur », puis activez la régulation.",
+            "not_started_no_setpoint": "La régulation adaptative est de nouveau désactivée : la consigne de la pompe à chaleur n'a pas encore été lue. Vérifiez la connexion et réessayez.",
+            "no_advice_no_indoor": "Aucune recommandation pour la température de l'eau : aucune température intérieure n'est reçue. Vérifiez le capteur et le flow ou l'automatisation avec « Envoyer la température intérieure à la pompe à chaleur ».",
+            "no_advice_no_target": "Aucune recommandation pour la température de l'eau : « Température Intérieure Souhaitée » n'est pas renseignée. Réglez-la entre 15 et 25 °C."
         },
         "errors": {
             "zone_onoff_disabled": "La marche/arrêt via le registre de zone 2101 est expérimentale. Activez 'Marche/arrêt via la commande de zone (expérimental)' dans les paramètres de l'appareil pour l'utiliser.",
             "silent_level2_r290_only": "Le mode silencieux niveau 2 n'est disponible que sur les pompes à chaleur R290.",
             "adaptive_setpoint_range": "La température d'eau maximale doit être d'au moins __gap__°C supérieure à la température d'eau minimale.",
             "diy_curve_not_read": "La courbe de chauffe DIY (L28/L29) n'a pas encore été lue. Réessayez dans une minute.",
-            "diy_curve_unusable": "La courbe de chauffe DIY (L28/L29) n'est pas utilisable : la pente L28 n'est pas négative, ou les valeurs sont hors de la courbe de l'app (20–65 °C à −15 °C, 15–50 °C à +15 °C)."
+            "diy_curve_unusable": "La courbe de chauffe DIY (L28/L29) n'est pas utilisable : la pente L28 n'est pas négative, ou les valeurs sont hors de la courbe de l'app (20–65 °C à −15 °C, 15–50 °C à +15 °C).",
+            "indoor_temperature_zero": "Température intérieure de 0 °C refusée : il s'agit presque toujours d'une mesure manquante. Vérifiez le capteur et le flow ou l'automatisation qui envoie la valeur."
         },
         "widget": {
             "live_operation": {

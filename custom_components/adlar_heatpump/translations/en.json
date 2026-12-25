@@ -304,10 +304,10 @@
         },
         "data_description": {
           "price_optimizer_enabled": "Optimize heating based on day-ahead energy prices (received via the flow card 'Send energy prices to heat pump'). Pre-heats during low-price periods, reduces during high-price periods. Requires dynamic energy contract. Estimated savings: €400–600/year. ⚠️ Requires: 'Adaptive control on' (group 'Adaptive control').",
-          "price_calculation_mode": "Market: spot price + VAT only. Market+: adds supplier fee. All-in: adds energy tax (complete cost).",
-          "supplier_fee_inc_vat": "Supplier/trading fee per kWh, including VAT. Check your energy contract for this value.",
-          "electricity_tax_inc_vat": "Energy tax per kWh, including VAT. Netherlands 2024: ~€0.11085. Check your invoice for current rate.",
-          "vat_percentage": "VAT percentage applied to market price. Netherlands: 21% (standard), 9% (reduced rate for some situations).",
+          "price_calculation_mode": "The prices you send count as bare market prices. The integration adds to them: Market: VAT. Market+: VAT and supplier fee. All-in: VAT, supplier fee and energy tax. Do you already send all-in prices? Then set VAT, supplier fee and energy tax to 0, otherwise they are counted twice.",
+          "supplier_fee_inc_vat": "Supplier/trading fee per kWh, including VAT. Check your energy contract for this value. Set to 0 if you send all-in prices.",
+          "electricity_tax_inc_vat": "Energy tax per kWh, including VAT. Netherlands 2024: ~€0.11085. Check your invoice for current rate. Set to 0 if you send all-in prices.",
+          "vat_percentage": "VAT percentage applied to market price. Netherlands: 21% (standard), 9% (reduced rate for some situations). Set to 0 if you send all-in prices.",
           "price_threshold_mode": "Automatic: of the hours from 12 hours back to 12 hours ahead, the cheapest 10% count as 'very low', the next 20% as 'low', the most expensive 10% as 'very high' and the 20% below that as 'high'. With fewer than 12 known prices the fixed amounts apply; with less than €0.03/kWh difference every hour counts as 'normal'. Fixed: the four amounts below.",
           "price_threshold_very_low": "Maximum price considered 'very low' for maximum pre-heating (+1.5°C). Market price excl. VAT and fees, only used with 'Fixed'. Default: €0.04/kWh",
           "price_threshold_low": "Maximum price considered 'low' for moderate pre-heating (+0.75°C). Market price excl. VAT and fees, only used with 'Fixed'. Default: €0.06/kWh",
@@ -568,10 +568,10 @@
         },
         "data_description": {
           "price_optimizer_enabled": "Optimize heating based on day-ahead energy prices (received via the flow card 'Send energy prices to heat pump'). Pre-heats during low-price periods, reduces during high-price periods. Requires dynamic energy contract. Estimated savings: €400-600/year. ⚠️ Requires: 'Adaptive control on' (group 'Adaptive control').",
-          "price_calculation_mode": "Market: spot price + VAT only. Market+: adds supplier fee. All-in: adds energy tax (complete cost).",
-          "supplier_fee_inc_vat": "Supplier/trading fee per kWh, including VAT. Check your energy contract for this value.",
-          "electricity_tax_inc_vat": "Energy tax per kWh, including VAT. Netherlands 2024: ~€0.11085. Check your invoice for current rate.",
-          "vat_percentage": "VAT percentage applied to market price. Netherlands: 21% (standard), 9% (reduced rate for some situations).",
+          "price_calculation_mode": "The prices you send count as bare market prices. The integration adds to them: Market: VAT. Market+: VAT and supplier fee. All-in: VAT, supplier fee and energy tax. Do you already send all-in prices? Then set VAT, supplier fee and energy tax to 0, otherwise they are counted twice.",
+          "supplier_fee_inc_vat": "Supplier/trading fee per kWh, including VAT. Check your energy contract for this value. Set to 0 if you send all-in prices.",
+          "electricity_tax_inc_vat": "Energy tax per kWh, including VAT. Netherlands 2024: ~€0.11085. Check your invoice for current rate. Set to 0 if you send all-in prices.",
+          "vat_percentage": "VAT percentage applied to market price. Netherlands: 21% (standard), 9% (reduced rate for some situations). Set to 0 if you send all-in prices.",
           "price_threshold_mode": "Automatic: of the hours from 12 hours back to 12 hours ahead, the cheapest 10% count as 'very low', the next 20% as 'low', the most expensive 10% as 'very high' and the 20% below that as 'high'. With fewer than 12 known prices the fixed amounts apply; with less than €0.03/kWh difference every hour counts as 'normal'. Fixed: the four amounts below.",
           "price_threshold_very_low": "Maximum price considered 'very low' for maximum pre-heating (+1.5°C). Market price excl. VAT and fees, only used with 'Fixed'. Default: €0.04/kWh",
           "price_threshold_low": "Maximum price considered 'low' for moderate pre-heating (+0.75°C). Market price excl. VAT and fees, only used with 'Fixed'. Default: €0.06/kWh",
@@ -837,10 +837,10 @@
         },
         "data_description": {
           "price_optimizer_enabled": "Optimize heating based on day-ahead energy prices (received via the flow card 'Send energy prices to heat pump'). Pre-heats during low-price periods, reduces during high-price periods. Requires dynamic energy contract. Estimated savings: €400–600/year. ⚠️ Requires: 'Adaptive control on' (group 'Adaptive control').",
-          "price_calculation_mode": "Market: spot price + VAT only. Market+: adds supplier fee. All-in: adds energy tax (complete cost).",
-          "supplier_fee_inc_vat": "Supplier/trading fee per kWh, including VAT. Check your energy contract for this value.",
-          "electricity_tax_inc_vat": "Energy tax per kWh, including VAT. Netherlands 2024: ~€0.11085. Check your invoice for current rate.",
-          "vat_percentage": "VAT percentage applied to market price. Netherlands: 21% (standard), 9% (reduced rate for some situations).",
+          "price_calculation_mode": "The prices you send count as bare market prices. The integration adds to them: Market: VAT. Market+: VAT and supplier fee. All-in: VAT, supplier fee and energy tax. Do you already send all-in prices? Then set VAT, supplier fee and energy tax to 0, otherwise they are counted twice.",
+          "supplier_fee_inc_vat": "Supplier/trading fee per kWh, including VAT. Check your energy contract for this value. Set to 0 if you send all-in prices.",
+          "electricity_tax_inc_vat": "Energy tax per kWh, including VAT. Netherlands 2024: ~€0.11085. Check your invoice for current rate. Set to 0 if you send all-in prices.",
+          "vat_percentage": "VAT percentage applied to market price. Netherlands: 21% (standard), 9% (reduced rate for some situations). Set to 0 if you send all-in prices.",
           "price_threshold_mode": "Automatic: of the hours from 12 hours back to 12 hours ahead, the cheapest 10% count as 'very low', the next 20% as 'low', the most expensive 10% as 'very high' and the 20% below that as 'high'. With fewer than 12 known prices the fixed amounts apply; with less than €0.03/kWh difference every hour counts as 'normal'. Fixed: the four amounts below.",
           "price_threshold_very_low": "Maximum price considered 'very low' for maximum pre-heating (+1.5°C). Market price excl. VAT and fees, only used with 'Fixed'. Default: €0.04/kWh",
           "price_threshold_low": "Maximum price considered 'low' for moderate pre-heating (+0.75°C). Market price excl. VAT and fees, only used with 'Fixed'. Default: €0.06/kWh",
@@ -1086,10 +1086,10 @@
         "name": "Last Wind Speed (Flow Card)"
       },
       "adlar_energy_price_current": {
-        "name": "Current Energy Price"
+        "name": "Energy Price (this hour)"
       },
       "adlar_energy_price_next": {
-        "name": "Next Hour Energy Price"
+        "name": "Energy Price (next hour)"
       },
       "adlar_energy_price_category": {
         "name": "Energy Price Category",
@@ -1848,7 +1848,7 @@
     },
     "receive_external_energy_prices": {
       "name": "Send energy prices to heat pump",
-      "description": "Sends hourly energy prices (€/kWh) from external source to enable price-based optimization. Accepts two formats: Array [0.11,0.10,...] where index=hour offset (0=current hour), or Object {prices_object} with hour keys.",
+      "description": "Sends hourly energy prices (€/kWh) from external source to enable price-based optimization. Accepts two formats: Array [0.11,0.10,...] where index=hour offset (0=current hour), or Object {prices_object} with hour keys. Send one price per hour; average quarter-hourly prices per hour first. Use bare market prices, or set VAT, supplier fee and energy tax to 0 in the options.",
       "fields": {
         "config_entry_id": {
           "name": "Heat pump",
@@ -2519,7 +2519,7 @@
       "options": {
         "market": "Market price (spot + VAT)",
         "market_plus": "Market+ (spot + fee + VAT)",
-        "all_in": "All-in price (complete cost)"
+        "all_in": "All-in price (spot + fee + tax + VAT)"
       }
     },
     "setting_price_threshold_mode": {

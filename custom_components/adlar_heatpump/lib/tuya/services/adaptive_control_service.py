@@ -88,6 +88,13 @@ def _finite_number(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
+# Redenen van een overgeslagen cyclus die de gebruiker zelf kan oplossen, met de tekst die zegt hoe
+MISSING_INPUT_MESSAGES = {
+    "no_indoor_temperature": "adaptive_control.no_advice_no_indoor",
+    "no_desired_indoor_temperature": "adaptive_control.no_advice_no_target",
+}
+
+
 class AdaptiveControlService:
     TREND_WINDOW_SIZE = 3  # 3 metingen × 5 min = 15 min
     OUTLET_TREND_WINDOW_SIZE = 4  # 4 metingen × 5 min = 20 min
@@ -103,8 +110,8 @@ class AdaptiveControlService:
     STORE_KEY_FLAT_BASIS = "adaptive_positional_flat_basis"
     STORE_KEY_CONTROL_MODE = "adaptive_control_mode_last"  # herkent een standwissel over een herstart heen
     STORE_KEY_CURVE_USER_SET = "adaptive_curve_user_set"  # de gebruiker zette de app-stooklijn zelf
-    STORE_KEY_LAST_DPS4 = "adaptive_last_dps4"
     STORE_KEY_INDOOR_STALENESS = "adaptive_indoor_staleness"
+    STORE_KEY_MISSING_NOTIFIED = "adaptive_missing_input_notified"  # hierover is de gebruiker al ingelicht
 
     def __init__(self, config: dict[str, Any]) -> None:
         self._device = config["device"]
@@ -219,22 +226,8 @@ class AdaptiveControlService:
         self._logger("AdaptiveControlService: Starting initialization")
         device = self._device
         try:
-            # Eerst adlar_simulated_target herstellen, vóór stappen die kunnen mislukken
-            if device.has_capability("adlar_simulated_target"):
-                stored = device.get_store_value(self.STORE_KEY_LAST_DPS4)
-                if isinstance(stored, (int, float)) and not isinstance(stored, bool):
-                    device.set_capability_value("adlar_simulated_target", stored)
-                    self._logger("AdaptiveControlService: Early restore - synced adlar_simulated_target with stored "
-                                 "DPS 4", {"value": f"{js_str(stored)}°C"})
-                else:
-                    current = device.get_capability_value("target_temperature")
-                    if current is not None:
-                        device.set_capability_value("adlar_simulated_target", current)
-                        self._logger("AdaptiveControlService: Early restore - synced adlar_simulated_target with "
-                                     "current DPS 4 (no stored value)", {"value": f"{js_str(current)}°C"})
-                    else:
-                        self._logger("AdaptiveControlService: Early restore - DPS 4 unavailable, leaving "
-                                     "adlar_simulated_target at last known value")
+            # Een bewaarde waarde is geen advies: leeg tot de eerste berekende regelcyclus
+            self._clear_advice()
 
             saved_enabled = device.get_store_value(self.STORE_KEY_ENABLED)
             if isinstance(saved_enabled, bool):
@@ -315,32 +308,31 @@ class AdaptiveControlService:
 
             await self._load_priority_settings()
             if self._is_enabled:
-                await self.start()
+                await self.start(after_restart=True)
             self._logger("AdaptiveControlService: Initialization complete (all 4 components ready)")
         except Exception as err:
             self._logger("AdaptiveControlService: Initialization error", {"error": str(err)})
             raise
 
-    async def start(self) -> None:
+    async def start(self, after_restart: bool = False) -> None:
+        """De regelcycli starten. ``after_restart``: de gebruiker zette de regeling eerder aan. Dan zonder de controles:
+        de cycli wachten op wat nog ontbreekt en melden dat (``_report_missing_input``)."""
         if self._control_loop_interval is not None:
             self._logger("AdaptiveControlService: Already running, skipping start")
             return
-        if not self._external_temperature.is_configured():
-            raise RuntimeError("Cannot start adaptive control: no external indoor temperature configured. Please send "
-                               "temperature via flow card first.")
         device = self._device
+        if not after_restart:
+            if not self._external_temperature.is_configured():
+                await self._notify_user("adaptive_control.not_started_no_indoor")
+                raise RuntimeError("Cannot start adaptive control: no external indoor temperature configured. Please "
+                                   "send temperature via flow card first.")
+            if device.get_capability_value("target_temperature") is None:
+                await self._notify_user("adaptive_control.not_started_no_setpoint")
+                raise RuntimeError("Cannot start adaptive control: target_temperature (DPS 4) is not available. Device "
+                                   "may not be connected.")
+            await device.set_store_value(self.STORE_KEY_MISSING_NOTIFIED, None)
         self._is_enabled = True
         await device.set_store_value(self.STORE_KEY_ENABLED, True)
-
-        current = device.get_capability_value("target_temperature")
-        if current is None:
-            raise RuntimeError("Cannot start adaptive control: target_temperature (DPS 4) is not available. Device may "
-                               "not be connected.")
-        self._simulated_target_temp = current
-        self._logger("AdaptiveControlService: Simulated target initialized to current DPS 4",
-                     {"value": f"{js_str(current)}°C"})
-        if device.has_capability("adlar_simulated_target"):
-            device.set_capability_value("adlar_simulated_target", current)
 
         homey = device.homey
         self._control_loop_interval = homey.set_interval(lambda: homey.spawn(self.execute_control_cycle()),
@@ -368,7 +360,7 @@ class AdaptiveControlService:
                 "actualTemp": "unknown" if actual is None else _fixed(actual, 1),
                 "delta": _fixed(self._simulated_target_temp - js_or(actual, 0), 1),
             })
-        self._simulated_target_temp = None
+        self._clear_advice()
         self._last_recommended_temp = None
         # Geen uitlooptoestand meenemen naar een volgende sessie
         self._coast_active = False
@@ -591,18 +583,20 @@ class AdaptiveControlService:
             indoor = self._external_temperature.get_indoor_temperature()
             if indoor is None:
                 self._logger("AdaptiveControlService: No external temperature available, skipping cycle")
-                await self._report_skipped_cycle("no_indoor_temperature")
+                await self._skip_cycle("no_indoor_temperature")
                 return
             current_setpoint = self._get_effective_target_temp()
             if current_setpoint is None:
                 self._logger("AdaptiveControlService: No warmtepomp setpoint available, skipping cycle")
-                await self._report_skipped_cycle("no_heat_pump_setpoint")
+                await self._skip_cycle("no_heat_pump_setpoint")
                 return
             desired = device.get_capability_value("target_temperature.indoor")
             if desired is None:
                 self._logger("AdaptiveControlService: No desired indoor temperature set, skipping cycle")
-                await self._report_skipped_cycle("no_desired_indoor_temperature")
+                await self._skip_cycle("no_desired_indoor_temperature")
                 return
+            if device.get_store_value(self.STORE_KEY_MISSING_NOTIFIED):
+                await device.set_store_value(self.STORE_KEY_MISSING_NOTIFIED, None)
 
             control = self._get_control_params()
             positional = control["mode"] == "positional"
@@ -869,6 +863,7 @@ class AdaptiveControlService:
             self._last_control_cycle_time = node_compat.now_ms()
         except Exception as err:  # noqa: BLE001
             self._logger("AdaptiveControlService: Control cycle error", {"error": str(err)})
+            self._clear_advice()
 
     def _end_coast(self) -> None:
         """Uitlopen beëindigen; de PI-integraal begint opnieuw."""
@@ -1289,6 +1284,40 @@ class AdaptiveControlService:
 
     # ── Diagnose ──────────────────────────────────────────────────────────────
 
+    def _clear_advice(self) -> None:
+        """Geen advies: ``adlar_simulated_target`` leeg (in Home Assistant *onbekend*), niet een oud setpoint."""
+        self._simulated_target_temp = None
+        if self._device.has_capability("adlar_simulated_target"):
+            self._device.set_capability_value("adlar_simulated_target", None)
+
+    async def _notify_user(self, key: str) -> None:
+        device = self._device
+        try:
+            await device.homey.notifications.create_notification(
+                {"excerpt": f"{device.get_name()}: {device.homey.__(key)}"})
+        except Exception as err:  # noqa: BLE001
+            self._logger("AdaptiveControlService: Failed to send notification", {"key": key, "error": str(err)})
+
+    async def _report_missing_input(self, reason: str) -> None:
+        """De gebruiker één keer melden wat er ontbreekt; pas opnieuw als het er tussendoor was of als de regeling
+        opnieuw is aangezet."""
+        key = MISSING_INPUT_MESSAGES.get(reason)
+        if key is None:
+            return
+        # Na een herstart moet de sensor soms nog zijn eerste waarde sturen: één cyclus afwachten
+        if reason == "no_indoor_temperature" and self._last_skip_reason != reason:
+            return
+        if self._device.get_store_value(self.STORE_KEY_MISSING_NOTIFIED) == reason:
+            return
+        await self._device.set_store_value(self.STORE_KEY_MISSING_NOTIFIED, reason)
+        await self._notify_user(key)
+
+    async def _skip_cycle(self, reason: str) -> None:
+        """Een cyclus zonder berekening: het vorige advies vervalt."""
+        self._clear_advice()
+        await self._report_missing_input(reason)
+        await self._report_skipped_cycle(reason)
+
     async def _report_skipped_cycle(self, reason: str) -> None:
         """Een overgeslagen cyclus zichtbaar in adaptive_control_diagnostics, één keer per nieuwe reden."""
         if reason == self._last_skip_reason:
@@ -1321,20 +1350,16 @@ class AdaptiveControlService:
             key = "adaptive_control.indoor_unchanged_warn"
         elif staleness == "fresh" and previous == "stale":
             key = "adaptive_control.indoor_changed_again"
-        if key is None:
-            return
-        try:
-            await device.homey.notifications.create_notification(
-                {"excerpt": f"{device.get_name()}: {device.homey.__(key)}"})
-        except Exception as err:  # noqa: BLE001
-            self._logger("AdaptiveControlService: Failed to send indoor temperature notification", {"error": str(err)})
+        if key is not None:
+            await self._notify_user(key)
 
     async def _indoor_unchanged_fallback(self, basis: dict | None, current_setpoint: float) -> None:
         """Binnentemperatuur 24 uur gelijk: positioneel de kale stooklijn (geen PI, geen verschuiving), klassiek
-        het setpoint laten staan. Stopt vanzelf bij de eerste afwijkende meting."""
-        await self._report_skipped_cycle(SKIP_REASON_INDOOR_UNCHANGED)
+        geen advies. Stopt vanzelf bij de eerste afwijkende meting."""
         if basis is None:
+            await self._skip_cycle(SKIP_REASON_INDOOR_UNCHANGED)
             return
+        await self._report_skipped_cycle(SKIP_REASON_INDOOR_UNCHANGED)
         device = self._device
         self._positional_pi.reset()
         await device.set_store_value(self.STORE_KEY_POSITIONAL_INTEGRAL, 0)
@@ -1460,14 +1485,6 @@ class AdaptiveControlService:
 
     async def save_energy_optimizer_state(self) -> None:
         await self._device.set_store_value("energy_optimizer_state", self._energy_optimizer.get_state())
-
-    async def store_dps4_value(self, value: float) -> None:
-        """DPS 4 onthouden voor adlar_simulated_target na een herstart."""
-        try:
-            await self._device.set_store_value(self.STORE_KEY_LAST_DPS4, value)
-            self._logger("AdaptiveControlService: Stored DPS 4 value", {"value": f"{js_str(value)}°C"})
-        except Exception as err:  # noqa: BLE001
-            self._logger("AdaptiveControlService: Failed to store DPS 4 value", {"error": str(err)})
 
     def update_priorities(self, priorities: dict) -> None:
         self._decision_maker.set_priorities(priorities)

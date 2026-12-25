@@ -30,7 +30,7 @@ dan één warmtepomp geef je `config_entry_id` mee (in de editor: *Warmtepomp*).
 Homey-app: een waarde buiten het toegestane bereik, zoals een windsnelheid boven 200 km/u, geeft een foutmelding.
 
 Wat de integratie ontvangen heeft, zie je in de entiteiten van de warmtepomp, zoals *Externe binnentemperatuur*,
-*Externe Vermogen Meting*, *Externe Buitentemperatuur* en *Huidige Energieprijs*.
+*Externe Vermogen Meting*, *Externe Buitentemperatuur* en *Energieprijs (dit uur)*.
 
 ## Het patroon
 
@@ -66,7 +66,9 @@ minuut met `trigger: time_pattern` en `minutes: "/1"`, en de waarde lezen met `s
 
 ## Binnentemperatuur
 
-De adaptieve regeling werkt alleen met een binnentemperatuur; stuur die bij elke verandering door. Een sensor die
+De adaptieve regeling werkt alleen met een binnentemperatuur; stuur die bij elke verandering door. Zet je de regeling
+aan voordat er een binnentemperatuur is, dan gaat de schakelaar weer uit en zegt een melding waarom. Een waarde van
+precies 0 °C wordt geweigerd: dat is vrijwel altijd een ontbrekende meting, bijvoorbeeld door `float(0)`. Een sensor die
 gestopt is, herkent de app aan een waarde die niet meer verandert: blijft de ontvangen binnentemperatuur 12 uur
 gelijk, dan krijg je een melding (in Home Assistant onder *Meldingen*); na 24 uur gebruiken de regeling en het
 leren hem niet meer, tot er weer een andere waarde binnenkomt.
@@ -99,6 +101,9 @@ De temperatuur die de adaptieve regeling nastreeft, zet je op één van twee man
 - met de actie `adlar_heatpump.set_desired_indoor_temperature`, bijvoorbeeld in een automatisering voor dag en
   nacht.
 
+Is de gewenste binnentemperatuur leeg terwijl de regeling aanstaat, dan is er geen advies en krijg je daar één melding
+van.
+
 ## Energieprijzen
 
 `prices_json` is tekst met de uurprijzen in €/kWh, in een van twee vormen (zoals de Homey-kaart):
@@ -117,4 +122,51 @@ actions:
       prices_json: "{{ state_attr('sensor.energieprijzen', 'prijzen_per_uur') | to_json }}"
 ```
 
-Controleer na het versturen de entiteiten *Huidige Energieprijs* en *Energieprijzen (24u)*.
+Controleer na het versturen de entiteiten *Energieprijs (dit uur)* en *Energieprijzen (24u)*.
+
+### Kwartierprijzen
+
+De integratie rekent met één prijs per uur. Een lijst met kwartierprijzen leest ze ook als uurprijzen, en dan kloppen de
+tijden niet meer. Reken kwartierprijzen daarom eerst om naar het gemiddelde per uur. Begint de lijst bij het huidige uur:
+
+```yaml
+actions:
+  - action: adlar_heatpump.receive_external_energy_prices
+    data:
+      prices_json: >-
+        {{ state_attr('sensor.energieprijzen', 'prijzen_per_kwartier')
+           | batch(4) | map('average') | map('round', 5) | list | to_json }}
+```
+
+Begint de lijst om middernacht, sla dan de voorbije uren over. Anders geldt de prijs van middernacht als die van nu:
+
+```yaml
+actions:
+  - action: adlar_heatpump.receive_external_energy_prices
+    data:
+      prices_json: >-
+        {% set uur = ((as_timestamp(now()) - as_timestamp(today_at())) // 3600) | int %}
+        {{ state_attr('sensor.energieprijzen', 'prijzen_per_kwartier')[uur * 4:]
+           | batch(4) | map('average') | map('round', 5) | list | to_json }}
+```
+
+Bij een lijst met uurprijzen vanaf middernacht is het `[uur:]`, zonder `batch` en `map`.
+
+*Energieprijs (dit uur)* wijkt daardoor af van de kwartierprijs bij je leverancier.
+
+### Kale prijzen of all-in prijzen
+
+De integratie ziet de prijzen die je doorgeeft als kale marktprijzen. Btw, inkoopvergoeding en energiebelasting telt ze
+er zelf bij op, afhankelijk van *Prijsberekening modus* in de groep *Energieprijs Optimalisatie*. Kies daarom een van
+deze twee:
+
+| Je geeft door | BTW-percentage, inkoopvergoeding en energiebelasting |
+|---|---|
+| kale marktprijzen | vul je eigen waarden in |
+| all-in prijzen | zet ze alle drie op 0 |
+
+Geef je all-in prijzen door en laat je de toeslagen staan, dan tellen ze dubbel: de getoonde prijs en de berekende
+kosten zijn dan te hoog.
+
+Staan de *Prijsdrempels* op *Vast*, dan vergelijkt de integratie ze met de prijzen die je doorgeeft. De
+standaardwaarden horen bij kale marktprijzen; pas ze aan als je all-in prijzen doorgeeft, of kies *Automatisch*.
