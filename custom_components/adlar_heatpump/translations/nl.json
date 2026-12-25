@@ -288,6 +288,8 @@
         "title": "Energieprijs Optimalisatie",
         "data": {
           "price_optimizer_enabled": "Prijsoptimalisatie inschakelen",
+          "price_input_interval": "Aangeleverde prijzen: tijdvak",
+          "price_input_type": "Aangeleverde prijzen: soort",
           "price_calculation_mode": "Prijsberekening modus",
           "supplier_fee_inc_vat": "Inkoopvergoeding (€/kWh incl. BTW)",
           "electricity_tax_inc_vat": "Energiebelasting (€/kWh incl. BTW)",
@@ -304,10 +306,12 @@
         },
         "data_description": {
           "price_optimizer_enabled": "Optimaliseer verwarming op basis van day-ahead energieprijzen (ontvangen via de flowkaart 'Stuur energieprijzen naar warmtepomp'). Voorverwarmt tijdens lage-prijs periodes, vermindert tijdens hoge-prijs periodes. Vereist dynamisch energiecontract. Geschatte besparing: €400–600/jaar. ⚠️ Vereist: 'Adaptieve regeling aan' (groep 'Adaptieve regeling').",
-          "price_calculation_mode": "De prijzen die u doorgeeft, gelden als kale marktprijzen. De integratie telt daar zelf bij op: Marktprijs: BTW. Marktprijs+: BTW en inkoopvergoeding. All-in: BTW, inkoopvergoeding en energiebelasting. Geeft u al all-in prijzen door? Zet dan BTW, inkoopvergoeding en energiebelasting op 0, anders tellen ze dubbel.",
-          "supplier_fee_inc_vat": "Leveranciersopslag per kWh, inclusief BTW. Controleer uw energiecontract voor deze waarde. Zet op 0 als u all-in prijzen doorgeeft.",
-          "electricity_tax_inc_vat": "Energiebelasting per kWh, inclusief BTW. Nederland 2024: ~€0.11085. Controleer uw factuur voor actueel tarief. Zet op 0 als u all-in prijzen doorgeeft.",
-          "vat_percentage": "BTW-percentage toegepast op marktprijs. Nederland: 21% (standaard), 9% (verlaagd tarief voor sommige situaties). Zet op 0 als u all-in prijzen doorgeeft.",
+          "price_input_interval": "Tijdvak van elke prijs die u stuurt met de actie 'Stuur energieprijzen naar warmtepomp'. Per kwartier: de integratie middelt de prijzen per uur. De eerste prijs hoort bij het begin van het huidige uur; begint uw lijst om middernacht, laat dan de voorbije uren weg. Een wijziging geldt vanaf de volgende prijzen die u stuurt. Standaard: Per uur.",
+          "price_input_type": "Kale marktprijs: zonder BTW, inkoopvergoeding en energiebelasting. All-in: met alle drie; de integratie haalt er eerst de bedragen af die hieronder zijn ingevuld, zodat ze niet dubbel tellen. Een wijziging geldt vanaf de volgende prijzen die u stuurt. Standaard: Kale marktprijs.",
+          "price_calculation_mode": "De prijs die de integratie toont en waarmee ze de kosten berekent. Bij de kale marktprijs komt: Marktprijs: BTW. Marktprijs+: BTW en inkoopvergoeding. All-in: BTW, inkoopvergoeding en energiebelasting. Stuurt u all-in prijzen? Kies dat dan bij 'Aangeleverde prijzen: soort'.",
+          "supplier_fee_inc_vat": "Leveranciersopslag per kWh, inclusief BTW. Controleer uw energiecontract voor deze waarde. Ook nodig als u all-in prijzen stuurt.",
+          "electricity_tax_inc_vat": "Energiebelasting per kWh, inclusief BTW. Nederland 2024: ~€0.11085. Controleer uw factuur voor actueel tarief. Ook nodig als u all-in prijzen stuurt.",
+          "vat_percentage": "BTW-percentage toegepast op marktprijs. Nederland: 21% (standaard), 9% (verlaagd tarief voor sommige situaties). Ook nodig als u all-in prijzen stuurt.",
           "price_threshold_mode": "Automatisch: van de uren van 12 uur terug tot 12 uur vooruit gelden de goedkoopste 10% als 'zeer laag', de volgende 20% als 'laag', de duurste 10% als 'zeer hoog' en de 20% daaronder als 'hoog'. Met minder dan 12 bekende prijzen gelden de vaste bedragen; bij minder dan €0,03/kWh verschil geldt elk uur als 'normaal'. Vast: de vier bedragen hieronder.",
           "price_threshold_very_low": "Maximum prijs beschouwd als 'zeer laag' voor maximaal voorverwarmen (+1.5°C). Marktprijs zonder btw en opslagen, alleen gebruikt bij 'Vast'. Standaard: €0.04/kWh",
           "price_threshold_low": "Maximum prijs beschouwd als 'laag' voor matig voorverwarmen (+0.75°C). Marktprijs zonder btw en opslagen, alleen gebruikt bij 'Vast'. Standaard: €0.06/kWh",
@@ -552,6 +556,8 @@
         "title": "Energieprijs Optimalisatie (nieuwe sensoren, herstart app)",
         "data": {
           "price_optimizer_enabled": "Prijsoptimalisatie inschakelen",
+          "price_input_interval": "Aangeleverde prijzen: tijdvak",
+          "price_input_type": "Aangeleverde prijzen: soort",
           "price_calculation_mode": "Prijsberekening modus",
           "supplier_fee_inc_vat": "Inkoopvergoeding (€/kWh incl. BTW)",
           "electricity_tax_inc_vat": "Energiebelasting (€/kWh incl. BTW)",
@@ -568,10 +574,12 @@
         },
         "data_description": {
           "price_optimizer_enabled": "Optimaliseer verwarming op basis van day-ahead energieprijzen (ontvangen via de flowkaart 'Stuur energieprijzen naar warmtepomp'). Voorverwarmt tijdens lage-prijs periodes, vermindert tijdens hoge-prijs periodes. Vereist dynamisch energiecontract. Geschatte besparing: €400-600/jaar. ⚠️ Vereist: 'Adaptieve regeling aan' (groep 'Adaptieve regeling').",
-          "price_calculation_mode": "De prijzen die u doorgeeft, gelden als kale marktprijzen. De integratie telt daar zelf bij op: Marktprijs: BTW. Marktprijs+: BTW en inkoopvergoeding. All-in: BTW, inkoopvergoeding en energiebelasting. Geeft u al all-in prijzen door? Zet dan BTW, inkoopvergoeding en energiebelasting op 0, anders tellen ze dubbel.",
-          "supplier_fee_inc_vat": "Leveranciersopslag per kWh, inclusief BTW. Controleer uw energiecontract voor deze waarde. De standaardwaarde is die van Frank Energie. Zet op 0 als u all-in prijzen doorgeeft.",
-          "electricity_tax_inc_vat": "Energiebelasting per kWh, inclusief BTW. Nederland 2024: ~€0.11085. Controleer uw factuur voor actueel tarief. Zet op 0 als u all-in prijzen doorgeeft.",
-          "vat_percentage": "BTW-percentage toegepast op marktprijs. Nederland: 21% (standaard), 9% (verlaagd tarief voor sommige situaties). Zet op 0 als u all-in prijzen doorgeeft.",
+          "price_input_interval": "Tijdvak van elke prijs die u stuurt met de actie 'Stuur energieprijzen naar warmtepomp'. Per kwartier: de integratie middelt de prijzen per uur. De eerste prijs hoort bij het begin van het huidige uur; begint uw lijst om middernacht, laat dan de voorbije uren weg. Een wijziging geldt vanaf de volgende prijzen die u stuurt. Standaard: Per uur.",
+          "price_input_type": "Kale marktprijs: zonder BTW, inkoopvergoeding en energiebelasting. All-in: met alle drie; de integratie haalt er eerst de bedragen af die hieronder zijn ingevuld, zodat ze niet dubbel tellen. Een wijziging geldt vanaf de volgende prijzen die u stuurt. Standaard: Kale marktprijs.",
+          "price_calculation_mode": "De prijs die de integratie toont en waarmee ze de kosten berekent. Bij de kale marktprijs komt: Marktprijs: BTW. Marktprijs+: BTW en inkoopvergoeding. All-in: BTW, inkoopvergoeding en energiebelasting. Stuurt u all-in prijzen? Kies dat dan bij 'Aangeleverde prijzen: soort'.",
+          "supplier_fee_inc_vat": "Leveranciersopslag per kWh, inclusief BTW. Controleer uw energiecontract voor deze waarde. De standaardwaarde is die van Frank Energie. Ook nodig als u all-in prijzen stuurt.",
+          "electricity_tax_inc_vat": "Energiebelasting per kWh, inclusief BTW. Nederland 2024: ~€0.11085. Controleer uw factuur voor actueel tarief. Ook nodig als u all-in prijzen stuurt.",
+          "vat_percentage": "BTW-percentage toegepast op marktprijs. Nederland: 21% (standaard), 9% (verlaagd tarief voor sommige situaties). Ook nodig als u all-in prijzen stuurt.",
           "price_threshold_mode": "Automatisch: van de uren van 12 uur terug tot 12 uur vooruit gelden de goedkoopste 10% als 'zeer laag', de volgende 20% als 'laag', de duurste 10% als 'zeer hoog' en de 20% daaronder als 'hoog'. Met minder dan 12 bekende prijzen gelden de vaste bedragen; bij minder dan €0,03/kWh verschil geldt elk uur als 'normaal'. Vast: de vier bedragen hieronder.",
           "price_threshold_very_low": "Maximum prijs beschouwd als 'zeer laag' voor maximaal voorverwarmen (+1.5°C). Marktprijs zonder btw en opslagen, alleen gebruikt bij 'Vast'. Standaard: €0.04/kWh",
           "price_threshold_low": "Maximum prijs beschouwd als 'laag' voor matig voorverwarmen (+0.75°C). Marktprijs zonder btw en opslagen, alleen gebruikt bij 'Vast'. Standaard: €0.06/kWh",
@@ -821,6 +829,8 @@
         "title": "Energieprijs Optimalisatie",
         "data": {
           "price_optimizer_enabled": "Prijsoptimalisatie inschakelen",
+          "price_input_interval": "Aangeleverde prijzen: tijdvak",
+          "price_input_type": "Aangeleverde prijzen: soort",
           "price_calculation_mode": "Prijsberekening modus",
           "supplier_fee_inc_vat": "Inkoopvergoeding (€/kWh incl. BTW)",
           "electricity_tax_inc_vat": "Energiebelasting (€/kWh incl. BTW)",
@@ -837,10 +847,12 @@
         },
         "data_description": {
           "price_optimizer_enabled": "Optimaliseer verwarming op basis van day-ahead energieprijzen (ontvangen via de flowkaart 'Stuur energieprijzen naar warmtepomp'). Voorverwarmt tijdens lage-prijs periodes, vermindert tijdens hoge-prijs periodes. Vereist dynamisch energiecontract. Geschatte besparing: €400–600/jaar. ⚠️ Vereist: 'Adaptieve regeling aan' (groep 'Adaptieve regeling').",
-          "price_calculation_mode": "De prijzen die u doorgeeft, gelden als kale marktprijzen. De integratie telt daar zelf bij op: Marktprijs: BTW. Marktprijs+: BTW en inkoopvergoeding. All-in: BTW, inkoopvergoeding en energiebelasting. Geeft u al all-in prijzen door? Zet dan BTW, inkoopvergoeding en energiebelasting op 0, anders tellen ze dubbel.",
-          "supplier_fee_inc_vat": "Leveranciersopslag per kWh, inclusief BTW. Controleer uw energiecontract voor deze waarde. Zet op 0 als u all-in prijzen doorgeeft.",
-          "electricity_tax_inc_vat": "Energiebelasting per kWh, inclusief BTW. Nederland 2024: ~€0.11085. Controleer uw factuur voor actueel tarief. Zet op 0 als u all-in prijzen doorgeeft.",
-          "vat_percentage": "BTW-percentage toegepast op marktprijs. Nederland: 21% (standaard), 9% (verlaagd tarief voor sommige situaties). Zet op 0 als u all-in prijzen doorgeeft.",
+          "price_input_interval": "Tijdvak van elke prijs die u stuurt met de actie 'Stuur energieprijzen naar warmtepomp'. Per kwartier: de integratie middelt de prijzen per uur. De eerste prijs hoort bij het begin van het huidige uur; begint uw lijst om middernacht, laat dan de voorbije uren weg. Een wijziging geldt vanaf de volgende prijzen die u stuurt. Standaard: Per uur.",
+          "price_input_type": "Kale marktprijs: zonder BTW, inkoopvergoeding en energiebelasting. All-in: met alle drie; de integratie haalt er eerst de bedragen af die hieronder zijn ingevuld, zodat ze niet dubbel tellen. Een wijziging geldt vanaf de volgende prijzen die u stuurt. Standaard: Kale marktprijs.",
+          "price_calculation_mode": "De prijs die de integratie toont en waarmee ze de kosten berekent. Bij de kale marktprijs komt: Marktprijs: BTW. Marktprijs+: BTW en inkoopvergoeding. All-in: BTW, inkoopvergoeding en energiebelasting. Stuurt u all-in prijzen? Kies dat dan bij 'Aangeleverde prijzen: soort'.",
+          "supplier_fee_inc_vat": "Leveranciersopslag per kWh, inclusief BTW. Controleer uw energiecontract voor deze waarde. Ook nodig als u all-in prijzen stuurt.",
+          "electricity_tax_inc_vat": "Energiebelasting per kWh, inclusief BTW. Nederland 2024: ~€0.11085. Controleer uw factuur voor actueel tarief. Ook nodig als u all-in prijzen stuurt.",
+          "vat_percentage": "BTW-percentage toegepast op marktprijs. Nederland: 21% (standaard), 9% (verlaagd tarief voor sommige situaties). Ook nodig als u all-in prijzen stuurt.",
           "price_threshold_mode": "Automatisch: van de uren van 12 uur terug tot 12 uur vooruit gelden de goedkoopste 10% als 'zeer laag', de volgende 20% als 'laag', de duurste 10% als 'zeer hoog' en de 20% daaronder als 'hoog'. Met minder dan 12 bekende prijzen gelden de vaste bedragen; bij minder dan €0,03/kWh verschil geldt elk uur als 'normaal'. Vast: de vier bedragen hieronder.",
           "price_threshold_very_low": "Maximum prijs beschouwd als 'zeer laag' voor maximaal voorverwarmen (+1.5°C). Marktprijs zonder btw en opslagen, alleen gebruikt bij 'Vast'. Standaard: €0.04/kWh",
           "price_threshold_low": "Maximum prijs beschouwd als 'laag' voor matig voorverwarmen (+0.75°C). Marktprijs zonder btw en opslagen, alleen gebruikt bij 'Vast'. Standaard: €0.06/kWh",
@@ -1848,7 +1860,7 @@
     },
     "receive_external_energy_prices": {
       "name": "Stuur energieprijzen naar warmtepomp",
-      "description": "Stuurt uurlijkse energieprijzen (€/kWh) van externe bron om prijsgebaseerde optimalisatie mogelijk te maken. Accepteert twee formaten: Array [0.11,0.10,...] waarbij index=uur offset (0=huidig uur), of Object {prices_object} met uur-keys. Geef één prijs per uur door; middel kwartierprijzen eerst per uur. Gebruik kale marktprijzen, of zet BTW, inkoopvergoeding en energiebelasting in de opties op 0.",
+      "description": "Stuurt uurlijkse energieprijzen (€/kWh) van externe bron om prijsgebaseerde optimalisatie mogelijk te maken. Accepteert twee formaten: Array [0.11,0.10,...] waarbij index=uur offset (0=huidig uur), of Object {prices_object} met uur-keys. Stuurt u prijzen per kwartier of all-in prijzen? Kies dat dan in de opties, bij 'Aangeleverde prijzen'.",
       "fields": {
         "config_entry_id": {
           "name": "Warmtepomp",
@@ -2513,6 +2525,18 @@
         "auto": "Automatisch",
         "radiator": "Radiatoren / convectoren",
         "floor": "Vloerverwarming"
+      }
+    },
+    "setting_price_input_interval": {
+      "options": {
+        "hour": "Per uur",
+        "quarter": "Per kwartier"
+      }
+    },
+    "setting_price_input_type": {
+      "options": {
+        "market": "Kale marktprijs",
+        "all_in": "All-in (incl. BTW, inkoopvergoeding en energiebelasting)"
       }
     },
     "setting_price_calculation_mode": {

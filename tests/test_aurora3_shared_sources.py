@@ -51,7 +51,7 @@ KNOWN = {
         "modbus/services/snapshot-trigger-service.ts", ("7a41931b4c8fb856", "80674cbac04024a8"),
         "kopie: _aurora3-kaarten, sensoren en modi van Aurora III, geen werkmodus, debiet in L/min"),
     "services/flow-card-manager-service.ts": (
-        "modbus/services/flow-card-manager-service.ts", ("bf9aafbbf9f7b82e", "31995f018564a194"),
+        "modbus/services/flow-card-manager-service.ts", ("aae05986106aceb6", "22e2b9526b36f47d"),
         "kopie: _aurora3-kaarten, eigen acties en voorwaarden, strikte drempel, geen schrijfherkomst"),
     "services/service-coordinator.ts": (
         "modbus/services/service-coordinator.ts", ("b66e643bb53f33cc", "711756576b4823ad"),

@@ -106,7 +106,8 @@ van.
 
 ## Energieprijzen
 
-`prices_json` is tekst met de uurprijzen in €/kWh, in een van twee vormen (zoals de Homey-kaart):
+`prices_json` is tekst met de prijzen in €/kWh, per uur of [per kwartier](#kwartierprijzen), in een van twee vormen
+(zoals de Homey-kaart):
 
 - een lijst, waarbij de plaats in de lijst de uren vanaf nu telt (0 is het huidige uur):
   `[0.11, 0.10, 0.09, …]`;
@@ -126,19 +127,12 @@ Controleer na het versturen de entiteiten *Energieprijs (dit uur)* en *Energiepr
 
 ### Kwartierprijzen
 
-De integratie rekent met één prijs per uur. Een lijst met kwartierprijzen leest ze ook als uurprijzen, en dan kloppen de
-tijden niet meer. Reken kwartierprijzen daarom eerst om naar het gemiddelde per uur. Begint de lijst bij het huidige uur:
+Heb je prijzen per kwartier, kies dan in de opties *Aangeleverde prijzen: tijdvak* → *Per kwartier*, in de groep
+*Energieprijs Optimalisatie*. De integratie middelt ze zelf per uur; ze rekent en regelt met één prijs per uur.
+*Energieprijs (dit uur)* wijkt daardoor af van de kwartierprijs bij je leverancier.
 
-```yaml
-actions:
-  - action: adlar_heatpump.receive_external_energy_prices
-    data:
-      prices_json: >-
-        {{ state_attr('sensor.energieprijzen', 'prijzen_per_kwartier')
-           | batch(4) | map('average') | map('round', 5) | list | to_json }}
-```
-
-Begint de lijst om middernacht, sla dan de voorbije uren over. Anders geldt de prijs van middernacht als die van nu:
+De eerste prijs in de lijst hoort bij het begin van het huidige uur, ook als het uur al deels voorbij is. Begint je
+lijst om middernacht, sla dan de voorbije uren over. Anders geldt de prijs van middernacht als die van nu:
 
 ```yaml
 actions:
@@ -146,27 +140,31 @@ actions:
     data:
       prices_json: >-
         {% set uur = ((as_timestamp(now()) - as_timestamp(today_at())) // 3600) | int %}
-        {{ state_attr('sensor.energieprijzen', 'prijzen_per_kwartier')[uur * 4:]
-           | batch(4) | map('average') | map('round', 5) | list | to_json }}
+        {{ state_attr('sensor.energieprijzen', 'prijzen_per_kwartier')[uur * 4:] | to_json }}
 ```
 
-Bij een lijst met uurprijzen vanaf middernacht is het `[uur:]`, zonder `batch` en `map`.
+Bij een lijst met uurprijzen vanaf middernacht is het `[uur:]`.
 
-*Energieprijs (dit uur)* wijkt daardoor af van de kwartierprijs bij je leverancier.
+Past het aantal prijzen niet bij je keuze, dan krijg je daar een melding van: meer dan 50 prijzen bij *Per uur*, of bij
+*Per kwartier* een aantal dat niet deelbaar is door 4. De prijzen worden wel gebruikt. De melding komt pas opnieuw als
+het twee dagen goed is gegaan of als je de keuze wijzigt. Niet elke verkeerde keuze is aan het aantal te zien.
+
+Reken je de kwartieren in je automatisering al om naar uurprijzen, laat de instelling dan op *Per uur* staan.
 
 ### Kale prijzen of all-in prijzen
 
-De integratie ziet de prijzen die je doorgeeft als kale marktprijzen. Btw, inkoopvergoeding en energiebelasting telt ze
-er zelf bij op, afhankelijk van *Prijsberekening modus* in de groep *Energieprijs Optimalisatie*. Kies daarom een van
-deze twee:
+Kies bij *Aangeleverde prijzen: soort* wat je doorgeeft:
 
-| Je geeft door | BTW-percentage, inkoopvergoeding en energiebelasting |
-|---|---|
-| kale marktprijzen | vul je eigen waarden in |
-| all-in prijzen | zet ze alle drie op 0 |
+| Je geeft door | Keuze | Wat de integratie doet |
+|---|---|---|
+| kale marktprijzen | *Kale marktprijs* (standaard) | telt de toeslagen erbij op |
+| prijzen inclusief btw, inkoopvergoeding en energiebelasting | *All-in* | haalt de toeslagen er eerst af, zodat ze niet dubbel tellen |
 
-Geef je all-in prijzen door en laat je de toeslagen staan, dan tellen ze dubbel: de getoonde prijs en de berekende
-kosten zijn dan te hoog.
+Vul in beide gevallen je eigen btw-percentage, inkoopvergoeding en energiebelasting in. *Prijsberekening modus* bepaalt
+welke daarvan in de getoonde prijs en de berekende kosten zitten. *Energieprijzen (24u)* toont per uur altijd de kale
+marktprijs.
 
-Staan de *Prijsdrempels* op *Vast*, dan vergelijkt de integratie ze met de prijzen die je doorgeeft. De
-standaardwaarden horen bij kale marktprijzen; pas ze aan als je all-in prijzen doorgeeft, of kies *Automatisch*.
+Heb je de drie toeslagen eerder op 0 gezet omdat je all-in prijzen doorgeeft, dan blijft dat werken. Alleen als de
+*Prijsdrempels* op *Vast* staan, moeten de toeslagen kloppen: die drempels horen bij kale marktprijzen.
+
+Een andere keuze geldt vanaf de volgende prijzen die je doorgeeft.

@@ -13,6 +13,8 @@ from datetime import UTC, datetime
 from typing import Any
 
 from ...shared import node_compat
+from ...shared.adaptive.external_price_count_notice import report_unexpected_price_count
+from ...shared.adaptive.external_price_input import resolve_price_input, to_hourly_market_prices
 from ...shared.js_compat import js_json_stringify, js_round, js_str, js_to_fixed_str
 from ...shared.utils.indoor_target import clamp_indoor_target
 from ...shared.utils.time_format import format_date_time_minutes, format_hour_minute, resolve_homey_timezone
@@ -173,7 +175,17 @@ class ExternalDataActions:
                 raise RuntimeError("Price optimizer not available. Enable adaptive control and price optimization in "
                                    "settings.")
 
+            # Kwartierprijzen en all-in prijzen worden kale marktprijzen per uur
+            price_input = resolve_price_input(device.get_setting)
+            prices_object = to_hourly_market_prices(
+                prices_object, interval=price_input["interval"], price_type=price_input["type"],
+                surcharges=energy_optimizer.get_financial_components(),
+                price_range=energy_optimizer.EXTERNAL_PRICE_RANGE)
+            self._logger(f"FlowCardManagerService: Energy prices received per {price_input['interval']} as "
+                         f"{price_input['type']} prices")
+
             energy_optimizer.set_external_prices(prices_object)
+            await report_unexpected_price_count(device, prices_json_raw, price_input["interval"], self._logger)
             self._logger(f"FlowCardManagerService: External energy prices updated: {len(prices_object)} hours received")
 
             if device.has_capability("energy_prices_data"):

@@ -306,7 +306,9 @@ LOCALES = {
             "no_unit": "No unit"
         },
         "flow_notices": {
-            "savings_above_deprecated": "The condition 'Insight savings are above threshold' no longer works: it is always false, and inverted ('aren't above') always true. Remove it from your flows."
+            "savings_above_deprecated": "The condition 'Insight savings are above threshold' no longer works: it is always false, and inverted ('aren't above') always true. Remove it from your flows.",
+            "price_count_per_hour": "__count__ energy prices received, while 'Per hour' is chosen. Are these prices per quarter of an hour? Then choose 'Per quarter of an hour' under 'Supplied prices: period' in the options.",
+            "price_count_per_quarter": "__count__ energy prices received, while 'Per quarter of an hour' is chosen; that is not a whole number of hours. Are these hourly prices? Then choose 'Per hour' under 'Supplied prices: period' in the options. Otherwise, let the list start at the beginning of the current hour."
         },
         "live_monitoring": {
             "not_available": "Not available: port __port__ is already in use. Choose another port above.",
@@ -668,7 +670,9 @@ LOCALES = {
             "no_unit": "Geen eenheid"
         },
         "flow_notices": {
-            "savings_above_deprecated": "De conditie 'Inzicht besparing boven drempel' werkt niet meer: ze is altijd onwaar, en omgekeerd ('is niet boven') altijd waar. Verwijder haar uit uw flows."
+            "savings_above_deprecated": "De conditie 'Inzicht besparing boven drempel' werkt niet meer: ze is altijd onwaar, en omgekeerd ('is niet boven') altijd waar. Verwijder haar uit uw flows.",
+            "price_count_per_hour": "__count__ energieprijzen ontvangen, terwijl 'Per uur' is gekozen. Zijn het kwartierprijzen? Kies dan 'Per kwartier' bij 'Aangeleverde prijzen: tijdvak' in de opties.",
+            "price_count_per_quarter": "__count__ energieprijzen ontvangen, terwijl 'Per kwartier' is gekozen; dat is geen heel aantal uren. Zijn het uurprijzen? Kies dan 'Per uur' bij 'Aangeleverde prijzen: tijdvak' in de opties. Laat de lijst anders beginnen bij het begin van het huidige uur."
         },
         "live_monitoring": {
             "not_available": "Niet beschikbaar: poort __port__ is al in gebruik. Kies hierboven een andere poort.",
@@ -915,7 +919,9 @@ LOCALES = {
             }
         },
         "flow_notices": {
-            "savings_above_deprecated": "Die Bedingung 'Erkenntniseinsparungen sind über Schwellenwert' funktioniert nicht mehr: Sie ist immer falsch und umgekehrt ('sind nicht über') immer wahr. Entfernen Sie sie aus Ihren Flows."
+            "savings_above_deprecated": "Die Bedingung 'Erkenntniseinsparungen sind über Schwellenwert' funktioniert nicht mehr: Sie ist immer falsch und umgekehrt ('sind nicht über') immer wahr. Entfernen Sie sie aus Ihren Flows.",
+            "price_count_per_hour": "__count__ Energiepreise empfangen, obwohl 'Pro Stunde' gewählt ist. Sind es Viertelstundenpreise? Wählen Sie dann 'Pro Viertelstunde' unter 'Übermittelte Preise: Zeitraum' in den Optionen.",
+            "price_count_per_quarter": "__count__ Energiepreise empfangen, obwohl 'Pro Viertelstunde' gewählt ist; das ist keine ganze Anzahl von Stunden. Sind es Stundenpreise? Wählen Sie dann 'Pro Stunde' unter 'Übermittelte Preise: Zeitraum' in den Optionen. Lassen Sie die Liste sonst am Beginn der aktuellen Stunde beginnen."
         },
         "live_monitoring": {
             "not_available": "Nicht verfügbar: Port __port__ ist bereits belegt. Wählen Sie oben einen anderen Port.",
@@ -1162,7 +1168,9 @@ LOCALES = {
             }
         },
         "flow_notices": {
-            "savings_above_deprecated": "La condition 'Les économies d'aperçu sont au-dessus du seuil' ne fonctionne plus : elle est toujours fausse, et inversée ('ne sont pas au-dessus') toujours vraie. Supprimez-la de vos flows."
+            "savings_above_deprecated": "La condition 'Les économies d'aperçu sont au-dessus du seuil' ne fonctionne plus : elle est toujours fausse, et inversée ('ne sont pas au-dessus') toujours vraie. Supprimez-la de vos flows.",
+            "price_count_per_hour": "__count__ prix de l'énergie reçus, alors que 'Par heure' est choisi. S'agit-il de prix par quart d'heure ? Choisissez alors 'Par quart d'heure' sous 'Prix fournis : période' dans les options.",
+            "price_count_per_quarter": "__count__ prix de l'énergie reçus, alors que 'Par quart d'heure' est choisi ; ce n'est pas un nombre entier d'heures. S'agit-il de prix par heure ? Choisissez alors 'Par heure' sous 'Prix fournis : période' dans les options. Sinon, faites commencer la liste au début de l'heure en cours."
         },
         "live_monitoring": {
             "not_available": "Indisponible : le port __port__ est déjà utilisé. Choisissez un autre port ci-dessus.",
