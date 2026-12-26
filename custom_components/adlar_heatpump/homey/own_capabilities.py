@@ -20,13 +20,15 @@ def _number(cap_id: str, units: str | None, decimals: int, device_class: str | N
 
 
 OWN_CAPABILITIES: dict[str, dict[str, Any]] = {entry["id"]: entry for entry in (
-    _number("adlar_compressor_starts_total", "x", 0, None, "total_increasing",
+    # Een startwaarde (own_settings.py) kan ook omlaag. Bij `total_increasing` ziet Home Assistant dat als een nieuwe
+    # teller en telt het hele totaal er nog eens bij; daarom `total`
+    _number("adlar_compressor_starts_total", "x", 0, None, "total",
             "Compressor starts (total)", "Compressorstarts (totaal)", "Kompressorstarts (gesamt)",
             "Démarrages du compresseur (total)"),
     _number("adlar_compressor_starts_24h", "x", 0, None, "measurement",
             "Compressor starts (24h)", "Compressorstarts (24u)", "Kompressorstarts (24h)",
             "Démarrages du compresseur (24h)"),
-    _number("adlar_compressor_hours_total", "h", 1, "duration", "total_increasing",
+    _number("adlar_compressor_hours_total", "h", 1, "duration", "total",
             "Compressor running hours (total)", "Draaiuren compressor (totaal)", "Kompressor-Betriebsstunden (gesamt)",
             "Heures de marche du compresseur (total)"),
     _number("adlar_compressor_average_run_24h", "min", 0, "duration", "measurement",

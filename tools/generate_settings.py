@@ -8,7 +8,9 @@ Bronnen (via tools/hoofdrepo.sh in build/hoofdrepo): drivers/<driver>/driver.set
   drivers/intelligent_heat_pump/settings_data.py, Aurora III in drivers/intelligent_heatpump_aurora3/settings_data.py;
 - translations/*.json: per groep een stap in de opties (titel, namen, toelichting), het menu per driver, de keuzes
   van de keuzelijsten, de foutteksten van onSettings, de namen van de configuratie-entiteiten en de schermen van
-  het koppelen (keuze van de driver, verbinding via Modbus of Tuya).
+  het koppelen (keuze van de driver, verbinding via Modbus of Tuya);
+- in diezelfde vertalingen wat alleen de koppeling heeft: own_settings.py (startwaarden) en p_parameters.py
+  (de P-parameters, met namen en bereiken uit de registerkaart).
 
 Home Assistant vertaalt stappen, keuzelijsten en entiteiten per sleutel voor de hele koppeling. De stappen van
 Tuya krijgen daarom altijd ``tuya_`` ervoor (de groepen hebben in Homey geen id en verschillen van die van Modbus), die
@@ -23,6 +25,7 @@ Na tools/generate_capabilities.py uitvoeren (dat schrijft het deel ``entity`` op
 import json
 import pprint
 import re
+import sys
 from pathlib import Path
 
 import eigen_teksten
@@ -31,6 +34,12 @@ ROOT = Path(__file__).resolve().parent.parent
 HOOFDREPO = ROOT / "build" / "hoofdrepo"
 COMPONENT = ROOT / "custom_components" / "adlar_heatpump"
 LANGUAGES = ("en", "nl", "de", "fr")
+
+# Wat alleen de koppeling heeft; zonder het pakket zelf te laden (dat vraagt Home Assistant)
+sys.path[:0] = [str(COMPONENT), str(COMPONENT / "lib" / "modbus" / "protocol")]
+import own_settings  # noqa: E402
+import p_parameters  # noqa: E402
+from adlar_modbus_registers_data import P_PARAMETERS, P_PARAMETERS_EXTRA  # noqa: E402
 
 
 def t(en, nl, de, fr):
@@ -282,6 +291,43 @@ def config_section(data: dict, lang: str, locales: dict) -> dict:
             "abort": config["abort"]}
 
 
+def own_steps(lang: str) -> dict:
+    """De groepen van own_settings.py."""
+    steps = {}
+    for group in own_settings.OWN_SETTINGS_GROUPS:
+        title, description = own_settings.OWN_GROUP_TEXTS[group["id"]]
+        texts = {item["id"]: own_settings.OWN_SETTING_TEXTS[item["id"]] for item in group["settings"]}
+        steps[group["id"]] = {
+            "title": title[lang], "description": description[lang],
+            "data": {key: name[lang] for key, (name, _hint) in texts.items()},
+            "data_description": {key: hint[lang] for key, (_name, hint) in texts.items()},
+        }
+    return steps
+
+
+def p_steps(lang: str) -> dict:
+    """Het menu, de stappen en de bevestiging van de P-parameters."""
+    groups = {step: p_parameters.p_parameters(numbers, P_PARAMETERS, P_PARAMETERS_EXTRA)
+              for step, numbers in p_parameters.P_GROUPS.items()}
+    steps: dict = {p_parameters.MENU_STEP: {
+        "title": p_parameters.MENU_TITLE[lang], "description": p_parameters.MENU_DESCRIPTION[lang],
+        "menu_options": {step: p_parameters.P_GROUP_TITLES[step][lang] for step in groups},
+        "menu_option_descriptions": {step: ", ".join(parameter.label for parameter in parameters)
+                                     for step, parameters in groups.items()}}}
+    for step, parameters in groups.items():
+        steps[step] = {
+            "title": p_parameters.P_GROUP_TITLES[step][lang], "description": p_parameters.GROUP_DESCRIPTION[lang],
+            "data": {parameter.field: parameter.title for parameter in parameters},
+            "data_description": {
+                parameter.field: p_parameters.hint(number, parameter, lang)
+                for number, parameter in zip(p_parameters.P_GROUPS[step], parameters, strict=True)},
+        }
+    steps[p_parameters.CONFIRM_STEP] = {
+        "title": p_parameters.CONFIRM_TITLE[lang], "description": p_parameters.CONFIRM_DESCRIPTION[lang],
+        "data": {"confirm": p_parameters.CONFIRM_FIELD[lang]}}
+    return steps
+
+
 def write_translations() -> None:
     for lang in LANGUAGES:
         path = COMPONENT / "translations" / f"{lang}.json"
@@ -298,6 +344,11 @@ def write_translations() -> None:
         for driver in DRIVERS:
             for group_id in options_steps(driver, lang, steps, selector, entity):
                 steps["init"]["menu_options"][group_id] = steps[group_id]["title"]
+        for group_id, step in own_steps(lang).items():
+            steps[group_id] = step
+            steps["init"]["menu_options"][group_id] = step["title"]
+        steps.update(p_steps(lang))
+        steps["init"]["menu_options"][p_parameters.MENU_STEP] = p_parameters.MENU_TITLE[lang]
 
         errors = {key: (locales.get("errors", {}).get(key) or english["errors"][key])
                   .replace("__gap__", str(SETPOINT_RANGE_MIN_GAP)) for key in SETTINGS_ERRORS}
@@ -307,7 +358,9 @@ def write_translations() -> None:
         errors["credentials_required"] = data["config"]["error"]["credentials_required"]
         # Een gewijzigde verbinding die al van een andere koppeling is
         errors["already_configured"] = data["config"]["abort"]["already_configured"]
-        data["options"] = {"step": steps, "error": errors}
+        errors.update({key: text[lang] for key, text in p_parameters.P_ERRORS.items()})
+        data["options"] = {"step": steps, "error": errors,
+                           "abort": {key: text[lang] for key, text in p_parameters.P_ABORTS.items()}}
         data["selector"] = selector
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 

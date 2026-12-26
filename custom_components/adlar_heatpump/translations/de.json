@@ -109,7 +109,9 @@
           "aurora3_price_optimizer": "Energiepreis-Optimierung",
           "aurora3_cop_optimizer": "COP-Optimierung",
           "aurora3_wind_solar": "Wind- & Solarkorrektur",
-          "aurora3_experimental": "Experimentelle Funktionen"
+          "aurora3_experimental": "Experimentelle Funktionen",
+          "compressor_counters": "Kompressorzähler: Startwerte",
+          "p_parameters": "P-Parameter (Installateur)"
         }
       },
       "modbus_connection": {
@@ -904,6 +906,145 @@
         "data_description": {
           "experimental_zone_onoff": "Der Ein/Aus-Schalter schreibt das Zonenregister 4-2101 (0 = Raumheizung und -kühlung aus). Warmwasser wird separat geschaltet. Noch nicht auf allen Anlagen bestätigt."
         }
+      },
+      "compressor_counters": {
+        "title": "Kompressorzähler: Startwerte",
+        "description": "Die Integration zählt ab dem Tag ihrer Installation. Tragen Sie hier ein, was die Wärmepumpe davor schon geleistet hatte; die Sensoren Kompressorstarts (gesamt) und Kompressor-Betriebsstunden (gesamt) addieren es zu ihrer eigenen Zählung. Sie können es jederzeit korrigieren. Home Assistant zeigt den Unterschied als einmaligen Sprung in der Statistik dieses Tages.",
+        "data": {
+          "compressor_starts_before": "Kompressorstarts vor dieser Integration",
+          "compressor_hours_before": "Kompressor-Betriebsstunden vor dieser Integration"
+        },
+        "data_description": {
+          "compressor_starts_before": "Kennen Sie die heutige Gesamtzahl? Dann tragen Sie diese abzüglich der eigenen Zählung der Integration ein.",
+          "compressor_hours_before": "In Stunden, mit höchstens einer Dezimalstelle."
+        }
+      },
+      "p_parameters": {
+        "title": "P-Parameter (Installateur)",
+        "description": "Dies sind die Installateureinstellungen der Wärmepumpe selbst. Ein falscher Wert kann ihren Betrieb verschlechtern, einen Schutz abschalten oder Schäden verursachen. Ändern Sie nur, was Sie kennen, und notieren Sie den alten Wert.",
+        "menu_options": {
+          "p_pump": "Umwälzpumpe und Durchfluss",
+          "p_temperature": "Wassertemperatur",
+          "p_defrost": "Abtauung",
+          "p_compressor_fan": "Kompressor und Ventilator",
+          "p_limits": "Außengrenzen und externe Freigabe"
+        },
+        "menu_option_descriptions": {
+          "p_pump": "P03, P29, P99, P100, P134, P146, P163, P260, P261",
+          "p_temperature": "P23, P24, P25, P26, P48, P116, P151",
+          "p_defrost": "P30, P31, P32, P35, P36",
+          "p_compressor_fan": "P68, P70, P88, P89, P169",
+          "p_limits": "P05, P21, P22, P105, P106"
+        }
+      },
+      "p_pump": {
+        "title": "Umwälzpumpe und Durchfluss",
+        "description": "Soeben aus der Wärmepumpe gelesen. Geschrieben wird erst, wenn Sie auf dem nächsten Bildschirm bestätigen.",
+        "data": {
+          "p03": "P03 – Water flow switch",
+          "p29": "P29 – Antifreeze pump running time",
+          "p99": "P99 – Pump speed regulation temp diff",
+          "p100": "P100 – PWM pump minimum speed",
+          "p134": "P134 – Low water flow protection",
+          "p146": "P146 – Pump PWM range setting",
+          "p163": "P163 – Min pump speed feedback",
+          "p260": "P260 – Max DC pump speed",
+          "p261": "P261 – DC pump constant temp speed"
+        },
+        "data_description": {
+          "p03": "0 = aktiviert, 1 = deaktiviert. Bereich 0–1, Standard 1.",
+          "p29": "Bereich 0–10 min, Standard 2 min.",
+          "p99": "Bereich 2–10 °C, Standard 5 °C.",
+          "p100": "Bereich 20–80%.",
+          "p134": "0 = Schutz aus. Bereich 0–100 L/min.",
+          "p146": "Bereich 0–100 L/min.",
+          "p163": "Bereich 0–70%.",
+          "p260": "Bereich 50–99%.",
+          "p261": "Bereich 20–99%."
+        }
+      },
+      "p_temperature": {
+        "title": "Wassertemperatur",
+        "description": "Soeben aus der Wärmepumpe gelesen. Geschrieben wird erst, wenn Sie auf dem nächsten Bildschirm bestätigen.",
+        "data": {
+          "p23": "P23 – Excessive temp diff alarm",
+          "p24": "P24 – Return water compensation",
+          "p25": "P25 – Outlet water compensation",
+          "p26": "P26 – H&C Hysteresis return differential value",
+          "p48": "P48 – Enable DHW tank temp sensor",
+          "p116": "P116 – Temp control mode",
+          "p151": "P151 – Return diff - hot water heat source"
+        },
+        "data_description": {
+          "p23": "Bereich 10–30 °C, Standard 20 °C.",
+          "p24": "Korrektur von Sensor T6 (Rücklauf). Bereich -10 bis 10 °C, Standard 0 °C.",
+          "p25": "Korrektur von Sensor T7 (Vorlauf). Bereich -10 bis 10 °C, Standard 0 °C.",
+          "p26": "Bereich 0–10 °C, Standard 5 °C.",
+          "p48": "0 = deaktiviert, 1 = aktiviert. Bereich 0–1, Standard 0.",
+          "p116": "0 = nach T6 (Rücklauf), 1 = nach T7 (Vorlauf). Bereich 0–1, Standard 0.",
+          "p151": "Bereich 0–40 °C, Standard 0 °C."
+        }
+      },
+      "p_defrost": {
+        "title": "Abtauung",
+        "description": "Soeben aus der Wärmepumpe gelesen. Geschrieben wird erst, wenn Sie auf dem nächsten Bildschirm bestätigen.",
+        "data": {
+          "p30": "P30 – Defrost mode",
+          "p31": "P31 – Defrost accumulated threshold",
+          "p32": "P32 – Defrost entry coil temp",
+          "p35": "P35 – Max defrost time",
+          "p36": "P36 – Defrost exit coil temp"
+        },
+        "data_description": {
+          "p30": "0 = intelligent, 1 = zeitgesteuert, 2 = schnell, 3 = Taupunkt. Bereich 0–3, Standard 0.",
+          "p31": "Bereich 0–120, Standard 45.",
+          "p32": "Bereich -30 bis 0 °C, Standard -5 °C.",
+          "p35": "Bereich 0–30 min, Standard 10 min.",
+          "p36": "Bereich 0–30 °C, Standard 12 °C."
+        }
+      },
+      "p_compressor_fan": {
+        "title": "Kompressor und Ventilator",
+        "description": "Soeben aus der Wärmepumpe gelesen. Geschrieben wird erst, wenn Sie auf dem nächsten Bildschirm bestätigen.",
+        "data": {
+          "p68": "P68 – DC fan heating max freq",
+          "p70": "P70 – DC fan cooling max freq",
+          "p88": "P88 – Silent mode compressor freq",
+          "p89": "P89 – Silent mode fan freq",
+          "p169": "P169 – Load shedding non-hot water start ratio"
+        },
+        "data_description": {
+          "p68": "Bereich 20–80 Hz.",
+          "p70": "Bereich 20–80 Hz.",
+          "p88": "Bereich 20–70 Hz.",
+          "p89": "Bereich 20–60 Hz.",
+          "p169": "Bereich 1–100%."
+        }
+      },
+      "p_limits": {
+        "title": "Außengrenzen und externe Freigabe",
+        "description": "Soeben aus der Wärmepumpe gelesen. Geschrieben wird erst, wenn Sie auf dem nächsten Bildschirm bestätigen.",
+        "data": {
+          "p05": "P05 – Linkage switch (host)",
+          "p21": "P21 – Low temp unit prohibit start",
+          "p22": "P22 – E-heating start ambient",
+          "p105": "P105 – Cooling ambient temp limit",
+          "p106": "P106 – Heating ambient temp limit"
+        },
+        "data_description": {
+          "p05": "0 = aktiviert, 1 = deaktiviert, 2 = thermostatisch, 3 = Heizungsthermostat. Bereich 0–3, Standard 0.",
+          "p21": "Bereich -40 bis -10 °C, Standard -15 °C.",
+          "p22": "Bereich -15 bis 40 °C, Standard 0 °C.",
+          "p105": "Bereich 10–60 °C.",
+          "p106": "Bereich 10–60 °C."
+        }
+      },
+      "p_confirm": {
+        "title": "In die Wärmepumpe schreiben?",
+        "description": "Diese Werte ändern sich:\n\n{changes}",
+        "data": {
+          "confirm": "Ich habe diese Werte geprüft"
+        }
       }
     },
     "error": {
@@ -912,7 +1053,15 @@
       "diy_curve_unusable": "Die DIY-Heizkurve (L28/L29) ist nicht verwendbar: die Steigung L28 ist nicht negativ, oder die Werte liegen außerhalb der App-Kurve (20–65 °C bei −15 °C, 15–50 °C bei +15 °C).",
       "host_required": "IP-Adresse ist erforderlich",
       "credentials_required": "Bitte Geräte-ID, lokalen Schlüssel und IP-Adresse eingeben.",
-      "already_configured": "Diese Wärmepumpe ist bereits eingerichtet"
+      "already_configured": "Diese Wärmepumpe ist bereits eingerichtet",
+      "p_unread": "Die Wärmepumpe lieferte keinen Wert für: {unread}",
+      "p_whole_number": "Geben Sie eine ganze Zahl ein",
+      "p_out_of_range": "Dieser Wert liegt außerhalb des Bereichs",
+      "p_not_confirmed": "Schalten Sie den Schalter ein, um die Werte zu schreiben",
+      "p_not_written": "Die Wärmepumpe hat die obigen Werte nicht bestätigt. Andere Änderungen wurden geschrieben. Bestätigen Sie erneut, um es noch einmal zu versuchen, oder schließen Sie dieses Fenster."
+    },
+    "abort": {
+      "p_not_read": "Die P-Parameter konnten nicht gelesen werden: Es besteht keine Verbindung zur Wärmepumpe. Versuchen Sie es erneut, wenn die Verbindung wieder besteht."
     }
   },
   "entity": {

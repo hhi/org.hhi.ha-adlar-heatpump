@@ -22,7 +22,7 @@ Installeren en koppelen staan in de [README](../README.md). Zie verder:
 | Flows | Automatiseringen, zie [Flowkaarten in Home Assistant](flowkaarten.md) |
 | Insights | Geschiedenis en statistieken van Home Assistant |
 | Meldingen van de app | *Meldingen* van Home Assistant |
-| Lokaal dashboard en expertfuncties | Dashboards van Home Assistant; de expertfuncties zijn acties (zie de [README](../README.md#acties)) |
+| Lokaal dashboard en expertfuncties | Dashboards van Home Assistant; de belangrijkste [P-waarden](#p-waarden-installateur) staan bij *Configureren*, de overige expertfuncties zijn acties (zie de [README](../README.md#acties)) |
 | Widgets | Niet overgenomen; gebruik kaarten op een dashboard van Home Assistant |
 
 ## Entiteiten
@@ -69,6 +69,18 @@ geen nieuwe start. De geleverde warmte vraagt een gemeten debiet en vermogen; zo
 staat stil als de COP-berekening uit staat. Bij Tuya staat de interne vermogensmeting standaard uit, zoals in de
 Homey-app: zet die aan bij de instellingen, of geef het vermogen van een externe meter door.
 
+#### Startwaarden
+
+Draaide de warmtepomp al voordat je de integratie installeerde, dan kun je die starts en draaiuren erbij laten tellen:
+*Configureren → Compressortellers: startwaarden*. Weet je het totaal van nu, vul dan dat totaal in min wat de integratie
+zelf al heeft geteld.
+
+- De startwaarden komen alleen bij *Compressorstarts (totaal)* en *Draaiuren compressor (totaal)*. De waarden over 24 uur
+  en de gemiddelde looptijd veranderen niet.
+- Je kunt een startwaarde altijd nog corrigeren; de eigen telling blijft bewaard.
+- Home Assistant ziet de verhoging als een eenmalige sprong in de statistiek van die dag. Die kun je rechtzetten in
+  *Ontwikkelhulpmiddelen → Statistieken*.
+
 ## Instellingen
 
 Alle instellingen van de Homey-app staan in *Instellingen → Apparaten & diensten → Adlar Castra Heatpump →
@@ -85,12 +97,30 @@ en [configuratiehandleiding](https://github.com/hhi/org.hhi.adlar-heatpump/blob/
   `select.adlar_heatpump_<driver>_adaptive_control_mode`), zodat je ze op een dashboard of in een automatisering
   kunt gebruiken.
 
+### P-waarden (installateur)
+
+Bij Aurora I/II via Modbus staan de belangrijkste installateursinstellingen van de warmtepomp zelf in *Configureren →
+P-waarden (installateur)*: 31 P-parameters in vijf groepen, met de namen en bereiken van het expertdashboard van de
+Homey-app.
+
+> Een verkeerde waarde kan de warmtepomp slecht laten werken, een beveiliging uitschakelen of schade geven. Wijzig alleen
+> wat je kent, en noteer de oude waarde.
+
+- De pagina leest de waarden vers uit de warmtepomp als je een groep opent.
+- Na *Verzend* zie je eerst welke waarden veranderen. Pas als je dat bevestigt, schrijft de integratie, en alleen die
+  waarden. Daarna leest ze ze terug; wat de warmtepomp niet bevestigt, blijft op het scherm staan.
+- Alleen beheerders van Home Assistant kunnen de pagina openen.
+- De waarden staan in de warmtepomp, niet in de integratie. Een back-up van Home Assistant bevat ze dus niet.
+
+Andere registers lees en schrijf je met de acties `read_register` en `write_register`.
+
 ## Wat de integratie zelf schrijft
 
 Met de standaardinstellingen schrijft de integratie niets naar de warmtepomp. Ook de adaptieve regeling zet het
 setpoint niet zelf: ze berekent een advies, en alleen een eigen automatisering voert dat uit (zie het
 [recept](flowkaarten.md#recept-het-advies-van-de-adaptieve-regeling-uitvoeren)). Schrijven begint dus altijd bij
-iemand: een bediening op het dashboard, een automatisering, een actie of een gewijzigde instelling.
+iemand: een bediening op het dashboard, een automatisering, een actie, een gewijzigde instelling of een bevestigde
+P-waarde.
 
 ## Meldingen
 

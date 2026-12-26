@@ -2,14 +2,17 @@
 
 Het koppelen begint, zoals "apparaat toevoegen" in Homey, met de keuze van de driver: Aurora I/II of Aurora III via
 Modbus (beide enter_modbus_info) of Aurora I/II via Tuya (enter_device_info). De opties tonen de groepen van de driver
-van de config entry.
+van de config entry. Aurora I/II via Modbus heeft daar ook de P-parameters (p_parameters.py): die staan in de warmtepomp
+zelf, niet in de opties.
 """
 from __future__ import annotations
 
+import asyncio
+import logging
 from typing import Any
 
 import voluptuous as vol
-from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
+from homeassistant.config_entries import ConfigEntry, ConfigEntryState, ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.core import callback
 from homeassistant.helpers.selector import (
     BooleanSelector,
@@ -42,9 +45,19 @@ from .const import (
 )
 from .driver_registry import DRIVERS, driver_of
 from .homey.device import SettingsError
+from .lib.modbus.protocol.adlar_modbus_registers import P_PARAMETERS, P_PARAMETERS_EXTRA
+from .lib.modbus.services.register_actions import RegisterActionError, RegisterActions
+from .p_parameters import CONFIRM_STEP, MENU_STEP, P_GROUPS, PParameter, p_parameters
+
+_LOGGER = logging.getLogger(__name__)
 
 # Velden die bij het koppelen niet leeg mogen zijn (de koppelpagina van Homey)
 TUYA_REQUIRED = (CONF_DEVICE_ID, CONF_LOCAL_KEY, CONF_IP_ADDRESS)
+CONF_CONFIRM = "confirm"
+# Wachttijd tussen schrijven en teruglezen, zoals het expertdashboard van de Homey-app
+P_READ_BACK_DELAY_S = 1.5
+P_PARAMETERS_BY_STEP = {step: p_parameters(numbers, P_PARAMETERS, P_PARAMETERS_EXTRA)
+                        for step, numbers in P_GROUPS.items()}
 
 
 def _connection_schema(defaults: dict[str, Any]) -> vol.Schema:
@@ -123,15 +136,31 @@ class AdlarHeatpumpOptionsFlow(OptionsFlow):
 
     Bewaren schrijft de opties; de koppeling geeft ze, zoals Homey bij het bewaren, via onSettings aan de services
     (zie __init__.py). De controles van onSettings draaien hier al, zodat een geweigerde waarde in het scherm blijft.
+
+    De P-parameters gaan een eigen weg: een stap leest ze uit de warmtepomp, en na een bevestiging gaan alleen de
+    gewijzigde waarden erheen. De opties blijven daarbij zoals ze zijn. Home Assistant laat alleen beheerders de opties
+    openen.
     """
 
+    _p_values: dict[PParameter, int]  # zoals gelezen bij het openen van de stap
+    _p_unread: list[PParameter]
+    _p_changes: dict[PParameter, int]  # nog te schrijven
+
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        groups = driver_of(self.config_entry).settings_groups
-        return self.async_show_menu(step_id="init", menu_options=[group["id"] for group in groups])
+        driver = driver_of(self.config_entry)
+        options = [group["id"] for group in driver.settings_groups]
+        if driver.key == DRIVER_MODBUS:
+            options.append(MENU_STEP)
+        return self.async_show_menu(step_id="init", menu_options=options)
 
     def __getattr__(self, name: str) -> Any:
         group_id = name.removeprefix("async_step_")
         group = GROUPS_BY_ID.get(group_id) if name.startswith("async_step_") else None
+        if group is None and name.startswith("async_step_") and group_id in P_PARAMETERS_BY_STEP:
+            async def p_step(user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+                return await self._async_step_p_group(group_id, user_input)
+
+            return p_step
         if group is None:
             raise AttributeError(name)
 
@@ -167,6 +196,115 @@ class AdlarHeatpumpOptionsFlow(OptionsFlow):
         fields = {vol.Required(item["id"], default=current.get(item["id"])): _selector(item)
                   for item in group["settings"]}
         return self.async_show_form(step_id=group["id"], data_schema=vol.Schema(fields), errors=errors)
+
+    # ── P-parameters ───────────────────────────────────────────────────────────
+
+    async def async_step_p_parameters(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        return self.async_show_menu(step_id=MENU_STEP, menu_options=list(P_PARAMETERS_BY_STEP))
+
+    async def _async_step_p_group(self, step_id: str, user_input: dict[str, Any] | None) -> ConfigFlowResult:
+        errors: dict[str, str] = {}
+        if user_input is None:
+            try:
+                await self._read_p_parameters(P_PARAMETERS_BY_STEP[step_id])
+            except ConnectionError as err:
+                _LOGGER.warning("%s: P-parameters not read: %s", self.config_entry.title, err)
+                return self.async_abort(reason="p_not_read")
+            shown: dict[str, Any] = {parameter.field: value for parameter, value in self._p_values.items()}
+        else:
+            shown = user_input
+            changes: dict[PParameter, int] = {}
+            for parameter, current in self._p_values.items():
+                value = user_input[parameter.field]
+                if value == current:
+                    continue  # ook een waarde buiten het bereik mag blijven staan
+                if not float(value).is_integer():
+                    errors[parameter.field] = "p_whole_number"
+                elif not parameter.min <= value <= parameter.max:
+                    errors[parameter.field] = "p_out_of_range"
+                else:
+                    changes[parameter] = int(value)
+            if not errors:
+                if not changes:
+                    return self._close_unchanged()
+                self._p_changes = changes
+                return await self.async_step_p_confirm()
+        fields = {vol.Required(parameter.field, default=shown[parameter.field]): _p_selector(parameter, current)
+                  for parameter, current in self._p_values.items()}
+        placeholders = None
+        if self._p_unread:
+            errors["base"] = "p_unread"
+            placeholders = {"unread": ", ".join(parameter.label for parameter in self._p_unread)}
+        return self.async_show_form(step_id=step_id, data_schema=vol.Schema(fields), errors=errors,
+                                    description_placeholders=placeholders)
+
+    async def async_step_p_confirm(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            if not user_input[CONF_CONFIRM]:
+                errors[CONF_CONFIRM] = "p_not_confirmed"
+            else:
+                await self._write_p_parameters()
+                if not self._p_changes:
+                    return self._close_unchanged()
+                errors["base"] = "p_not_written"
+        changes = "\n".join(
+            f"- **{parameter.title}**: {parameter.with_unit(self._p_values[parameter])} → {parameter.with_unit(value)}"
+            for parameter, value in self._p_changes.items())
+        return self.async_show_form(
+            step_id=CONFIRM_STEP,
+            data_schema=vol.Schema({vol.Required(CONF_CONFIRM, default=False): BooleanSelector()}),
+            errors=errors, description_placeholders={"changes": changes})
+
+    def _close_unchanged(self) -> ConfigFlowResult:
+        """Klaar, met dezelfde opties: Home Assistant ziet geen wijziging en de instellingen worden niet toegepast."""
+        return self.async_create_entry(data=dict(self.config_entry.options))
+
+    def _register_actions(self) -> RegisterActions:
+        runtime = getattr(self.config_entry, "runtime_data", None)
+        if runtime is None or self.config_entry.state is not ConfigEntryState.LOADED:
+            raise ConnectionError("integration not loaded")
+        return runtime.device.register_actions()
+
+    async def _read_p_parameters(self, parameters: list[PParameter]) -> None:
+        """Leest de waarden vers uit de warmtepomp. Een parameter die deze warmtepomp niet kent, valt weg uit het
+        scherm; zonder verbinding of zonder één gelezen waarde gooit dit een ConnectionError."""
+        actions = self._register_actions()
+        self._p_values, self._p_unread = {}, []
+        for parameter in parameters:
+            try:
+                self._p_values[parameter] = await _read_p_parameter(actions, parameter)
+            except RegisterActionError as err:
+                if isinstance(err.__cause__, OSError):  # geen verbinding of geen antwoord: de rest niet ook afwachten
+                    raise ConnectionError(str(err)) from err
+                self._p_unread.append(parameter)
+        if not self._p_values:
+            raise ConnectionError("no parameter could be read")
+
+    async def _write_p_parameters(self) -> None:
+        """Schrijft de wijzigingen en leest ze terug; wat niet bevestigd is, blijft in ``_p_changes`` staan."""
+        title = self.config_entry.title
+        try:
+            actions = self._register_actions()
+            for parameter, value in self._p_changes.items():
+                await actions.write_register(parameter.address, value)
+        except (ConnectionError, RegisterActionError) as err:
+            _LOGGER.warning("%s: writing P-parameters stopped: %s", title, err)
+        await asyncio.sleep(P_READ_BACK_DELAY_S)
+        for parameter, value in list(self._p_changes.items()):
+            try:
+                read = await _read_p_parameter(self._register_actions(), parameter)
+            except (ConnectionError, RegisterActionError) as err:
+                _LOGGER.warning("%s: %s not read back: %s", title, parameter.label, err)
+                if isinstance(err, ConnectionError) or isinstance(err.__cause__, OSError):
+                    return
+                continue
+            if read == value:
+                _LOGGER.info("%s: %s changed from %s to %s", title, parameter.label, self._p_values[parameter], value)
+                del self._p_changes[parameter]
+            else:
+                _LOGGER.warning("%s: %s is %s after writing %s", title, parameter.label, read, value)
+            self._p_values[parameter] = read
 
     def _used_by_another_heat_pump(self, current: dict[str, Any], new: dict[str, Any]) -> bool:
         """Een gewijzigde verbinding die al van een andere koppeling is, zoals bij het koppelen."""
@@ -211,6 +349,20 @@ def _coerce(item: dict, value: Any) -> Any:
     if item["type"] == "number" and value is not None and _is_integer(item):
         return int(value)
     return value
+
+
+async def _read_p_parameter(actions: RegisterActions, parameter: PParameter) -> int:
+    return (await actions.read_register(parameter.address, include_parameter_range=False))["rawValue"]
+
+
+def _p_selector(parameter: PParameter, current: int) -> NumberSelector:
+    """Het bereik van de parameter, zo nodig verruimd tot de huidige waarde: anders weigert Home Assistant het hele
+    scherm om een waarde die niemand aanraakte. Een gewijzigde waarde controleert de stap zelf."""
+    config = NumberSelectorConfig(min=min(parameter.min, current), max=max(parameter.max, current), step=1,
+                                  mode=NumberSelectorMode.BOX)
+    if parameter.unit:
+        config["unit_of_measurement"] = parameter.unit
+    return NumberSelector(config)
 
 
 def _validate(entry: ConfigEntry, new_settings: dict[str, Any], changed_keys: list[str]) -> dict[str, str]:
