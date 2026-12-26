@@ -1,6 +1,7 @@
 """Teksten die in Home Assistant afwijken van de hoofdrepo; de generatoren in deze map passen ze toe.
 
 - ``CAPABILITY_TITLES``: vervangt de naam van een capability;
+- ``DRIVER_CAPABILITY_TITLES``: hetzelfde, maar alleen bij die driver;
 - ``SETTING_VALUES``: vervangt de naam van een keuze;
 - ``SETTING_HINTS_REPLACE``: vervangt stukken van de toelichting bij een instelling;
 - ``ACTION_HINTS_REPLACE``: vervangt een stuk van de toelichting bij een actie;
@@ -22,6 +23,14 @@ CAPABILITY_TITLES = {
                                  "Energiepreis (nächste Stunde)", "Prix de l'énergie (heure suivante)"),
 }
 
+# De warmtepomp meldt register 0x0074 (sensoraansluiting T10) ook als er geen sensor in een buffervat zit
+DRIVER_CAPABILITY_TITLES = {
+    "intelligent-heatpump-modbus": {
+        "measure_temperature.buffer_tank": t("Buffer sensor (T10)", "Buffersensor (T10)", "Puffersensor (T10)",
+                                             "Sonde tampon (T10)"),
+    },
+}
+
 SETTING_VALUES = {
     "price_calculation_mode": {
         "all_in": t("All-in price (spot + fee + tax + VAT)", "All-in prijs (spot + opslag + belasting + BTW)",
@@ -31,6 +40,20 @@ SETTING_VALUES = {
 
 # In Home Assistant is een flowkaart een actie en de app een integratie
 SETTING_HINTS_REPLACE = {
+    # De startwaarde gaat uit van een vat tussen de warmtepomp en de kamer; een vat in de retour zit daar niet
+    "building_model_buffer_volume": t(
+        (("Volume of a buffer tank between the heat pump and the emitters, in litres. 0 = no buffer tank.",
+          "Volume of a buffer tank in the supply line (outlet), between the heat pump and the radiators or underfloor "
+          "heating, in litres. No tank, a tank in the return line (inlet), or not sure: leave it at 0."),),
+        (("Inhoud van een buffervat tussen de warmtepomp en de afgifte, in liter. 0 = geen buffervat.",
+          "Inhoud van een buffervat in de aanvoer (outlet), tussen de warmtepomp en de radiatoren of vloerverwarming, "
+          "in liter. Geen vat, een vat in de retour (inlet), of weet je het niet: laat 0 staan."),),
+        (("Inhalt eines Pufferspeichers zwischen Wärmepumpe und Wärmeabgabe, in Litern. 0 = kein Pufferspeicher.",
+          "Inhalt eines Pufferspeichers im Vorlauf (Outlet), zwischen Wärmepumpe und Heizkörpern oder Fußbodenheizung, "
+          "in Litern. Kein Speicher, ein Speicher im Rücklauf (Inlet) oder nicht sicher: 0 stehen lassen."),),
+        (("Volume d'un ballon tampon entre la pompe à chaleur et les émetteurs, en litres. 0 = pas de ballon tampon.",
+          "Volume d'un ballon tampon sur le départ (outlet), entre la pompe à chaleur et les radiateurs ou le plancher "
+          "chauffant, en litres. Pas de ballon, un ballon sur le retour (inlet) ou en cas de doute : laissez 0."),)),
     "price_input_interval": t(
         (("with the flow card", "with the action"), ("the app averages", "the integration averages")),
         (("met de flowkaart", "met de actie"), ("de app middelt", "de integratie middelt")),
@@ -86,9 +109,9 @@ def apply_to_settings(source: list[dict]) -> list[dict]:
     return source
 
 
-def apply_to_capabilities(capabilities: dict) -> dict:
-    """De capabilities van een driver met de eigen namen."""
-    for cap_id, title in CAPABILITY_TITLES.items():
+def apply_to_capabilities(capabilities: dict, driver: str) -> dict:
+    """De capabilities van een driver (mapnaam in de hoofdrepo) met de eigen namen."""
+    for cap_id, title in {**CAPABILITY_TITLES, **DRIVER_CAPABILITY_TITLES.get(driver, {})}.items():
         capabilities[cap_id]["title"] = title
     return capabilities
 

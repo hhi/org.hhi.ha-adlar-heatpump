@@ -147,7 +147,7 @@ def build(driver: Path = DRIVER, dynamic: list[str] | None = None, internal: lis
                 raise SystemExit(f"Enumwaarden van {cap_id} vallen samen na omzetten: {keys}")
             entry["values"] = values
         result[cap_id] = entry
-    return eigen_teksten.apply_to_capabilities(result)
+    return eigen_teksten.apply_to_capabilities(result, driver.name)
 
 
 def entity_key(cap_id: str) -> str:

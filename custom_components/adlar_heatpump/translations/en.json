@@ -257,7 +257,7 @@
           "building_model_forgetting_factor": "⚠️ Advanced: How quickly the model adapts to changes. Higher = more stable, better confidence. DO NOT change unless experiencing specific learning issues. Range 0.9985–0.9995. Default: 0.999. Takes effect immediately; the learned model is kept.",
           "building_profile": "C = Thermal mass (kWh/°C), UA = Heat loss (kW/°C), τ = Time constant (hours). Select based on construction. Model adapts over time.",
           "building_model_emitter_type": "Start value for the emitter delay: the time between the heat the heat pump delivers and the heat that reaches the room. Radiators 30 min, floor heating 180 min. Automatic uses the control mode (Positional – Radiators/Floor heating), otherwise the heat pump mode when it tells floor from radiators. The building model then learns the actual delay itself (after about 3 days).",
-          "building_model_buffer_volume": "Volume of a buffer tank between the heat pump and the emitters, in litres. 0 = no buffer tank. Each litre adds 1 minute to the start value of the emitter delay. The building model then learns the actual delay itself.",
+          "building_model_buffer_volume": "Volume of a buffer tank in the supply line (outlet), between the heat pump and the radiators or underfloor heating, in litres. No tank, a tank in the return line (inlet), or not sure: leave it at 0. Each litre adds 1 minute to the start value of the emitter delay. The building model then learns the actual delay itself.",
           "reset_building_model": "Enable to reset all learned building parameters (C, UA, τ, g, P_int) and restart learning from scratch using the selected building profile. Automatically disables after reset. Use when diagnostics show corrupt state (negative values, 0% confidence with many samples).",
           "enable_dynamic_pint": "Accounts for heat from people, cooking, appliances varying by time. Night (23–06h): 40% (sleeping), Day (06–18h): 100% (normal), Evening (18–23h): 180% (cooking, TV). Improves prediction accuracy ~10–15%. Takes effect after 'Reset building model learning'."
         }
@@ -525,7 +525,7 @@
           "building_model_forgetting_factor": "⚠️ Advanced: How quickly the model adapts to changes. Higher = more stable, better confidence. DO NOT change unless experiencing specific learning issues. Range 0.9985–0.9995. Default: 0.999. Takes effect immediately; the learned model is kept.",
           "building_profile": "C = Thermal mass (kWh/°C), UA = Heat loss (kW/°C), τ = Time constant (hours). Select based on construction. Model adapts over time.",
           "building_model_emitter_type": "Start value for the emitter delay: the time between the heat the heat pump delivers and the heat that reaches the room. Radiators 30 min, floor heating 180 min. Automatic uses the control mode (Positional – Radiators/Floor heating), otherwise the heat pump mode when it tells floor from radiators. The building model then learns the actual delay itself (after about 3 days).",
-          "building_model_buffer_volume": "Volume of a buffer tank between the heat pump and the emitters, in litres. 0 = no buffer tank. Each litre adds 1 minute to the start value of the emitter delay. The building model then learns the actual delay itself.",
+          "building_model_buffer_volume": "Volume of a buffer tank in the supply line (outlet), between the heat pump and the radiators or underfloor heating, in litres. No tank, a tank in the return line (inlet), or not sure: leave it at 0. Each litre adds 1 minute to the start value of the emitter delay. The building model then learns the actual delay itself.",
           "reset_building_model": "Enable to reset all learned building parameters (C, UA, τ, g, P_int) and restart learning from scratch using the selected building profile. Automatically disables after reset. Use when diagnostics show corrupt state (negative values, 0% confidence with many samples).",
           "enable_dynamic_pint": "Accounts for heat from people, cooking, appliances varying by time. Night (23-06h): 40% (sleeping), Day (06-18h): 100% (normal), Evening (18-23h): 180% (cooking, TV). Improves prediction accuracy ~10-15%. Takes effect after 'Reset building model learning'."
         }
@@ -798,7 +798,7 @@
           "building_model_forgetting_factor": "⚠️ Advanced: How quickly the model adapts to changes. Higher = more stable, better confidence. DO NOT change unless experiencing specific learning issues. Range 0.9985–0.9995. Default: 0.999. Takes effect immediately; the learned model is kept.",
           "building_profile": "C = Thermal mass (kWh/°C), UA = Heat loss (kW/°C), τ = Time constant (hours). Select based on construction. Model adapts over time.",
           "building_model_emitter_type": "Start value for the emitter delay: the time between the heat the heat pump delivers and the heat that reaches the room. Radiators 30 min, floor heating 180 min. Automatic uses the control mode (Positional – Radiators/Floor heating), otherwise the heat pump mode when it tells floor from radiators. The building model then learns the actual delay itself (after about 3 days).",
-          "building_model_buffer_volume": "Volume of a buffer tank between the heat pump and the emitters, in litres. 0 = no buffer tank. Each litre adds 1 minute to the start value of the emitter delay. The building model then learns the actual delay itself.",
+          "building_model_buffer_volume": "Volume of a buffer tank in the supply line (outlet), between the heat pump and the radiators or underfloor heating, in litres. No tank, a tank in the return line (inlet), or not sure: leave it at 0. Each litre adds 1 minute to the start value of the emitter delay. The building model then learns the actual delay itself.",
           "reset_building_model": "Enable to reset all learned building parameters (C, UA, τ, g, P_int) and restart learning from scratch using the selected building profile. Automatically disables after reset. Use when diagnostics show corrupt state (negative values, 0% confidence with many samples).",
           "enable_dynamic_pint": "Accounts for heat from people, cooking, appliances varying by time. Night (23–06h): 40% (sleeping), Day (06–18h): 100% (normal), Evening (18–23h): 180% (cooking, TV). Improves prediction accuracy ~10–15%. Takes effect after 'Reset building model learning'."
         }
@@ -1112,7 +1112,7 @@
         "name": "DHW return temperature"
       },
       "measure_temperature_buffer_tank": {
-        "name": "Buffer tank temperature"
+        "name": "Buffer sensor (T10)"
       },
       "measure_temperature_total_outlet": {
         "name": "Total water outlet temperature"

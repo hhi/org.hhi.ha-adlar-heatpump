@@ -257,7 +257,7 @@
           "building_model_forgetting_factor": "⚠️ Avancé: Vitesse d'adaptation du modèle aux changements. Plus haut = plus stable, meilleure confiance. NE PAS modifier sauf problèmes d'apprentissage spécifiques. Plage 0.9985–0.9995. Défaut: 0.999. Prend effet immédiatement ; le modèle appris est conservé.",
           "building_profile": "C = Masse thermique (kWh/°C), UA = Perte chaleur (kW/°C), τ = Constante temps (heures). Sélectionner selon construction. Modèle s'adapte.",
           "building_model_emitter_type": "Valeur initiale du retard d'émission : le temps entre la chaleur fournie par la pompe à chaleur et la chaleur qui atteint la pièce. Radiateurs 30 min, plancher chauffant 180 min. Automatique utilise le mode de régulation (Positionnel – Radiateurs/Plancher chauffant), sinon le mode de la pompe à chaleur s'il distingue plancher et radiateurs. Le modèle du bâtiment apprend ensuite lui-même le retard réel (après environ 3 jours).",
-          "building_model_buffer_volume": "Volume d'un ballon tampon entre la pompe à chaleur et les émetteurs, en litres. 0 = pas de ballon tampon. Chaque litre ajoute 1 minute à la valeur initiale du retard d'émission. Le modèle du bâtiment apprend ensuite lui-même le retard réel.",
+          "building_model_buffer_volume": "Volume d'un ballon tampon sur le départ (outlet), entre la pompe à chaleur et les radiateurs ou le plancher chauffant, en litres. Pas de ballon, un ballon sur le retour (inlet) ou en cas de doute : laissez 0. Chaque litre ajoute 1 minute à la valeur initiale du retard d'émission. Le modèle du bâtiment apprend ensuite lui-même le retard réel.",
           "reset_building_model": "Activer pour réinitialiser tous paramètres bâtiment appris (C, UA, τ, g, P_int) et redémarrer apprentissage avec profil sélectionné. Se désactive automatiquement après reset. Utiliser quand diagnostic montre état corrompu (valeurs négatives, 0% confiance avec nombreux échantillons).",
           "enable_dynamic_pint": "Tient compte chaleur des personnes, cuisine, appareils selon heure. Nuit (23–06h): 40% (sommeil), Jour (06–18h): 100% (normal), Soir (18–23h): 180% (cuisine, TV). Améliore prévision ~10–15%. Prend effet après 'Réinitialiser l'apprentissage du modèle de bâtiment'."
         }
@@ -525,7 +525,7 @@
           "building_model_forgetting_factor": "⚠️ Avancé: Vitesse d'adaptation du modèle aux changements. Plus haut = plus stable, meilleure confiance. NE PAS modifier sauf problèmes d'apprentissage spécifiques. Plage 0.9985–0.9995. Défaut: 0.999. Prend effet immédiatement ; le modèle appris est conservé.",
           "building_profile": "C = Masse thermique (kWh/°C), UA = Perte chaleur (kW/°C), τ = Constante temps (heures). Sélectionner selon construction. Modèle s'adapte.",
           "building_model_emitter_type": "Valeur initiale du retard d'émission : le temps entre la chaleur fournie par la pompe à chaleur et la chaleur qui atteint la pièce. Radiateurs 30 min, plancher chauffant 180 min. Automatique utilise le mode de régulation (Positionnel – Radiateurs/Plancher chauffant), sinon le mode de la pompe à chaleur s'il distingue plancher et radiateurs. Le modèle du bâtiment apprend ensuite lui-même le retard réel (après environ 3 jours).",
-          "building_model_buffer_volume": "Volume d'un ballon tampon entre la pompe à chaleur et les émetteurs, en litres. 0 = pas de ballon tampon. Chaque litre ajoute 1 minute à la valeur initiale du retard d'émission. Le modèle du bâtiment apprend ensuite lui-même le retard réel.",
+          "building_model_buffer_volume": "Volume d'un ballon tampon sur le départ (outlet), entre la pompe à chaleur et les radiateurs ou le plancher chauffant, en litres. Pas de ballon, un ballon sur le retour (inlet) ou en cas de doute : laissez 0. Chaque litre ajoute 1 minute à la valeur initiale du retard d'émission. Le modèle du bâtiment apprend ensuite lui-même le retard réel.",
           "reset_building_model": "Activer pour réinitialiser tous paramètres bâtiment appris (C, UA, τ, g, P_int) et redémarrer apprentissage avec profil sélectionné. Se désactive automatiquement après reset. Utiliser quand diagnostic montre état corrompu (valeurs négatives, 0% confiance avec nombreux échantillons).",
           "enable_dynamic_pint": "Tient compte chaleur des personnes, cuisine, appareils selon heure. Nuit (23-06h): 40% (sommeil), Jour (06-18h): 100% (normal), Soir (18-23h): 180% (cuisine, TV). Améliore prévision ~10-15%. Prend effet après 'Réinitialiser l'apprentissage du modèle de bâtiment'."
         }
@@ -798,7 +798,7 @@
           "building_model_forgetting_factor": "⚠️ Avancé: Vitesse d'adaptation du modèle aux changements. Plus haut = plus stable, meilleure confiance. NE PAS modifier sauf problèmes d'apprentissage spécifiques. Plage 0.9985–0.9995. Défaut: 0.999. Prend effet immédiatement ; le modèle appris est conservé.",
           "building_profile": "C = Masse thermique (kWh/°C), UA = Perte chaleur (kW/°C), τ = Constante temps (heures). Sélectionner selon construction. Modèle s'adapte.",
           "building_model_emitter_type": "Valeur initiale du retard d'émission : le temps entre la chaleur fournie par la pompe à chaleur et la chaleur qui atteint la pièce. Radiateurs 30 min, plancher chauffant 180 min. Automatique utilise le mode de régulation (Positionnel – Radiateurs/Plancher chauffant), sinon le mode de la pompe à chaleur s'il distingue plancher et radiateurs. Le modèle du bâtiment apprend ensuite lui-même le retard réel (après environ 3 jours).",
-          "building_model_buffer_volume": "Volume d'un ballon tampon entre la pompe à chaleur et les émetteurs, en litres. 0 = pas de ballon tampon. Chaque litre ajoute 1 minute à la valeur initiale du retard d'émission. Le modèle du bâtiment apprend ensuite lui-même le retard réel.",
+          "building_model_buffer_volume": "Volume d'un ballon tampon sur le départ (outlet), entre la pompe à chaleur et les radiateurs ou le plancher chauffant, en litres. Pas de ballon, un ballon sur le retour (inlet) ou en cas de doute : laissez 0. Chaque litre ajoute 1 minute à la valeur initiale du retard d'émission. Le modèle du bâtiment apprend ensuite lui-même le retard réel.",
           "reset_building_model": "Activer pour réinitialiser tous paramètres bâtiment appris (C, UA, τ, g, P_int) et redémarrer apprentissage avec profil sélectionné. Se désactive automatiquement après reset. Utiliser quand diagnostic montre état corrompu (valeurs négatives, 0% confiance avec nombreux échantillons).",
           "enable_dynamic_pint": "Tient compte chaleur des personnes, cuisine, appareils selon heure. Nuit (23–06h): 40% (sommeil), Jour (06–18h): 100% (normal), Soir (18–23h): 180% (cuisine, TV). Améliore prévision ~10–15%. Prend effet après 'Réinitialiser l'apprentissage du modèle de bâtiment'."
         }
@@ -1112,7 +1112,7 @@
         "name": "Température de retour ECS"
       },
       "measure_temperature_buffer_tank": {
-        "name": "Température du ballon tampon"
+        "name": "Sonde tampon (T10)"
       },
       "measure_temperature_total_outlet": {
         "name": "Température de départ totale"

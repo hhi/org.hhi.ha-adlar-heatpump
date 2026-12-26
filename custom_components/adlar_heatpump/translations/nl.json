@@ -257,7 +257,7 @@
           "building_model_forgetting_factor": "⚠️ Geavanceerd: Hoe snel het model zich aanpast aan veranderingen. Hoger = stabieler, betere betrouwbaarheid. PAS NIET AAN tenzij je specifieke leerproblemen hebt. Bereik 0.9985–0.9995. Standaard: 0.999. Werkt direct; het geleerde model blijft behouden.",
           "building_profile": "C = Thermische massa (kWh/°C), UA = Warmteverlies (kW/°C), τ = Tijdconstante (uren). Selecteer op basis van constructie. Model past zich aan.",
           "building_model_emitter_type": "Startwaarde voor de afgiftevertraging: de tijd tussen de warmte die de warmtepomp levert en de warmte die de kamer bereikt. Radiatoren 30 min, vloerverwarming 180 min. Automatisch gebruikt de regelmodus (Positioneel – Radiatoren/Vloerverwarming), anders de modus van de warmtepomp als die vloer en radiatoren onderscheidt. Het gebouwmodel leert de werkelijke vertraging daarna zelf (na ongeveer 3 dagen).",
-          "building_model_buffer_volume": "Inhoud van een buffervat tussen de warmtepomp en de afgifte, in liter. 0 = geen buffervat. Elke liter telt 1 minuut op bij de startwaarde van de afgiftevertraging. Het gebouwmodel leert de werkelijke vertraging daarna zelf.",
+          "building_model_buffer_volume": "Inhoud van een buffervat in de aanvoer (outlet), tussen de warmtepomp en de radiatoren of vloerverwarming, in liter. Geen vat, een vat in de retour (inlet), of weet je het niet: laat 0 staan. Elke liter telt 1 minuut op bij de startwaarde van de afgiftevertraging. Het gebouwmodel leert de werkelijke vertraging daarna zelf.",
           "reset_building_model": "Schakel in om alle geleerde gebouwparameters (C, UA, τ, g, P_int) te resetten en opnieuw te beginnen met het geselecteerde gebouwprofiel. Schakelt automatisch uit na reset. Gebruik wanneer diagnostics corrupte state tonen (negatieve waarden, 0% confidence met veel samples).",
           "enable_dynamic_pint": "Houdt rekening met warmte van mensen, koken, apparaten per tijdstip. Nacht (23–06u): 40% (slapen), Dag (06–18u): 100% (normaal), Avond (18–23u): 180% (koken, TV). Verbetert voorspelling ~10–15%. Werkt pas na 'Reset gebouwmodel leren'."
         }
@@ -525,7 +525,7 @@
           "building_model_forgetting_factor": "⚠️ Geavanceerd: Hoe snel het model zich aanpast aan veranderingen. Hoger = stabieler, betere betrouwbaarheid. PAS NIET AAN tenzij je specifieke leerproblemen hebt. Bereik 0.9985–0.9995. Standaard: 0.999. Werkt direct; het geleerde model blijft behouden.",
           "building_profile": "C = Thermische massa (kWh/°C), UA = Warmteverlies (kW/°C), τ = Tijdconstante (uren). Selecteer op basis van constructie. Model past zich aan.",
           "building_model_emitter_type": "Startwaarde voor de afgiftevertraging: de tijd tussen de warmte die de warmtepomp levert en de warmte die de kamer bereikt. Radiatoren 30 min, vloerverwarming 180 min. Automatisch gebruikt de regelmodus (Positioneel – Radiatoren/Vloerverwarming), anders de modus van de warmtepomp als die vloer en radiatoren onderscheidt. Het gebouwmodel leert de werkelijke vertraging daarna zelf (na ongeveer 3 dagen).",
-          "building_model_buffer_volume": "Inhoud van een buffervat tussen de warmtepomp en de afgifte, in liter. 0 = geen buffervat. Elke liter telt 1 minuut op bij de startwaarde van de afgiftevertraging. Het gebouwmodel leert de werkelijke vertraging daarna zelf.",
+          "building_model_buffer_volume": "Inhoud van een buffervat in de aanvoer (outlet), tussen de warmtepomp en de radiatoren of vloerverwarming, in liter. Geen vat, een vat in de retour (inlet), of weet je het niet: laat 0 staan. Elke liter telt 1 minuut op bij de startwaarde van de afgiftevertraging. Het gebouwmodel leert de werkelijke vertraging daarna zelf.",
           "reset_building_model": "Schakel in om alle geleerde gebouwparameters (C, UA, τ, g, P_int) te resetten en opnieuw te beginnen met het geselecteerde gebouwprofiel. Schakelt automatisch uit na reset. Gebruik wanneer diagnostics corrupte state tonen (negatieve waarden, 0% confidence met veel samples).",
           "enable_dynamic_pint": "Houdt rekening met warmte van mensen, koken, apparaten per tijdstip. Nacht (23-06u): 40% (slapen), Dag (06-18u): 100% (normaal), Avond (18-23u): 180% (koken, TV). Verbetert voorspelling ~10-15%. Werkt pas na 'Reset gebouwmodel leren'."
         }
@@ -798,7 +798,7 @@
           "building_model_forgetting_factor": "⚠️ Geavanceerd: Hoe snel het model zich aanpast aan veranderingen. Hoger = stabieler, betere betrouwbaarheid. PAS NIET AAN tenzij je specifieke leerproblemen hebt. Bereik 0.9985–0.9995. Standaard: 0.999. Werkt direct; het geleerde model blijft behouden.",
           "building_profile": "C = Thermische massa (kWh/°C), UA = Warmteverlies (kW/°C), τ = Tijdconstante (uren). Selecteer op basis van constructie. Model past zich aan.",
           "building_model_emitter_type": "Startwaarde voor de afgiftevertraging: de tijd tussen de warmte die de warmtepomp levert en de warmte die de kamer bereikt. Radiatoren 30 min, vloerverwarming 180 min. Automatisch gebruikt de regelmodus (Positioneel – Radiatoren/Vloerverwarming), anders de modus van de warmtepomp als die vloer en radiatoren onderscheidt. Het gebouwmodel leert de werkelijke vertraging daarna zelf (na ongeveer 3 dagen).",
-          "building_model_buffer_volume": "Inhoud van een buffervat tussen de warmtepomp en de afgifte, in liter. 0 = geen buffervat. Elke liter telt 1 minuut op bij de startwaarde van de afgiftevertraging. Het gebouwmodel leert de werkelijke vertraging daarna zelf.",
+          "building_model_buffer_volume": "Inhoud van een buffervat in de aanvoer (outlet), tussen de warmtepomp en de radiatoren of vloerverwarming, in liter. Geen vat, een vat in de retour (inlet), of weet je het niet: laat 0 staan. Elke liter telt 1 minuut op bij de startwaarde van de afgiftevertraging. Het gebouwmodel leert de werkelijke vertraging daarna zelf.",
           "reset_building_model": "Schakel in om alle geleerde gebouwparameters (C, UA, τ, g, P_int) te resetten en opnieuw te beginnen met het geselecteerde gebouwprofiel. Schakelt automatisch uit na reset. Gebruik wanneer diagnostics corrupte state tonen (negatieve waarden, 0% confidence met veel samples).",
           "enable_dynamic_pint": "Houdt rekening met warmte van mensen, koken, apparaten per tijdstip. Nacht (23–06u): 40% (slapen), Dag (06–18u): 100% (normaal), Avond (18–23u): 180% (koken, TV). Verbetert voorspelling ~10–15%. Werkt pas na 'Reset gebouwmodel leren'."
         }
@@ -1112,7 +1112,7 @@
         "name": "Warmwater retourtemperatuur"
       },
       "measure_temperature_buffer_tank": {
-        "name": "Buffervat temperatuur"
+        "name": "Buffersensor (T10)"
       },
       "measure_temperature_total_outlet": {
         "name": "Totaal uitlaattemperatuur water"
