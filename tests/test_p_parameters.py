@@ -11,7 +11,10 @@ from homeassistant.data_entry_flow import EVENT_DATA_ENTRY_FLOW_PROGRESSED, Flow
 
 from custom_components.adlar_heatpump import config_flow
 from custom_components.adlar_heatpump.config_flow import P_PARAMETERS_BY_STEP
+from custom_components.adlar_heatpump.lib.modbus.protocol import modbus_tcp_service
+from custom_components.adlar_heatpump.lib.modbus.protocol.modbus_tcp_service import ModbusResponseMismatchError
 from custom_components.adlar_heatpump.lib.modbus.services import modbus_connection_service
+from custom_components.adlar_heatpump.lib.modbus.services.register_actions import RegisterActionError
 from custom_components.adlar_heatpump.p_parameters import P_GROUPS, P_HINTS, P_START
 
 from . import test_aurora3_integration, test_tuya_integration
@@ -282,6 +285,117 @@ async def test_a_refused_value_stays_and_can_be_retried(hass, adlar, entry, monk
     result = await submit(hass, result, {"confirm": True})
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert adlar.get(P36) == 15
+
+
+NO_RESPONSE = TimeoutError("Timeout: No response received after 0 retries, continue with next request")
+WRONG_RESPONSE = ModbusResponseMismatchError("Modbus response mismatch: FC03 0x0120 (1 gevraagd, 19 ontvangen)", {})
+
+
+@pytest.fixture
+def failing(monkeypatch):
+    """Laat leespogingen mislukken: {P-nummer: fouten voor de eerste pogingen}. Geeft ook de pogingen terug."""
+    failures: dict[str, list[Exception]] = {}
+    attempts: list[str] = []
+    original = config_flow._read_p_parameter
+
+    async def read(actions, parameter):
+        attempts.append(parameter.label)
+        if failures.get(parameter.label):
+            cause = failures[parameter.label].pop(0)
+            raise RegisterActionError(500, str(cause)) from cause
+        return await original(actions, parameter)
+
+    monkeypatch.setattr(config_flow, "_read_p_parameter", read)
+    return failures, attempts
+
+
+@pytest.mark.parametrize("cause", [NO_RESPONSE, WRONG_RESPONSE])
+async def test_one_missed_response_is_read_again(hass, entry, writes, failing, cause):
+    failures, attempts = failing
+    failures["P32"] = [cause]
+    result = await open_step(hass, entry, "p_defrost")
+    assert not result["errors"]
+    assert shown(result) == {"p30": 0, "p31": 45, "p32": -5, "p35": 10, "p36": 12}
+    assert attempts == ["P30", "P31", "P32", "P32", "P35", "P36"]
+    assert writes == []
+
+
+async def test_silent_registers_are_left_out_and_the_rest_is_read(hass, entry, failing):
+    failures, attempts = failing
+    failures.update(P31=[NO_RESPONSE] * 2, P35=[NO_RESPONSE] * 2)  # niet na elkaar: P32 antwoordt wel
+    result = await open_step(hass, entry, "p_defrost")
+    assert list(shown(result)) == ["p30", "p32", "p36"]
+    assert result["errors"] == {"base": "p_unread"}
+    assert result["description_placeholders"] == {"unread": "P31, P35"}
+    assert attempts == ["P30", "P31", "P31", "P32", "P35", "P35", "P36"]
+
+
+async def test_two_silent_registers_in_a_row_stop_the_reading(hass, entry, failing):
+    failures, attempts = failing
+    failures.update(P31=[NO_RESPONSE] * 2, P32=[NO_RESPONSE] * 2)
+    result = await open_step(hass, entry, "p_defrost")
+    assert list(shown(result)) == ["p30"]
+    assert result["errors"] == {"base": "p_unread"}
+    assert result["description_placeholders"] == {"unread": "P31, P32, P35, P36"}
+    assert attempts == ["P30", "P31", "P31", "P32", "P32"]
+
+
+async def test_a_heat_pump_that_never_responds_does_not_open_the_page(hass, entry, failing):
+    failures, attempts = failing
+    failures.update({parameter.label: [NO_RESPONSE] * 2 for parameter in P_PARAMETERS_BY_STEP["p_defrost"]})
+    result = await open_step(hass, entry, "p_defrost")
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "p_not_read"
+    assert attempts == ["P30", "P30", "P31", "P31"]
+
+
+@pytest.mark.parametrize("message", ["Modbus session closed", "Connection refused or timeout: heat-pump:502"])
+async def test_a_lost_connection_is_not_tried_again(hass, entry, failing, message):
+    failures, attempts = failing
+    failures["P31"] = [ConnectionError(message)]
+    result = await open_step(hass, entry, "p_defrost")
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "p_not_read"
+    assert attempts == ["P30", "P31"]
+
+
+async def test_a_missed_response_after_writing_is_read_again(hass, adlar, entry, failing, writes):
+    failures, _ = failing
+    result = await open_step(hass, entry, "p_defrost")
+    result = await submit(hass, result, {**shown(result), "p36": 15})
+    failures["P36"] = [NO_RESPONSE]
+    result = await submit(hass, result, {"confirm": True})
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert writes == [(P36, 15)]  # alleen het lezen is herhaald
+
+
+@pytest.fixture
+def short_timeout(monkeypatch):
+    client = modbus_tcp_service.AsyncModbusTcpClient
+    monkeypatch.setattr(modbus_tcp_service, "AsyncModbusTcpClient",
+                        lambda *args, **kwargs: client(*args, **{**kwargs, "timeout": 0.3}))
+
+
+async def test_a_request_the_heat_pump_ignores_is_sent_again(hass, short_timeout, adlar, entry, monkeypatch):
+    """Dezelfde fout van begin tot eind: de nep-warmtepomp antwoordt de eerste keer te laat op P32."""
+    original = adlar.device.async_getValues
+    answered_late = asyncio.Event()
+    requests: list[int] = []
+
+    async def ignore_first(func_code, address, count=1):
+        if (address, count) == (P32, 1):
+            requests.append(address)
+            if len(requests) == 1:
+                await asyncio.sleep(0.6)
+                answered_late.set()
+        return await original(func_code, address, count)
+
+    monkeypatch.setattr(adlar.device, "async_getValues", ignore_first)
+    result = await open_step(hass, entry, "p_defrost")
+    assert not result["errors"]
+    assert shown(result) == {"p30": 0, "p31": 45, "p32": -5, "p35": 10, "p36": 12}
+    assert len(requests) == 2
+    await asyncio.wait_for(answered_late.wait(), 5)
 
 
 async def test_without_a_connection_the_page_does_not_open(hass, adlar, entry):

@@ -59,6 +59,10 @@ TUYA_REQUIRED = (CONF_DEVICE_ID, CONF_LOCAL_KEY, CONF_IP_ADDRESS)
 CONF_CONFIRM = "confirm"
 # Wachttijd tussen schrijven en teruglezen, zoals het expertdashboard van de Homey-app
 P_READ_BACK_DELAY_S = 1.5
+# Een drukke warmtepomp slaat soms een verzoek over of geeft het antwoord van een ander verzoek: nog één keer proberen
+P_RETRY_ERRORS: tuple[ModbusErrorCode, ...] = ("timeout", "mismatch")
+# Zoveel registers na elkaar zonder antwoord: de rest van de groep niet meer proberen
+P_MAX_SILENT_REGISTERS = 2
 P_PARAMETERS_BY_STEP = {step: p_parameters(numbers, P_PARAMETERS, P_PARAMETERS_EXTRA)
                         for step, numbers in P_GROUPS.items()}
 
@@ -289,7 +293,10 @@ class AdlarHeatpumpOptionsFlow(OptionsFlow):
         return runtime.device.register_actions()
 
     async def _read_p_parameters(self, parameters: list[PParameter]) -> bool:
-        """Leest de waarden één voor één. Meldt na elke poging de stand van de leesteller aan de opties-flow."""
+        """Leest de waarden één voor één. Meldt na elk register de stand van de leesteller aan de opties-flow.
+
+        Een register zonder antwoord wordt overgeslagen. Het lezen stopt als de verbinding weg is, en na
+        ``P_MAX_SILENT_REGISTERS`` registers zonder antwoord na elkaar; de rest geldt dan ook als niet gelezen."""
         title = self.config_entry.title
         try:
             actions = self._register_actions()
@@ -297,17 +304,26 @@ class AdlarHeatpumpOptionsFlow(OptionsFlow):
             _LOGGER.warning("%s: P-parameters not read: %s", title, err)
             return False
 
+        silent = 0
         for index, parameter in enumerate(parameters, start=1):
             started = perf_counter()
             try:
-                self._p_values[parameter] = await _read_p_parameter(actions, parameter)
+                self._p_values[parameter] = await _read_p_parameter_with_retry(actions, parameter, title)
             except RegisterActionError as err:
                 _LOGGER.warning("%s: %s (holding register %d) not read after %.2f s: %s",
                                 title, parameter.label, parameter.address, perf_counter() - started, err)
-                if isinstance(err.__cause__, OSError):  # geen verbinding of antwoord: de rest niet ook afwachten
+                error = _p_read_error(err)
+                if error == "disconnect":
                     return False
-                self._p_unread[parameter] = classify_error(err.__cause__ or err)
+                self._p_unread[parameter] = error
+                silent = silent + 1 if error == "timeout" else 0
+                if silent == P_MAX_SILENT_REGISTERS:
+                    _LOGGER.warning("%s: reading P-parameters stopped: no response to %d registers in a row",
+                                    title, silent)
+                    self._p_unread.update(dict.fromkeys(parameters[index:], error))
+                    break
             else:
+                silent = 0
                 _LOGGER.debug("%s: %s read in %.2f s", title, parameter.label, perf_counter() - started)
 
             if index < len(parameters):
@@ -331,7 +347,7 @@ class AdlarHeatpumpOptionsFlow(OptionsFlow):
         await asyncio.sleep(P_READ_BACK_DELAY_S)
         for parameter, value in list(self._p_changes.items()):
             try:
-                read = await _read_p_parameter(self._register_actions(), parameter)
+                read = await _read_p_parameter_with_retry(self._register_actions(), parameter, title)
             except (ConnectionError, RegisterActionError) as err:
                 _LOGGER.warning("%s: %s not read back: %s", title, parameter.label, err)
                 if isinstance(err, ConnectionError) or isinstance(err.__cause__, OSError):
@@ -391,6 +407,24 @@ def _coerce(item: dict, value: Any) -> Any:
 
 async def _read_p_parameter(actions: RegisterActions, parameter: PParameter) -> int:
     return (await actions.read_register(parameter.address, include_parameter_range=False))["rawValue"]
+
+
+def _p_read_error(err: RegisterActionError) -> ModbusErrorCode:
+    cause = err.__cause__ or err
+    if isinstance(cause, OSError) and not isinstance(cause, TimeoutError):
+        return "disconnect"  # ook "Niet verbonden" en "Connection refused or timeout"
+    return classify_error(cause)
+
+
+async def _read_p_parameter_with_retry(actions: RegisterActions, parameter: PParameter, title: str) -> int:
+    try:
+        return await _read_p_parameter(actions, parameter)
+    except RegisterActionError as err:
+        if _p_read_error(err) not in P_RETRY_ERRORS:
+            raise
+        _LOGGER.info("%s: %s (holding register %d) read again after: %s",
+                     title, parameter.label, parameter.address, err)
+    return await _read_p_parameter(actions, parameter)
 
 
 def _p_selector(parameter: PParameter, current: int) -> NumberSelector:
