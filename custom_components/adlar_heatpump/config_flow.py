@@ -9,11 +9,13 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from time import perf_counter
 from typing import Any
 
 import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry, ConfigEntryState, ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.core import callback
+from homeassistant.data_entry_flow import UnknownFlow
 from homeassistant.helpers.selector import (
     BooleanSelector,
     NumberSelector,
@@ -46,6 +48,7 @@ from .const import (
 from .driver_registry import DRIVERS, driver_of
 from .homey.device import SettingsError
 from .lib.modbus.protocol.adlar_modbus_registers import P_PARAMETERS, P_PARAMETERS_EXTRA
+from .lib.modbus.protocol.modbus_tcp_service import ModbusErrorCode, classify_error
 from .lib.modbus.services.register_actions import RegisterActionError, RegisterActions
 from .p_parameters import CONFIRM_STEP, MENU_STEP, P_GROUPS, PParameter, p_parameters
 
@@ -143,7 +146,9 @@ class AdlarHeatpumpOptionsFlow(OptionsFlow):
     """
 
     _p_values: dict[PParameter, int]  # zoals gelezen bij het openen van de stap
-    _p_unread: list[PParameter]
+    _p_unread: dict[PParameter, ModbusErrorCode]
+    _p_read_step: str | None = None
+    _p_read_task: asyncio.Task[bool] | None = None
     _p_changes: dict[PParameter, int]  # nog te schrijven
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
@@ -205,10 +210,14 @@ class AdlarHeatpumpOptionsFlow(OptionsFlow):
     async def _async_step_p_group(self, step_id: str, user_input: dict[str, Any] | None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         if user_input is None:
-            try:
-                await self._read_p_parameters(P_PARAMETERS_BY_STEP[step_id])
-            except ConnectionError as err:
-                _LOGGER.warning("%s: P-parameters not read: %s", self.config_entry.title, err)
+            if self._p_read_task is None or self._p_read_step != step_id:
+                self._p_read_step = step_id
+                self._p_values, self._p_unread = {}, {}
+                self._p_read_task = self.hass.async_create_task(
+                    self._read_p_parameters(P_PARAMETERS_BY_STEP[step_id]),
+                    "adlar_heatpump: read P-parameters", eager_start=False)
+                return await self.async_step_p_read()
+            if not self._p_read_task.result():
                 return self.async_abort(reason="p_not_read")
             shown: dict[str, Any] = {parameter.field: value for parameter, value in self._p_values.items()}
         else:
@@ -233,10 +242,23 @@ class AdlarHeatpumpOptionsFlow(OptionsFlow):
                   for parameter, current in self._p_values.items()}
         placeholders = None
         if self._p_unread:
-            errors["base"] = "p_unread"
+            errors["base"] = "p_unsupported" if set(self._p_unread.values()) == {"unsupported"} else "p_unread"
             placeholders = {"unread": ", ".join(parameter.label for parameter in self._p_unread)}
         return self.async_show_form(step_id=step_id, data_schema=vol.Schema(fields), errors=errors,
                                     description_placeholders=placeholders)
+
+    async def async_step_p_read(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        task, step_id = self._p_read_task, self._p_read_step
+        assert task is not None and step_id is not None
+        if task.done():
+            return self.async_show_progress_done(next_step_id=step_id)
+        placeholders = {"read": str(len(self._p_values)), "total": str(len(P_PARAMETERS_BY_STEP[step_id]))}
+        action = "p_reading"
+        if self._p_unread:
+            placeholders["unread"] = str(len(self._p_unread))
+            action = "p_reading_with_errors"
+        return self.async_show_progress(step_id="p_read", progress_action=action, progress_task=task,
+                                        description_placeholders=placeholders)
 
     async def async_step_p_confirm(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
@@ -266,20 +288,36 @@ class AdlarHeatpumpOptionsFlow(OptionsFlow):
             raise ConnectionError("integration not loaded")
         return runtime.device.register_actions()
 
-    async def _read_p_parameters(self, parameters: list[PParameter]) -> None:
-        """Leest de waarden vers uit de warmtepomp. Een parameter die deze warmtepomp niet kent, valt weg uit het
-        scherm; zonder verbinding of zonder één gelezen waarde gooit dit een ConnectionError."""
-        actions = self._register_actions()
-        self._p_values, self._p_unread = {}, []
-        for parameter in parameters:
+    async def _read_p_parameters(self, parameters: list[PParameter]) -> bool:
+        """Leest de waarden één voor één. Meldt na elke poging de stand van de leesteller aan de opties-flow."""
+        title = self.config_entry.title
+        try:
+            actions = self._register_actions()
+        except ConnectionError as err:
+            _LOGGER.warning("%s: P-parameters not read: %s", title, err)
+            return False
+
+        for index, parameter in enumerate(parameters, start=1):
+            started = perf_counter()
             try:
                 self._p_values[parameter] = await _read_p_parameter(actions, parameter)
             except RegisterActionError as err:
-                if isinstance(err.__cause__, OSError):  # geen verbinding of geen antwoord: de rest niet ook afwachten
-                    raise ConnectionError(str(err)) from err
-                self._p_unread.append(parameter)
-        if not self._p_values:
-            raise ConnectionError("no parameter could be read")
+                _LOGGER.warning("%s: %s (holding register %d) not read after %.2f s: %s",
+                                title, parameter.label, parameter.address, perf_counter() - started, err)
+                if isinstance(err.__cause__, OSError):  # geen verbinding of antwoord: de rest niet ook afwachten
+                    return False
+                self._p_unread[parameter] = classify_error(err.__cause__ or err)
+            else:
+                _LOGGER.debug("%s: %s read in %.2f s", title, parameter.label, perf_counter() - started)
+
+            if index < len(parameters):
+                # De flowmanager meldt gewijzigde placeholders aan het scherm. Bij de laatste lezing doet
+                # de automatische overgang van de voortgangsstap naar het formulier dit.
+                try:
+                    await self.hass.config_entries.options.async_configure(self.flow_id)
+                except UnknownFlow:
+                    return False  # het venster is gesloten
+        return bool(self._p_values)
 
     async def _write_p_parameters(self) -> None:
         """Schrijft de wijzigingen en leest ze terug; wat niet bevestigd is, blijft in ``_p_changes`` staan."""

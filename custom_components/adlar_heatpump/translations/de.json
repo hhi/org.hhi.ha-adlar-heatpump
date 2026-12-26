@@ -1039,6 +1039,9 @@
           "p106": "Bereich 10–60 °C."
         }
       },
+      "p_read": {
+        "title": "P-Parameter lesen"
+      },
       "p_confirm": {
         "title": "In die Wärmepumpe schreiben?",
         "description": "Diese Werte ändern sich:\n\n{changes}",
@@ -1055,13 +1058,18 @@
       "credentials_required": "Bitte Geräte-ID, lokalen Schlüssel und IP-Adresse eingeben.",
       "already_configured": "Diese Wärmepumpe ist bereits eingerichtet",
       "p_unread": "Die Wärmepumpe lieferte keinen Wert für: {unread}",
+      "p_unsupported": "Die Wärmepumpe hat die Registeradressen dieser P-Werte abgelehnt: {unread}.",
       "p_whole_number": "Geben Sie eine ganze Zahl ein",
       "p_out_of_range": "Dieser Wert liegt außerhalb des Bereichs",
       "p_not_confirmed": "Schalten Sie den Schalter ein, um die Werte zu schreiben",
       "p_not_written": "Die Wärmepumpe hat die obigen Werte nicht bestätigt. Andere Änderungen wurden geschrieben. Bestätigen Sie erneut, um es noch einmal zu versuchen, oder schließen Sie dieses Fenster."
     },
+    "progress": {
+      "p_reading": "Gelesen: {read} von {total} Registern.",
+      "p_reading_with_errors": "Gelesen: {read} von {total} Registern. Kein Wert für {unread}."
+    },
     "abort": {
-      "p_not_read": "Die P-Parameter konnten nicht gelesen werden: Es besteht keine Verbindung zur Wärmepumpe. Versuchen Sie es erneut, wenn die Verbindung wieder besteht."
+      "p_not_read": "Die P-Parameter konnten nicht gelesen werden. Der Modbus-Fehler steht im Home-Assistant-Protokoll."
     }
   },
   "entity": {

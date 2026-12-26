@@ -95,6 +95,16 @@ GROUP_DESCRIPTION = _t(
     "Zojuist gelezen uit de warmtepomp. Er wordt pas iets geschreven als je dat op het volgende scherm bevestigt.",
     "Soeben aus der Wärmepumpe gelesen. Geschrieben wird erst, wenn Sie auf dem nächsten Bildschirm bestätigen.",
     "Lu à l'instant dans la pompe à chaleur. Rien n'est écrit avant votre confirmation sur l'écran suivant.")
+P_READ_TITLE = _t("Reading P-parameters", "P-waarden lezen", "P-Parameter lesen", "Lecture des paramètres P")
+P_READ_PROGRESS = {
+    "p_reading": _t("Registers read: {read} of {total}.", "Gelezen: {read} van {total} registers.",
+                    "Gelesen: {read} von {total} Registern.", "Registres lus : {read} sur {total}."),
+    "p_reading_with_errors": _t(
+        "Registers read: {read} of {total}. No value for {unread}.",
+        "Gelezen: {read} van {total} registers. Geen waarde voor {unread}.",
+        "Gelesen: {read} von {total} Registern. Kein Wert für {unread}.",
+        "Registres lus : {read} sur {total}. Pas de valeur pour {unread}."),
+}
 CONFIRM_TITLE = _t("Write to the heat pump?", "Naar de warmtepomp schrijven?", "In die Wärmepumpe schreiben?",
                    "Écrire dans la pompe à chaleur ?")
 CONFIRM_DESCRIPTION = _t("These values will change:\n\n{changes}", "Deze waarden veranderen:\n\n{changes}",
@@ -133,6 +143,11 @@ P_ERRORS = {
     "p_unread": _t("The heat pump did not give a value for: {unread}", "De warmtepomp gaf geen waarde voor: {unread}",
                    "Die Wärmepumpe lieferte keinen Wert für: {unread}",
                    "La pompe à chaleur n'a pas donné de valeur pour : {unread}"),
+    "p_unsupported": _t(
+        "The heat pump rejected these register addresses: {unread}.",
+        "De warmtepomp accepteert de registeradressen voor deze P-waarden niet: {unread}.",
+        "Die Wärmepumpe hat die Registeradressen dieser P-Werte abgelehnt: {unread}.",
+        "La pompe à chaleur a rejeté les adresses de registre de ces paramètres P : {unread}."),
     "p_whole_number": _t("Enter a whole number", "Vul een heel getal in", "Geben Sie eine ganze Zahl ein",
                          "Saisissez un nombre entier"),
     "p_out_of_range": _t("This value is outside the range", "Deze waarde valt buiten het bereik",
@@ -152,14 +167,10 @@ P_ERRORS = {
 }
 P_ABORTS = {
     "p_not_read": _t(
-        "The P-parameters could not be read: there is no connection with the heat pump. Try again when the connection "
-        "is back.",
-        "De P-waarden zijn niet te lezen: er is geen verbinding met de warmtepomp. Probeer het opnieuw als de "
-        "verbinding terug is.",
-        "Die P-Parameter konnten nicht gelesen werden: Es besteht keine Verbindung zur Wärmepumpe. Versuchen Sie es "
-        "erneut, wenn die Verbindung wieder besteht.",
-        "Les paramètres P n'ont pas pu être lus : il n'y a pas de connexion avec la pompe à chaleur. Réessayez "
-        "une fois la connexion rétablie."),
+        "The P-parameters could not be read. See the Home Assistant logs for the Modbus error.",
+        "De P-waarden konden niet worden gelezen. In het logboek van Home Assistant staat de Modbus-fout.",
+        "Die P-Parameter konnten nicht gelesen werden. Der Modbus-Fehler steht im Home-Assistant-Protokoll.",
+        "Les paramètres P n’ont pas pu être lus. L’erreur Modbus figure dans les journaux de Home Assistant."),
 }
 
 
