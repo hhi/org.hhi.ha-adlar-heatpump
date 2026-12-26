@@ -61,28 +61,46 @@ SETTING_HINTS = {
         " and only then to the radiators or underfloor heating. With zone control this is often the case. Leave "
         "it at 0 if the water goes to the radiators or underfloor heating first, if you have no buffer tank, or "
         "if you do not know. With a tank in between, it takes longer for the heat to reach the room. The "
-        "integration starts with 1 extra minute per litre and then learns the actual time itself.",
+        "integration starts with 1 extra minute per litre. If 'Enable building model learning' is on, it then "
+        "learns the actual time itself.",
         "Vul de inhoud in liters alleen in als het warme water vanaf de warmtepomp eerst door het buffervat gaat "
         "en daarna pas naar de radiatoren of vloerverwarming. Bij een zoneregeling is dat vaak zo. Laat 0 staan "
         "als het water eerst naar de radiatoren of vloerverwarming gaat, als je geen buffervat hebt of als je het"
         " niet weet. Met een vat ertussen duurt het langer voordat de warmte in de kamer is. De integratie rekent"
-        " eerst met 1 minuut extra per liter en leert de werkelijke tijd daarna zelf.",
+        " eerst met 1 minuut extra per liter. Staat 'Gebouwmodel leren inschakelen' aan, dan leert ze de "
+        "werkelijke tijd daarna zelf.",
         "Tragen Sie den Inhalt in Litern nur ein, wenn das warme Wasser von der Wärmepumpe zuerst durch den "
         "Pufferspeicher fließt und erst danach zu den Heizkörpern oder zur Fußbodenheizung. Bei einer "
         "Zonenregelung ist das oft so. Lassen Sie 0 stehen, wenn das Wasser zuerst zu den Heizkörpern oder zur "
         "Fußbodenheizung fließt, wenn Sie keinen Pufferspeicher haben oder wenn Sie es nicht wissen. Mit einem "
         "Speicher dazwischen dauert es länger, bis die Wärme im Raum ist. Die Integration rechnet zunächst mit 1 "
-        "Minute zusätzlich pro Liter und lernt die tatsächliche Zeit danach selbst.",
+        "Minute zusätzlich pro Liter. Ist „Gebäudemodell-Lernen aktivieren“ eingeschaltet, lernt sie die "
+        "tatsächliche Zeit danach selbst.",
         "Saisissez le volume en litres uniquement si l'eau chaude de la pompe à chaleur passe d'abord par le "
         "ballon tampon, et seulement ensuite par les radiateurs ou le plancher chauffant. C'est souvent le cas "
         "avec une régulation par zones. Laissez 0 si l'eau va d'abord vers les radiateurs ou le plancher "
         "chauffant, si vous n'avez pas de ballon tampon ou si vous ne le savez pas. Avec un ballon entre les "
         "deux, la chaleur met plus de temps à arriver dans la pièce. L'intégration compte d'abord 1 minute de "
-        "plus par litre, puis apprend elle-même le temps réel."),
+        "plus par litre. Si « Activer l'apprentissage du modèle de bâtiment » est activé, elle apprend ensuite "
+        "elle-même le temps réel."),
 }
 
 # In Home Assistant is een flowkaart een actie en de app een integratie
 SETTING_HINTS_REPLACE = {
+    # Het leren staat standaard uit
+    "building_model_emitter_type": t(
+        (("The building model then learns the actual delay itself (after about 3 days).",
+          "If 'Enable building model learning' is on, the building "
+          "model then learns the actual delay itself (after about 3 days)."),),
+        (("Het gebouwmodel leert de werkelijke vertraging daarna zelf (na ongeveer 3 dagen).",
+          "Staat 'Gebouwmodel leren inschakelen' aan, dan leert het "
+          "gebouwmodel de werkelijke vertraging daarna zelf (na ongeveer 3 dagen)."),),
+        (("Das Gebäudemodell lernt die tatsächliche Verzögerung danach selbst (nach etwa 3 Tagen).",
+          "Ist „Gebäudemodell-Lernen aktivieren“ eingeschaltet, lernt "
+          "das Gebäudemodell die tatsächliche Verzögerung danach selbst (nach etwa 3 Tagen)."),),
+        (("Le modèle du bâtiment apprend ensuite lui-même le retard réel (après environ 3 jours).",
+          "Si « Activer l'apprentissage du modèle de bâtiment » est "
+          "activé, le modèle du bâtiment apprend ensuite lui-même le retard réel (après environ 3 jours)."),)),
     "price_input_interval": t(
         (("with the flow card", "with the action"), ("the app averages", "the integration averages")),
         (("met de flowkaart", "met de actie"), ("de app middelt", "de integratie middelt")),

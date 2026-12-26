@@ -106,8 +106,9 @@ en [configuratiehandleiding](https://github.com/hhi/org.hhi.adlar-heatpump/blob/
   ```
 
   Met een vat ertussen duurt het langer voordat de warmte in de kamer is. De integratie rekent eerst met 1 minuut
-  extra per liter en leert de werkelijke tijd daarna zelf. Die zie je bij de sensor *ML Afgiftevertraging*.
-  Het attribuut *Herkomst* van die sensor zegt of de waarde nog de *Startwaarde* is of al *Geleerd*.
+  extra per liter. Staat *Gebouwmodel leren inschakelen* aan, dan leert ze de werkelijke tijd daarna zelf. De
+  vertraging zie je bij de sensor *ML Afgiftevertraging*. Het attribuut *Herkomst* van die sensor zegt of de waarde
+  nog de *Startwaarde* is of al *Geleerd*.
 - Weigert de app een waarde, dan blijft de oude staan en staat de reden in het logboek.
 - *Adaptieve regeling aan* en *Regelmodus* zijn daarnaast een schakelaar en een keuzelijst op het apparaat
   (`switch.adlar_heatpump_<driver>_adaptive_control_enabled` en
