@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import pytest
 from homeassistant.components import persistent_notification
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 
 from custom_components.adlar_heatpump.const import DOMAIN
@@ -154,8 +154,12 @@ async def test_in_home_assistant_over_a_restart(hass: HomeAssistant, socket_enab
     adlar = FakeAdlar(aurora2_registers())
     await adlar.start()
     messages: list[str] = []
-    persistent_notification.async_register_callback(hass, lambda _type, items: messages.extend(
-        item["message"] for item in items.values()))
+
+    @callback
+    def record_messages(_type, items):
+        messages.extend(item["message"] for item in items.values())
+
+    persistent_notification.async_register_callback(hass, record_messages)
     switch_id = "switch.adlar_heatpump_modbus_adaptive_control_enabled"
     setpoint = "number.adlar_heatpump_modbus_target_temperature"
     entry = make_entry(adlar)
