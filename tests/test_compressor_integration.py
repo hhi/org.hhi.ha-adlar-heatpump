@@ -91,7 +91,7 @@ async def test_modbus_counts_starts_and_heat(hass: HomeAssistant, adlar: FakeAdl
     assert heat.attributes["device_class"] == "energy"
     assert heat.attributes["state_class"] == "total"  # ontdooien kan de stand verlagen
     assert hass.states.get("sensor.adlar_heatpump_modbus_adlar_compressor_starts_total").attributes[
-        "state_class"] == "total_increasing"
+        "state_class"] == "total"
     await restart(hass, entry, "modbus")
     assert entry.runtime_data.device.compressor_tracker.counters.heat_wh >= counters.heat_wh
 

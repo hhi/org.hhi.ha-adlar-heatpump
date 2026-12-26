@@ -109,7 +109,9 @@
           "aurora3_price_optimizer": "Energy Price Optimization",
           "aurora3_cop_optimizer": "COP Optimization",
           "aurora3_wind_solar": "Wind & Solar Correction",
-          "aurora3_experimental": "Experimental functions"
+          "aurora3_experimental": "Experimental functions",
+          "compressor_counters": "Compressor counters: starting values",
+          "p_parameters": "P-parameters (installer)"
         }
       },
       "modbus_connection": {
@@ -904,6 +906,145 @@
         "data_description": {
           "experimental_zone_onoff": "Lets the on/off switch write zone control register 4-2101 (0 = space heating and cooling off). Hot water is switched separately. Not yet confirmed on all installations."
         }
+      },
+      "compressor_counters": {
+        "title": "Compressor counters: starting values",
+        "description": "The integration counts from the day it was installed. Enter here what the heat pump had done before that; the sensors Compressor starts (total) and Compressor running hours (total) add it to their own count. You can correct it at any time. Home Assistant shows the added amount as a one-time jump in the statistics of that day.",
+        "data": {
+          "compressor_starts_before": "Compressor starts before this integration",
+          "compressor_hours_before": "Compressor running hours before this integration"
+        },
+        "data_description": {
+          "compressor_starts_before": "Do you know today's total? Then enter that total minus what the integration has counted itself.",
+          "compressor_hours_before": "In hours, with at most one decimal."
+        }
+      },
+      "p_parameters": {
+        "title": "P-parameters (installer)",
+        "description": "These are the installer settings of the heat pump itself. A wrong value can make it work badly, switch off a protection or damage it. Only change what you know, and write down the old value.",
+        "menu_options": {
+          "p_pump": "Circulation pump and flow",
+          "p_temperature": "Water temperature",
+          "p_defrost": "Defrosting",
+          "p_compressor_fan": "Compressor and fan",
+          "p_limits": "Outdoor limits and external release"
+        },
+        "menu_option_descriptions": {
+          "p_pump": "P03, P29, P99, P100, P134, P146, P163, P260, P261",
+          "p_temperature": "P23, P24, P25, P26, P48, P116, P151",
+          "p_defrost": "P30, P31, P32, P35, P36",
+          "p_compressor_fan": "P68, P70, P88, P89, P169",
+          "p_limits": "P05, P21, P22, P105, P106"
+        }
+      },
+      "p_pump": {
+        "title": "Circulation pump and flow",
+        "description": "Just read from the heat pump. Nothing is written until you confirm on the next screen.",
+        "data": {
+          "p03": "P03 – Water flow switch",
+          "p29": "P29 – Antifreeze pump running time",
+          "p99": "P99 – Pump speed regulation temp diff",
+          "p100": "P100 – PWM pump minimum speed",
+          "p134": "P134 – Low water flow protection",
+          "p146": "P146 – Pump PWM range setting",
+          "p163": "P163 – Min pump speed feedback",
+          "p260": "P260 – Max DC pump speed",
+          "p261": "P261 – DC pump constant temp speed"
+        },
+        "data_description": {
+          "p03": "0 = enabled, 1 = disabled. Range 0–1, default 1.",
+          "p29": "Range 0–10 min, default 2 min.",
+          "p99": "Range 2–10 °C, default 5 °C.",
+          "p100": "Range 20–80%.",
+          "p134": "0 = protection off. Range 0–100 L/min.",
+          "p146": "Range 0–100 L/min.",
+          "p163": "Range 0–70%.",
+          "p260": "Range 50–99%.",
+          "p261": "Range 20–99%."
+        }
+      },
+      "p_temperature": {
+        "title": "Water temperature",
+        "description": "Just read from the heat pump. Nothing is written until you confirm on the next screen.",
+        "data": {
+          "p23": "P23 – Excessive temp diff alarm",
+          "p24": "P24 – Return water compensation",
+          "p25": "P25 – Outlet water compensation",
+          "p26": "P26 – H&C Hysteresis return differential value",
+          "p48": "P48 – Enable DHW tank temp sensor",
+          "p116": "P116 – Temp control mode",
+          "p151": "P151 – Return diff - hot water heat source"
+        },
+        "data_description": {
+          "p23": "Range 10–30 °C, default 20 °C.",
+          "p24": "Correction of sensor T6 (return). Range -10 to 10 °C, default 0 °C.",
+          "p25": "Correction of sensor T7 (supply). Range -10 to 10 °C, default 0 °C.",
+          "p26": "Range 0–10 °C, default 5 °C.",
+          "p48": "0 = disabled, 1 = enabled. Range 0–1, default 0.",
+          "p116": "0 = on T6 (return), 1 = on T7 (supply). Range 0–1, default 0.",
+          "p151": "Range 0–40 °C, default 0 °C."
+        }
+      },
+      "p_defrost": {
+        "title": "Defrosting",
+        "description": "Just read from the heat pump. Nothing is written until you confirm on the next screen.",
+        "data": {
+          "p30": "P30 – Defrost mode",
+          "p31": "P31 – Defrost accumulated threshold",
+          "p32": "P32 – Defrost entry coil temp",
+          "p35": "P35 – Max defrost time",
+          "p36": "P36 – Defrost exit coil temp"
+        },
+        "data_description": {
+          "p30": "0 = smart, 1 = timing, 2 = fast, 3 = dew point. Range 0–3, default 0.",
+          "p31": "Range 0–120, default 45.",
+          "p32": "Range -30 to 0 °C, default -5 °C.",
+          "p35": "Range 0–30 min, default 10 min.",
+          "p36": "Range 0–30 °C, default 12 °C."
+        }
+      },
+      "p_compressor_fan": {
+        "title": "Compressor and fan",
+        "description": "Just read from the heat pump. Nothing is written until you confirm on the next screen.",
+        "data": {
+          "p68": "P68 – DC fan heating max freq",
+          "p70": "P70 – DC fan cooling max freq",
+          "p88": "P88 – Silent mode compressor freq",
+          "p89": "P89 – Silent mode fan freq",
+          "p169": "P169 – Load shedding non-hot water start ratio"
+        },
+        "data_description": {
+          "p68": "Range 20–80 Hz.",
+          "p70": "Range 20–80 Hz.",
+          "p88": "Range 20–70 Hz.",
+          "p89": "Range 20–60 Hz.",
+          "p169": "Range 1–100%."
+        }
+      },
+      "p_limits": {
+        "title": "Outdoor limits and external release",
+        "description": "Just read from the heat pump. Nothing is written until you confirm on the next screen.",
+        "data": {
+          "p05": "P05 – Linkage switch (host)",
+          "p21": "P21 – Low temp unit prohibit start",
+          "p22": "P22 – E-heating start ambient",
+          "p105": "P105 – Cooling ambient temp limit",
+          "p106": "P106 – Heating ambient temp limit"
+        },
+        "data_description": {
+          "p05": "0 = enabled, 1 = disabled, 2 = thermostatic, 3 = heating thermostat. Range 0–3, default 0.",
+          "p21": "Range -40 to -10 °C, default -15 °C.",
+          "p22": "Range -15 to 40 °C, default 0 °C.",
+          "p105": "Range 10–60 °C.",
+          "p106": "Range 10–60 °C."
+        }
+      },
+      "p_confirm": {
+        "title": "Write to the heat pump?",
+        "description": "These values will change:\n\n{changes}",
+        "data": {
+          "confirm": "I have checked these values"
+        }
       }
     },
     "error": {
@@ -912,7 +1053,15 @@
       "diy_curve_unusable": "The DIY heating curve (L28/L29) cannot be used: the slope L28 is not negative, or the values fall outside the app curve (20–65 °C at −15 °C, 15–50 °C at +15 °C).",
       "host_required": "IP address is required",
       "credentials_required": "Please enter Device ID, Local Key, and IP Address.",
-      "already_configured": "This heat pump is already configured"
+      "already_configured": "This heat pump is already configured",
+      "p_unread": "The heat pump did not give a value for: {unread}",
+      "p_whole_number": "Enter a whole number",
+      "p_out_of_range": "This value is outside the range",
+      "p_not_confirmed": "Turn on the switch to write the values",
+      "p_not_written": "The heat pump did not confirm the values above. Other changes have been written. Confirm again to retry, or close this window."
+    },
+    "abort": {
+      "p_not_read": "The P-parameters could not be read: there is no connection with the heat pump. Try again when the connection is back."
     }
   },
   "entity": {

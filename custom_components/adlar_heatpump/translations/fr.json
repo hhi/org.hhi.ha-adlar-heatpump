@@ -109,7 +109,9 @@
           "aurora3_price_optimizer": "Optimisation du Prix de l'Énergie",
           "aurora3_cop_optimizer": "Optimisation COP",
           "aurora3_wind_solar": "Correction Vent & Solaire",
-          "aurora3_experimental": "Fonctions expérimentales"
+          "aurora3_experimental": "Fonctions expérimentales",
+          "compressor_counters": "Compteurs du compresseur : valeurs de départ",
+          "p_parameters": "Paramètres P (installateur)"
         }
       },
       "modbus_connection": {
@@ -904,6 +906,145 @@
         "data_description": {
           "experimental_zone_onoff": "Le bouton marche/arrêt écrit le registre de zone 4-2101 (0 = chauffage et refroidissement arrêtés). L'eau chaude est commandée séparément. Pas encore confirmé sur toutes les installations."
         }
+      },
+      "compressor_counters": {
+        "title": "Compteurs du compresseur : valeurs de départ",
+        "description": "L'intégration compte à partir du jour de son installation. Indiquez ici ce que la pompe à chaleur avait déjà fait auparavant ; les capteurs Démarrages du compresseur (total) et Heures de marche du compresseur (total) l'ajoutent à leur propre compte. Vous pouvez le corriger à tout moment. Home Assistant montre la différence comme un saut unique dans les statistiques de ce jour.",
+        "data": {
+          "compressor_starts_before": "Démarrages du compresseur avant cette intégration",
+          "compressor_hours_before": "Heures de marche du compresseur avant cette intégration"
+        },
+        "data_description": {
+          "compressor_starts_before": "Vous connaissez le total actuel ? Indiquez ce total moins ce que l'intégration a déjà compté elle-même.",
+          "compressor_hours_before": "En heures, avec une décimale au maximum."
+        }
+      },
+      "p_parameters": {
+        "title": "Paramètres P (installateur)",
+        "description": "Ce sont les réglages installateur de la pompe à chaleur elle-même. Une valeur erronée peut nuire à son fonctionnement, désactiver une protection ou l'endommager. Ne modifiez que ce que vous connaissez et notez l'ancienne valeur.",
+        "menu_options": {
+          "p_pump": "Circulateur et débit",
+          "p_temperature": "Température de l'eau",
+          "p_defrost": "Dégivrage",
+          "p_compressor_fan": "Compresseur et ventilateur",
+          "p_limits": "Limites extérieures et libération externe"
+        },
+        "menu_option_descriptions": {
+          "p_pump": "P03, P29, P99, P100, P134, P146, P163, P260, P261",
+          "p_temperature": "P23, P24, P25, P26, P48, P116, P151",
+          "p_defrost": "P30, P31, P32, P35, P36",
+          "p_compressor_fan": "P68, P70, P88, P89, P169",
+          "p_limits": "P05, P21, P22, P105, P106"
+        }
+      },
+      "p_pump": {
+        "title": "Circulateur et débit",
+        "description": "Lu à l'instant dans la pompe à chaleur. Rien n'est écrit avant votre confirmation sur l'écran suivant.",
+        "data": {
+          "p03": "P03 – Water flow switch",
+          "p29": "P29 – Antifreeze pump running time",
+          "p99": "P99 – Pump speed regulation temp diff",
+          "p100": "P100 – PWM pump minimum speed",
+          "p134": "P134 – Low water flow protection",
+          "p146": "P146 – Pump PWM range setting",
+          "p163": "P163 – Min pump speed feedback",
+          "p260": "P260 – Max DC pump speed",
+          "p261": "P261 – DC pump constant temp speed"
+        },
+        "data_description": {
+          "p03": "0 = activé, 1 = désactivé. Plage 0–1, par défaut 1.",
+          "p29": "Plage 0–10 min, par défaut 2 min.",
+          "p99": "Plage 2–10 °C, par défaut 5 °C.",
+          "p100": "Plage 20–80%.",
+          "p134": "0 = protection désactivée. Plage 0–100 L/min.",
+          "p146": "Plage 0–100 L/min.",
+          "p163": "Plage 0–70%.",
+          "p260": "Plage 50–99%.",
+          "p261": "Plage 20–99%."
+        }
+      },
+      "p_temperature": {
+        "title": "Température de l'eau",
+        "description": "Lu à l'instant dans la pompe à chaleur. Rien n'est écrit avant votre confirmation sur l'écran suivant.",
+        "data": {
+          "p23": "P23 – Excessive temp diff alarm",
+          "p24": "P24 – Return water compensation",
+          "p25": "P25 – Outlet water compensation",
+          "p26": "P26 – H&C Hysteresis return differential value",
+          "p48": "P48 – Enable DHW tank temp sensor",
+          "p116": "P116 – Temp control mode",
+          "p151": "P151 – Return diff - hot water heat source"
+        },
+        "data_description": {
+          "p23": "Plage 10–30 °C, par défaut 20 °C.",
+          "p24": "Correction du capteur T6 (retour). Plage -10 à 10 °C, par défaut 0 °C.",
+          "p25": "Correction du capteur T7 (départ). Plage -10 à 10 °C, par défaut 0 °C.",
+          "p26": "Plage 0–10 °C, par défaut 5 °C.",
+          "p48": "0 = désactivé, 1 = activé. Plage 0–1, par défaut 0.",
+          "p116": "0 = sur T6 (retour), 1 = sur T7 (départ). Plage 0–1, par défaut 0.",
+          "p151": "Plage 0–40 °C, par défaut 0 °C."
+        }
+      },
+      "p_defrost": {
+        "title": "Dégivrage",
+        "description": "Lu à l'instant dans la pompe à chaleur. Rien n'est écrit avant votre confirmation sur l'écran suivant.",
+        "data": {
+          "p30": "P30 – Defrost mode",
+          "p31": "P31 – Defrost accumulated threshold",
+          "p32": "P32 – Defrost entry coil temp",
+          "p35": "P35 – Max defrost time",
+          "p36": "P36 – Defrost exit coil temp"
+        },
+        "data_description": {
+          "p30": "0 = intelligent, 1 = minuté, 2 = rapide, 3 = point de rosée. Plage 0–3, par défaut 0.",
+          "p31": "Plage 0–120, par défaut 45.",
+          "p32": "Plage -30 à 0 °C, par défaut -5 °C.",
+          "p35": "Plage 0–30 min, par défaut 10 min.",
+          "p36": "Plage 0–30 °C, par défaut 12 °C."
+        }
+      },
+      "p_compressor_fan": {
+        "title": "Compresseur et ventilateur",
+        "description": "Lu à l'instant dans la pompe à chaleur. Rien n'est écrit avant votre confirmation sur l'écran suivant.",
+        "data": {
+          "p68": "P68 – DC fan heating max freq",
+          "p70": "P70 – DC fan cooling max freq",
+          "p88": "P88 – Silent mode compressor freq",
+          "p89": "P89 – Silent mode fan freq",
+          "p169": "P169 – Load shedding non-hot water start ratio"
+        },
+        "data_description": {
+          "p68": "Plage 20–80 Hz.",
+          "p70": "Plage 20–80 Hz.",
+          "p88": "Plage 20–70 Hz.",
+          "p89": "Plage 20–60 Hz.",
+          "p169": "Plage 1–100%."
+        }
+      },
+      "p_limits": {
+        "title": "Limites extérieures et libération externe",
+        "description": "Lu à l'instant dans la pompe à chaleur. Rien n'est écrit avant votre confirmation sur l'écran suivant.",
+        "data": {
+          "p05": "P05 – Linkage switch (host)",
+          "p21": "P21 – Low temp unit prohibit start",
+          "p22": "P22 – E-heating start ambient",
+          "p105": "P105 – Cooling ambient temp limit",
+          "p106": "P106 – Heating ambient temp limit"
+        },
+        "data_description": {
+          "p05": "0 = activé, 1 = désactivé, 2 = thermostatique, 3 = thermostat de chauffage. Plage 0–3, par défaut 0.",
+          "p21": "Plage -40 à -10 °C, par défaut -15 °C.",
+          "p22": "Plage -15 à 40 °C, par défaut 0 °C.",
+          "p105": "Plage 10–60 °C.",
+          "p106": "Plage 10–60 °C."
+        }
+      },
+      "p_confirm": {
+        "title": "Écrire dans la pompe à chaleur ?",
+        "description": "Ces valeurs vont changer :\n\n{changes}",
+        "data": {
+          "confirm": "J'ai vérifié ces valeurs"
+        }
       }
     },
     "error": {
@@ -912,7 +1053,15 @@
       "diy_curve_unusable": "La courbe de chauffe DIY (L28/L29) n'est pas utilisable : la pente L28 n'est pas négative, ou les valeurs sont hors de la courbe de l'app (20–65 °C à −15 °C, 15–50 °C à +15 °C).",
       "host_required": "L'adresse IP est requise",
       "credentials_required": "Veuillez saisir l'ID de l'appareil, la clé locale et l'adresse IP.",
-      "already_configured": "Cette pompe à chaleur est déjà configurée"
+      "already_configured": "Cette pompe à chaleur est déjà configurée",
+      "p_unread": "La pompe à chaleur n'a pas donné de valeur pour : {unread}",
+      "p_whole_number": "Saisissez un nombre entier",
+      "p_out_of_range": "Cette valeur est hors de la plage",
+      "p_not_confirmed": "Activez l'interrupteur pour écrire les valeurs",
+      "p_not_written": "La pompe à chaleur n'a pas confirmé les valeurs ci-dessus. Les autres modifications ont été écrites. Confirmez à nouveau pour réessayer, ou fermez cette fenêtre."
+    },
+    "abort": {
+      "p_not_read": "Les paramètres P n'ont pas pu être lus : il n'y a pas de connexion avec la pompe à chaleur. Réessayez une fois la connexion rétablie."
     }
   },
   "entity": {

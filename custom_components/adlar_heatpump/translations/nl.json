@@ -109,7 +109,9 @@
           "aurora3_price_optimizer": "Energieprijs Optimalisatie",
           "aurora3_cop_optimizer": "COP Optimalisatie",
           "aurora3_wind_solar": "Wind & Zonne-energie Correctie",
-          "aurora3_experimental": "Experimentele functies"
+          "aurora3_experimental": "Experimentele functies",
+          "compressor_counters": "Compressortellers: startwaarden",
+          "p_parameters": "P-waarden (installateur)"
         }
       },
       "modbus_connection": {
@@ -904,6 +906,145 @@
         "data_description": {
           "experimental_zone_onoff": "Laat de aan/uit-schakelaar zoneregister 4-2101 schrijven (0 = ruimteverwarming en -koeling uit). Tapwater wordt apart geschakeld. Nog niet op alle installaties bevestigd."
         }
+      },
+      "compressor_counters": {
+        "title": "Compressortellers: startwaarden",
+        "description": "De integratie telt vanaf de dag dat ze is geïnstalleerd. Vul hier in wat de warmtepomp daarvoor al had gedaan; de sensoren Compressorstarts (totaal) en Draaiuren compressor (totaal) tellen dat bij hun eigen telling op. Je kunt het altijd nog corrigeren. Home Assistant toont het verschil als een eenmalige sprong in de statistiek van die dag.",
+        "data": {
+          "compressor_starts_before": "Compressorstarts vóór deze integratie",
+          "compressor_hours_before": "Draaiuren compressor vóór deze integratie"
+        },
+        "data_description": {
+          "compressor_starts_before": "Weet je het totaal van nu? Vul dan dat totaal in min wat de integratie zelf al heeft geteld.",
+          "compressor_hours_before": "In uren, met hooguit één decimaal."
+        }
+      },
+      "p_parameters": {
+        "title": "P-waarden (installateur)",
+        "description": "Dit zijn de installateursinstellingen van de warmtepomp zelf. Een verkeerde waarde kan haar slecht laten werken, een beveiliging uitschakelen of schade geven. Wijzig alleen wat je kent, en noteer de oude waarde.",
+        "menu_options": {
+          "p_pump": "Circulatiepomp en debiet",
+          "p_temperature": "Watertemperatuur",
+          "p_defrost": "Ontdooien",
+          "p_compressor_fan": "Compressor en ventilator",
+          "p_limits": "Buitengrenzen en externe vrijgave"
+        },
+        "menu_option_descriptions": {
+          "p_pump": "P03, P29, P99, P100, P134, P146, P163, P260, P261",
+          "p_temperature": "P23, P24, P25, P26, P48, P116, P151",
+          "p_defrost": "P30, P31, P32, P35, P36",
+          "p_compressor_fan": "P68, P70, P88, P89, P169",
+          "p_limits": "P05, P21, P22, P105, P106"
+        }
+      },
+      "p_pump": {
+        "title": "Circulatiepomp en debiet",
+        "description": "Zojuist gelezen uit de warmtepomp. Er wordt pas iets geschreven als je dat op het volgende scherm bevestigt.",
+        "data": {
+          "p03": "P03 – Water flow switch",
+          "p29": "P29 – Antifreeze pump running time",
+          "p99": "P99 – Pump speed regulation temp diff",
+          "p100": "P100 – PWM pump minimum speed",
+          "p134": "P134 – Low water flow protection",
+          "p146": "P146 – Pump PWM range setting",
+          "p163": "P163 – Min pump speed feedback",
+          "p260": "P260 – Max DC pump speed",
+          "p261": "P261 – DC pump constant temp speed"
+        },
+        "data_description": {
+          "p03": "0 = ingeschakeld, 1 = uitgeschakeld. Bereik 0–1, standaard 1.",
+          "p29": "Bereik 0–10 min, standaard 2 min.",
+          "p99": "Bereik 2–10 °C, standaard 5 °C.",
+          "p100": "Bereik 20–80%.",
+          "p134": "0 = beveiliging uit. Bereik 0–100 L/min.",
+          "p146": "Bereik 0–100 L/min.",
+          "p163": "Bereik 0–70%.",
+          "p260": "Bereik 50–99%.",
+          "p261": "Bereik 20–99%."
+        }
+      },
+      "p_temperature": {
+        "title": "Watertemperatuur",
+        "description": "Zojuist gelezen uit de warmtepomp. Er wordt pas iets geschreven als je dat op het volgende scherm bevestigt.",
+        "data": {
+          "p23": "P23 – Excessive temp diff alarm",
+          "p24": "P24 – Return water compensation",
+          "p25": "P25 – Outlet water compensation",
+          "p26": "P26 – H&C Hysteresis return differential value",
+          "p48": "P48 – Enable DHW tank temp sensor",
+          "p116": "P116 – Temp control mode",
+          "p151": "P151 – Return diff - hot water heat source"
+        },
+        "data_description": {
+          "p23": "Bereik 10–30 °C, standaard 20 °C.",
+          "p24": "Correctie van sensor T6 (retour). Bereik -10 tot 10 °C, standaard 0 °C.",
+          "p25": "Correctie van sensor T7 (aanvoer). Bereik -10 tot 10 °C, standaard 0 °C.",
+          "p26": "Bereik 0–10 °C, standaard 5 °C.",
+          "p48": "0 = uitgeschakeld, 1 = ingeschakeld. Bereik 0–1, standaard 0.",
+          "p116": "0 = op T6 (retour), 1 = op T7 (aanvoer). Bereik 0–1, standaard 0.",
+          "p151": "Bereik 0–40 °C, standaard 0 °C."
+        }
+      },
+      "p_defrost": {
+        "title": "Ontdooien",
+        "description": "Zojuist gelezen uit de warmtepomp. Er wordt pas iets geschreven als je dat op het volgende scherm bevestigt.",
+        "data": {
+          "p30": "P30 – Defrost mode",
+          "p31": "P31 – Defrost accumulated threshold",
+          "p32": "P32 – Defrost entry coil temp",
+          "p35": "P35 – Max defrost time",
+          "p36": "P36 – Defrost exit coil temp"
+        },
+        "data_description": {
+          "p30": "0 = slim, 1 = op tijd, 2 = snel, 3 = dauwpunt. Bereik 0–3, standaard 0.",
+          "p31": "Bereik 0–120, standaard 45.",
+          "p32": "Bereik -30 tot 0 °C, standaard -5 °C.",
+          "p35": "Bereik 0–30 min, standaard 10 min.",
+          "p36": "Bereik 0–30 °C, standaard 12 °C."
+        }
+      },
+      "p_compressor_fan": {
+        "title": "Compressor en ventilator",
+        "description": "Zojuist gelezen uit de warmtepomp. Er wordt pas iets geschreven als je dat op het volgende scherm bevestigt.",
+        "data": {
+          "p68": "P68 – DC fan heating max freq",
+          "p70": "P70 – DC fan cooling max freq",
+          "p88": "P88 – Silent mode compressor freq",
+          "p89": "P89 – Silent mode fan freq",
+          "p169": "P169 – Load shedding non-hot water start ratio"
+        },
+        "data_description": {
+          "p68": "Bereik 20–80 Hz.",
+          "p70": "Bereik 20–80 Hz.",
+          "p88": "Bereik 20–70 Hz.",
+          "p89": "Bereik 20–60 Hz.",
+          "p169": "Bereik 1–100%."
+        }
+      },
+      "p_limits": {
+        "title": "Buitengrenzen en externe vrijgave",
+        "description": "Zojuist gelezen uit de warmtepomp. Er wordt pas iets geschreven als je dat op het volgende scherm bevestigt.",
+        "data": {
+          "p05": "P05 – Linkage switch (host)",
+          "p21": "P21 – Low temp unit prohibit start",
+          "p22": "P22 – E-heating start ambient",
+          "p105": "P105 – Cooling ambient temp limit",
+          "p106": "P106 – Heating ambient temp limit"
+        },
+        "data_description": {
+          "p05": "0 = ingeschakeld, 1 = uitgeschakeld, 2 = thermostatisch, 3 = verwarmingsthermostaat. Bereik 0–3, standaard 0.",
+          "p21": "Bereik -40 tot -10 °C, standaard -15 °C.",
+          "p22": "Bereik -15 tot 40 °C, standaard 0 °C.",
+          "p105": "Bereik 10–60 °C.",
+          "p106": "Bereik 10–60 °C."
+        }
+      },
+      "p_confirm": {
+        "title": "Naar de warmtepomp schrijven?",
+        "description": "Deze waarden veranderen:\n\n{changes}",
+        "data": {
+          "confirm": "Ik heb deze waarden gecontroleerd"
+        }
       }
     },
     "error": {
@@ -912,7 +1053,15 @@
       "diy_curve_unusable": "De DIY-stooklijn (L28/L29) is niet te gebruiken: de helling L28 is niet negatief, of de waarden vallen buiten de app-stooklijn (20–65 °C bij −15 °C, 15–50 °C bij +15 °C).",
       "host_required": "IP-adres is verplicht",
       "credentials_required": "Vul apparaat-ID, lokale sleutel en IP-adres in.",
-      "already_configured": "Deze warmtepomp is al ingesteld"
+      "already_configured": "Deze warmtepomp is al ingesteld",
+      "p_unread": "De warmtepomp gaf geen waarde voor: {unread}",
+      "p_whole_number": "Vul een heel getal in",
+      "p_out_of_range": "Deze waarde valt buiten het bereik",
+      "p_not_confirmed": "Zet de schakelaar aan om de waarden te schrijven",
+      "p_not_written": "De warmtepomp heeft de waarden hierboven niet bevestigd. Andere wijzigingen zijn wel geschreven. Bevestig nog een keer om het opnieuw te proberen, of sluit dit venster."
+    },
+    "abort": {
+      "p_not_read": "De P-waarden zijn niet te lezen: er is geen verbinding met de warmtepomp. Probeer het opnieuw als de verbinding terug is."
     }
   },
   "entity": {

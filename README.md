@@ -120,6 +120,9 @@ Naast de flowkaarten, met uitleg in *Ontwikkelhulpmiddelen → Acties*:
 > `write_register` en `tuya_send_command` schrijven rechtstreeks naar de warmtepomp, met alleen de controles die de
 > Homey-app ook doet. Bij Aurora III is dat alleen adres en waarde.
 
+De belangrijkste P-parameters van Aurora I/II via Modbus pas je zonder acties aan, met controle van het bereik:
+[P-waarden (installateur)](docs/werken-met-home-assistant.md#p-waarden-installateur).
+
 Heb je meer dan één warmtepomp gekoppeld, geef dan `config_entry_id` mee.
 
 ## Documentatie
