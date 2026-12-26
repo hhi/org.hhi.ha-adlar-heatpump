@@ -1317,7 +1317,16 @@
         "name": "Internal Heat Gains"
       },
       "adlar_building_emitter_delay": {
-        "name": "ML Emitter Delay"
+        "name": "ML Emitter Delay",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "start_value": "Start value",
+              "learned": "Learned"
+            }
+          }
+        }
       },
       "building_model_diagnostics": {
         "name": "Building Model Diagnostics"

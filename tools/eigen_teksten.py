@@ -2,6 +2,7 @@
 
 - ``CAPABILITY_TITLES``: vervangt de naam van een capability;
 - ``DRIVER_CAPABILITY_TITLES``: hetzelfde, maar alleen bij die driver;
+- ``STATE_ATTRIBUTES``: naam en waarden van een attribuut dat sensor.py bij een capability zet;
 - ``SETTING_VALUES``: vervangt de naam van een keuze;
 - ``SETTING_HINTS``: vervangt de hele toelichting bij een instelling;
 - ``SETTING_HINTS_REPLACE``: vervangt stukken van de toelichting bij een instelling;
@@ -29,6 +30,19 @@ DRIVER_CAPABILITY_TITLES = {
     "intelligent-heatpump-modbus": {
         "measure_temperature.buffer_tank": t("Buffer sensor (T10)", "Buffersensor (T10)", "Puffersensor (T10)",
                                              "Sonde tampon (T10)"),
+    },
+}
+
+# Homey zet achter de naam of de vertraging geleerd is; Home Assistant toont het als attribuut
+STATE_ATTRIBUTES = {
+    "adlar_building_emitter_delay": {
+        "source": {
+            "name": t("Source", "Herkomst", "Herkunft", "Origine"),
+            "state": {
+                "start_value": t("Start value", "Startwaarde", "Startwert", "Valeur initiale"),
+                "learned": t("Learned", "Geleerd", "Gelernt", "Valeur apprise"),
+            },
+        },
     },
 }
 

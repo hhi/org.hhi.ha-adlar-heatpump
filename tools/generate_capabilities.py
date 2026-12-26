@@ -170,6 +170,10 @@ def translation_item(entry: dict, lang: str) -> dict:
     item = {"name": entry["title"][lang]}
     if entry["type"] == "enum":
         item["state"] = {v["option"]: v["title"][lang] for v in entry["values"]}
+    if attributes := eigen_teksten.STATE_ATTRIBUTES.get(entry["id"]):
+        item["state_attributes"] = {
+            key: {"name": texts["name"][lang], "state": {value: title[lang] for value, title in texts["state"].items()}}
+            for key, texts in attributes.items()}
     return item
 
 

@@ -1317,7 +1317,16 @@
         "name": "Gains de Chaleur Internes"
       },
       "adlar_building_emitter_delay": {
-        "name": "Retard d'Émission ML"
+        "name": "Retard d'Émission ML",
+        "state_attributes": {
+          "source": {
+            "name": "Origine",
+            "state": {
+              "start_value": "Valeur initiale",
+              "learned": "Valeur apprise"
+            }
+          }
+        }
       },
       "building_model_diagnostics": {
         "name": "Diagnostics du modèle de bâtiment"

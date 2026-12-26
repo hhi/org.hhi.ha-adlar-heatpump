@@ -1317,7 +1317,16 @@
         "name": "Interne Warmtewinst"
       },
       "adlar_building_emitter_delay": {
-        "name": "ML Afgiftevertraging"
+        "name": "ML Afgiftevertraging",
+        "state_attributes": {
+          "source": {
+            "name": "Herkomst",
+            "state": {
+              "start_value": "Startwaarde",
+              "learned": "Geleerd"
+            }
+          }
+        }
       },
       "building_model_diagnostics": {
         "name": "Gebouwmodel Diagnostiek"

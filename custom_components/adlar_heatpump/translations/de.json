@@ -1317,7 +1317,16 @@
         "name": "Interne Wärmegewinne"
       },
       "adlar_building_emitter_delay": {
-        "name": "ML Wärmeabgabe-Verzögerung"
+        "name": "ML Wärmeabgabe-Verzögerung",
+        "state_attributes": {
+          "source": {
+            "name": "Herkunft",
+            "state": {
+              "start_value": "Startwert",
+              "learned": "Gelernt"
+            }
+          }
+        }
       },
       "building_model_diagnostics": {
         "name": "Gebäudemodell-Diagnostik"
