@@ -295,10 +295,12 @@ class BuildingModelService:
                          f"#{state['sampleCount']}/{_MIN_SAMPLES})")
         await self._update_capability_if_present("adlar_building_tau", model["tau"], {"title": tau_title})
 
-        source = ("building_model.emitter_delay_learned" if self._emitter_delay.get_diagnostics()["source"] == "learned"
-                  else "building_model.emitter_delay_start")
+        learned = self._emitter_delay.get_diagnostics()["source"] == "learned"
+        source = "building_model.emitter_delay_learned" if learned else "building_model.emitter_delay_start"
+        # `source` is er alleen in deze port: Home Assistant toont geen dynamische titel (sensor.py)
         await self._update_capability_if_present("adlar_building_emitter_delay", self._emitter_delay.get_delay_minutes(), {
-            "title": f"{homey.__('building_model.emitter_delay_title')} ({homey.__(source)})"})
+            "title": f"{homey.__('building_model.emitter_delay_title')} ({homey.__(source)})",
+            "source": "learned" if learned else "start_value"})
 
         now = datetime.fromtimestamp(node_compat.now_ms() / 1000, tz=UTC)
         zone = resolve_homey_timezone(homey)

@@ -42,6 +42,10 @@ underscore. Zo wordt `measure_temperature.outlet` van een Aurora I/II via Modbus
   het setpoint, de stooklijn, de bedrijfsmodus en *Binnentemperatuur gewenst*.
 - **Energie**: de kWh-sensoren lopen alleen op en kun je kiezen in het energiedashboard van Home Assistant. Kies daar
   niet *Geleverde warmte*: dat is warmte, geen stroom.
+- **Buffersensor (T10)** (Aurora I/II via Modbus) is de uitlezing van register 0x0074 van de warmtepomp, dat de
+  fabrikant *Buffer Tank Temp* noemt. Dit is alleen de temperatuur van het buffervat als de sensor daar ook in zit;
+  de integratie kan dat niet zien. De regeling gebruikt de waarde niet. Heb je er niets aan, schakel de entiteit
+  dan uit.
 - Capabilities die de Homey-app pas toevoegt als een functie aan staat, verschijnen in Home Assistant op dezelfde
   manier pas later.
 
@@ -91,6 +95,20 @@ en [configuratiehandleiding](https://github.com/hhi/org.hhi.adlar-heatpump/blob/
 
 - Een gewijzigde instelling werkt direct, zoals in Homey. Alleen de groepen *verbinding* en *pollen* starten de
   verbinding opnieuw.
+- **Buffervat** (gebouwmodel): vul de inhoud in liters alleen in als het warme water vanaf de warmtepomp eerst door
+  het buffervat gaat en daarna pas naar de radiatoren of vloerverwarming. Bij een zoneregeling is dat vaak zo.
+  Laat 0 staan als het water eerst naar de radiatoren of vloerverwarming gaat, als je geen buffervat hebt of als je
+  het niet weet.
+
+  ```text
+  Liters invullen:  warmtepomp → buffervat → radiatoren of vloer → terug
+  0 laten staan:    warmtepomp → radiatoren of vloer → buffervat → terug
+  ```
+
+  Met een vat ertussen duurt het langer voordat de warmte in de kamer is. De integratie rekent eerst met 1 minuut
+  extra per liter. Staat *Gebouwmodel leren inschakelen* aan, dan leert ze de werkelijke tijd daarna zelf. De
+  vertraging zie je bij de sensor *ML Afgiftevertraging*. Het attribuut *Herkomst* van die sensor zegt of de waarde
+  nog de *Startwaarde* is of al *Geleerd*.
 - Weigert de app een waarde, dan blijft de oude staan en staat de reden in het logboek.
 - *Adaptieve regeling aan* en *Regelmodus* zijn daarnaast een schakelaar en een keuzelijst op het apparaat
   (`switch.adlar_heatpump_<driver>_adaptive_control_enabled` en

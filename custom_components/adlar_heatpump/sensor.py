@@ -13,6 +13,8 @@ from .entity import CapabilityEntity, setup_capability_platform
 # HA-state is maximaal 255 tekens
 MAX_STATE_LENGTH = 255
 
+EMITTER_DELAY = "adlar_building_emitter_delay"
+
 # Homey-eenheid → (device class, state class)
 UNIT_CLASSES: dict[str, tuple[SensorDeviceClass | None, SensorStateClass]] = {
     "°C": (SensorDeviceClass.TEMPERATURE, SensorStateClass.MEASUREMENT),
@@ -73,4 +75,8 @@ class CapabilitySensor(CapabilityEntity, SensorEntity):
         value = self.capability_value
         if self._definition["type"] == "string" and isinstance(value, str) and len(value) > MAX_STATE_LENGTH:
             return {"value": value}
+        if self._capability == EMITTER_DELAY and self._device.has_capability(EMITTER_DELAY):
+            # In Homey staat achter de naam of de vertraging geleerd is; hier is dat een attribuut
+            if source := self._device.get_capability_options(EMITTER_DELAY).get("source"):
+                return {"source": source}
         return None
