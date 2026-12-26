@@ -126,8 +126,12 @@ Homey-app.
 
 - Als je een groep opent, leest de pagina de registers één voor één. De teller toont hoeveel waarden zijn gelezen
   en hoeveel registers de groep bevat. De uitlezing gebruikt dezelfde Modbus-verbinding als de periodieke metingen.
-- Een registeradres kan op jouw warmtepomp worden geweigerd. Dat veld wordt dan weggelaten. De logs van
-  Home Assistant tonen per leesfout het P-nummer, het registeradres, de wachttijd en de Modbus-fout.
+- Een drukke warmtepomp antwoordt niet altijd. De integratie probeert het register dan nog één keer. Lukt dat ook
+  niet, dan slaat ze het over en leest ze de rest. Antwoorden twee registers na elkaar niet, dan stopt ze met lezen.
+- Een registeradres kan op jouw warmtepomp worden geweigerd.
+- Het scherm noemt de P-waarden die niet gelezen zijn en laat die velden weg. Open de groep opnieuw om het nog eens te
+  proberen. De logs van Home Assistant tonen per leesfout het P-nummer, het registeradres, de wachttijd en de
+  Modbus-fout.
 - Na *Verzend* zie je eerst welke waarden veranderen. Pas als je dat bevestigt, schrijft de integratie, en alleen die
   waarden. Daarna leest ze ze terug; wat de warmtepomp niet bevestigt, blijft op het scherm staan.
 - Alleen beheerders van Home Assistant kunnen de pagina openen.
@@ -159,6 +163,9 @@ van de integratie kost dus geen geleerde gegevens.
 
 Na een herstart duurt het even tot de verbinding met de warmtepomp terug is. Een actie in die tijd geeft de melding
 dat de warmtepomp nog start; probeer het dan zo opnieuw.
+
+Ververs na een update ook de pagina van Home Assistant in je browser. Een pagina die al open stond, kent nieuwe teksten
+nog niet en laat ze weg.
 
 ## Overstappen van Homey
 
