@@ -1039,6 +1039,9 @@
           "p106": "Plage 10–60 °C."
         }
       },
+      "p_read": {
+        "title": "Lecture des paramètres P"
+      },
       "p_confirm": {
         "title": "Écrire dans la pompe à chaleur ?",
         "description": "Ces valeurs vont changer :\n\n{changes}",
@@ -1055,13 +1058,18 @@
       "credentials_required": "Veuillez saisir l'ID de l'appareil, la clé locale et l'adresse IP.",
       "already_configured": "Cette pompe à chaleur est déjà configurée",
       "p_unread": "La pompe à chaleur n'a pas donné de valeur pour : {unread}",
+      "p_unsupported": "La pompe à chaleur a rejeté les adresses de registre de ces paramètres P : {unread}.",
       "p_whole_number": "Saisissez un nombre entier",
       "p_out_of_range": "Cette valeur est hors de la plage",
       "p_not_confirmed": "Activez l'interrupteur pour écrire les valeurs",
       "p_not_written": "La pompe à chaleur n'a pas confirmé les valeurs ci-dessus. Les autres modifications ont été écrites. Confirmez à nouveau pour réessayer, ou fermez cette fenêtre."
     },
+    "progress": {
+      "p_reading": "Registres lus : {read} sur {total}.",
+      "p_reading_with_errors": "Registres lus : {read} sur {total}. Pas de valeur pour {unread}."
+    },
     "abort": {
-      "p_not_read": "Les paramètres P n'ont pas pu être lus : il n'y a pas de connexion avec la pompe à chaleur. Réessayez une fois la connexion rétablie."
+      "p_not_read": "Les paramètres P n’ont pas pu être lus. L’erreur Modbus figure dans les journaux de Home Assistant."
     }
   },
   "entity": {

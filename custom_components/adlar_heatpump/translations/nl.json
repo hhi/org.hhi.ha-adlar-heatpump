@@ -1039,6 +1039,9 @@
           "p106": "Bereik 10–60 °C."
         }
       },
+      "p_read": {
+        "title": "P-waarden lezen"
+      },
       "p_confirm": {
         "title": "Naar de warmtepomp schrijven?",
         "description": "Deze waarden veranderen:\n\n{changes}",
@@ -1055,13 +1058,18 @@
       "credentials_required": "Vul apparaat-ID, lokale sleutel en IP-adres in.",
       "already_configured": "Deze warmtepomp is al ingesteld",
       "p_unread": "De warmtepomp gaf geen waarde voor: {unread}",
+      "p_unsupported": "De warmtepomp accepteert de registeradressen voor deze P-waarden niet: {unread}.",
       "p_whole_number": "Vul een heel getal in",
       "p_out_of_range": "Deze waarde valt buiten het bereik",
       "p_not_confirmed": "Zet de schakelaar aan om de waarden te schrijven",
       "p_not_written": "De warmtepomp heeft de waarden hierboven niet bevestigd. Andere wijzigingen zijn wel geschreven. Bevestig nog een keer om het opnieuw te proberen, of sluit dit venster."
     },
+    "progress": {
+      "p_reading": "Gelezen: {read} van {total} registers.",
+      "p_reading_with_errors": "Gelezen: {read} van {total} registers. Geen waarde voor {unread}."
+    },
     "abort": {
-      "p_not_read": "De P-waarden zijn niet te lezen: er is geen verbinding met de warmtepomp. Probeer het opnieuw als de verbinding terug is."
+      "p_not_read": "De P-waarden konden niet worden gelezen. In het logboek van Home Assistant staat de Modbus-fout."
     }
   },
   "entity": {

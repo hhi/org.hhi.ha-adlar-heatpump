@@ -1039,6 +1039,9 @@
           "p106": "Range 10–60 °C."
         }
       },
+      "p_read": {
+        "title": "Reading P-parameters"
+      },
       "p_confirm": {
         "title": "Write to the heat pump?",
         "description": "These values will change:\n\n{changes}",
@@ -1055,13 +1058,18 @@
       "credentials_required": "Please enter Device ID, Local Key, and IP Address.",
       "already_configured": "This heat pump is already configured",
       "p_unread": "The heat pump did not give a value for: {unread}",
+      "p_unsupported": "The heat pump rejected these register addresses: {unread}.",
       "p_whole_number": "Enter a whole number",
       "p_out_of_range": "This value is outside the range",
       "p_not_confirmed": "Turn on the switch to write the values",
       "p_not_written": "The heat pump did not confirm the values above. Other changes have been written. Confirm again to retry, or close this window."
     },
+    "progress": {
+      "p_reading": "Registers read: {read} of {total}.",
+      "p_reading_with_errors": "Registers read: {read} of {total}. No value for {unread}."
+    },
     "abort": {
-      "p_not_read": "The P-parameters could not be read: there is no connection with the heat pump. Try again when the connection is back."
+      "p_not_read": "The P-parameters could not be read. See the Home Assistant logs for the Modbus error."
     }
   },
   "entity": {

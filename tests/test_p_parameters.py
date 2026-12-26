@@ -1,12 +1,13 @@
 """De installateurspagina met P-parameters: lezen, wijzigen na bevestiging en teruglezen, tegen de nep-Aurora II."""
 from __future__ import annotations
 
+import asyncio
 import json
 from pathlib import Path
 
 import pytest
-from homeassistant.core import HomeAssistant
-from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.data_entry_flow import EVENT_DATA_ENTRY_FLOW_PROGRESSED, FlowResultType
 
 from custom_components.adlar_heatpump import config_flow
 from custom_components.adlar_heatpump.config_flow import P_PARAMETERS_BY_STEP
@@ -24,7 +25,7 @@ fake = test_tuya_integration.fake
 _tuya = test_tuya_integration._tuya
 
 TRANSLATIONS = Path(config_flow.__file__).parent / "translations"
-P26, P30, P32, P36 = (P_START + number for number in (26, 30, 32, 36))
+P26, P30, P32, P35, P36 = (P_START + number for number in (26, 30, 32, 35, 36))
 DEFROST = {30: 0, 31: 45, 32: 0x10000 - 5, 35: 10, 36: 12}
 
 
@@ -59,7 +60,7 @@ def writes(adlar: FakeAdlar, monkeypatch):
     return received
 
 
-async def open_step(hass: HomeAssistant, entry, step: str):
+async def start_step(hass: HomeAssistant, entry, step: str):
     flow = hass.config_entries.options
     result = await flow.async_init(entry.entry_id)
     assert result["menu_options"][-1] == "p_parameters"
@@ -67,6 +68,13 @@ async def open_step(hass: HomeAssistant, entry, step: str):
     assert result["type"] is FlowResultType.MENU
     assert result["menu_options"] == list(P_GROUPS)
     return await flow.async_configure(result["flow_id"], {"next_step_id": step})
+
+
+async def open_step(hass: HomeAssistant, entry, step: str):
+    result = await start_step(hass, entry, step)
+    assert result["type"] is FlowResultType.SHOW_PROGRESS
+    await hass.async_block_till_done()
+    return await hass.config_entries.options.async_configure(result["flow_id"])
 
 
 def shown(result) -> dict:
@@ -107,7 +115,83 @@ def test_every_field_menu_and_error_has_a_text(lang):
     assert "{changes}" in options["step"]["p_confirm"]["description"]
     assert {"p_whole_number", "p_out_of_range", "p_not_confirmed", "p_not_written"} <= set(options["error"])
     assert "{unread}" in options["error"]["p_unread"]
+    assert "{unread}" in options["error"]["p_unsupported"]
+    assert options["step"]["p_read"]["title"]
+    assert all("{read}" in message and "{total}" in message for message in options["progress"].values())
+    assert "{unread}" in options["progress"]["p_reading_with_errors"]
     assert options["abort"]["p_not_read"]
+
+
+async def test_progress_reports_register_counts_without_restarting_reads(hass, entry, adlar, writes, monkeypatch):
+    del adlar.device.registers[P35]
+    queried: list[str] = []
+    held = {"P31": asyncio.Event(), "P36": asyncio.Event()}
+    started = {label: asyncio.Event() for label in held}
+    progressed: list[str] = []
+
+    @callback
+    def record_progress(event):
+        progressed.append(event.data["flow_id"])
+
+    hass.bus.async_listen(EVENT_DATA_ENTRY_FLOW_PROGRESSED, record_progress)
+    original = config_flow._read_p_parameter
+
+    async def hold_read(actions, parameter):
+        queried.append(parameter.label)
+        if parameter.label in held:
+            started[parameter.label].set()
+            await held[parameter.label].wait()
+        return await original(actions, parameter)
+
+    monkeypatch.setattr(config_flow, "_read_p_parameter", hold_read)
+    result = await start_step(hass, entry, "p_defrost")
+    assert result["type"] is FlowResultType.SHOW_PROGRESS
+    assert result["step_id"] == "p_read"
+    assert result["description_placeholders"] == {"read": "0", "total": "5"}
+    flow_id = result["flow_id"]
+    flow = hass.config_entries.options
+    try:
+        await asyncio.wait_for(started["P31"].wait(), 5)
+        await asyncio.sleep(0)
+        assert flow_id in progressed
+        result = await flow.async_configure(flow_id)
+        assert result["description_placeholders"] == {"read": "1", "total": "5"}
+        held["P31"].set()
+        await asyncio.wait_for(started["P36"].wait(), 5)
+        result = await flow.async_configure(flow_id)
+        assert result["progress_action"] == "p_reading_with_errors"
+        assert result["description_placeholders"] == {"read": "3", "total": "5", "unread": "1"}
+        assert queried == ["P30", "P31", "P32", "P35", "P36"]
+    finally:
+        for gate in held.values():
+            gate.set()
+    await hass.async_block_till_done()
+    result = await flow.async_configure(flow_id)
+    assert result["errors"] == {"base": "p_unsupported"}
+    assert result["description_placeholders"] == {"unread": "P35"}
+    assert list(shown(result)) == ["p30", "p31", "p32", "p36"]
+    assert writes == []
+
+
+async def test_closing_progress_cancels_the_read_task(hass, entry, writes, monkeypatch):
+    started = asyncio.Event()
+    cancelled = asyncio.Event()
+
+    async def hold_read(actions, parameter):
+        try:
+            started.set()
+            await asyncio.Event().wait()
+        finally:
+            cancelled.set()
+
+    monkeypatch.setattr(config_flow, "_read_p_parameter", hold_read)
+    result = await start_step(hass, entry, "p_defrost")
+    try:
+        await asyncio.wait_for(started.wait(), 5)
+    finally:
+        hass.config_entries.options.async_abort(result["flow_id"])
+    await asyncio.wait_for(cancelled.wait(), 5)
+    assert writes == []
 
 
 @pytest.mark.parametrize("step", P_GROUPS)
@@ -166,7 +250,7 @@ async def test_an_unknown_register_is_left_out_with_a_message(hass, adlar, entry
     del adlar.device.registers[P32]
     result = await open_step(hass, entry, "p_defrost")
     assert "p32" not in shown(result)
-    assert result["errors"] == {"base": "p_unread"}
+    assert result["errors"] == {"base": "p_unsupported"}
     assert result["description_placeholders"] == {"unread": "P32"}
     # De melding houdt het wijzigen van de andere waarden niet tegen
     result = await submit(hass, result, {**shown(result), "p36": 15})

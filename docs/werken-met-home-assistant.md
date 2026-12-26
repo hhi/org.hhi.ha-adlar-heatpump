@@ -106,7 +106,10 @@ Homey-app.
 > Een verkeerde waarde kan de warmtepomp slecht laten werken, een beveiliging uitschakelen of schade geven. Wijzig alleen
 > wat je kent, en noteer de oude waarde.
 
-- De pagina leest de waarden vers uit de warmtepomp als je een groep opent.
+- Als je een groep opent, leest de pagina de registers één voor één. De teller toont hoeveel waarden zijn gelezen
+  en hoeveel registers de groep bevat. De uitlezing gebruikt dezelfde Modbus-verbinding als de periodieke metingen.
+- Een registeradres kan op jouw warmtepomp worden geweigerd. Dat veld wordt dan weggelaten. De logs van
+  Home Assistant tonen per leesfout het P-nummer, het registeradres, de wachttijd en de Modbus-fout.
 - Na *Verzend* zie je eerst welke waarden veranderen. Pas als je dat bevestigt, schrijft de integratie, en alleen die
   waarden. Daarna leest ze ze terug; wat de warmtepomp niet bevestigt, blijft op het scherm staan.
 - Alleen beheerders van Home Assistant kunnen de pagina openen.

@@ -322,6 +322,7 @@ def p_steps(lang: str) -> dict:
                 parameter.field: p_parameters.hint(number, parameter, lang)
                 for number, parameter in zip(p_parameters.P_GROUPS[step], parameters, strict=True)},
         }
+    steps["p_read"] = {"title": p_parameters.P_READ_TITLE[lang]}
     steps[p_parameters.CONFIRM_STEP] = {
         "title": p_parameters.CONFIRM_TITLE[lang], "description": p_parameters.CONFIRM_DESCRIPTION[lang],
         "data": {"confirm": p_parameters.CONFIRM_FIELD[lang]}}
@@ -360,6 +361,7 @@ def write_translations() -> None:
         errors["already_configured"] = data["config"]["abort"]["already_configured"]
         errors.update({key: text[lang] for key, text in p_parameters.P_ERRORS.items()})
         data["options"] = {"step": steps, "error": errors,
+                           "progress": {key: text[lang] for key, text in p_parameters.P_READ_PROGRESS.items()},
                            "abort": {key: text[lang] for key, text in p_parameters.P_ABORTS.items()}}
         data["selector"] = selector
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
