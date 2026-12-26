@@ -95,9 +95,18 @@ en [configuratiehandleiding](https://github.com/hhi/org.hhi.adlar-heatpump/blob/
 
 - Een gewijzigde instelling werkt direct, zoals in Homey. Alleen de groepen *verbinding* en *pollen* starten de
   verbinding opnieuw.
-- **Buffervat** (gebouwmodel) is alleen bedoeld voor een vat in de aanvoer (outlet), tussen de warmtepomp en de radiatoren
-  of vloerverwarming. Zit het vat in de retour (inlet), of weet je het niet, laat dan 0 staan. Het is een
-  startwaarde: het gebouwmodel leert de vertraging daarna zelf, zie de sensor *ML Afgiftevertraging*.
+- **Buffervat** (gebouwmodel): vul de inhoud in liters alleen in als het warme water vanaf de warmtepomp eerst door
+  het buffervat gaat en daarna pas naar de radiatoren of vloerverwarming. Bij een zoneregeling is dat vaak zo.
+  Laat 0 staan als het water eerst naar de radiatoren of vloerverwarming gaat, als je geen buffervat hebt of als je
+  het niet weet.
+
+  ```text
+  Liters invullen:  warmtepomp → buffervat → radiatoren of vloer → terug
+  0 laten staan:    warmtepomp → radiatoren of vloer → buffervat → terug
+  ```
+
+  Met een vat ertussen duurt het langer voordat de warmte in de kamer is. De integratie rekent eerst met 1 minuut
+  extra per liter en leert de werkelijke tijd daarna zelf. Die zie je bij de sensor *ML Afgiftevertraging*.
 - Weigert de app een waarde, dan blijft de oude staan en staat de reden in het logboek.
 - *Adaptieve regeling aan* en *Regelmodus* zijn daarnaast een schakelaar en een keuzelijst op het apparaat
   (`switch.adlar_heatpump_<driver>_adaptive_control_enabled` en
