@@ -65,7 +65,7 @@ start met deze versie, dus niet over de hele levensduur van de pomp.
 | Draaiuren compressor (totaal) | Alleen de tijd met verbinding |
 | Gemiddelde looptijd (24u) | Hoelang de compressor per keer draaide, van de looptijden die in de laatste 24 uur eindigden; onbekend als dat er geen zijn |
 | Geleverde warmte (totaal) | Uit dezelfde metingen als de gemiddelde COP. Warmte voor het ontdooien gaat eraf, koelen telt niet mee |
-| Warmteafgifte | Het vermogen aan het water nu, bij verwarmen en bij koelen; 0 als de compressor stilstaat en tijdens het ontdooien |
+| Warmteafgifte | Het vermogen aan het water nu, bij verwarmen en bij koelen; 0 als de compressor stilstaat en tijdens het ontdooien, onbekend boven 40 kW (dan is een meting fout gelezen) |
 | Verschil aanvoer/retour (ΔT) | Aanvoer min retour, in K; negatief bij koelen en ontdooien |
 
 Zonder verbinding of terwijl Home Assistant opnieuw start, telt er niets. Draait de compressor ervoor en erna, dan is dat
