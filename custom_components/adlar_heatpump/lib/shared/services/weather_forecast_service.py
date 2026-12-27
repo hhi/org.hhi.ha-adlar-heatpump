@@ -256,8 +256,9 @@ class WeatherForecastService:
                 "delayHours": best_hour, "expectedCop": best_cop, "currentCop": current_cop,
                 "expectedTemp": best_temp, "currentTemp": current_outdoor_temp, "pctSavings": js_round(savings),
                 "trend": "rising",
-                "adviceText": (f"Wacht {js_str(best_hour)}u, {js_round(savings)}% zuiniger bij "
-                               f"{js_to_fixed_str(best_temp, 0)}°C{suffix}"),
+                "adviceText": self._device.homey.__("forecast_advice.wait", {
+                    "hours": js_str(best_hour), "percent": js_round(savings),
+                    "temperature": js_to_fixed_str(best_temp, 0)}) + suffix,
             }
 
         if pct_dropping >= threshold and trough_hour > 0:
@@ -266,8 +267,8 @@ class WeatherForecastService:
                 "delayHours": -trough_hour, "expectedCop": trough_cop, "currentCop": current_cop,
                 "expectedTemp": trough_temp, "currentTemp": current_outdoor_temp,
                 "pctSavings": -js_round(pct_dropping), "trend": "dropping",
-                "adviceText": (f"Verwarm nú, over {trough_hour}u {js_round(pct_dropping)}% minder rendement"
-                               f"{suffix}"),
+                "adviceText": self._device.homey.__("forecast_advice.heat_now", {
+                    "hours": trough_hour, "percent": js_round(pct_dropping)}) + suffix,
             }
         return self._build_stable_advice(current_outdoor_temp, current_cop)
 
@@ -276,7 +277,7 @@ class WeatherForecastService:
         suffix = self._get_defrost_suffix(current_temp, hourly[0].get("humidity") if hourly else None)
         return {"delayHours": 0, "expectedCop": current_cop, "currentCop": current_cop, "expectedTemp": current_temp,
                 "currentTemp": current_temp, "pctSavings": 0, "trend": "stable",
-                "adviceText": f"Geen forecast-voordeel{suffix}"}
+                "adviceText": self._device.homey.__("forecast_advice.no_benefit") + suffix}
 
     def _get_defrost_suffix(self, outdoor_temp: float, humidity: float | None) -> str:
         """Bijvoorbeeld " (❄️-9%)" als er genoeg geleerd is en de straf boven de weergavedrempel ligt."""

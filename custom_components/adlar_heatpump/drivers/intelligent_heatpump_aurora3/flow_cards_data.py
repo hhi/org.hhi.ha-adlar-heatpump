@@ -619,13 +619,13 @@ TRIGGERS = {'adaptive_simulation_update': {'title': {'en': 'Simulated temperatur
                           'tokens': ['mode', 'previous_mode']},
  'inlet_temperature_changed_aurora3': {'title': {'en': 'Inlet temperature changed',
                                                  'nl': 'Waterintredetemperatuur gewijzigd',
-                                                 'de': 'Vorlauftemperatur geändert',
+                                                 'de': 'Rücklauftemperatur geändert',
                                                  'fr': "Température d'entrée changée"},
                                        'hint': {'en': 'Triggers when water inlet temperature goes above or below a '
                                                       'specified level',
                                                 'nl': 'Wordt geactiveerd wanneer waterintredetemperatuur boven of '
                                                       'onder een bepaald niveau gaat',
-                                                'de': 'Wird ausgelöst, wenn die Vorlauftemperatur einen angegebenen '
+                                                'de': 'Wird ausgelöst, wenn die Rücklauftemperatur einen angegebenen '
                                                       'Schwellenwert über- oder unterschreitet',
                                                 'fr': "Se déclenche lorsque la température d'entrée d'eau dépasse ou "
                                                       "descend en dessous d'un niveau spécifié"},
@@ -662,13 +662,13 @@ TRIGGERS = {'adaptive_simulation_update': {'title': {'en': 'Simulated temperatur
                                        'tokens': ['current_temperature']},
  'inlet_temperature_value_changed_aurora3': {'title': {'en': 'Inlet temperature is changed',
                                                        'nl': 'Waterintredetemperatuur is veranderd',
-                                                       'de': 'Vorlauftemperatur hat sich geändert',
+                                                       'de': 'Rücklauftemperatur hat sich geändert',
                                                        'fr': "La température d'entrée a changé"},
                                              'hint': {'en': 'Triggers when water inlet temperature changes by at '
                                                             'least 0.5°C',
                                                       'nl': 'Wordt geactiveerd wanneer de waterintredetemperatuur '
                                                             'minimaal 0,5°C wijzigt',
-                                                      'de': 'Wird ausgelöst, wenn sich die Vorlauftemperatur um '
+                                                      'de': 'Wird ausgelöst, wenn sich die Rücklauftemperatur um '
                                                             'mindestens 0,5°C ändert',
                                                       'fr': "Se déclenche lorsque la température d'entrée d'eau "
                                                             "change d'au moins 0,5°C"},
@@ -735,14 +735,14 @@ TRIGGERS = {'adaptive_simulation_update': {'title': {'en': 'Simulated temperatur
                                     'tokens': ['current_monthly_cop', 'previous_monthly_cop', 'change']},
  'outlet_temperature_changed_aurora3': {'title': {'en': 'Outlet temperature changed',
                                                   'nl': 'Wateruittredetemperatuur gewijzigd',
-                                                  'de': 'Rücklauftemperatur geändert',
+                                                  'de': 'Vorlauftemperatur geändert',
                                                   'fr': 'Température de sortie changée'},
                                         'hint': {'en': 'Triggers when water outlet temperature goes above or below a '
                                                        'specified level',
                                                  'nl': 'Wordt geactiveerd wanneer wateruittredetemperatuur boven of '
                                                        'onder een bepaald niveau gaat',
-                                                 'de': 'Wird ausgelöst, wenn die Rücklauftemperatur einen '
-                                                       'angegebenen Schwellenwert über- oder unterschreitet',
+                                                 'de': 'Wird ausgelöst, wenn die Vorlauftemperatur einen angegebenen '
+                                                       'Schwellenwert über- oder unterschreitet',
                                                  'fr': "Se déclenche lorsque la température de sortie d'eau dépasse "
                                                        "ou descend en dessous d'un niveau spécifié"},
                                         'args': [{'name': 'condition',
@@ -778,13 +778,13 @@ TRIGGERS = {'adaptive_simulation_update': {'title': {'en': 'Simulated temperatur
                                         'tokens': ['current_temperature']},
  'outlet_temperature_value_changed_aurora3': {'title': {'en': 'Outlet temperature is changed',
                                                         'nl': 'Wateruittredetemperatuur is veranderd',
-                                                        'de': 'Rücklauftemperatur hat sich geändert',
+                                                        'de': 'Vorlauftemperatur hat sich geändert',
                                                         'fr': 'La température de sortie a changé'},
                                               'hint': {'en': 'Triggers when water outlet temperature changes by at '
                                                              'least 0.5°C',
                                                        'nl': 'Wordt geactiveerd wanneer de wateruittredetemperatuur '
                                                              'minimaal 0,5°C wijzigt',
-                                                       'de': 'Wird ausgelöst, wenn sich die Rücklauftemperatur um '
+                                                       'de': 'Wird ausgelöst, wenn sich die Vorlauftemperatur um '
                                                              'mindestens 0,5°C ändert',
                                                        'fr': "Se déclenche lorsque la température de sortie d'eau "
                                                              "change d'au moins 0,5°C"},

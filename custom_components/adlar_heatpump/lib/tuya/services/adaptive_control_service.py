@@ -14,9 +14,11 @@ een flow (in Home Assistant een automatisering).
 """
 from __future__ import annotations
 
+import asyncio
 import math
 from collections.abc import Callable
-from typing import Any
+from copy import deepcopy
+from typing import Any, Literal
 
 from ...shared import node_compat
 from ...shared.adaptive.building_model_learner import BUILDING_PROFILES
@@ -186,6 +188,8 @@ class AdaptiveControlService:
         self._decision_maker = WeightedDecisionMaker(dict(_DEFAULT_PRIORITIES))
         self._wind_correction = WindCorrectionService({"device": device, "logger": self._logger})
         self._defrost_learner = DefrostLearner({"logger": self._logger})
+        self._learned_state_restored = False
+        self._learned_state_lock = asyncio.Lock()
         self._weather_forecast = WeatherForecastService({"device": device, "logger": self._logger,
                                                          "defrostLearner": self._defrost_learner})
         # Open-Meteo als terugval voor zonnestraling en wind
@@ -301,10 +305,11 @@ class AdaptiveControlService:
 
             cop_state = device.get_store_value("cop_optimizer_state")
             if cop_state:
-                self._cop_optimizer.restore_state(cop_state)
+                self._cop_optimizer.restore_state(deepcopy(cop_state))
             defrost_state = device.get_store_value("defrost_learning_state")
             if defrost_state:
-                self._defrost_learner.restore_state(defrost_state)
+                self._defrost_learner.restore_state(deepcopy(defrost_state))
+            self._learned_state_restored = True
 
             await self._load_priority_settings()
             if self._is_enabled:
@@ -717,6 +722,7 @@ class AdaptiveControlService:
                         self._cop_optimizer.add_measurement({
                             "timestamp": node_compat.now_ms(), "outdoorTemp": outdoor, "supplyTemp": current_setpoint,
                             "cop": current_cop, "compressorFreq": frequency})
+                        await self._save_learned_state("cop_optimizer_state")
                 except Exception as err:  # noqa: BLE001
                     device.error("COP optimizer failed:", err)
             elif cop_enabled and not cop_calculation:
@@ -1027,6 +1033,7 @@ class AdaptiveControlService:
         if forecast and forecast["hourly"]:
             humidity = forecast["hourly"][0].get("humidity")
         self._defrost_learner.record_event(outdoor_temp, duration_sec, humidity)
+        await self._save_learned_state("defrost_learning_state")
         self._logger("AdaptiveControlService: Defrost event recorded", {
             "outdoorTemp": f"{_fixed(outdoor_temp, 1)}°C", "durationSec": f"{_fixed(duration_sec, 0)}s",
             "humidity": f"{js_str(humidity)}%" if humidity is not None else "unknown",
@@ -1458,6 +1465,17 @@ class AdaptiveControlService:
 
     # ── Opruimen en energieprijzen ────────────────────────────────────────────
 
+    async def _save_learned_state(self, key: Literal["cop_optimizer_state", "defrost_learning_state"]) -> None:
+        """Bewaar nieuwe metingen ook als Home Assistant zonder afsluiten stopt."""
+        async with self._learned_state_lock:
+            if not self._learned_state_restored:
+                return
+            learner = self._cop_optimizer if key == "cop_optimizer_state" else self._defrost_learner
+            try:
+                await self._device.set_store_value(key, deepcopy(learner.get_state()))
+            except Exception as err:  # noqa: BLE001
+                self._device.error(f"AdaptiveControlService: Failed to store {key}:", err)
+
     async def destroy(self) -> None:
         self._logger("AdaptiveControlService: Destroying service (all components)")
         device = self._device
@@ -1467,11 +1485,11 @@ class AdaptiveControlService:
         # De toestand van de optimalisatoren vóór het opruimen bewaren (kosten over een herstart heen)
         try:
             await device.set_store_value("energy_optimizer_state", self._energy_optimizer.get_state())
-            await device.set_store_value("cop_optimizer_state", self._cop_optimizer.get_state())
-            await device.set_store_value("defrost_learning_state", self._defrost_learner.get_state())
-            self._logger("AdaptiveControlService: Saved optimizer states before destroy")
         except Exception as err:  # noqa: BLE001
-            device.error("AdaptiveControlService: Error saving optimizer states during destroy:", err)
+            device.error("AdaptiveControlService: Error saving energy optimizer state during destroy:", err)
+        await self._save_learned_state("cop_optimizer_state")
+        await self._save_learned_state("defrost_learning_state")
+        self._learned_state_restored = False
         self._heating_controller.destroy()
         self._external_temperature.destroy()
         await self._building_model.destroy()

@@ -14,6 +14,7 @@ from pytest_homeassistant_custom_component.common import async_mock_service
 from custom_components.adlar_heatpump import device_condition, device_trigger
 from custom_components.adlar_heatpump.const import DOMAIN
 from custom_components.adlar_heatpump.flow_cards_data import ACTIONS, CONDITIONS, TRIGGERS
+from custom_components.adlar_heatpump.own_flow_cards import OWN_CONDITIONS, OWN_MODBUS_TRIGGERS
 
 from .fake_adlar import FakeAdlar
 from .test_integration import make_entry, wait_for
@@ -50,8 +51,8 @@ async def test_device_lists_triggers_and_conditions_with_the_card_fields(hass: H
     entry, _device, device_id = await setup(hass, adlar)
     triggers = (await async_get_device_automations(hass, DeviceAutomationType.TRIGGER, [device_id]))[device_id]
     conditions = (await async_get_device_automations(hass, DeviceAutomationType.CONDITION, [device_id]))[device_id]
-    assert {t["type"] for t in triggers if t["domain"] == DOMAIN} == set(TRIGGERS)
-    assert {c["type"] for c in conditions if c["domain"] == DOMAIN} == set(CONDITIONS)
+    assert {t["type"] for t in triggers if t["domain"] == DOMAIN} == {*TRIGGERS, *OWN_MODBUS_TRIGGERS}
+    assert {c["type"] for c in conditions if c["domain"] == DOMAIN} == {*CONDITIONS, *OWN_CONDITIONS["modbus"]}
 
     capabilities = await device_trigger.async_get_trigger_capabilities(
         hass, {"type": "inlet_temperature_changed_modbus"})

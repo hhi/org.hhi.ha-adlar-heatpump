@@ -1,5 +1,8 @@
-"""Capabilities die de Homey-app niet heeft; elke driver krijgt ze (compressor_tracker.py en water_heat.py
-in lib/shared/services).
+"""Capabilities die niet uit de hoofdrepo komen (tools/HOOFDREPO_VERSIE).
+
+- `OWN_CAPABILITIES`: elke driver krijgt ze (compressor_tracker.py en water_heat.py in lib/shared/services);
+- `OWN_MODBUS_CAPABILITIES`: alleen Aurora I/II via Modbus en Aurora III (oil_return_tracker.py), want Tuya geeft de
+  olieretour niet door.
 
 Zelfde velden als de gegenereerde capabilities_data.py, plus `deviceClass` en `stateClass` van Home Assistant.
 tools/generate_capabilities.py leest dit bestand voor de vertalingen; houd het daarom zonder imports uit de koppeling.
@@ -45,3 +48,12 @@ OWN_CAPABILITIES: dict[str, dict[str, Any]] = {entry["id"]: entry for entry in (
     _number("adlar_thermal_power", "kW", 2, "power", "measurement",
             "Heat output", "Warmteafgifte", "Wärmeabgabe", "Puissance thermique"),
 )}
+
+OWN_MODBUS_CAPABILITIES: dict[str, dict[str, Any]] = {
+    "adlar_state_oil_return": {
+        "id": "adlar_state_oil_return", "type": "boolean",
+        "title": {"en": "Oil return", "nl": "Olieretour", "de": "Ölrückführung", "fr": "Retour d’huile"},
+        "units": None, "decimals": None, "min": None, "max": None, "step": None, "setable": False,
+        "internalPower": False, "dynamic": True, "translationKey": "adlar_state_oil_return",
+    },
+}

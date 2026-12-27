@@ -125,7 +125,8 @@ class FakeDevice:
     """Nep-device voor de weerservice, gelijk aan dat in tools/golden_adaptive.ts."""
 
     def __init__(self, spec: dict) -> None:
-        self.homey = Homey(lambda: "Europe/Amsterdam")
+        # Het weeradvies van de hoofdrepo is hier nog alleen Nederlands; test_weather_advice_language.py doet de rest
+        self.homey = Homey(lambda: "Europe/Amsterdam", lambda: "nl")
         self._spec = spec
         self.values = dict(spec["values"])
         responses = [copy.deepcopy(r) for r in spec["responses"]]

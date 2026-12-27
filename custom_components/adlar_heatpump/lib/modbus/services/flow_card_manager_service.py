@@ -32,13 +32,14 @@ from ...shared.js_compat import (
     js_json_stringify,
     js_number,
     js_or,
-    js_parse_float,
     js_round,
     js_str,
     js_to_fixed,
     js_to_fixed_str,
 )
 from ...shared.seasonal_mode_calculator import get_current_season
+from ...shared.services.oil_return_tracker import OIL_RETURN_STATE
+from ...shared.utils.flow_number import parse_flow_number
 from ...shared.utils.preheat_calculator import estimate_pre_heat_duration
 from ...shared.utils.time_format import format_hour_minute, next_local_time, resolve_homey_timezone
 from ..protocol.adlar_enum_mappers import (
@@ -516,6 +517,9 @@ class FlowCardManagerService:
                 text = self._text(self._cap("adlar_fault_active")).strip()
                 return count > 0 or len(text) > 0
 
+            def oil_return_active(_args: Args) -> bool:
+                return self._cap(OIL_RETURN_STATE) is True
+
             def compressor_running(_args: Args) -> bool:
                 frequency = js_number(js_default(self._cap("measure_frequency.compressor_freq"), 0))
                 return self._cap("adlar_state_compressor_state") is True or frequency > 0
@@ -680,6 +684,7 @@ class FlowCardManagerService:
                 ("heating_curve_is_modbus", heating_curve_is),
                 ("fault_active_modbus", fault_active),
                 ("compressor_running_modbus", compressor_running),
+                ("oil_return_active_modbus", oil_return_active),
                 ("temperature_above_modbus", above("measure_temperature.ambient", "temperature")),
                 ("power_above_threshold_modbus", above("measure_power", "threshold")),
                 ("total_consumption_above_modbus", above("meter_power", "threshold")),
@@ -894,7 +899,8 @@ class FlowCardManagerService:
 
             async def calculate_curve_value(args: Args) -> dict:
                 self._logger("FlowCardManagerService: Calculate curve value action triggered", {"args": args})
-                value = js_parse_float(self._text(args.get("input_value")) if "input_value" in args else "undefined")
+                value = parse_flow_number(self._text(args.get("input_value")) if "input_value" in args
+                                          else "undefined")
                 if not math.isfinite(value):
                     raise ValueError(f"Invalid input value: '{self._text(args.get('input_value'))}'. "
                                      "Must be a number.")
@@ -906,8 +912,8 @@ class FlowCardManagerService:
             async def calculate_linear_heating_curve(args: Args) -> dict:
                 self._logger("FlowCardManagerService: Calculate linear heating curve action triggered",
                              {"args": args})
-                outdoor = js_parse_float(self._text(args.get("outdoor_temp")) if "outdoor_temp" in args
-                                         else "undefined")
+                outdoor = parse_flow_number(self._text(args.get("outdoor_temp")) if "outdoor_temp" in args
+                                            else "undefined")
                 if not math.isfinite(outdoor):
                     raise ValueError(f"Invalid outdoor temperature: '{self._text(args.get('outdoor_temp'))}'. "
                                      "Must be a number.")

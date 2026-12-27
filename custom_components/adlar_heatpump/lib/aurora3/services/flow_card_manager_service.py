@@ -30,13 +30,14 @@ from ...shared.js_compat import (
     js_json_stringify,
     js_number,
     js_or,
-    js_parse_float,
     js_round,
     js_str,
     js_to_fixed,
     js_to_fixed_str,
 )
 from ...shared.seasonal_mode_calculator import get_current_season
+from ...shared.services.oil_return_tracker import OIL_RETURN_STATE
+from ...shared.utils.flow_number import parse_flow_number
 from ...shared.utils.preheat_calculator import estimate_pre_heat_duration
 from ...shared.utils.time_format import format_hour_minute, next_local_time, resolve_homey_timezone
 from .performance_report_service import PerformanceReportService
@@ -339,6 +340,9 @@ class FlowCardManagerService:
                 text = self._text(self._cap("adlar_fault_active")).strip()
                 return count > 0 or len(text) > 0
 
+            def oil_return_active(_args: Args) -> bool:
+                return self._cap(OIL_RETURN_STATE) is True
+
             def compressor_running(_args: Args) -> bool:
                 frequency = js_number(js_default(self._cap("measure_frequency.compressor_freq"), 0))
                 return self._cap("adlar_compressor_on") is True or self._cap("adlar_state_compressor_state") is True \
@@ -503,6 +507,7 @@ class FlowCardManagerService:
                 ("dhw_heating_active", dhw_heating_active),
                 ("fault_active_aurora3", fault_active),
                 ("compressor_running_aurora3", compressor_running),
+                ("oil_return_active_aurora3", oil_return_active),
                 ("temperature_above_aurora3", above("measure_temperature.ambient", "temperature")),
                 ("power_above_threshold_aurora3", above("measure_power", "threshold")),
                 ("total_consumption_above_aurora3", above("meter_power", "threshold")),
@@ -717,7 +722,8 @@ class FlowCardManagerService:
 
             async def calculate_curve_value(args: Args) -> dict:
                 self._logger("FlowCardManagerService: Calculate curve value action triggered", {"args": args})
-                value = js_parse_float(self._text(args.get("input_value")) if "input_value" in args else "undefined")
+                value = parse_flow_number(self._text(args.get("input_value")) if "input_value" in args
+                                          else "undefined")
                 if not math.isfinite(value):
                     raise ValueError(f"Invalid input value: '{self._text(args.get('input_value'))}'. "
                                      "Must be a number.")

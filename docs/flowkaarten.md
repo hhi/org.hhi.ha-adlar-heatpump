@@ -38,8 +38,8 @@ die kaarten bestaan in Home Assistant. Voor de rest gebruik je de entiteiten: el
 
 | Homey | Home Assistant | Aurora I/II Modbus | Aurora III | Tuya |
 | --- | --- | --- | --- | --- |
-| Triggers | Apparaattriggers | 42 | 36 | 43 |
-| Voorwaarden | Apparaatvoorwaarden | 24 | 23 | 29 |
+| Triggers | Apparaattriggers | 44 | 38 | 43 |
+| Voorwaarden | Apparaatvoorwaarden | 25 | 24 | 29 |
 | Acties | Acties van de integratie | 16 | 12 | 16 |
 
 Daarnaast zijn er de negen acties om externe gegevens door te geven (`receive_external_*` en
@@ -108,6 +108,15 @@ conditions:
     type: compressor_running_modbus
     outcome: is
 ```
+
+### Olieretour
+
+Bij Aurora I/II via Modbus en bij Aurora III meldt de warmtepomp wanneer ze olie terugvoert naar de compressor. Daarvoor
+zijn er de triggers `oil_return_started` en `oil_return_stopped`, de voorwaarde `oil_return_active_modbus` of
+`oil_return_active_aurora3` en de binaire sensor *Olieretour*. Via Tuya geeft de warmtepomp dit niet door.
+
+De stand verandert pas na twee gelijke metingen, zodat één verkeerd gelezen waarde geen automatisering start. Loopt de
+olieretour al als Home Assistant start, dan toont de sensor dat, maar gaat de trigger niet af.
 
 ## Acties
 

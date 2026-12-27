@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+from custom_components.adlar_heatpump.driver_registry import DRIVERS
 from custom_components.adlar_heatpump.flows import option_key
 from custom_components.adlar_heatpump.services import DESCRIPTION_PLACEHOLDERS, SCHEMAS
 
@@ -72,3 +73,17 @@ def test_a_dropdown_accepts_the_key_and_the_homey_id_and_passes_the_homey_id_on(
     assert SCHEMAS["set_capacity"]({"capacity": value})["capacity"] == "H2"
     with pytest.raises(Exception):
         SCHEMAS["set_capacity"]({"capacity": "h9"})
+
+
+def test_german_trigger_names_match_the_sensors() -> None:
+    """Inlet is het water dat de warmtepomp in gaat (Rücklauf), outlet het water dat eruit komt (Vorlauf)."""
+    data = json.loads((COMPONENT / "translations" / "de.json").read_text())
+    sensors = data["entity"]["sensor"]
+    for side, word in (("inlet", "Rücklauftemperatur"), ("outlet", "Vorlauftemperatur")):
+        assert sensors[f"measure_temperature_{side}"]["name"].startswith(word)
+        names = {key: name for key, name in data["device_automation"]["trigger_type"].items()
+                 if key.startswith(f"{side}_temperature_") and "changed" in key}
+        assert len(names) == 5 and all(name.startswith(word) for name in names.values()), names
+        hints = [card["hint"]["de"] for driver in DRIVERS.values() for key, card in driver.triggers.items()
+                 if key in names]
+        assert hints and all(word in hint for hint in hints), hints

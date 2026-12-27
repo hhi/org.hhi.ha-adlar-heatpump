@@ -61,6 +61,7 @@ def python_snapshot(scenario: dict) -> dict:
     data = dataclasses.asdict(snap)
     data.pop("ts")
     data.pop("diagnostics")
+    data["status"].pop("oilReturn")  # nieuw in de hoofdrepo 3.19.0; zie test_oil_return.py
     if calc:
         data["diy"]["calcSetpoint"] = [calc(-7), calc(0)]
     # undefined valt in JSON weg; in Python is het None
