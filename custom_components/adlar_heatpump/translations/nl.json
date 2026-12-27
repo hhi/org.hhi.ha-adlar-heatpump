@@ -1626,6 +1626,9 @@
       },
       "adlar_disinfection_enabled": {
         "name": "Desinfectiefunctie ingeschakeld"
+      },
+      "adlar_state_oil_return": {
+        "name": "Olieretour"
       }
     },
     "number": {
@@ -2895,7 +2898,9 @@
       "performance_report_ready_aurora3": "Prestatierapport is beschikbaar",
       "suction_temperature_alert_aurora3": "Alarm zuiggastemperatuur",
       "tank_temperature_alert_aurora3": "Alarm tapwatertemperatuur",
-      "water_flow_alert_aurora3": "Water doorstroom alarm (Expert)"
+      "water_flow_alert_aurora3": "Water doorstroom alarm (Expert)",
+      "oil_return_started": "Olieretour is gestart",
+      "oil_return_stopped": "Olieretour is gestopt"
     },
     "condition_type": {
       "capacity_setting_is_modbus": "Warmwater curve instelling is",
@@ -2973,7 +2978,9 @@
       "temperature_above_aurora3": "Buitentemperatuur boven",
       "temperature_differential_aurora3": "Temperatuur verschil controle",
       "total_consumption_above_aurora3": "Totaalverbruik boven drempel",
-      "water_flow_rate_check_aurora3": "Water doorstroming controle"
+      "water_flow_rate_check_aurora3": "Water doorstroming controle",
+      "oil_return_active_modbus": "Olieretour is bezig",
+      "oil_return_active_aurora3": "Olieretour is bezig"
     },
     "extra_fields": {
       "capacity": "Instelling warmwater curve",

@@ -1,6 +1,8 @@
 """Fase 6 in Home Assistant: de flowkaarten als apparaattriggers, apparaatvoorwaarden en acties (besluit D)."""
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 import pytest
 import voluptuous as vol
 from homeassistant.components import automation
@@ -9,11 +11,12 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.setup import async_setup_component
-from pytest_homeassistant_custom_component.common import async_mock_service
+from pytest_homeassistant_custom_component.common import MockConfigEntry, async_mock_service
 
-from custom_components.adlar_heatpump import device_condition, device_trigger
+from custom_components.adlar_heatpump import device_condition, device_trigger, flows
 from custom_components.adlar_heatpump.const import DOMAIN
 from custom_components.adlar_heatpump.flow_cards_data import ACTIONS, CONDITIONS, TRIGGERS
+from custom_components.adlar_heatpump.own_flow_cards import OWN_CONDITIONS, OWN_MODBUS_TRIGGERS
 
 from .fake_adlar import FakeAdlar
 from .test_integration import make_entry, wait_for
@@ -50,8 +53,8 @@ async def test_device_lists_triggers_and_conditions_with_the_card_fields(hass: H
     entry, _device, device_id = await setup(hass, adlar)
     triggers = (await async_get_device_automations(hass, DeviceAutomationType.TRIGGER, [device_id]))[device_id]
     conditions = (await async_get_device_automations(hass, DeviceAutomationType.CONDITION, [device_id]))[device_id]
-    assert {t["type"] for t in triggers if t["domain"] == DOMAIN} == set(TRIGGERS)
-    assert {c["type"] for c in conditions if c["domain"] == DOMAIN} == set(CONDITIONS)
+    assert {t["type"] for t in triggers if t["domain"] == DOMAIN} == {*TRIGGERS, *OWN_MODBUS_TRIGGERS}
+    assert {c["type"] for c in conditions if c["domain"] == DOMAIN} == {*CONDITIONS, *OWN_CONDITIONS["modbus"]}
 
     capabilities = await device_trigger.async_get_trigger_capabilities(
         hass, {"type": "inlet_temperature_changed_modbus"})
@@ -67,6 +70,25 @@ async def test_device_lists_triggers_and_conditions_with_the_card_fields(hass: H
             "platform": "device", "domain": DOMAIN, "device_id": device_id,
             "type": "inlet_temperature_changed_modbus", "condition": "above", "temperature": 81})
     assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_the_heat_pump_of_a_device_is_found_without_deprecated_calls(hass: HomeAssistant, monkeypatch):
+    """Ook bij een oud apparaat-id dat van meer koppelingen was (bijvoorbeeld met een helper erbij)."""
+    entries = [MockConfigEntry(domain=domain, unique_id=unique_id)
+               for domain, unique_id in (("template", "x"), (DOMAIN, "modbus-192.0.2.1-1"), (DOMAIN, "tuya-1"))]
+    for entry in entries:
+        entry.add_to_hass(hass)
+    devices = {
+        "tuya": SimpleNamespace(identifiers={(DOMAIN, "tuya-1")}),
+        "met helper": SimpleNamespace(identifiers={("template", "x"), (DOMAIN, "modbus-192.0.2.1-1")}),
+        "ander": SimpleNamespace(identifiers={("template", "x")}),
+    }
+    # Zonder config_entries en config_entry_id: een aanroep daarvan geeft een fout
+    monkeypatch.setattr(flows.dr, "async_get", lambda _hass: SimpleNamespace(async_get=devices.get))
+    assert flows.entry_id_for_device(hass, "tuya") == entries[2].entry_id
+    assert flows.entry_id_for_device(hass, "met helper") == entries[1].entry_id
+    assert flows.entry_id_for_device(hass, "ander") is None
+    assert flows.entry_id_for_device(hass, "onbekend") is None
 
 
 async def test_trigger_condition_and_tokens_in_an_automation(hass: HomeAssistant, adlar: FakeAdlar):

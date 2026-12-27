@@ -7,7 +7,9 @@
 - ``SETTING_HINTS``: vervangt de hele toelichting bij een instelling;
 - ``SETTING_HINTS_REPLACE``: vervangt stukken van de toelichting bij een instelling;
 - ``ACTION_HINTS_REPLACE``: vervangt een stuk van de toelichting bij een actie;
-- ``LOCALES_REPLACE``: vervangt een stuk van een melding.
+- ``TRIGGER_TEXTS_SWAP``: verwisselt twee woorden in de naam en de toelichting van een trigger;
+- ``LOCALES_REPLACE``: vervangt een stuk van een melding;
+- ``EXTRA_LOCALES``: meldingen die de hoofdrepo nog niet heeft.
 
 Een id dat niet (meer) in de hoofdrepo staat, geeft bij het genereren een fout.
 """
@@ -135,6 +137,30 @@ ACTION_HINTS_REPLACE = {
 }
 
 
+# De hoofdrepo verwisselt vóór 3.18.0 Vorlauf (aanvoer, outlet) en Rücklauf (retour, inlet)
+TRIGGER_TEXTS_SWAP = {
+    f"{side}_temperature_{suffix}": {"de": ("Vorlauf", "Rücklauf")}
+    for side in ("inlet", "outlet")
+    for suffix in ("changed", "changed_modbus", "changed_aurora3", "value_changed", "value_changed_aurora3")
+}
+
+# Het weeradvies stond in de hoofdrepo vóór 3.18.0 altijd in het Nederlands
+EXTRA_LOCALES = {
+    "forecast_advice": {
+        "wait": t("Wait __hours__h, __percent__% more efficient at __temperature__°C",
+                  "Wacht __hours__u, __percent__% zuiniger bij __temperature__°C",
+                  "__hours__ Std. warten, __percent__ % effizienter bei __temperature__ °C",
+                  "Attendre __hours__ h, __percent__ % plus efficace à __temperature__ °C"),
+        "heat_now": t("Heat now, __percent__% less efficient in __hours__h",
+                      "Verwarm nú, over __hours__u __percent__% minder rendement",
+                      "Jetzt heizen, in __hours__ Std. __percent__ % weniger effizient",
+                      "Chauffer maintenant, __percent__ % moins efficace dans __hours__ h"),
+        "no_benefit": t("No benefit from the forecast", "Geen forecast-voordeel", "Kein Vorteil laut Prognose",
+                        "Aucun avantage selon les prévisions"),
+    },
+}
+
+
 def replaced(text: str, old: str, new: str, where: str) -> str:
     if old not in text:
         raise ValueError(f"{where}: '{old}' staat niet meer in de tekst")
@@ -172,10 +198,30 @@ def apply_to_action(action: str, card: dict) -> dict:
     return card
 
 
+def swapped(text: str, one: str, other: str, where: str) -> str:
+    """De twee woorden verwisseld, ook in een samenstelling (Vorlauftemperatur)."""
+    if one not in text and other not in text:
+        raise ValueError(f"{where}: '{one}' en '{other}' staan niet meer in de tekst")
+    return text.replace(one, "\0").replace(other, one).replace("\0", other)
+
+
+def apply_to_trigger(card_id: str, card: dict) -> dict:
+    """Een triggerkaart met de juiste woorden in naam en toelichting."""
+    for lang, (one, other) in TRIGGER_TEXTS_SWAP.get(card_id, {}).items():
+        for field in ("title", "hint"):
+            card[field][lang] = swapped(card[field][lang], one, other, f"{card_id}.{field} ({lang})")
+    return card
+
+
 def apply_to_locales(locales: dict) -> dict:
     """De teksten uit locales/<taal>.json, per taal, met de eigen meldingen."""
     for (section, key), languages in LOCALES_REPLACE.items():
         for lang, (old, new) in languages.items():
             texts = locales[lang][section]
             texts[key] = replaced(texts[key], old, new, f"{section}.{key} ({lang})")
+    for section, messages in EXTRA_LOCALES.items():
+        for lang, texts in locales.items():
+            if section in texts:
+                raise ValueError(f"{section} staat nu ook in de hoofdrepo ({lang}): haal het hier weg")
+            texts[section] = {key: text[lang] for key, text in messages.items()}
     return locales

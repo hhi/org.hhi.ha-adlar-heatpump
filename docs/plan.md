@@ -31,6 +31,7 @@ custom_components/adlar_heatpump/
   number.py, select.py, switch.py                 de instelbare capabilities (bediening)
   services.py                                     acties: de lees- en schrijfroutes van het Homey-expertdashboard
   own_settings.py                                 instellingen die de hoofdrepo niet heeft: startwaarden van de tellers
+  own_flow_cards.py                               triggers en voorwaarden die niet uit HOOFDREPO_VERSIE komen: de olieretour
   p_parameters.py                                 de P-parameters op de installateurspagina (Aurora I/II via Modbus)
   homey/device.py                                 vertaallaag: de Homey-device-API, homey.__ en homey.flow
   homey/capabilities_data.py                      capability-definities (gegenereerd)

@@ -362,6 +362,11 @@ LOCALES = {
             "readOnly": "This parameter limit bank is read-only.",
             "unconfirmedPosition": "parameter function unconfirmed",
             "unconfirmedPositionHelp": "Diagnostic bank position L61–L74. The recorded dump has limits 0..0 and corresponding flag bits 0; a parameter function is unconfirmed."
+        },
+        "forecast_advice": {
+            "wait": "Wait __hours__h, __percent__% more efficient at __temperature__°C",
+            "heat_now": "Heat now, __percent__% less efficient in __hours__h",
+            "no_benefit": "No benefit from the forecast"
         }
     },
     "nl": {
@@ -726,6 +731,11 @@ LOCALES = {
             "readOnly": "Deze grenswaardenbank is alleen-lezen.",
             "unconfirmedPosition": "parameterfunctie onbevestigd",
             "unconfirmedPositionHelp": "Diagnostische bankpositie L61–L74. In de vastgelegde dump zijn de grenzen 0..0 en de bijbehorende vlagbits 0; een parameterfunctie is niet bevestigd."
+        },
+        "forecast_advice": {
+            "wait": "Wacht __hours__u, __percent__% zuiniger bij __temperature__°C",
+            "heat_now": "Verwarm nú, over __hours__u __percent__% minder rendement",
+            "no_benefit": "Geen forecast-voordeel"
         }
     },
     "de": {
@@ -975,6 +985,11 @@ LOCALES = {
             "readOnly": "Diese Parametergrenzenbank ist schreibgeschützt.",
             "unconfirmedPosition": "Parameterfunktion unbestätigt",
             "unconfirmedPositionHelp": "Diagnostische Bankposition L61–L74. Der erfasste Dump enthält Grenzen 0..0 und zugehörige Flag-Bits 0; eine Parameterfunktion ist unbestätigt."
+        },
+        "forecast_advice": {
+            "wait": "__hours__ Std. warten, __percent__ % effizienter bei __temperature__ °C",
+            "heat_now": "Jetzt heizen, in __hours__ Std. __percent__ % weniger effizient",
+            "no_benefit": "Kein Vorteil laut Prognose"
         }
     },
     "fr": {
@@ -1224,6 +1239,11 @@ LOCALES = {
             "readOnly": "Cette banque de limites est en lecture seule.",
             "unconfirmedPosition": "fonction de paramètre non confirmée",
             "unconfirmedPositionHelp": "Position de banque de diagnostic L61–L74. Le relevé contient des limites 0..0 et des bits indicateurs correspondants à 0 ; la fonction de paramètre n’est pas confirmée."
+        },
+        "forecast_advice": {
+            "wait": "Attendre __hours__ h, __percent__ % plus efficace à __temperature__ °C",
+            "heat_now": "Chauffer maintenant, __percent__ % moins efficace dans __hours__ h",
+            "no_benefit": "Aucun avantage selon les prévisions"
         }
     }
 }

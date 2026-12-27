@@ -43,7 +43,9 @@ from ...lib.shared.adaptive.setpoint_range import (
     resolve_max_setpoint,
 )
 from ...lib.shared.js_compat import js_to_fixed_str
+from ...lib.shared.compressor_counters import DEFAULT_MAX_GAP_MS
 from ...lib.shared.services.compressor_tracker import CompressorTracker
+from ...lib.shared.services.oil_return_tracker import OIL_RETURN_STATE, OilReturnTracker, add_oil_return_capability
 from ...lib.shared.services.rolling_cop_calculator import RollingCOPCalculator
 from ...lib.shared.services.water_heat import add_water_heat_capabilities, update_water_heat
 from ...lib.shared.power_threshold_monitor import register_power_threshold_trigger
@@ -76,6 +78,9 @@ class AdlarModbusDevice(HomeyDevice):
         # Tijdstip van de laatste externe waarde per capability (flowkaarten, fase 6)
         self.external_data_timestamps: dict[str, int] = {}
         self.compressor_tracker = CompressorTracker(self)
+        self.oil_return_tracker = OilReturnTracker(
+            show=self._show_oil_return,
+            trigger=lambda card_id: self.homey.spawn(self.trigger_flow_card(card_id, {})))
 
     # ── Levensloop ─────────────────────────────────────────────────────────────
 
@@ -95,6 +100,7 @@ class AdlarModbusDevice(HomeyDevice):
         await self._restore_cop_data()
         await self.compressor_tracker.start()
         await add_water_heat_capabilities(self)
+        await add_oil_return_capability(self)
 
         # app.ts registerCustomCards: in de vertaallaag heeft elk device een eigen homey.flow
         register_power_threshold_trigger(self.homey.flow)
@@ -322,6 +328,22 @@ class AdlarModbusDevice(HomeyDevice):
             logger=self.log,
         )
 
+    # ── Olieretour ─────────────────────────────────────────────────────────────
+
+    def _show_oil_return(self, active: bool) -> None:
+        if self.has_capability(OIL_RETURN_STATE):
+            self.set_capability_value(OIL_RETURN_STATE, active)
+
+    def _oil_return_max_gap_ms(self) -> float:
+        """Een langer polling-interval dan gewoon is geen gat in de metingen."""
+        interval_s = min(_or(self.get_setting("poll_superfast_s"), 5), _or(self.get_setting("poll_fast_s"), 10))
+        return max(DEFAULT_MAX_GAP_MS, 3 * 1000 * interval_s)
+
+    def _observe_oil_return(self, snap: DataSnapshot) -> None:
+        # Alleen polls die het statusregister opnieuw lezen: een waarde uit de cache mag geen tweede meting zijn
+        if snap.sourcePollGroup in ("superfast", "fast"):
+            self.oil_return_tracker.observe(snap.status.oilReturn, self._oil_return_max_gap_ms())
+
     def apply_modbus_snapshot(self, snap: DataSnapshot) -> None:
         source = snap.sourcePollGroup
         sync_all = source is None or source == "manual"
@@ -362,14 +384,17 @@ class AdlarModbusDevice(HomeyDevice):
             set_("adlar_fault_shutdown", snap.status.faultShutdown)
             set_("adlar_state_compressor_state", snap.status.compressorOn)
             set_("adlar_state_defrost_state", snap.status.defrosting)
+        self._observe_oil_return(snap)
 
         if from_("medium"):
             set_("alarm_generic", len(snap.status.activeFaults) > 0)
 
-        if from_("once") and snap.version.programVersion:
+        # Eén keer per verbinding gelezen, maar die pollgroep meldt niets als een ander blok erin mislukt.
+        # De groep "medium" komt terug, dus de versies verschijnen dan alsnog.
+        if from_("once", "medium") and snap.version.programVersion:
             set_("adlar_firmware_mcu", snap.version.programVersion)
 
-        if from_("once") and snap.version.protocolVersionFormatted:
+        if from_("once", "medium") and snap.version.protocolVersionFormatted:
             set_("adlar_protocol_version", snap.version.protocolVersionFormatted)
 
         # Temperaturen

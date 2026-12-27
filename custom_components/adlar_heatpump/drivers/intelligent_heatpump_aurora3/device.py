@@ -35,6 +35,7 @@ from ...lib.shared.adaptive.setpoint_range import (
     is_setpoint_range_valid,
     resolve_max_setpoint,
 )
+from ...lib.shared.compressor_counters import DEFAULT_MAX_GAP_MS
 from ...lib.shared.services.water_heat import update_water_heat
 from ..intelligent_heatpump_modbus.device import AdlarModbusDevice, _num, _or, connection_fields
 from .capabilities_data import CAPABILITIES
@@ -214,6 +215,14 @@ class AdlarAurora3Device(AdlarModbusDevice):
 
     # ── Momentopname → capabilities (aangeroepen door de ServiceCoordinator) ───
 
+    def _oil_return_max_gap_ms(self) -> float:
+        return max(DEFAULT_MAX_GAP_MS, 3 * 1000 * _or(self.get_setting("poll_superfast_s"), 5))
+
+    def _observe_oil_return(self, snap: DataSnapshot) -> None:
+        # Bij Aurora III leest alleen de superfast-poll het statusregister (38)
+        if snap.sourcePollGroup == "superfast":
+            self.oil_return_tracker.observe(snap.status.oilReturn, self._oil_return_max_gap_ms())
+
     def apply_modbus_snapshot(self, snap: DataSnapshot) -> None:
         source = snap.sourcePollGroup
         sync_all = source is None or source == "manual"
@@ -276,6 +285,7 @@ class AdlarAurora3Device(AdlarModbusDevice):
             set_("adlar_sterilization", snap.status.sterilization)
             set_("adlar_state_compressor_state", snap.status.compressorOn)
             set_("adlar_state_defrost_state", snap.status.defrosting)
+        self._observe_oil_return(snap)
 
         # De storingsregisters (90-101) worden alleen bij de medium-poll gelezen
         if from_("medium"):

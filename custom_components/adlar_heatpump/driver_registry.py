@@ -2,7 +2,7 @@
 
 Een config entry heeft de driver in zijn data (``driver``); ontbreekt die, dan is het Modbus, zodat installaties van
 vóór fase 7 blijven werken. Per driver: het device, de capabilities, de instellingen en de flowkaarten, elk
-gegenereerd uit de hoofdrepo (tools/generate_*.py), plus wat alleen de koppeling heeft (own_capabilities.py en
+gegenereerd uit de hoofdrepo (tools/generate_*.py), plus wat daar niet uit komt (own_capabilities.py, own_flow_cards.py en
 own_settings.py).
 """
 from __future__ import annotations
@@ -25,7 +25,8 @@ from .drivers.intelligent_heatpump_aurora3 import settings_data as aurora3_setti
 from .drivers.intelligent_heatpump_aurora3.device import AdlarAurora3Device
 from .drivers.intelligent_heatpump_modbus.device import DRIVER_COMPOSE_CAPABILITIES, AdlarModbusDevice
 from .homey import capabilities_data as modbus_capabilities
-from .homey.own_capabilities import OWN_CAPABILITIES
+from .homey.own_capabilities import OWN_CAPABILITIES, OWN_MODBUS_CAPABILITIES
+from .own_flow_cards import OWN_CONDITIONS, OWN_MODBUS_TRIGGERS
 from .own_settings import OWN_SETTING_DEFAULTS, OWN_SETTINGS_GROUPS
 
 
@@ -55,12 +56,14 @@ class Driver:
 DRIVERS: dict[str, Driver] = {
     DRIVER_MODBUS: Driver(
         key=DRIVER_MODBUS, homey_id="intelligent-heatpump-modbus", model="Aurora I/II via Modbus",
-        device_class=AdlarModbusDevice, capabilities={**modbus_capabilities.CAPABILITIES, **OWN_CAPABILITIES},
+        device_class=AdlarModbusDevice,
+        capabilities={**modbus_capabilities.CAPABILITIES, **OWN_CAPABILITIES, **OWN_MODBUS_CAPABILITIES},
         initial_capabilities=DRIVER_COMPOSE_CAPABILITIES,
         settings_groups=[*modbus_settings.SETTINGS_GROUPS, *OWN_SETTINGS_GROUPS],
         setting_defaults={**modbus_settings.SETTING_DEFAULTS, **OWN_SETTING_DEFAULTS},
         config_entities=modbus_settings.CONFIG_ENTITIES, config_entity_keys=modbus_settings.CONFIG_ENTITY_KEYS,
-        triggers=modbus_cards.TRIGGERS, conditions=modbus_cards.CONDITIONS, actions=modbus_cards.ACTIONS,
+        triggers={**modbus_cards.TRIGGERS, **OWN_MODBUS_TRIGGERS},
+        conditions={**modbus_cards.CONDITIONS, **OWN_CONDITIONS["modbus"]}, actions=modbus_cards.ACTIONS,
         input_card_suffix="_modbus",
     ),
     DRIVER_TUYA: Driver(
@@ -76,12 +79,13 @@ DRIVERS: dict[str, Driver] = {
     DRIVER_AURORA3: Driver(
         key=DRIVER_AURORA3, homey_id="intelligent-heatpump-aurora3", model="Aurora III via Modbus",
         device_class=AdlarAurora3Device,
-        capabilities={**aurora3_capabilities.CAPABILITIES, **OWN_CAPABILITIES},
+        capabilities={**aurora3_capabilities.CAPABILITIES, **OWN_CAPABILITIES, **OWN_MODBUS_CAPABILITIES},
         initial_capabilities=AdlarAurora3Device.driver_compose_capabilities,
         settings_groups=[*aurora3_settings.SETTINGS_GROUPS, *OWN_SETTINGS_GROUPS],
         setting_defaults={**aurora3_settings.SETTING_DEFAULTS, **OWN_SETTING_DEFAULTS},
         config_entities=aurora3_settings.CONFIG_ENTITIES, config_entity_keys=aurora3_settings.CONFIG_ENTITY_KEYS,
-        triggers=aurora3_cards.TRIGGERS, conditions=aurora3_cards.CONDITIONS, actions=aurora3_cards.ACTIONS,
+        triggers={**aurora3_cards.TRIGGERS, **OWN_MODBUS_TRIGGERS},
+        conditions={**aurora3_cards.CONDITIONS, **OWN_CONDITIONS["aurora3"]}, actions=aurora3_cards.ACTIONS,
         input_card_suffix="_aurora3",
     ),
 }

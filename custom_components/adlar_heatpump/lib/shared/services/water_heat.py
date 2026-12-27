@@ -15,13 +15,15 @@ THERMAL_POWER = "adlar_thermal_power"
 CAPABILITIES = (WATER_DELTA_T, THERMAL_POWER)
 
 WATER_KJ_PER_LITER_K = 4.186
+# Zoveel warmte levert geen enkele ondersteunde warmtepomp: een hogere waarde is een leesfout (grens van de Homey-app)
+MAX_PLAUSIBLE_THERMAL_KW = 40
 
 
 def calculate_water_heat(data: Mapping[str, Any]) -> tuple[float | None, float | None]:
     """(aanvoer − retour in K, afgegeven vermogen in kW) uit de meetwaarden van de COP-berekening.
 
     Het vermogen is positief bij verwarmen en bij koelen, en 0 bij stilstand en ontdooien: water dat dan nog stroomt,
-    krijgt geen warmte van de warmtepomp. Zonder de nodige meting is het onbekend.
+    krijgt geen warmte van de warmtepomp. Zonder de nodige meting, of boven MAX_PLAUSIBLE_THERMAL_KW, is het onbekend.
     """
     inlet, outlet = data.get("inletTemperature"), data.get("outletTemperature")
     delta = None if inlet is None or outlet is None else outlet - inlet
@@ -32,6 +34,8 @@ def calculate_water_heat(data: Mapping[str, Any]) -> tuple[float | None, float |
         power = None
     else:
         power = flow / 60 * WATER_KJ_PER_LITER_K * abs(delta)
+        if power > MAX_PLAUSIBLE_THERMAL_KW:
+            power = None
     return tuple(value if value is not None and math.isfinite(value) else None for value in (delta, power))
 
 

@@ -163,6 +163,7 @@ class StatusSnapshot:
     compressorOn: bool
     # Reg 9 bit 2: de unit verwarmt nu tapwater.
     dhwActive: bool
+    oilReturn: bool
     activeFaults: list[str]
 
 
@@ -573,6 +574,7 @@ class Adlar3ModbusService(EventEmitter):
             sterilization=status_bit_set(reg38, STATUS_BITS["DISINFECTION"]),
             compressorOn=comp_freq > 0,
             dhwActive=(self.tcp.u16(CONFIG_REGISTERS["effectiveMode"]["address"]) & EFFECTIVE_MODE_BITS["DHW"]) != 0,
+            oilReturn=status_bit_set(reg38, STATUS_BITS["OIL_RETURN"]),
             activeFaults=active_faults,
         )
 

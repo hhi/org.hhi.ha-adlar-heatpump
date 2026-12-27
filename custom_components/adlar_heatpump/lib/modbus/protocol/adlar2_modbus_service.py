@@ -132,6 +132,7 @@ class StatusSnapshot:
     compressorOn: bool
     faultAlarm: bool
     faultShutdown: bool
+    oilReturn: bool
     activeFaults: list[str]
 
 
@@ -674,6 +675,7 @@ class Adlar2ModbusService(EventEmitter):
             compressorOn=compressor_on,
             faultAlarm=bool(status1 & STATUS_1_BITS["FAULT_ALARM"]),
             faultShutdown=bool(status1 & STATUS_1_BITS["FAULT_SHUTDOWN"]),
+            oilReturn=bool(status1 & STATUS_1_BITS["SYSTEM_OIL_RETURN"]),
             activeFaults=decode_faults(
                 self.tcp.u16(STATUS_REGISTER_MAP["faultState1"]["address"]),
                 self.tcp.u16(STATUS_REGISTER_MAP["faultState2"]["address"]),

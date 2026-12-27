@@ -16,7 +16,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.adlar_heatpump.const import DOMAIN
 from custom_components.adlar_heatpump.homey.capabilities_data import CAPABILITIES
-from custom_components.adlar_heatpump.homey.own_capabilities import OWN_CAPABILITIES
+from custom_components.adlar_heatpump.homey.own_capabilities import OWN_CAPABILITIES, OWN_MODBUS_CAPABILITIES
 from custom_components.adlar_heatpump.lib.modbus.services import modbus_connection_service
 from custom_components.adlar_heatpump.settings_data import CONFIG_ENTITIES
 
@@ -95,9 +95,9 @@ async def test_entities_follow_the_heat_pump(hass: HomeAssistant, adlar: FakeAdl
     registry = er.async_get(hass)
     entities = er.async_entries_for_config_entry(registry, entry.entry_id)
     # alle 117 + 7 interne vermogenscapabilities, die van de koppeling zelf, en de twee instellingen met een entiteit
-    assert len(entities) == len(CAPABILITIES) + len(OWN_CAPABILITIES) + len(CONFIG_ENTITIES)
-    assert {e.unique_id for e in entities} == {
-        f"{entry.entry_id}_{key}" for key in [*CAPABILITIES, *OWN_CAPABILITIES, *CONFIG_ENTITIES]}
+    keys = [*CAPABILITIES, *OWN_CAPABILITIES, *OWN_MODBUS_CAPABILITIES, *CONFIG_ENTITIES]
+    assert len(entities) == len(keys)
+    assert {e.unique_id for e in entities} == {f"{entry.entry_id}_{key}" for key in keys}
 
     outlet = hass.states.get("sensor.adlar_heatpump_modbus_measure_temperature_outlet")
     assert outlet.attributes["unit_of_measurement"] == "°C"
@@ -113,6 +113,17 @@ async def test_entities_follow_the_heat_pump(hass: HomeAssistant, adlar: FakeAdl
 
     assert await hass.config_entries.async_unload(entry.entry_id)
     assert entry.state is ConfigEntryState.NOT_LOADED
+
+
+async def test_versions_appear_when_another_block_of_the_same_poll_fails(hass: HomeAssistant, adlar: FakeAdlar):
+    """De pollgroep `once` meldt niets als een ander blok erin mislukt; de groep `medium` toont de versies alsnog."""
+    del adlar.device.registers[0x0100]  # P00–P10
+    entry = make_entry(adlar)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await wait_for(hass, "sensor.adlar_heatpump_modbus_adlar_firmware_mcu", "v4.3.3", timeout=45)
+    assert hass.states.get("sensor.adlar_heatpump_modbus_adlar_protocol_version").state.startswith("v")
+    assert await hass.config_entries.async_unload(entry.entry_id)
 
 
 async def test_fan_is_a_frequency_and_replaces_the_old_rpm_label(hass: HomeAssistant, adlar: FakeAdlar):

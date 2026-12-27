@@ -80,9 +80,13 @@ class CapabilityEntity(Entity):
         self.async_on_remove(self._device.add_availability_listener(self.async_write_ha_state))
 
 
+def device_identifier(entry: ConfigEntry) -> tuple[str, str]:
+    return (DOMAIN, entry.unique_id or entry.entry_id)
+
+
 def device_info(entry: ConfigEntry) -> DeviceInfo:
     return DeviceInfo(
-        identifiers={(DOMAIN, entry.unique_id or entry.entry_id)},
+        identifiers={device_identifier(entry)},
         name=entry.title,
         manufacturer=MANUFACTURER,
         model=driver_of(entry).model,

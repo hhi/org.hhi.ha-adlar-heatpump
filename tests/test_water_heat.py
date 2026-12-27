@@ -34,3 +34,10 @@ def test_unknown_without_measurement(missing):
 
 def test_without_temperature_both_are_unknown():
     assert calculate_water_heat({**RUNNING, "inletTemperature": None}) == (None, None)
+
+
+def test_an_impossible_peak_is_unknown():
+    """Eén fout gelezen register gaf een piek in de geschiedenis; 40 kW haalt geen enkele ondersteunde warmtepomp."""
+    assert calculate_water_heat({**RUNNING, "outletTemperature": 95, "waterFlowRate": 40}) == (65, None)
+    delta, power = calculate_water_heat({**RUNNING, "outletTemperature": 40, "waterFlowRate": 57})
+    assert (delta, power) == (10, pytest.approx(39.77, abs=0.01))

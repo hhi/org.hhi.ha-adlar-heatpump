@@ -13,6 +13,8 @@ Schrijft:
   (in de hoofdrepo heeft de Modbus-kaart ``_modbus`` achter de naam); het schema neemt het ruimste bereik, de actie
   controleert daarna met de kaart van de driver van het apparaat.
 
+own_flow_cards.py van de koppeling heeft de kaarten die niet uit deze bron komen (alleen voor de vertalingen).
+
 De invoeracties (receive_external_*, set_desired_indoor_temperature) schrijft tools/generate_actions.py; de
 registeracties (modbus_read_register, modbus_write_register, set_diy_heating_curve) bestaan sinds fase 2 en 4.
 
@@ -23,7 +25,10 @@ import copy
 import json
 import pprint
 import re
+import runpy
 from pathlib import Path
+
+import eigen_teksten
 
 ROOT = Path(__file__).resolve().parent.parent
 FLOW = ROOT / "build" / "hoofdrepo" / ".homeycompose" / "flow"
@@ -145,7 +150,7 @@ def action_name(card_id: str) -> str:
 
 
 def build(homey_driver: str) -> tuple[dict, dict, dict]:
-    triggers = {c["id"]: card_data(c) for c in load("triggers", homey_driver)}
+    triggers = {c["id"]: eigen_teksten.apply_to_trigger(c["id"], card_data(c)) for c in load("triggers", homey_driver)}
     conditions = {c["id"]: condition_data(c) for c in load("conditions", homey_driver)}
     actions = {}
     for card in load("actions", homey_driver):
@@ -299,6 +304,12 @@ def main() -> None:
         print(f"{key}: {len(triggers)} triggers, {len(conditions)} voorwaarden, {len(actions)} acties")
     triggers = {k: v for value in built.values() for k, v in value[0].items()}
     conditions = {k: v for value in built.values() for k, v in value[1].items()}
+    own = runpy.run_path(str(COMPONENT / "own_flow_cards.py"))
+    own_conditions = {k: v for table in own["OWN_CONDITIONS"].values() for k, v in table.items()}
+    if double := (own["OWN_MODBUS_TRIGGERS"].keys() & triggers.keys()) | (own_conditions.keys() & conditions.keys()):
+        raise SystemExit(f"Deze eigen kaarten bestaan nu ook in de app: {sorted(double)}")
+    triggers.update(own["OWN_MODBUS_TRIGGERS"])
+    conditions.update(own_conditions)
     actions = merge_actions(*(value[2] for value in built.values()))
     write_yaml(actions)
     write_translations(triggers, conditions, actions)

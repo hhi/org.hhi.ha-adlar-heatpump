@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import json
 import math
-import re
 from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
 from typing import Any
@@ -17,23 +16,13 @@ from ...shared.adaptive.external_price_count_notice import report_unexpected_pri
 from ...shared.adaptive.external_price_input import resolve_price_input, to_hourly_market_prices
 from ...shared.js_compat import js_json_stringify, js_round, js_str, js_to_fixed_str
 from ...shared.utils.indoor_target import clamp_indoor_target
+from ...shared.utils.flow_number import parse_flow_number
 from ...shared.utils.time_format import format_date_time_minutes, format_hour_minute, resolve_homey_timezone
 
 
 def _is_number(value: Any) -> bool:
     """``typeof value === 'number' && !Number.isNaN(value)``."""
     return isinstance(value, (int, float)) and not isinstance(value, bool) and not math.isnan(value)
-
-
-def _parse_float(text: str) -> float:
-    """``parseFloat``: het langste getal aan het begin van de tekst, anders NaN."""
-    match = re.match(r"\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?|[+-]?Infinity)", text)
-    if not match:
-        return math.nan
-    token = match.group(1)
-    if token.endswith("Infinity"):
-        return -math.inf if token.startswith("-") else math.inf
-    return float(token)
 
 
 class ExternalDataActions:
@@ -119,7 +108,7 @@ class ExternalDataActions:
         if isinstance(temperature_value_raw, (int, float)) and not isinstance(temperature_value_raw, bool):
             temperature_value = float(temperature_value_raw)
         elif isinstance(temperature_value_raw, str):
-            temperature_value = _parse_float(temperature_value_raw)
+            temperature_value = parse_flow_number(temperature_value_raw)
         else:
             raise ValueError("Temperature value must be a number or numeric string")
 

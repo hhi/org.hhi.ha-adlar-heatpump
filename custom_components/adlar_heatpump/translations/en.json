@@ -1626,6 +1626,9 @@
       },
       "adlar_disinfection_enabled": {
         "name": "Disinfection function enabled"
+      },
+      "adlar_state_oil_return": {
+        "name": "Oil return"
       }
     },
     "number": {
@@ -2895,7 +2898,9 @@
       "performance_report_ready_aurora3": "Performance report is ready",
       "suction_temperature_alert_aurora3": "Suction temperature alert",
       "tank_temperature_alert_aurora3": "Tank temperature alert",
-      "water_flow_alert_aurora3": "Water flow rate alert (Expert)"
+      "water_flow_alert_aurora3": "Water flow rate alert (Expert)",
+      "oil_return_started": "Oil return started",
+      "oil_return_stopped": "Oil return stopped"
     },
     "condition_type": {
       "capacity_setting_is_modbus": "Hot water curve setting is",
@@ -2973,7 +2978,9 @@
       "temperature_above_aurora3": "Ambient temperature above",
       "temperature_differential_aurora3": "Temperature differential check",
       "total_consumption_above_aurora3": "Total consumption above threshold",
-      "water_flow_rate_check_aurora3": "Water flow rate check"
+      "water_flow_rate_check_aurora3": "Water flow rate check",
+      "oil_return_active_modbus": "Oil return is active",
+      "oil_return_active_aurora3": "Oil return is active"
     },
     "extra_fields": {
       "capacity": "Hot water curve setting",

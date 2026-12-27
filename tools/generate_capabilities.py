@@ -6,7 +6,7 @@ Bronnen (via tools/hoofdrepo.sh in build/hoofdrepo):
   INTERNAL_POWER_CAPABILITIES (dynamisch toegevoegd);
 - drivers/intelligent-heat-pump/device.ts: DiagnosticCapabilities.connection (dynamisch toegevoegd);
 - .homeycompose/capabilities/*.json: eigen capabilities van de app;
-- homey/own_capabilities.py van de koppeling: capabilities die de app niet heeft (alleen voor de vertalingen).
+- homey/own_capabilities.py van de koppeling: capabilities die niet uit deze bron komen (alleen voor de vertalingen).
 Homey-systeemcapabilities staan niet in de app; hun type, eenheid en titel staan hieronder in SYSTEM_CAPABILITIES.
 
 Uitvoeren vanuit de repo-root:
@@ -222,7 +222,8 @@ def main() -> None:
         f"CAPABILITIES = {pprint.pformat(capabilities, width=110, sort_dicts=False)}",
         "",
     ]))
-    own = runpy.run_path(str(COMPONENT / "homey" / "own_capabilities.py"))["OWN_CAPABILITIES"]
+    own_source = runpy.run_path(str(COMPONENT / "homey" / "own_capabilities.py"))
+    own = {**own_source["OWN_CAPABILITIES"], **own_source["OWN_MODBUS_CAPABILITIES"]}
     if double := own.keys() & (capabilities.keys() | tuya.keys() | aurora3.keys()):
         raise SystemExit(f"Deze eigen capabilities bestaan nu ook in de app: {sorted(double)}")
     write_translations(capabilities, tuya, aurora3, own)

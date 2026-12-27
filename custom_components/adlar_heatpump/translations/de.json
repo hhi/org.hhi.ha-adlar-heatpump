@@ -1626,6 +1626,9 @@
       },
       "adlar_disinfection_enabled": {
         "name": "Desinfektionsfunktion aktiviert"
+      },
+      "adlar_state_oil_return": {
+        "name": "Ölrückführung"
       }
     },
     "number": {
@@ -2840,13 +2843,13 @@
       "heating_mode_changed": "Heizmodus geändert",
       "high_pressure_temperature_alert_modbus": "Hochdruck-Temperaturalarm",
       "incoiler_temperature_alert_modbus": "Kondensator-Temperaturalarm",
-      "inlet_temperature_changed_modbus": "Vorlauftemperatur geändert",
-      "inlet_temperature_value_changed": "Vorlauftemperatur hat sich geändert",
+      "inlet_temperature_changed_modbus": "Rücklauftemperatur geändert",
+      "inlet_temperature_value_changed": "Rücklauftemperatur hat sich geändert",
       "learning_milestone_reached": "Gebäudemodell-Lernmeilenstein",
       "low_pressure_temperature_alert_modbus": "Niederdruck-Temperaturalarm",
       "monthly_cop_efficiency_changed": "Monatliche COP-Effizienz geändert",
-      "outlet_temperature_changed_modbus": "Rücklauftemperatur geändert",
-      "outlet_temperature_value_changed": "Rücklauftemperatur hat sich geändert",
+      "outlet_temperature_changed_modbus": "Vorlauftemperatur geändert",
+      "outlet_temperature_value_changed": "Vorlauftemperatur hat sich geändert",
       "performance_report_ready_modbus": "Leistungsbericht ist verfügbar",
       "power_threshold_exceeded": "Leistungs-Schwellenwert überschritten",
       "pre_heat_recommendation": "Vorheizzeit-Empfehlung",
@@ -2872,9 +2875,9 @@
       "fault_detected": "Störung erkannt",
       "high_pressure_temperature_alert": "Hochdruck-Temperaturalarm",
       "incoiler_temperature_alert": "Kondensator-Temperaturalarm",
-      "inlet_temperature_changed": "Vorlauftemperatur geändert",
+      "inlet_temperature_changed": "Rücklauftemperatur geändert",
       "low_pressure_temperature_alert": "Niederdruck-Temperaturalarm",
-      "outlet_temperature_changed": "Rücklauftemperatur geändert",
+      "outlet_temperature_changed": "Vorlauftemperatur geändert",
       "performance_report_ready": "Leistungsbericht ist verfügbar",
       "suction_temperature_alert": "Sauggas-Temperaturalarm",
       "tank_temperature_alert": "Warmwasser-Temperaturalarm",
@@ -2888,14 +2891,16 @@
       "evi_pulse_steps_alert_aurora3": "EVI-Öffnungspuls-Alarm",
       "fan_motor_efficiency_alert_aurora3": "Lüftermotor-Effizienzalarm (Experte)",
       "fault_detected_aurora3": "Störung erkannt",
-      "inlet_temperature_changed_aurora3": "Vorlauftemperatur geändert",
-      "inlet_temperature_value_changed_aurora3": "Vorlauftemperatur hat sich geändert",
-      "outlet_temperature_changed_aurora3": "Rücklauftemperatur geändert",
-      "outlet_temperature_value_changed_aurora3": "Rücklauftemperatur hat sich geändert",
+      "inlet_temperature_changed_aurora3": "Rücklauftemperatur geändert",
+      "inlet_temperature_value_changed_aurora3": "Rücklauftemperatur hat sich geändert",
+      "outlet_temperature_changed_aurora3": "Vorlauftemperatur geändert",
+      "outlet_temperature_value_changed_aurora3": "Vorlauftemperatur hat sich geändert",
       "performance_report_ready_aurora3": "Leistungsbericht ist verfügbar",
       "suction_temperature_alert_aurora3": "Sauggas-Temperaturalarm",
       "tank_temperature_alert_aurora3": "Warmwasser-Temperaturalarm",
-      "water_flow_alert_aurora3": "Wasserdurchfluss-Alarm (Experte)"
+      "water_flow_alert_aurora3": "Wasserdurchfluss-Alarm (Experte)",
+      "oil_return_started": "Ölrückführung gestartet",
+      "oil_return_stopped": "Ölrückführung beendet"
     },
     "condition_type": {
       "capacity_setting_is_modbus": "Warmwasser-Kurveneinstellung ist",
@@ -2973,7 +2978,9 @@
       "temperature_above_aurora3": "Umgebungstemperatur über",
       "temperature_differential_aurora3": "Temperaturdifferenz prüfen",
       "total_consumption_above_aurora3": "Gesamtverbrauch über Schwellenwert",
-      "water_flow_rate_check_aurora3": "Wasserdurchflussrate prüfen"
+      "water_flow_rate_check_aurora3": "Wasserdurchflussrate prüfen",
+      "oil_return_active_modbus": "Ölrückführung ist aktiv",
+      "oil_return_active_aurora3": "Ölrückführung ist aktiv"
     },
     "extra_fields": {
       "capacity": "Warmwasser-Kurveneinstellung",

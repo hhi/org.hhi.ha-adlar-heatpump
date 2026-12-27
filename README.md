@@ -97,8 +97,8 @@ De flowkaarten van de Homey-app zijn er ook:
 
 | Homey | Home Assistant | Aurora I/II Modbus | Aurora III | Tuya |
 | --- | --- | --- | --- | --- |
-| Triggers | Apparaattriggers | 42 | 36 | 43 |
-| Condities | Apparaatvoorwaarden ("is / is niet") | 24 | 23 | 29 |
+| Triggers | Apparaattriggers | 44 | 38 | 43 |
+| Condities | Apparaatvoorwaarden ("is / is niet") | 25 | 24 | 29 |
 | Acties | Acties van de integratie | 16 | 12 | 16 |
 
 Externe gegevens (vermogen, debiet, buiten- en binnentemperatuur, energieprijzen, wind, zon) stuur je met de acties

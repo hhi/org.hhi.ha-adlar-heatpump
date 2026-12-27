@@ -26,9 +26,10 @@ from typing import Any
 
 from ...lib.shared import curve_calculator, node_compat, time_schedule_calculator
 from ...lib.shared.energy_flow_thresholds import register_energy_flow_thresholds
-from ...lib.shared.js_compat import js_is_finite_number, js_parse_float, js_round, js_str
+from ...lib.shared.js_compat import js_is_finite_number, js_round, js_str
 from ...lib.shared.power_threshold_monitor import register_power_threshold_trigger
 from ...lib.shared.seasonal_mode_calculator import get_current_season
+from ...lib.shared.utils.flow_number import parse_flow_number
 from ...lib.shared.utils.time_format import resolve_homey_timezone
 from ...lib.tuya.flow_helpers import (
     FLOW_PATTERNS,
@@ -220,11 +221,11 @@ def _register_changed_trigger_run_listeners(device: Any) -> None:
 
 
 def _parse_number(raw: Any, kind_error: str, invalid: str) -> float:
-    """Een getal of een tekst met een getal (parseFloat), zoals de rekenkaarten van app.ts."""
+    """Een getal of een tekst met een getal, met punt of komma, zoals de rekenkaarten van app.ts."""
     if _is_number(raw):
         value = float(raw)
     elif isinstance(raw, str):
-        value = js_parse_float(raw)
+        value = parse_flow_number(raw)
     else:
         raise ValueError(kind_error)
     if math.isnan(value) or not math.isfinite(value):

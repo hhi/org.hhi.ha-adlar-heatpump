@@ -1626,6 +1626,9 @@
       },
       "adlar_disinfection_enabled": {
         "name": "Fonction de désinfection activée"
+      },
+      "adlar_state_oil_return": {
+        "name": "Retour d’huile"
       }
     },
     "number": {
@@ -2895,7 +2898,9 @@
       "performance_report_ready_aurora3": "Le rapport de performance est prêt",
       "suction_temperature_alert_aurora3": "Alerte de température d'aspiration",
       "tank_temperature_alert_aurora3": "Alerte de température du ballon",
-      "water_flow_alert_aurora3": "Alerte de débit d'eau (Expert)"
+      "water_flow_alert_aurora3": "Alerte de débit d'eau (Expert)",
+      "oil_return_started": "Le retour d’huile a commencé",
+      "oil_return_stopped": "Le retour d’huile est terminé"
     },
     "condition_type": {
       "capacity_setting_is_modbus": "Le réglage de la courbe d'eau chaude est",
@@ -2973,7 +2978,9 @@
       "temperature_above_aurora3": "Température ambiante au-dessus",
       "temperature_differential_aurora3": "Vérification du différentiel de température",
       "total_consumption_above_aurora3": "Consommation totale au-dessus du seuil",
-      "water_flow_rate_check_aurora3": "Vérification du débit d'eau"
+      "water_flow_rate_check_aurora3": "Vérification du débit d'eau",
+      "oil_return_active_modbus": "Le retour d’huile est en cours",
+      "oil_return_active_aurora3": "Le retour d’huile est en cours"
     },
     "extra_fields": {
       "capacity": "Réglage de la courbe d'eau chaude",
