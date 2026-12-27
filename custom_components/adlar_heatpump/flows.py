@@ -18,6 +18,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import selector
 
 from .const import DOMAIN
+from .entity import device_identifier
 from .homey.device import FlowRegistry
 
 OUTCOME = "outcome"  # "is / is niet" van een voorwaarde
@@ -34,14 +35,16 @@ def flow_registry(hass: HomeAssistant, entry_id: str) -> FlowRegistry:
 
 
 def entry_id_for_device(hass: HomeAssistant, device_id: str) -> str | None:
+    """De koppeling van een warmtepomp, gezocht via de identificatie van het apparaat.
+
+    `DeviceEntry.config_entries` verdwijnt in Home Assistant 2027.10 en `config_entry_id` bestaat nog niet in de oudste
+    ondersteunde versie. Dat laatste noemt bij een oud apparaat-id dat ook van een helper was bovendien soms de helper.
+    """
     device = dr.async_get(hass).async_get(device_id)
     if device is None:
         return None
-    for entry_id in device.config_entries:
-        entry = hass.config_entries.async_get_entry(entry_id)
-        if entry is not None and entry.domain == DOMAIN:
-            return entry_id
-    return None
+    return next((entry.entry_id for entry in hass.config_entries.async_entries(DOMAIN)
+                 if device_identifier(entry) in device.identifiers), None)
 
 
 def loaded_device(hass: HomeAssistant, entry_id: str | None) -> Any:
