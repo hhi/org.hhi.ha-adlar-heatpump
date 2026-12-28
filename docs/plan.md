@@ -682,3 +682,12 @@ bestanden in `build/hoofdrepo` en vervalt als `HOOFDREPO_VERSIE` op v3.19.0 of n
 - De grens van −1 tot 5 €/kWh geldt per kwartier voor de kale prijs, net als bij een prijs per uur.
 - De warmteafgifte is 0 als het water kouder terugkomt in een stand die niet kan koelen.
 - Tuya: een debiet dat via een actie binnenkomt, vervalt na een uur, zoals bij Modbus.
+
+## Afgiftevertraging (2026-12-28)
+
+`tools/afgiftevertraging.patch` zet dezelfde wijziging als in de hoofdrepo in `build/hoofdrepo` en vervalt als
+`HOOFDREPO_VERSIE` op een versie staat die haar bevat.
+
+- Een startwaarde die even goed past als de beste kandidaat, blijft staan. 0 minuten wordt nooit gekozen.
+- Een andere startwaarde wordt meteen beoordeeld met de uren die er al zijn.
+- Het gebouwmodel resetten wist ook de geleerde vertraging en haar uren.

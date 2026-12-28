@@ -7,8 +7,9 @@ geaccepteerde monsters van het gebouwmodel.
 
 De schatter houdt één filter per kandidaat-vertraging en één rij per volledig klokuur. Elke zes uur past hij per
 kandidaat ``ΔT_binnen per uur = a·P_gefilterd + b·(T_buiten − T_binnen) + c·zon + e·m + d`` met kleinste
-kwadraten. Kandidaten binnen TOLERANCE van het kleinste residu verklaren de data even goed; daarvan wordt de kortste
-gekozen, en de actieve vertraging verandert alleen als ze buiten die verzameling valt.
+kwadraten. Kandidaten binnen TOLERANCE van het kleinste residu verklaren de data even goed. De actieve vertraging,
+geleerd of startwaarde, verandert alleen als ze buiten die verzameling valt; dan wordt de kortste daaruit gekozen.
+Geen vertraging (0) wordt voor de diagnose berekend, maar nooit gekozen: warmte heeft altijd tijd nodig.
 """
 from __future__ import annotations
 
@@ -93,13 +94,25 @@ class EmitterDelayEstimator:
         return "start" if self._learned_minutes is None else "learned"
 
     def set_start_minutes(self, minutes: float) -> bool:
-        """Nieuwe startwaarde uit de instellingen: de geleerde keuze vervalt, de uurrijen blijven en het
-        volgende volledige uur wordt beoordeeld. True als de actieve vertraging veranderde."""
+        """Nieuwe startwaarde uit de instellingen: de geleerde keuze vervalt en de bewaarde uren beoordelen de
+        startwaarde meteen, zodat de vertraging niet een uur later terugspringt. Bij te weinig uren geldt de
+        startwaarde. True als de actieve vertraging veranderde."""
         before = self.get_delay_minutes()
         self._start_minutes = self._clamp_minutes(minutes)
         self._learned_minutes = None
         self._evaluation_pending = True
+        self._evaluate_stored()
         return self.get_delay_minutes() != before
+
+    def _evaluate_stored(self) -> None:
+        """De bewaarde uren nu beoordelen; zonder uren valt er niets te beoordelen."""
+        if self._rows:
+            self._evaluate(self._last["timestamp"] if self._last else 0)
+
+    @classmethod
+    def _nearest_candidate(cls, minutes: float) -> int:
+        """De kandidaat het dichtst bij een vertraging; bij gelijke afstand de kortste."""
+        return min(cls.CANDIDATES, key=lambda candidate: abs(candidate - minutes))
 
     def interrupt(self) -> None:
         """Een monster dat de leerder niet bereikte, breekt het lopende uur."""
@@ -196,7 +209,7 @@ class EmitterDelayEstimator:
         sse = [self._fit_residual(rows, i) for i in range(len(self.CANDIDATES))]
         best = -1
         for i, value in enumerate(sse):
-            if math.isfinite(value) and (best < 0 or value < sse[best]):
+            if self.CANDIDATES[i] > 0 and math.isfinite(value) and (best < 0 or value < sse[best]):
                 best = i
         evaluation["sseZero"] = sse[0] if math.isfinite(sse[0]) else None
         if best < 0:
@@ -206,13 +219,12 @@ class EmitterDelayEstimator:
         evaluation["sseBest"] = sse[best]
 
         limit = sse[best] * (1 + self.TOLERANCE)
-        good = [c for i, c in enumerate(self.CANDIDATES) if sse[i] <= limit]
+        good = [c for i, c in enumerate(self.CANDIDATES) if c > 0 and sse[i] <= limit]
         target = good[0]
         evaluation["shortestGoodMinutes"] = target
-        if self._learned_minutes is None or self._learned_minutes not in good:
-            if self._learned_minutes != target:
-                self._logger(f"EmitterDelayEstimator: delay {_num(self.get_delay_minutes())} → {target} min "
-                             f"({len(rows)} hours)")
+        if self._nearest_candidate(self.get_delay_minutes()) not in good:
+            self._logger(f"EmitterDelayEstimator: delay {_num(self.get_delay_minutes())} → {target} min "
+                         f"({len(rows)} hours)")
             self._learned_minutes = target
             evaluation["adopted"] = True
             evaluation["reason"] = "adopted"
@@ -326,6 +338,11 @@ class EmitterDelayEstimator:
         self._hours_since_evaluation = state.get("hoursSinceEvaluation") or 0
         self._evaluation_pending = state.get("evaluationPending") or False
         self._last_evaluation = state.get("lastEvaluation")
+        if self._learned_minutes == 0:
+            # Geleerd toen 0 nog gekozen kon worden: de bewaarde uren opnieuw beoordelen
+            self._learned_minutes = None
+            self._evaluation_pending = True
+            self._evaluate_stored()
         return True
 
 

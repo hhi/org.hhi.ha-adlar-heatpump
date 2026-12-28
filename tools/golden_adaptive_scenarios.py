@@ -116,6 +116,18 @@ def emitter_scenarios() -> list[dict]:
     scenarios.append({"name": "emitter_restore", "class": "EmitterDelayEstimator", "args": [60],
                       "ops": [*state_ops, ["getState"], ["restoreState", {"version": 2, "rows": []}],
                               ["restoreState", {"version": 1, "rows": [], "learnedMinutes": 45}], ["getDiagnostics"]]})
+    # Korte vertraging: 0 wordt nooit gekozen, een passende startwaarde blijft staan en een oude 0 vervalt
+    for start, seed in ((30, 3), (60, 4), (180, 6), (100, 8)):
+        ops = []
+        for i, s in enumerate(house_samples(110, seed=seed, delay_min=10)):
+            ops.append(["addSample", s])
+            if i % 72 == 0:
+                ops.append(["getDiagnostics"])
+        ops += [["getDiagnostics"], ["setStartMinutes", 240], ["getDiagnostics"], ["setStartMinutes", 30],
+                ["getDiagnostics"], ["restoreState", {"version": 1, "rows": [], "learnedMinutes": 0}],
+                ["getDiagnostics"]]
+        scenarios.append({"name": f"emitter_short_{start}", "class": "EmitterDelayEstimator", "args": [start],
+                          "ops": ops})
     return scenarios
 
 

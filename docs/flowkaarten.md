@@ -84,9 +84,14 @@ triggers:
 actions:
   - action: persistent_notification.create
     data:
-      title: "Gebouwinzicht: {{ trigger.tokens.category }}"
-      message: "{{ trigger.tokens.insight }} {{ trigger.tokens.recommendation }}"
+      title: >-
+        Gebouwinzicht: {{ {'insulation_performance': 'isolatie', 'pre_heating': 'voorverwarmen',
+        'thermal_storage': 'warmteopslag'}.get(trigger.tokens.category, trigger.tokens.category) }}
+      message: "{{ trigger.tokens.insight }}"
 ```
+
+De tag `recommendation` heeft dezelfde tekst als `insight`. Gebruik er dus een van de twee, anders staat de tekst dubbel
+in de melding.
 
 Het `device_id` vult de editor zelf in. Wil je de YAML zien of overnemen, maak de trigger dan in de editor en kies
 *⋮ → Bewerken in YAML*.

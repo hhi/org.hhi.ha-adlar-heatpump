@@ -33,7 +33,7 @@ KNOWN = {
         "modbus/services/modbus-cop-service.ts", ("89f6c5e4a52e5cd7", "8b04068ba2e74fdb"),
         "COP uitgeschakeld wist de capabilities, geen cop_max_threshold, databronnen van Aurora III (ventilator in RPM)"),
     "services/building-model-service.ts": (
-        "modbus/services/building-model-service.ts", ("c62d022cd72f7847", "1ee859d7d8599cc4"),
+        "modbus/services/building-model-service.ts", ("87a46aa4a47e93b8", "f22889719f555760"),
         "moduscapability en -waarden, tapwaterpoort, afgiftevertraging zonder modus"),
     "services/capability-health-service.ts": (
         "modbus/services/capability-health-service.ts", ("91a2003b7b5f791f", "1741a86b8020d187"),
