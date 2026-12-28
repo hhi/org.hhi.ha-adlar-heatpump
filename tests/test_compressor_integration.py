@@ -22,6 +22,8 @@ fake = test_tuya_integration.fake
 _tuya = test_tuya_integration._tuya
 
 MODBUS_FREQUENCY = modbus_registers.SENSOR_REGISTERS["compressorRunningFreq"]["address"]
+MODBUS_POWER = [modbus_registers.SENSOR_REGISTERS[key]["address"] for key in (
+    "acInputVoltage", "acInputCurrent", "deviceInputVoltage", "deviceInputCurrent", "deviceInputPower")]
 AURORA3_FREQUENCY = aurora3_registers.SENSOR_REGISTERS["compressorRunningFreq"]["address"]
 
 
@@ -105,12 +107,30 @@ async def test_aurora3_counts_starts(hass: HomeAssistant, adlar3: FakeAdlar3):
 
 async def test_tuya_counts_starts(hass: HomeAssistant, fake: FakeTuyaDevice, monkeypatch):
     # DPS 27 staat op een echte warmtepomp ook bij stilstand op `true`; de frequentie (DPS 20) telt
-    fake.dps.update({"20": 0, "27": True, "39": 20})
+    fake.dps.update({"20": 0, "21": 30, "22": 35, "27": True, "39": 20})
     entry = tuya_entry(fake, monkeypatch)
     entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry.entry_id)
     await start_after_standstill(hass, "tuya", lambda hz: fake.push({"20": hz, "27": True}))
     await restart(hass, entry, "tuya")
+
+
+async def test_modbus_counts_heat_without_a_power_measurement(hass: HomeAssistant, adlar: FakeAdlar):
+    for address in MODBUS_POWER:
+        adlar.set(address, 0)
+    entry = make_entry(adlar)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await wait_for(hass, "binary_sensor.adlar_heatpump_modbus_adlar_state_compressor_state", "on", timeout=12)
+    counters = entry.runtime_data.device.compressor_tracker.counters
+    await test_aurora3_integration.wait_until(hass, lambda: counters.heat_wh > 0, timeout=20)
+
+
+async def test_aurora3_counts_heat_without_the_cop_calculation(hass: HomeAssistant, adlar3: FakeAdlar3):
+    entry = await test_aurora3_integration.setup_aurora3(hass, adlar3, cop_calculation_enabled=False)
+    counters = entry.runtime_data.device.compressor_tracker.counters
+    await test_aurora3_integration.wait_until(hass, lambda: counters.heat_wh > 0, timeout=20)
+    assert hass.states.get("sensor.adlar_heatpump_aurora3_adlar_cop").state in ("0", "0.0")
 
 
 async def test_existing_installation_gets_the_entities(hass: HomeAssistant, adlar: FakeAdlar):

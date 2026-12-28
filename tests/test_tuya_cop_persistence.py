@@ -231,3 +231,24 @@ async def test_writes_overlapping_totals_in_order_with_separate_snapshots(monkey
 
 def test_the_save_delay_matches_the_hoofdrepo():
     assert cop_module.COP_SAVE_DELAY_MS == 60 * 1000
+
+
+@pytest.mark.parametrize("method", ["direct_thermal", "carnot_estimation", "temperature_difference",
+                                    "refrigerant_circuit", "valve_correlation", "power_module", "power_estimation"])
+async def test_a_fixed_method_without_its_measurements_gives_no_cop_and_no_error(monkeypatch, method):
+    """De oude COP blijft niet staan en de gemiddelden worden bijgewerkt."""
+    clock = Clock(monkeypatch)
+    rig = await Rig().start()
+    errors: list[tuple] = []
+    rig.device.error = lambda *args: errors.append(args)
+    await rig.run(clock, 1)
+    assert rig.value("adlar_cop") == pytest.approx(COP, abs=0.01)
+    rig.device.cop_settings = {"enableCOP": True, "calculationMethod": method}
+    rig.measured = {"compressorFrequency": 40, "systemMode": "heating"}
+    clock.now += 10 * 60_000
+    updates: list[int] = []
+    rig.device._update_rolling_cop_capabilities = lambda: updates.append(clock.now)
+    await rig.run(clock, 0.5)
+    assert errors == []
+    assert rig.value("adlar_cop") is None
+    assert len(updates) == 1

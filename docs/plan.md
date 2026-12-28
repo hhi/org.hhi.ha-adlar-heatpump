@@ -70,7 +70,7 @@ tools/                                            uitpakken van de hoofdrepo en 
     `node --import ./tools/ts_register.mjs tools/golden_hoofdrepo.ts` (na `npm install`; de laadhaken zetten de
     TypeScript van de hoofdrepo om, omdat Node zelf geen parameter properties kan strippen);
   - golden tests van COP en energie: `python3 tools/golden_cop_scenarios.py`, dan
-    `node --import ./tools/ts_register.mjs tools/golden_cop.ts` (vaste klok in UTC en vaste `Math.random`).
+    `node --import ./tools/ts_register.mjs tools/golden_cop.ts` (vaste klok in UTC).
 
 ## Vertaallaag
 
@@ -668,3 +668,17 @@ standaardwaarden gaan de prijzen ongewijzigd door.
 `lib/shared/adaptive/external_price_count_notice.py` meldt een aantal prijzen dat niet bij `price_input_interval` past:
 bij `hour` meer dan 50, bij `quarter` een aantal dat niet deelbaar is door 4. Het aantal is een aanwijzing, geen bewijs,
 dus de prijzen worden wel gebruikt.
+
+## Warmteteller, gemiddelde COP en prijsgrens (2026-12-28)
+
+Overgenomen uit hoofdrepo 3.19.0, los van de vaste basis 3.16.5: `tools/warmte-en-gemiddelde.patch` zet de gewijzigde
+bestanden in `build/hoofdrepo` en vervalt als `HOOFDREPO_VERSIE` op v3.19.0 of nieuwer staat.
+
+- De geleverde warmte telt rechtstreeks uit het debiet en ΔT (`lib/shared/services/water_heat.py`), ook zonder
+  stroommeting en met de COP-berekening uit.
+- Het oudste klokuur telt in de gemiddelde COP voor het deel dat nog in de periode valt.
+- De triggers voor een gewijzigde dag- of maand-COP vergelijken met de waarde waarbij ze de vorige keer afgingen, zodat
+  ook een langzame verandering van 0,2 telt.
+- De grens van −1 tot 5 €/kWh geldt per kwartier voor de kale prijs, net als bij een prijs per uur.
+- De warmteafgifte is 0 als het water kouder terugkomt in een stand die niet kan koelen.
+- Tuya: een debiet dat via een actie binnenkomt, vervalt na een uur, zoals bij Modbus.

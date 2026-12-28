@@ -38,7 +38,7 @@ class ExternalDataActions:
         self._on_external_prices_data = on_external_prices_data
 
     def _register_received(self, capability: str) -> None:
-        """Modbus houdt het tijdstip van ontvangst bij (de Tuya-driver niet)."""
+        """Modbus houdt het tijdstip van ontvangst bij (de Tuya-driver hier alleen van het debiet)."""
         self._device.register_external_data_received(capability)
 
     def _format_diagnostic_timestamp(self) -> str:

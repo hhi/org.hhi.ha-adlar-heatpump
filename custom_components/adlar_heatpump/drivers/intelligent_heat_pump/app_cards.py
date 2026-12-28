@@ -126,8 +126,11 @@ def _register_complex_conditions(device: Any) -> None:
         return run
 
     def temperature_differential(target: Any, differential: float) -> bool:
-        inlet = _or_zero(target.get_capability_value("measure_temperature.temp_top"))
-        outlet = _or_zero(target.get_capability_value("measure_temperature.temp_bottom"))
+        inlet = target.get_capability_value("measure_temperature.temp_top")
+        outlet = target.get_capability_value("measure_temperature.temp_bottom")
+        # Een ontbrekende meting is geen 0 °C: zonder beide temperaturen is er geen verschil
+        if not js_is_finite_number(inlet) or not js_is_finite_number(outlet):
+            return False
         return abs(inlet - outlet) > differential
 
     def electrical_balance(target: Any, tolerance: float) -> bool:

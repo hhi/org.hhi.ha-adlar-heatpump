@@ -376,9 +376,11 @@ class ServiceCoordinator:
             self._defrost_started_at = None
             self._record_defrost24h(duration_sec)
             ambient = snapshot.sensors.get("ambientT1")
-            outdoor_temp = ambient.value if ambient is not None and ambient.value is not None else 0
-            node_compat.spawn(self.adaptive_control.on_defrost_complete(outdoor_temp, duration_sec),
-                              lambda err: self.logger("ServiceCoordinator: onDefrostComplete failed", err))
+            outdoor_temp = ambient.value if ambient is not None and ambient.value is not None \
+                else self.device.get_outdoor_temperature_with_fallback()
+            if outdoor_temp is not None:  # zonder buitentemperatuur valt er niets van deze ontdooiing te leren
+                node_compat.spawn(self.adaptive_control.on_defrost_complete(outdoor_temp, duration_sec),
+                                  lambda err: self.logger("ServiceCoordinator: onDefrostComplete failed", err))
         self._prev_defrosting = defrosting
 
         # Diagnostics aan de snapshot toevoegen voordat die doorgaat
@@ -647,13 +649,11 @@ class ServiceCoordinator:
                 try:
                     await self.adaptive_control.get_building_model_service().soft_reset(new_profile)
                     self.logger("ServiceCoordinator: Building model soft-reset for new profile:", new_profile)
-                    if self.building_insights:
-                        # Een verouderd advies "wijzig naar X" vervangen door de controle van het nieuwe profiel
-                        await self.building_insights.evaluate_insights()
-                        self.logger("ServiceCoordinator: Building insights re-evaluated after profile change")
                 except Exception as err:  # noqa: BLE001
                     self.logger("ServiceCoordinator: Building model soft-reset failed (non-critical)", err)
         if self.building_insights:
+            # Beoordeelt opnieuw zodra de instellingen bewaard zijn: een verouderd advies "wijzig naar X" maakt dan plaats
+            # voor de controle van het nieuwe profiel
             try:
                 await self.building_insights.on_settings_changed(new_settings)
             except Exception as err:  # noqa: BLE001

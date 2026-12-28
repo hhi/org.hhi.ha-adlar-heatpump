@@ -81,7 +81,7 @@ class CompressorCounters:
             "starts24h": len(self._start_times),
             "runtimeHours": self.runtime_ms / 3_600_000,
             "averageRunMinutes": None if average is None else average / 60_000,
-            # Zonder een meting van debiet en vermogen is de warmte onbekend, geen 0
+            # Zonder een meting van het debiet is de warmte onbekend, geen 0
             "heatKwh": self.heat_wh / 1000 if self.heat_wh else None,
         }
 

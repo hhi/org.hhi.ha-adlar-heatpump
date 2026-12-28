@@ -303,6 +303,10 @@ class AdlarTuyaDevice(TuyaCOPMixin, TuyaDpsMixin, HomeyDevice):
                         self.log(f"Removed optional capability: {capability}")
                 except Exception as err:  # noqa: BLE001
                     self.error(f"Failed to process optional capability {capability}:", err)
+        # Aangezet in de instellingen: meteen bruikbaar, niet pas na een herstart
+        if self._indoor_target_prepared:
+            self._default_indoor_target()
+            self._listen_to_indoor_target()
 
     async def _set_capability_options_if_changed(self, capability: str, patch: dict) -> bool:
         try:
@@ -316,7 +320,7 @@ class AdlarTuyaDevice(TuyaCOPMixin, TuyaDpsMixin, HomeyDevice):
 
     # ── Bediening ──────────────────────────────────────────────────────────────
 
-    def _register_capability_listeners(self) -> None:
+    def _listen_to_indoor_target(self) -> None:
         if self.has_capability("target_temperature.indoor"):
             async def indoor_target(value: Any) -> None:
                 self.log(f"Desired indoor temperature set to: {js_str(value)}°C")
@@ -328,6 +332,9 @@ class AdlarTuyaDevice(TuyaCOPMixin, TuyaDpsMixin, HomeyDevice):
 
             self.register_capability_listener("target_temperature.indoor", indoor_target)
 
+    def _register_capability_listeners(self) -> None:
+        self._listen_to_indoor_target()
+        self._indoor_target_prepared = True
         for capability in SETTABLE_CAPABILITIES:
             if capability == "target_temperature.indoor":
                 continue
@@ -428,11 +435,11 @@ class AdlarTuyaDevice(TuyaCOPMixin, TuyaDpsMixin, HomeyDevice):
         if "reset_external_energy_daily" in changed_keys and new_settings.get("reset_external_energy_daily") is True:
             await self.reset_external_energy_daily()
 
+        # Alle wijzigingen komen in één keer binnen: elke groep hieronder telt mee, niet alleen de eerste
         credential_keys = [key for key in changed_keys if key in CREDENTIAL_KEYS]
         force_reconnect = "force_reconnect" in changed_keys and new_settings.get("force_reconnect") is True
         if credential_keys:
             await self._apply_credentials(credential_keys, new_settings, force_reconnect)
-            return
 
         if "show_disconnect_diagnostic" in changed_keys:
             enabled = new_settings.get("show_disconnect_diagnostic") is True
@@ -447,12 +454,10 @@ class AdlarTuyaDevice(TuyaCOPMixin, TuyaDpsMixin, HomeyDevice):
         if "enable_weather_forecast" in changed_keys:
             await self._toggle_weather_forecast(new_settings.get("enable_weather_forecast") is True)
 
-        # Zoals device.ts: elk blok hieronder eindigt onSettings, ook als er meer groepen gewijzigd zijn
         if any(key.startswith("flow_") for key in changed_keys):
             self.log("Flow card settings updated. Changes will take effect immediately.")
-            return
 
-        if force_reconnect:
+        if force_reconnect and not credential_keys:
             try:
                 if not self.coordinator:
                     raise ConnectionError("TuyaConnectionService not available")
@@ -463,7 +468,6 @@ class AdlarTuyaDevice(TuyaCOPMixin, TuyaDpsMixin, HomeyDevice):
                 raise RuntimeError(f"Failed to reconnect: {err}") from err
             finally:
                 self._schedule_force_reconnect_reset()
-            return
 
         if "capability_diagnostics" in changed_keys and new_settings.get("capability_diagnostics") is True:
             diagnostics = self.coordinator.get_capability_health().generate_diagnostics_report() \
@@ -471,7 +475,6 @@ class AdlarTuyaDevice(TuyaCOPMixin, TuyaDpsMixin, HomeyDevice):
             self.log("Capability diagnostic report generated:", diagnostics)
             self._defer(lambda: self._set_settings_logged({"capability_diagnostics": False},
                                                           "Failed to reset diagnostics checkbox:"))
-            return
 
         if "enable_power_measurements" in changed_keys:
             enable = new_settings.get("enable_power_measurements")
@@ -489,7 +492,6 @@ class AdlarTuyaDevice(TuyaCOPMixin, TuyaDpsMixin, HomeyDevice):
                 self._defer(apply)
             await self.handle_optional_capabilities(new_settings)
             self.log("Power measurement settings updated")
-            return
 
         if "price_optimizer_enabled" in changed_keys:
             if new_settings.get("price_optimizer_enabled"):
@@ -502,11 +504,9 @@ class AdlarTuyaDevice(TuyaCOPMixin, TuyaDpsMixin, HomeyDevice):
                     if self.has_capability(capability):
                         await self.remove_capability(capability)
             self.log("Energy price optimizer settings updated")
-            return
 
         if "enable_slider_controls" in changed_keys or "enable_curve_controls" in changed_keys:
             await self.handle_optional_capabilities(new_settings)
-            return
 
         if any(key.startswith(("cop_", "enable_cop", "external_")) for key in changed_keys):
             if "cop_calculation_enabled" in changed_keys and new_settings.get("cop_calculation_enabled") is False \
@@ -515,7 +515,9 @@ class AdlarTuyaDevice(TuyaCOPMixin, TuyaDpsMixin, HomeyDevice):
                 self.log("⚠️ COP optimizer auto-disabled: requires cop_calculation_enabled")
                 self._defer(lambda: self._set_settings_logged({"cop_optimizer_enabled": False},
                                                               "Failed to auto-disable cop_optimizer_enabled:"))
-            self._load_cop_settings()
+            self._load_cop_settings(new_settings)
+            if "cop_calculation_enabled" in changed_keys:
+                await self.handle_optional_capabilities(new_settings)
             self._stop_cop_calculation_interval()
             if self.cop_settings["enableCOP"] and self.has_capability("adlar_cop"):
                 self._start_cop_calculation_interval()

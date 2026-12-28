@@ -15,6 +15,7 @@ import math
 from collections.abc import Callable
 from typing import Any
 
+from ..constants_data import DEVICE_CONSTANTS
 from ...shared import node_compat
 from ...shared.adaptive.building_model_blocking import should_show_blocked
 from ...shared.adaptive.building_model_learner import BUILDING_PROFILES
@@ -65,6 +66,7 @@ class BuildingInsightsService:
         self._insight_history: list[dict] = []
         self._last_evaluation_time = 0
         self._evaluation_timer: Any = None
+        self._settings_saved_timer: Any = None
         self._lock = asyncio.Lock()
         enabled = self._device.get_setting("building_insights_enabled")
         self._enabled = True if enabled is None else enabled
@@ -112,6 +114,9 @@ class BuildingInsightsService:
         async with self._lock:
             self._enabled = False
             self._stop_evaluation_timer()
+            if self._settings_saved_timer is not None:
+                self._device.homey.clear_timeout(self._settings_saved_timer)
+                self._settings_saved_timer = None
         self._logger("BuildingInsightsService: Destroyed successfully")
 
     async def on_settings_changed(self, settings: dict) -> None:
@@ -119,19 +124,27 @@ class BuildingInsightsService:
             self._logger("BuildingInsightsService: Settings changed, updating configuration...")
             enabled = settings.get("building_insights_enabled")
             min_confidence = settings.get("insights_min_confidence")
-            config_changed = False
             if isinstance(enabled, bool):
-                config_changed = self._enabled != enabled
                 self._enabled = enabled
-            if _finite(min_confidence) and min_confidence != self._min_confidence:
+            if _finite(min_confidence):
                 self._min_confidence = min_confidence
-                config_changed = True
             if not self._enabled:
                 self._stop_evaluation_timer()
             elif self._evaluation_timer is None:
                 await self._initialize()
-            elif config_changed:
-                await self._evaluate_insights()
+            self._evaluate_after_settings_saved()
+
+    def _evaluate_after_settings_saved(self) -> None:
+        """Beoordelen met de nieuwe instellingen: Homey bewaart ze pas na on_settings, tot dan geeft get_setting de oude."""
+        if not self._enabled or self._settings_saved_timer is not None:
+            return
+        homey = self._device.homey
+
+        def evaluate() -> None:
+            self._settings_saved_timer = None
+            homey.spawn(self._evaluate_logged())
+
+        self._settings_saved_timer = homey.set_timeout(evaluate, DEVICE_CONSTANTS["SETTINGS_DEFER_DELAY_MS"])
 
     # ── Beoordeling ────────────────────────────────────────────────────────────
 

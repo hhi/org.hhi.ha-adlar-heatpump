@@ -47,7 +47,7 @@ from ...lib.shared.compressor_counters import DEFAULT_MAX_GAP_MS
 from ...lib.shared.services.compressor_tracker import CompressorTracker
 from ...lib.shared.services.oil_return_tracker import OIL_RETURN_STATE, OilReturnTracker, add_oil_return_capability
 from ...lib.shared.services.rolling_cop_calculator import RollingCOPCalculator
-from ...lib.shared.services.water_heat import add_water_heat_capabilities, update_water_heat
+from ...lib.shared.services.water_heat import HeatMeter, add_water_heat_capabilities, update_water_heat
 from ...lib.shared.power_threshold_monitor import register_power_threshold_trigger
 
 INTERNAL_POWER_CAPABILITIES = [cap for cap, entry in CAPABILITIES.items() if entry["internalPower"]]
@@ -78,6 +78,7 @@ class AdlarModbusDevice(HomeyDevice):
         # Tijdstip van de laatste externe waarde per capability (flowkaarten, fase 6)
         self.external_data_timestamps: dict[str, int] = {}
         self.compressor_tracker = CompressorTracker(self)
+        self.heat_meter = HeatMeter(self.compressor_tracker.add_heat)
         self.oil_return_tracker = OilReturnTracker(
             show=self._show_oil_return,
             trigger=lambda card_id: self.homey.spawn(self.trigger_flow_card(card_id, {})))
@@ -145,17 +146,18 @@ class AdlarModbusDevice(HomeyDevice):
         self.log("Settings changed:", changed_keys)
         self.validate_settings(new_settings, changed_keys)
 
+        # Verbinding of pollen gewijzigd: de coördinator herstarten, vóór de services de rest verwerken. De
+        # nieuwe coördinator begint met de bewaarde instellingen, en Homey bewaart deze pas na on_settings
+        if any(key in self.connection_keys for key in changed_keys):
+            self.log("Connection settings changed — restarting coordinator")
+            await self._restart_coordinator(new_settings)
+
         if self.coordinator:
             coordinator = self.coordinator
             await with_write_origin("settings", lambda: coordinator.on_settings({}, new_settings, changed_keys))
 
         if "enable_power_measurements" in changed_keys:
             await self._apply_power_capabilities(_or(new_settings.get("enable_power_measurements"), True))
-
-        # Verbinding of pollen gewijzigd: de coördinator herstarten
-        if any(key in self.connection_keys for key in changed_keys):
-            self.log("Connection settings changed — restarting coordinator")
-            await self._restart_coordinator(new_settings)
 
     async def _use_auto_price_thresholds_once(self) -> None:
         """Wat Homey in onAdded doet (v3.11.0), hier één keer per apparaat, vóór de services starten."""
@@ -436,7 +438,8 @@ class AdlarModbusDevice(HomeyDevice):
             self.cop_service.process_snapshot(snap, set_null_allowed)
             self.compressor_tracker.observe(snap.status.compressorOn, snap.status.defrosting,
                                             self.cop_service.max_gap_ms())
-            update_water_heat(self, self.cop_service.device_data(snap))
+            update_water_heat(self, self.cop_service.device_data(snap), snap.status.compressorOn,
+                              self.cop_service.max_gap_ms())
 
         # Mechanische sensoren
         if from_("superfast", "fast"):
@@ -500,8 +503,7 @@ class AdlarModbusDevice(HomeyDevice):
             timestamp = self._get_external_data_timestamp(cap)
             return timestamp > 0 and node_compat.now_ms() - timestamp <= self.external_data_ttl_ms
 
-        self.cop_service = self.cop_service_class(device=self, is_external_capability_fresh=fresh, logger=self.log,
-                                                  on_heat=self.compressor_tracker.add_heat)
+        self.cop_service = self.cop_service_class(device=self, is_external_capability_fresh=fresh, logger=self.log)
         self.log("COP service initialized")
 
     def _destroy_cop_calculators(self) -> None:

@@ -1114,8 +1114,9 @@ class AdaptiveControlService:
 
     # ── Instellingen ──────────────────────────────────────────────────────────
 
-    async def _load_priority_settings(self) -> None:
-        get = self._device.get_setting
+    async def _load_priority_settings(self, get: Callable[[str], Any] | None = None) -> None:
+        """``get`` geeft de nieuwe instellingen tijdens on_settings; Homey bewaart ze pas daarna."""
+        get = get or self._device.get_setting
         try:
             comfort = _default(get("priority_comfort"), 60)
             efficiency = _default(get("priority_efficiency"), 25)
@@ -1254,11 +1255,11 @@ class AdaptiveControlService:
                 self._last_forecast_advice_signature = None
             self._logger(f"AdaptiveControlService: Weather forecast sensors {'enabled' if enabled else 'disabled'}")
         if "forecast_location_lat" in changed or "forecast_location_lon" in changed:
-            await self._weather_forecast.update_forecast()
+            await self._weather_forecast.update_forecast(new_settings)
             self._logger("AdaptiveControlService: Weather forecast location updated and forecast refreshed")
 
         if changed & {"priority_comfort", "priority_efficiency", "priority_cost", "priority_thermal"}:
-            await self._load_priority_settings()
+            await self._load_priority_settings(new_settings.get)
             p = self._decision_maker.get_priorities()
             self._logger("AdaptiveControlService: Priority weights updated", {
                 "comfort": f"{js_round(p['comfort'] * 100)}%", "efficiency": f"{js_round(p['efficiency'] * 100)}%",

@@ -1,6 +1,6 @@
 // Golden-uitvoer van fase 3 (COP en energie): tests/golden/cop_input.json → tests/golden/cop.json.
 // Uitvoeren vanuit de repo-root: node --no-deprecation --import ./tools/ts_register.mjs tools/golden_cop.ts
-// Homey-apps draaien in UTC; de klok en Math.random zijn vast, zodat de Python-port hetzelfde kan narekenen.
+// Homey-apps draaien in UTC; de klok staat vast, zodat de Python-port hetzelfde kan narekenen.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { COPCalculator } from '../build/hoofdrepo/lib/shared/services/cop-calculator.ts';
 import { RollingCOPCalculator, toCOPSample } from '../build/hoofdrepo/lib/shared/services/rolling-cop-calculator.ts';
@@ -28,13 +28,6 @@ class FakeDate extends RealDate {
 }
 (globalThis as any).Date = FakeDate;
 
-// ── Vaste Math.random: dezelfde reeks als tests/test_golden_cop.py ───────────
-let seed = 1;
-Math.random = () => {
-  seed = (seed * 16807) % 2147483647; // Park-Miller: blijft onder 2^53, dus exact in JavaScript
-  return seed / 2147483647;
-};
-
 const input = JSON.parse(readFileSync('tests/golden/cop_input.json', 'utf8'));
 const locales: Record<string, any> = {
   nl: JSON.parse(readFileSync('build/hoofdrepo/locales/nl.json', 'utf8')),
@@ -46,8 +39,7 @@ const undef = (obj: Record<string, unknown>) => Object.fromEntries(Object.entrie
 
 // ── COPCalculator, describeCOP en formatCopMethodDisplay ─────────────────────
 now = Date.UTC(2026, 11, 10, 12);
-const copCases = input.copCases.map(([name, data, config]: [string, any, any], index: number) => {
-  seed = index + 1;
+const copCases = input.copCases.map(([name, data, config]: [string, any, any]) => {
   const result = COPCalculator.calculateCOP(undef(data) as any, config);
   return {
     name,
@@ -57,10 +49,17 @@ const copCases = input.copCases.map(([name, data, config]: [string, any, any], i
   };
 });
 
+// ── Ontbrekende metingen: [COP als tekst, methode, uitschieter, geaccepteerde COP, meting voor het gemiddelde] ──
+const missingCases = input.missingCases.map(([method, missing]: [string, string[]]) => {
+  const data: any = Object.fromEntries(Object.entries(input.missingData).filter(([key]) => !missing.includes(key)));
+  const result = COPCalculator.calculateCOP(data, { forceMethod: method as any });
+  const cop = Number.isFinite(result.cop) ? result.cop : String(result.cop);
+  return [cop, result.method, result.isOutlier, describeCOP(result, data).acceptedCOP ?? null, toCOPSample(result, data)];
+});
+
 // ── RollingCOPCalculator ─────────────────────────────────────────────────────
 now = Date.UTC(2026, 11, 10, 12);
-const sampleCases = input.sampleCases.map(([, data, config]: [string, any, any], index: number) => {
-  seed = index + 1;
+const sampleCases = input.sampleCases.map(([, data, config]: [string, any, any]) => {
   return toCOPSample(COPCalculator.calculateCOP(undef(data) as any, config), undef(data) as any);
 });
 
@@ -171,7 +170,7 @@ const copService = [];
 for (const run of input.copService.runs) copService.push(await copServiceRun(run));
 
 writeFileSync('tests/golden/cop.json', `${JSON.stringify({
-  copCases, sampleCases, rolling, scop, measuredPower, copService,
+  copCases, missingCases, sampleCases, rolling, scop, measuredPower, copService,
 }, null, 1)}\n`);
 console.log(`${copCases.length} COP-gevallen, ${sampleCases.length} bijdragen, ${rolling.checks.length} controles van het gemiddelde, ${scop.added.length} SCOP-metingen, `
   + `${measuredPower.length} vermogenskeuzes, ${copService.length} COP-service-runs`);

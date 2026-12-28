@@ -64,14 +64,13 @@ start met deze versie, dus niet over de hele levensduur van de pomp.
 | Compressorstarts (totaal) en (24u) | Een start telt als de compressor minstens een minuut stilstond. Een korte stop tijdens het ontdooien telt niet |
 | Draaiuren compressor (totaal) | Alleen de tijd met verbinding |
 | Gemiddelde looptijd (24u) | Hoelang de compressor per keer draaide, van de looptijden die in de laatste 24 uur eindigden; onbekend als dat er geen zijn |
-| Geleverde warmte (totaal) | Uit dezelfde metingen als de gemiddelde COP. Warmte voor het ontdooien gaat eraf, koelen telt niet mee |
-| Warmteafgifte | Het vermogen aan het water nu, bij verwarmen en bij koelen; 0 als de compressor stilstaat en tijdens het ontdooien, onbekend boven 40 kW (dan is een meting fout gelezen) |
+| Geleverde warmte (totaal) | Uit het debiet en het verschil tussen aanvoer en retour, zolang de compressor draait. Warmte voor het ontdooien gaat eraf, koelen telt niet mee |
+| Warmteafgifte | Het vermogen aan het water nu, bij verwarmen en bij koelen; 0 als de compressor stilstaat, tijdens het ontdooien en als het water bij verwarmen kouder terugkomt, onbekend boven 40 kW (dan is een meting fout gelezen) |
 | Verschil aanvoer/retour (ΔT) | Aanvoer min retour, in K; negatief bij koelen en ontdooien |
 
 Zonder verbinding of terwijl Home Assistant opnieuw start, telt er niets. Draait de compressor ervoor en erna, dan is dat
-geen nieuwe start. De geleverde warmte vraagt een gemeten debiet en vermogen; zonder die metingen blijft ze onbekend. Ze
-staat stil als de COP-berekening uit staat. Bij Tuya staat de interne vermogensmeting standaard uit, zoals in de
-Homey-app: zet die aan bij de instellingen, of geef het vermogen van een externe meter door.
+geen nieuwe start. De geleverde warmte vraagt een gemeten debiet; zonder die meting blijft ze onbekend. Een
+stroommeting is niet nodig, en de teller loopt ook door als de COP-berekening uit staat.
 
 #### Startwaarden
 

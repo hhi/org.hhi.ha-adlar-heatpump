@@ -16,7 +16,7 @@ from __future__ import annotations
 import asyncio
 import math
 import os
-from collections.abc import Awaitable
+from collections.abc import Awaitable, Mapping
 from typing import Any, Literal
 
 from ...lib.shared import node_compat
@@ -26,7 +26,7 @@ from ...lib.shared.js_compat import js_round
 from ...lib.shared.services.compressor_tracker import CompressorTracker
 from ...lib.shared.services.cop_calculator import COPCalculator
 from ...lib.shared.services.rolling_cop_calculator import RollingCOPCalculator, to_cop_sample
-from ...lib.shared.services.water_heat import add_water_heat_capabilities, update_water_heat
+from ...lib.shared.services.water_heat import HeatMeter, add_water_heat_capabilities, update_water_heat
 from ...lib.shared.utils.cop_method_display import format_cop_method_display
 from ...lib.shared.utils.external_value_age import is_external_value_fresh
 from ...lib.tuya.constants_data import DEVICE_CONSTANTS
@@ -74,9 +74,13 @@ class TuyaCOPMixin:
         self._last_cop_value: float = 0
         self.defrost24h = Defrost24hCounter()
         self.compressor_tracker = CompressorTracker(self)
+        self.heat_meter = HeatMeter(self.compressor_tracker.add_heat)
+        # Na een herstart is het debiet van een actie leeg, dus dit tijdstip hoeft niet bewaard te worden
+        self._external_flow_received_at = 0
         self._compressor_reported = False  # sinds de start gemeld, niet teruggezet van vóór een herstart
         self._compressor_observe_interval: Any = None
         self._stopping = False
+        self._indoor_target_prepared = False  # de luisteraars van de bediening zijn aangemeld
         self._rolling_cop_write: asyncio.Future | None = None
         self._pending_cop_data: set[str] = set()
         self._cop_save_timeout: Any = None
@@ -110,13 +114,17 @@ class TuyaCOPMixin:
     def _add_cop_measurement_to_scop(self, cop_result: dict, combined: dict) -> None:
         if self._stopping or not self.scop_calculator or not self.has_capability("adlar_scop"):
             return
+        # SCOP deelt elke dag in bij een buitentemperatuur: zonder die temperatuur valt er niets in te delen
+        ambient = combined.get("ambientTemperature")
+        if ambient is None:
+            return
         try:
             method = cop_result["method"]
             method = {"power_estimation": "power_module", "insufficient_data": "temperature_difference"}.get(method,
                                                                                                           method)
             measurement = {
                 "cop": cop_result["cop"], "method": method, "timestamp": node_compat.now_ms(),
-                "ambientTemperature": combined.get("ambientTemperature") or 10,
+                "ambientTemperature": ambient,
                 "loadRatio": self._estimate_load_ratio(combined), "confidence": cop_result["confidence"],
             }
             # De COP draait elke 30 s; SCOP houdt de eerste geldige meting per UTC-uur
@@ -174,7 +182,7 @@ class TuyaCOPMixin:
     async def _initialize_rolling_cop(self) -> None:
         try:
             self.rolling_cop_calculator = RollingCOPCalculator({
-                "logger": self.log, "device": _RollingDevice(self), "onHeat": self.compressor_tracker.add_heat})
+                "logger": self.log, "device": _RollingDevice(self)})
             saved = self.get_store_value("rolling_cop_data")
             if saved:
                 try:
@@ -311,6 +319,21 @@ class TuyaCOPMixin:
         self.set_capability_value("adlar_external_ambient", None)
         self.log("External ambient expired (TTL 1h), building model/COP revert to the heat pump ambient sensor")
 
+    def register_external_flow_received(self) -> None:
+        self._external_flow_received_at = node_compat.now_ms()
+
+    def _expire_stale_external_flow(self) -> None:
+        """Geen debiet via de actie binnen het uur: terug naar het debiet van de warmtepomp."""
+        if self._stopping or not self.has_capability("adlar_external_flow"):
+            return
+        if self.get_capability_value("adlar_external_flow") is None:
+            return
+        if is_external_value_fresh(self._external_flow_received_at, node_compat.now_ms(),
+                                   DEVICE_CONSTANTS["EXTERNAL_DATA_TTL_MS"]):
+            return
+        self.set_capability_value("adlar_external_flow", None)
+        self.log("External flow expired (TTL 1h), heat output/COP revert to the heat pump flow")
+
     async def reset_external_energy_total(self) -> None:
         if not self.has_capability("adlar_external_energy_total"):
             self._category_log("cop", "⚠️ External energy total capability not available")
@@ -344,8 +367,10 @@ class TuyaCOPMixin:
 
     # ── Starten en stoppen ─────────────────────────────────────────────────────
 
-    def _load_cop_settings(self) -> None:
-        settings = self.get_settings()
+    def _load_cop_settings(self, settings: Mapping[str, Any] | None = None) -> None:
+        """``settings`` zijn de nieuwe instellingen tijdens on_settings; Homey bewaart ze pas daarna."""
+        if settings is None:
+            settings = self.get_settings()
         self.cop_settings = {
             "enableCOP": settings.get("cop_calculation_enabled") is not False,
             "calculationMethod": settings.get("cop_calculation_method") or "auto",
@@ -363,6 +388,12 @@ class TuyaCOPMixin:
                 self.scop_calculator.import_data(saved)
             except Exception as err:  # noqa: BLE001
                 self._category_log("scop", "No SCOP data to restore:", err)
+
+    def _default_indoor_target(self) -> None:
+        if self.has_capability("target_temperature.indoor") \
+                and self.get_capability_value("target_temperature.indoor") is None:
+            self.set_capability_value("target_temperature.indoor", 20.0)
+            self.log("Desired indoor temperature subcapability initialized with default: 20.0°C")
 
     async def _initialize_cop(self) -> None:  # noqa: C901, PLR0912 - volgt initializeCOP
         try:
@@ -412,10 +443,7 @@ class TuyaCOPMixin:
                 if self.has_capability(capability):
                     self.set_capability_value(capability, stored_indoor)
 
-            if self.has_capability("target_temperature.indoor") \
-                    and self.get_capability_value("target_temperature.indoor") is None:
-                self.set_capability_value("target_temperature.indoor", 20.0)
-                self.log("Desired indoor temperature subcapability initialized with default: 20.0°C")
+            self._default_indoor_target()
 
             if self.has_capability("adlar_external_energy_total"):
                 total = self.get_store_value("external_cumulative_energy_kwh") or 0
@@ -483,11 +511,15 @@ class TuyaCOPMixin:
 
     def observe_compressor(self) -> None:
         """Tuya meldt alleen wijzigingen; tussendoor geldt de laatste stand, zolang er verbinding is."""
+        self._expire_stale_external_flow()
         if not self._compressor_reported or not self._is_device_connected():
+            self.heat_meter.measure(None)
             return
-        self.compressor_tracker.observe(self.get_capability_value("adlar_state_compressor_state") is True,
-                                        self.get_capability_value("adlar_state_defrost_state") is True)
-        update_water_heat(self, {**self._gather_device_data_sources(), **self._get_external_device_data()})
+        compressor_on = self.get_capability_value("adlar_state_compressor_state") is True
+        defrosting = self.get_capability_value("adlar_state_defrost_state") is True
+        self.compressor_tracker.observe(compressor_on, defrosting)
+        data = {**self._gather_device_data_sources(), **self._get_external_device_data(), "isDefrosting": defrosting}
+        update_water_heat(self, data, compressor_on)
 
     def _stop_compressor_observe(self) -> None:
         if self._compressor_observe_interval:

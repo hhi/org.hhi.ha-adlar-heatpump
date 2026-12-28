@@ -9,13 +9,13 @@ Metingen en uitkomsten zijn dicts met de camelCase-sleutels van de hoofdrepo.
 from __future__ import annotations
 
 import math
-import re
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Any
 
 from .. import node_compat
 from ..js_compat import js_is_finite_number, js_or, js_round, js_to_fixed
+from .water_heat import may_be_cooling
 
 MS_PER_HOUR = 60 * 60 * 1000
 HOURS_PER_DAY = 24
@@ -32,8 +32,6 @@ MIN_MEASURED_SHARE = 0.5
 MAX_PLAUSIBLE_THERMAL_W = 40000
 TREND_SENSITIVITY = 0.15
 MIN_TREND_HOURS = 3
-
-_CAN_COOL = re.compile("cool|cold|auto", re.IGNORECASE)
 
 
 @dataclass(slots=True)
@@ -72,7 +70,7 @@ def to_cop_sample(result: dict, inputs: dict) -> dict | None:
         return None  # boven de bovengrens: onmogelijk, dus een meetfout
     if result["isOutlier"] or cop < 0:  # de controle op uitschieters kan uitstaan
         mode = inputs.get("systemMode")
-        if (mode is None or _CAN_COOL.search(mode)) and not inputs.get("isDefrosting"):
+        if may_be_cooling(mode) and not inputs.get("isDefrosting"):
             return None
     return {"thermalOutput": thermal, "electricalPower": power}
 
@@ -100,8 +98,6 @@ class RollingCOPCalculator:
         config = config or {}
         self._logger: Callable[..., None] = config.get("logger") or (lambda *args: None)
         self._device = config.get("device")
-        # Eigen toevoeging: elke gemeten hoeveelheid warmte (Wh) ook naar de teller van de geleverde warmte
-        self._on_heat: Callable[[float], None] | None = config.get("onHeat")
         self._hours: list[_HourTotals] = []  # oudste uur eerst, hooguit 30 dagen
         self._recording_since: int | None = None
         self._changed = False
@@ -134,27 +130,24 @@ class RollingCOPCalculator:
             totals.estimated_cop_seconds += values["estimatedCOP"] * seconds
         else:
             totals.measured_seconds += seconds
-            heat_wh = (values["thermalOutput"] * seconds) / 3600
-            totals.heat_wh += heat_wh
-            if self._on_heat:
-                self._on_heat(heat_wh)
+            totals.heat_wh += (values["thermalOutput"] * seconds) / 3600
             totals.electricity_wh += (values["electricalPower"] * seconds) / 3600
 
     def get_daily_cop(self) -> dict | None:
         """COP over de laatste 24 uur, of None als de compressor nauwelijks draaide."""
-        return _average_of(self._hours_in_window(HOURS_PER_DAY), MIN_RUNTIME_SECONDS)
+        return self._average_over(HOURS_PER_DAY)
 
     def get_weekly_cop(self) -> dict | None:
         """COP over de laatste 7 dagen, of None in de eerste 3 dagen."""
         if self._recorded_ms() < MIN_RECORDED_WEEK_MS:
             return None
-        return _average_of(self._hours_in_window(7 * HOURS_PER_DAY), MIN_RUNTIME_SECONDS)
+        return self._average_over(7 * HOURS_PER_DAY)
 
     def get_monthly_cop(self) -> dict | None:
         """COP over de laatste 30 dagen, of None in de eerste 14 dagen."""
         if self._recorded_ms() < MIN_RECORDED_MONTH_MS:
             return None
-        return _average_of(self._hours_in_window(MONTH_HOURS), MIN_RUNTIME_SECONDS)
+        return self._average_over(MONTH_HOURS)
 
     def get_trend_analysis(self, hours: float = HOURS_PER_DAY) -> dict | None:
         """Vergelijk het eerste en laatste derde deel van de uren met draaitijd.
@@ -234,28 +227,33 @@ class RollingCOPCalculator:
 
     def check_and_trigger_cop_changes(self, daily_cop: float | None = None,
                                       monthly_cop: float | None = None) -> None:
-        """Laat de dag- en maandkaart afgaan als het gemiddelde 0,2 of meer veranderde."""
+        """Laat de dag- en maandkaart afgaan als het gemiddelde 0,2 of meer veranderde sinds de vorige keer."""
         if daily_cop is not None and daily_cop > 0:
-            self._trigger_cop_change("daily", self._last_daily_cop, daily_cop)
-            self._last_daily_cop = daily_cop
+            self._last_daily_cop = self._trigger_cop_change("daily", self._last_daily_cop, daily_cop)
         if monthly_cop is not None and monthly_cop > 0:
-            self._trigger_cop_change("monthly", self._last_monthly_cop, monthly_cop)
-            self._last_monthly_cop = monthly_cop
+            self._last_monthly_cop = self._trigger_cop_change("monthly", self._last_monthly_cop, monthly_cop)
 
     def destroy(self) -> None:
         self._hours = []
         self._previous = None
 
-    def _trigger_cop_change(self, period: str, previous: float, current: float) -> None:
+    def _trigger_cop_change(self, period: str, previous: float, current: float) -> float:
+        """Geeft het gemiddelde terug om het volgende mee te vergelijken: dat van de vorige keer dat de kaart afging.
+
+        Zo telt een langzame verandering op.
+        """
         # De COP heeft twee decimalen: op die precisie vergelijken, dus ook bij precies 0,20
         change = js_round((current - previous) * 100) / 100
-        if previous <= 0 or abs(change) < 0.2:
-            return
+        if previous <= 0:
+            return current
+        if abs(change) < 0.2:
+            return previous
         self._trigger(f"{period}_cop_efficiency_changed", {
             f"current_{period}_cop": current,
             f"previous_{period}_cop": previous,
             "change": change,
         }, {"condition": "above" if change > 0 else "below", "cop_value": current})
+        return current
 
     def _trigger(self, card_id: str, tokens: dict, state: dict) -> None:
         """triggerFlowCard(...).catch(...): op de achtergrond, een fout wordt gelogd."""
@@ -279,6 +277,26 @@ class RollingCOPCalculator:
         self._remove_old_hours()
         return totals
 
+    def _average_over(self, window: int) -> dict | None:
+        """Het gemiddelde over een periode die nu eindigt.
+
+        De periode begint midden in een klokuur: dat uur telt voor het deel dat er nog in valt. Voor de minimale
+        draaitijd telt het heel mee, zodat een keer draaien niet te vroeg verdwijnt.
+        """
+        now = node_compat.now_ms()
+        recent = self._hours_in_window(window)
+        first_hour = now // MS_PER_HOUR - window
+        oldest = next((h for h in self._hours if h.hour == first_hour), None)
+        if oldest is None:
+            return _average_of(recent, MIN_RUNTIME_SECONDS)
+        if not _average_of([oldest, *recent], MIN_RUNTIME_SECONDS):
+            return None
+        share = 1 - (now % MS_PER_HOUR) / MS_PER_HOUR
+        partial = _HourTotals(oldest.hour, oldest.heat_wh * share, oldest.electricity_wh * share,
+                              oldest.measured_seconds * share, oldest.estimated_seconds * share,
+                              oldest.estimated_cop_seconds * share)
+        return _average_of([partial, *recent], 0)
+
     def _hours_in_window(self, window: float) -> list[_HourTotals]:
         """Het huidige klokuur en de uren ervoor."""
         current = node_compat.now_ms() // MS_PER_HOUR
@@ -286,7 +304,7 @@ class RollingCOPCalculator:
 
     def _remove_old_hours(self) -> None:
         oldest = node_compat.now_ms() // MS_PER_HOUR - MONTH_HOURS
-        self._hours = [h for h in self._hours if h.hour > oldest]
+        self._hours = [h for h in self._hours if h.hour >= oldest]
 
     def _recorded_ms(self) -> int:
         return 0 if self._recording_since is None else node_compat.now_ms() - self._recording_since

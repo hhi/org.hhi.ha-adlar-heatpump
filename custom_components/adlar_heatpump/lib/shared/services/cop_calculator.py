@@ -2,24 +2,31 @@
 
 Invoer (COPDataSources) en uitkomst (COPCalculationResult) zijn dicts met de camelCase-sleutels van de hoofdrepo;
 een ontbrekende waarde is None of ontbreekt. JavaScript-waarheid (`x || 0`, `x && x > 0`) is overgenomen via
-js_truthy/js_or. De methode temperature_difference gebruikt toeval zoals Math.random(); tests vervangen
-`random_source` door een vaste reeks.
+js_truthy/js_or.
 """
 from __future__ import annotations
 
 import math
-import random
 from typing import Any
 
 from ...modbus.constants_data import DEVICE_CONSTANTS as DC
 from ..js_compat import js_or, js_str, js_to_fixed, js_to_fixed_str, js_truthy
 
-# Math.random(); in tests vervangen door een vaste reeks
-random_source = random.random
+# Metingen waarmee gerekend wordt
+_MEASUREMENTS = (
+    "electricalPower", "waterFlowRate", "inletTemperature", "outletTemperature", "compressorFrequency",
+    "ambientTemperature", "fanMotorFrequency", "highPressureTemperature", "lowPressureTemperature",
+    "suctionTemperature", "dischargeTemperature", "eevPulseSteps", "eviPulseSteps",
+)
 
 
-def _rand() -> float:
-    return random_source()
+def _missing_as_nan(data: dict) -> dict:
+    """Een ontbrekende meting als NaN: dan is de COP ook NaN (onbekend), zoals met `undefined` in JavaScript.
+
+    Een vaste methode rekent ook als er metingen ontbreken. Met None geeft rekenen in Python een fout.
+    `min` en `max` geven NaN alleen door als die als eerste staat.
+    """
+    return {**data, **{key: math.nan for key in _MEASUREMENTS if data.get(key) is None}}
 
 
 def _defined(value: Any) -> bool:
@@ -71,7 +78,7 @@ class COPCalculator:
             "power_estimation": cls._calculate_power_estimation,
         }
         if method in calculators:
-            result = calculators[method](data)
+            result = calculators[method](_missing_as_nan(data))
         else:
             result = {
                 "cop": 0, "method": "insufficient_data", "confidence": "low", "isOutlier": False,
@@ -79,6 +86,9 @@ class COPCalculator:
                                    "troubleshootingHint": f"Invalid COP calculation method: {method}"},
                 "dataSources": {},
             }
+        # Zonder gemeten vermogen geeft de deling oneindig: de COP is dan onbekend, geen uitschieter
+        if not math.isfinite(result["cop"]):
+            result["cop"] = math.nan
         if config.get("enableOutlierDetection") is not False:
             cls._detect_outliers(result, config.get("customOutlierThresholds"))
         return result
@@ -157,7 +167,8 @@ class COPCalculator:
         inlet_temp = data.get("inletTemperature")
         outlet_temp = data.get("outletTemperature")
         temperature_difference = outlet_temp - inlet_temp
-        ambient_temp = js_or(data.get("ambientTemperature"), 10)
+        ambient_measured = cls._is_measured_temperature(data.get("ambientTemperature"))
+        ambient_temp = data["ambientTemperature"] if ambient_measured else 10  # 0 °C is een meting
         compressor_freq = js_or(data.get("compressorFrequency"), 0)
         is_defrosting = js_or(data.get("isDefrosting"), False)
         if compressor_freq <= 0:
@@ -174,16 +185,16 @@ class COPCalculator:
         base_cop *= cls._ambient_correction(ambient_temp)
         base_cop *= cls._load_correction(compressor_freq, temperature_difference)
         base_cop *= cls._operation_correction(inlet_temp, outlet_temp, ambient_temp)
-        base_cop *= cls._environmental_variation(temperature_difference, ambient_temp)
         if is_defrosting:
             base_cop = max(base_cop * 0.5, DC["COP_RANGES"]["DURING_DEFROST_MIN"])
-        final_cop = max(1.5, min(base_cop, 6.5))
+        final_cop = max(min(base_cop, 6.5), 1.5)
         return {
             "cop": js_to_fixed(final_cop, 2), "method": "temperature_difference", "confidence": "low",
             "isOutlier": False,
             "dataSources": {
                 "temperatureDifference": {"value": temperature_difference, "source": "device"},
-                "ambientTemperature": {"value": ambient_temp, "source": _source(data, "ambientTemperature")},
+                "ambientTemperature": {"value": ambient_temp,
+                                       "source": "device" if ambient_measured else "estimated"},
                 "compressorFrequency": {"value": compressor_freq, "source": _source(data, "compressorFrequency")},
             },
         }
@@ -191,18 +202,18 @@ class COPCalculator:
     @staticmethod
     def _base_cop_from_temperature(temp_diff: float, inlet_temp: float, outlet_temp: float) -> float:  # noqa: ARG004
         if temp_diff <= 1:
-            return 1.8 + _rand() * 0.4
+            return 2.0
         if temp_diff <= 3:
-            return 2.2 + (temp_diff - 1) * 0.25 + (_rand() - 0.5) * 0.3
+            return 2.2 + (temp_diff - 1) * 0.25
         if temp_diff <= 6:
-            return 2.7 + (temp_diff - 3) * 0.2 + (_rand() - 0.5) * 0.4
+            return 2.7 + (temp_diff - 3) * 0.2
         if temp_diff <= 10:
-            return 3.3 + (temp_diff - 6) * 0.15 + (_rand() - 0.5) * 0.3
+            return 3.3 + (temp_diff - 6) * 0.15
         if temp_diff <= 15:
-            return 3.9 + (temp_diff - 10) * 0.08 + (_rand() - 0.5) * 0.25
+            return 3.9 + (temp_diff - 10) * 0.08
         max_cop = 4.3
-        efficiency_penalty = max(0, (temp_diff - 15) * 0.05)
-        return max(3.5, max_cop - efficiency_penalty + (_rand() - 0.5) * 0.2)
+        efficiency_penalty = max((temp_diff - 15) * 0.05, 0)
+        return max(max_cop - efficiency_penalty, 3.5)
 
     @staticmethod
     def _ambient_correction(ambient_temp: float) -> float:
@@ -241,17 +252,6 @@ class COPCalculator:
         elif outlet_temp >= 50:
             correction *= 0.97 - (outlet_temp - 50) * 0.005
         return correction
-
-    @staticmethod
-    def _environmental_variation(temp_diff: float, ambient_temp: float) -> float:
-        variation_range = 0.08
-        if ambient_temp < 0 or ambient_temp > 25:
-            variation_range *= 1.3
-        if temp_diff < 2 or temp_diff > 12:
-            variation_range *= 1.2
-        variation1 = (_rand() - 0.5) * 2
-        variation2 = (_rand() - 0.5) * 2
-        return 1.0 + ((variation1 + variation2) / 2) * variation_range
 
     # ── Methode 4: koudemiddelcircuit ─────────────────────────────────────────
 
@@ -397,13 +397,13 @@ class COPCalculator:
         water_flow_rate = data.get("waterFlowRate")
         is_defrosting = js_or(data.get("isDefrosting"), False)
         c = DC["POWER_ESTIMATION"]
-        comp_norm = max(0, min(1, (compressor_freq - c["COMPRESSOR_MIN_FREQUENCY"])
-                               / (c["COMPRESSOR_MAX_FREQUENCY"] - c["COMPRESSOR_MIN_FREQUENCY"])))
+        comp_norm = max(min((compressor_freq - c["COMPRESSOR_MIN_FREQUENCY"])
+                            / (c["COMPRESSOR_MAX_FREQUENCY"] - c["COMPRESSOR_MIN_FREQUENCY"]), 1), 0)
         compressor_power = (c["COMPRESSOR_BASE_POWER"] + (c["COMPRESSOR_MAX_POWER"] - c["COMPRESSOR_BASE_POWER"])
                             * (comp_norm ** c["COMPRESSOR_POWER_CURVE_EXPONENT"]))
-        fan_norm = max(0, min(1, (fan_freq - c["FAN_MIN_FREQUENCY"]) / (c["FAN_MAX_FREQUENCY"] - c["FAN_MIN_FREQUENCY"])))
+        fan_norm = max(min((fan_freq - c["FAN_MIN_FREQUENCY"]) / (c["FAN_MAX_FREQUENCY"] - c["FAN_MIN_FREQUENCY"]), 1), 0)
         fan_power = c["FAN_BASE_POWER"] + (c["FAN_MAX_POWER"] - c["FAN_BASE_POWER"]) * (fan_norm ** c["FAN_POWER_CURVE_EXPONENT"])
-        flow_norm = min(1, water_flow_rate / 50)
+        flow_norm = min(water_flow_rate / 50, 1)
         auxiliary_power = c["AUXILIARY_POWER_BASE"] + c["AUXILIARY_POWER_VARIABLE"] * flow_norm
         total = compressor_power + fan_power + auxiliary_power
         if is_defrosting:
@@ -503,6 +503,11 @@ class COPCalculator:
     def _is_valid_value(value: Any) -> bool:
         return isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0
 
+    @staticmethod
+    def _is_measured_temperature(value: Any) -> bool:
+        """Anders dan bij de overige waarden zijn 0 °C en lager gewone buitentemperaturen."""
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
     @classmethod
     def _generate_diagnostic_info(cls, d: dict) -> dict:
         valid = cls._is_valid_value
@@ -512,7 +517,7 @@ class COPCalculator:
         has_flow = valid(d.get("waterFlowRate"))
         has_delta = valid(d.get("inletTemperature")) and valid(d.get("outletTemperature"))
         has_compressor = valid(d.get("compressorFrequency"))
-        has_ambient = valid(d.get("ambientTemperature"))
+        has_ambient = cls._is_measured_temperature(d.get("ambientTemperature"))
         has_refrigerant = valid(d.get("highPressureTemperature")) and valid(d.get("lowPressureTemperature"))
         if not has_power:
             primary, hint = "no_power_measurement", "enable_power_monitoring"

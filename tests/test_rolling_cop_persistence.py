@@ -65,6 +65,25 @@ def test_the_averages_and_the_recording_time_survive_a_restart(clock):
     assert after.export_data() == before.export_data()
 
 
+def test_a_run_counts_in_the_daily_cop_until_all_of_it_is_older_than_24_hours(clock):
+    calculator = RollingCOPCalculator()
+    clock.now = START + 4 * HOUR + 10 * 60 * SECOND
+    run(calculator, clock, 40 * 60, HEATING)
+    for minutes, expected in ((-1 / 60, 4), (0, 4), (10, 4), (30, 4), (49, 4), (60, None)):
+        clock.now = START + 28 * HOUR + round(minutes * 60 * SECOND)
+        daily = calculator.get_daily_cop()
+        assert (daily and daily["averageCOP"]) == expected, minutes
+
+
+def test_the_oldest_hour_fades_out_of_the_average_instead_of_leaving_at_once(clock):
+    calculator = RollingCOPCalculator()
+    run(calculator, clock, 3600, {"thermalOutput": 5000, "electricalPower": 1000})
+    run(calculator, clock, 3600, {"thermalOutput": 3000, "electricalPower": 1000})
+    for hours, expected in ((24, 4), (24.5, 3.67), (25, 3)):  # na 24,5 uur: (5 × ½ + 3) / 1½
+        clock.now = START + round(hours * HOUR)
+        assert calculator.get_daily_cop()["averageCOP"] == expected, hours
+
+
 def test_the_time_the_app_was_stopped_does_not_count(clock):
     before = RollingCOPCalculator()
     run(before, clock, 3600, HEATING)
@@ -116,6 +135,21 @@ def test_only_new_totals_ask_for_a_write(clock):
     assert not calculator.has_unsaved_data()
 
 
+async def test_the_flow_cards_also_fire_on_a_slow_change_per_0_2_since_the_last_time():
+    device = Device()
+    calculator = RollingCOPCalculator({"device": device})
+    for cop in (4, 3.93, 3.86, 3.79, 3.72, 3.65, 3.58, None, 3.65, 3.72, 3.79):
+        calculator.check_and_trigger_cop_changes(cop)
+    await asyncio.sleep(0)
+    assert [(card.split("_")[0], tokens["change"], state["condition"]) for card, tokens, state in device.triggered] == [
+        ("daily", -0.21, "below"), ("daily", -0.21, "below"), ("daily", 0.21, "above")]
+    device.triggered.clear()
+    for cop in (3.5, 3.59, 3.45, 3.6, 3.7):  # op en neer binnen 0,2 is geen verandering
+        calculator.check_and_trigger_cop_changes(None, cop)
+    await asyncio.sleep(0)
+    assert [(card.split("_")[0], tokens["change"]) for card, tokens, _state in device.triggered] == [("monthly", 0.2)]
+
+
 async def test_flow_cards_fire_after_a_restart_only_when_something_changes(clock):
     before = RollingCOPCalculator()
     run(before, clock, 3600, HEATING)
@@ -137,19 +171,8 @@ async def test_flow_cards_fire_after_a_restart_only_when_something_changes(clock
         ("cop_trend_detected", {"trend_direction": "improving", "trend_strength": 0.4,
                                 "trend_description": "Strong improvement in efficiency", "current_daily_cop": 3.5},
          {"trend": "improving"}),
-        ("daily_cop_efficiency_changed", {"current_daily_cop": 4.3, "previous_daily_cop": 4.1, "change": 0.2},
+        ("daily_cop_efficiency_changed", {"current_daily_cop": 4.3, "previous_daily_cop": 4.0, "change": 0.3},
          {"condition": "above", "cop_value": 4.3}),
         ("monthly_cop_efficiency_changed", {"current_monthly_cop": 3.4, "previous_monthly_cop": 3.6, "change": -0.2},
          {"condition": "below", "cop_value": 3.4}),
     ]
-
-
-def test_measured_heat_goes_to_the_heat_counter(clock):
-    """Zelfde metingen als het gemiddelde: ontdooien gaat eraf, een schatting telt niet mee."""
-    heat: list[float] = []
-    calculator = RollingCOPCalculator({"onHeat": heat.append})
-    run(calculator, clock, 3600, HEATING)
-    run(calculator, clock, 360, {"thermalOutput": -5000, "electricalPower": 1000})
-    run(calculator, clock, 3600, {"estimatedCOP": 3})
-
-    assert sum(heat) == pytest.approx(3500)

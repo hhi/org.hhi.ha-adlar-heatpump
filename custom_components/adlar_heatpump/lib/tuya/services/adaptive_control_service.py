@@ -3,8 +3,8 @@
 Kopie van de Modbus-port met de verschillen van de hoofdrepo. Tuya regelt altijd op `target_temperature` (DPS 4):
 geen setpoint per stand, geen stookgrenzen van de pomp en geen DIY-stooklijn; het bereik is dat van de instellingen.
 Verder (stand van de hoofdrepo): zonder buitentemperatuur rekent de regeling met 0 °C, de
-COP-optimalisator leert op het setpoint in plaats van de gemeten aanvoer, de bewaking van het uitlopen staat vast op
-24 cycli, en de schakelaar `reset_building_model` gaat direct (niet uitgesteld) terug op uit.
+COP-optimalisator leert op het setpoint in plaats van de gemeten aanvoer, en de bewaking van het uitlopen staat vast
+op 24 cycli.
 
 Elke 5 minuten (de regelcyclus): binnentemperatuur, het actieve water-setpoint en de gewenste binnentemperatuur
 lezen; de PI-regelaar (klassiek of positioneel op de stooklijn), de prijs- en COP-optimalisatie, het gebouwmodel,
@@ -307,8 +307,12 @@ class AdaptiveControlService:
             if cop_state:
                 self._cop_optimizer.restore_state(deepcopy(cop_state))
             defrost_state = device.get_store_value("defrost_learning_state")
-            if defrost_state:
+            if defrost_state and defrost_state.get("measuredOutdoorTemp"):
                 self._defrost_learner.restore_state(deepcopy(defrost_state))
+            elif defrost_state:
+                # Oudere versies bewaarden elke ontdooiing bij 0 °C in plaats van de buitentemperatuur
+                self._logger("AdaptiveControlService: Stored defrost data has no measured outdoor temperature — "
+                             "learning starts again")
             self._learned_state_restored = True
 
             await self._load_priority_settings()
@@ -710,17 +714,25 @@ class AdaptiveControlService:
                     daily_cop = js_or(device.get_capability_value("adlar_cop_daily"), 0)
                     outdoor = await self._get_effective_outdoor_temp()
                     # COP 0 = geen geldige meting; een onbekende dag-COP valt terug op de huidige
-                    if current_cop > 0:
+                    if outdoor is None:
+                        self._logger("AdaptiveControlService: No outdoor temperature available — skipping COP "
+                                     "optimizer this cycle")
+                    elif current_cop > 0:
                         cop_action = self._cop_optimizer.calculate_action(
                             current_cop, daily_cop if daily_cop > 0 else current_cop, outdoor, current_setpoint)
                     else:
                         self._logger("AdaptiveControlService: No valid COP measurement — skipping COP optimizer "
                                      "this cycle")
-                    # Leren op het setpoint van de pomp (de hoofdrepo; Modbus leert op de gemeten aanvoer)
+                    # Leren op de gemeten aanvoertemperatuur; het setpoint alleen als die er niet is
                     frequency = js_or(device.get_capability_value("measure_frequency.compressor_strength"), 0)
-                    if current_cop > 0 and frequency > 0:
+                    if outdoor is not None and current_cop > 0 and frequency > 0:
+                        supply = device.get_capability_value("measure_temperature.temp_bottom")
+                        if supply is None:
+                            self._logger("AdaptiveControlService: No outlet temperature — COP measurement uses "
+                                         "setpoint as supply temp (fallback)")
                         self._cop_optimizer.add_measurement({
-                            "timestamp": node_compat.now_ms(), "outdoorTemp": outdoor, "supplyTemp": current_setpoint,
+                            "timestamp": node_compat.now_ms(), "outdoorTemp": outdoor,
+                            "supplyTemp": supply if supply is not None else current_setpoint,
                             "cop": current_cop, "compressorFreq": frequency})
                         await self._save_learned_state("cop_optimizer_state")
                 except Exception as err:  # noqa: BLE001
@@ -751,23 +763,27 @@ class AdaptiveControlService:
                 self._energy_optimizer.set_thermal_capacity(model["C"])
 
                 outdoor_thermal = await self._get_effective_outdoor_temp()
-                await self._update_weather_forecast_advice(outdoor_thermal)
-                thermal_action = self._building_model.calculate_thermal_adjustment(
-                    {"indoorTemp": indoor, "targetIndoorTemp": desired, "outdoorTemp": outdoor_thermal})
-                # Windcorrectie: alleen positioneel, als eigen term na de weging
-                if device.get_setting("wind_correction_enabled"):
-                    wind = self._wind_correction.calculate_correction({
-                        "roomTarget": desired, "outdoorTemp": outdoor_thermal, "basis": basis,
-                        "appCurve": self._app_curve()})
-                    wind_value = wind["correction"]
-                    if wind_value != 0:
-                        speed = wind["windSpeed"]
-                        self._logger(
-                            f"💨 Wind correction: {_signed(wind_value)}°C (wind: "
-                            f"{_fixed(speed, 1) if speed is not None else 'undefined'} km/h, reference: "
-                            f"{_fixed(wind['referenceWind'], 1)} km/h [{wind['referenceSource']}], β: "
-                            f"{js_str(wind['beta'])} [{wind['sensitivity']}], effective outdoor "
-                            f"{_fixed(-wind['outdoorShift'], 2)} K{', CAPPED' if wind['capped'] else ''})")
+                if outdoor_thermal is None:
+                    self._logger("AdaptiveControlService: No outdoor temperature available — skipping "
+                                 "thermal/wind/forecast step this cycle")
+                else:
+                    await self._update_weather_forecast_advice(outdoor_thermal)
+                    thermal_action = self._building_model.calculate_thermal_adjustment(
+                        {"indoorTemp": indoor, "targetIndoorTemp": desired, "outdoorTemp": outdoor_thermal})
+                    # Windcorrectie: alleen positioneel, als eigen term na de weging
+                    if device.get_setting("wind_correction_enabled"):
+                        wind = self._wind_correction.calculate_correction({
+                            "roomTarget": desired, "outdoorTemp": outdoor_thermal, "basis": basis,
+                            "appCurve": self._app_curve()})
+                        wind_value = wind["correction"]
+                        if wind_value != 0:
+                            speed = wind["windSpeed"]
+                            self._logger(
+                                f"💨 Wind correction: {_signed(wind_value)}°C (wind: "
+                                f"{_fixed(speed, 1) if speed is not None else 'undefined'} km/h, reference: "
+                                f"{_fixed(wind['referenceWind'], 1)} km/h [{wind['referenceSource']}], β: "
+                                f"{js_str(wind['beta'])} [{wind['sensitivity']}], effective outdoor "
+                                f"{_fixed(-wind['outdoorShift'], 2)} K{', CAPPED' if wind['capped'] else ''})")
             except Exception as err:  # noqa: BLE001
                 self._logger("AdaptiveControlService: Building model/thermal step failed, using defaults",
                              {"error": str(err)})
@@ -962,9 +978,9 @@ class AdaptiveControlService:
 
     # ── Buitentemperatuur en weersverwachting ─────────────────────────────────
 
-    async def _get_effective_outdoor_temp(self) -> float:
+    async def _get_effective_outdoor_temp(self) -> float | None:
         """Actie (binnen 1 uur) > Open-Meteo > sensor van de pomp; zonder ingestelde locatie gaat de sensor vóór
-        Open-Meteo (de verwachting is dan voor de standaardlocatie). Zonder enige bron 0 (de hoofdrepo: `|| 0`)."""
+        Open-Meteo (de verwachting is dan voor de standaardlocatie). Zonder enige bron None."""
         device = self._device
         ttl = 1 * 60 * 60 * 1000
         now = node_compat.now_ms()
@@ -987,7 +1003,7 @@ class AdaptiveControlService:
                 self._logger("AdaptiveControlService: Using Open-Meteo outdoor temp (flow card stale/absent)",
                              {"temp": _fixed(forecast, 1)})
                 return forecast
-        return js_or(device.get_outdoor_temperature_with_fallback(), 0)
+        return device.get_outdoor_temperature_with_fallback()
 
     async def _update_weather_forecast_advice(self, current_outdoor: float) -> None:
         device = self._device
@@ -1044,8 +1060,9 @@ class AdaptiveControlService:
 
     # ── Instellingen ──────────────────────────────────────────────────────────
 
-    async def _load_priority_settings(self) -> None:
-        get = self._device.get_setting
+    async def _load_priority_settings(self, get: Callable[[str], Any] | None = None) -> None:
+        """``get`` geeft de nieuwe instellingen tijdens on_settings; Homey bewaart ze pas daarna."""
+        get = get or self._device.get_setting
         try:
             comfort = _default(get("priority_comfort"), 60)
             efficiency = _default(get("priority_efficiency"), 25)
@@ -1183,11 +1200,11 @@ class AdaptiveControlService:
                 self._last_forecast_advice_signature = None
             self._logger(f"AdaptiveControlService: Weather forecast sensors {'enabled' if enabled else 'disabled'}")
         if "forecast_location_lat" in changed or "forecast_location_lon" in changed:
-            await self._weather_forecast.update_forecast()
+            await self._weather_forecast.update_forecast(new_settings)
             self._logger("AdaptiveControlService: Weather forecast location updated and forecast refreshed")
 
         if changed & {"priority_comfort", "priority_efficiency", "priority_cost", "priority_thermal"}:
-            await self._load_priority_settings()
+            await self._load_priority_settings(new_settings.get)
             p = self._decision_maker.get_priorities()
             self._logger("AdaptiveControlService: Priority weights updated", {
                 "comfort": f"{js_round(p['comfort'] * 100)}%", "efficiency": f"{js_round(p['efficiency'] * 100)}%",
@@ -1277,17 +1294,18 @@ class AdaptiveControlService:
 
         if "reset_building_model" in changed and new_settings.get("reset_building_model"):
             self._logger("AdaptiveControlService: Building model reset requested via settings")
-            # De hoofdrepo zet de schakelaar hier direct terug, niet uitgesteld zoals Modbus
             try:
                 await self._building_model.reset({
                     "buildingProfile": new_settings.get("building_profile"),
                     "enableDynamicPInt": new_settings.get("enable_dynamic_pint"),
                     "forgettingFactor": new_settings.get("building_model_forgetting_factor")})
-                await device.set_settings({"reset_building_model": False})
-                self._logger("✅ Building model reset complete - toggle automatically disabled")
+                self._logger("✅ Building model reset complete")
             except Exception as err:  # noqa: BLE001
                 device.error("❌ Building model reset failed:", err)
-                await device.set_settings({"reset_building_model": False})
+            finally:
+                self._defer_set_settings({"reset_building_model": False},
+                                         "🔄 Building model reset toggle automatically disabled",
+                                         "Failed to reset building_model toggle:")
 
     # ── Diagnose ──────────────────────────────────────────────────────────────
 
@@ -1470,9 +1488,10 @@ class AdaptiveControlService:
         async with self._learned_state_lock:
             if not self._learned_state_restored:
                 return
-            learner = self._cop_optimizer if key == "cop_optimizer_state" else self._defrost_learner
+            state = (self._cop_optimizer.get_state() if key == "cop_optimizer_state"
+                     else {**self._defrost_learner.get_state(), "measuredOutdoorTemp": True})
             try:
-                await self._device.set_store_value(key, deepcopy(learner.get_state()))
+                await self._device.set_store_value(key, deepcopy(state))
             except Exception as err:  # noqa: BLE001
                 self._device.error(f"AdaptiveControlService: Failed to store {key}:", err)
 

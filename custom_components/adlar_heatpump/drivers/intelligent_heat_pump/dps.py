@@ -13,35 +13,50 @@ from ...lib.shared import node_compat
 from ...lib.shared.js_compat import js_round, js_str, js_to_fixed_str
 from ...lib.tuya.definitions.adlar_mapping import DPS_TO_CAPABILITIES, transform_dps_value
 
-# DPS 15 (adlar_fault): beschrijving per storingscode (alleen Engels en Nederlands, zoals device.ts)
+# DPS 15 (adlar_fault): beschrijving per storingscode, in de talen van de app
 FAULT_CODE_DESCRIPTIONS: dict[int, dict[str, str]] = {
-    0: {"en": "No fault", "nl": "Geen storing"},
-    1: {"en": "High pressure protection", "nl": "Hogedrukbeveiliging"},
-    2: {"en": "Low pressure protection", "nl": "Lagedrukbeveiliging"},
-    3: {"en": "Compressor overheating", "nl": "Compressor oververhitting"},
-    4: {"en": "Discharge temperature too high", "nl": "Uitlaattemperatuur te hoog"},
-    5: {"en": "Water flow sensor fault", "nl": "Waterdoorstroomsensor storing"},
-    6: {"en": "Inlet temperature sensor fault", "nl": "Inlaattemperatuursensor storing"},
-    7: {"en": "Outlet temperature sensor fault", "nl": "Uitlaattemperatuursensor storing"},
-    8: {"en": "Ambient temperature sensor fault", "nl": "Omgevingstemperatuursensor storing"},
-    9: {"en": "Coil temperature sensor fault", "nl": "Spoeltemperatuursensor storing"},
-    10: {"en": "Low water flow protection", "nl": "Lage waterdoorstroom beveiliging"},
-    11: {"en": "Antifreeze protection active", "nl": "Vorstbeveiliging actief"},
-    12: {"en": "Phase loss or reverse phase", "nl": "Faseuitval of omkeerde fase"},
-    13: {"en": "Communication error", "nl": "Communicatiefout"},
-    14: {"en": "EEV valve fault", "nl": "EEV-klep storing"},
-    15: {"en": "System pressure abnormal", "nl": "Systeemdruk abnormaal"},
+    0: {"en": "No fault", "nl": "Geen storing",
+        "de": "Keine Störung", "fr": "Aucun défaut"},
+    1: {"en": "High pressure protection", "nl": "Hogedrukbeveiliging",
+        "de": "Hochdruckschutz", "fr": "Protection haute pression"},
+    2: {"en": "Low pressure protection", "nl": "Lagedrukbeveiliging",
+        "de": "Niederdruckschutz", "fr": "Protection basse pression"},
+    3: {"en": "Compressor overheating", "nl": "Compressor oververhitting",
+        "de": "Überhitzung des Kompressors", "fr": "Surchauffe du compresseur"},
+    4: {"en": "Discharge temperature too high", "nl": "Uitlaattemperatuur te hoog",
+        "de": "Heißgastemperatur zu hoch", "fr": "Température de refoulement trop élevée"},
+    5: {"en": "Water flow sensor fault", "nl": "Waterdoorstroomsensor storing",
+        "de": "Störung am Wasserdurchflusssensor", "fr": "Défaut du capteur de débit d'eau"},
+    6: {"en": "Inlet temperature sensor fault", "nl": "Inlaattemperatuursensor storing",
+        "de": "Störung am Eintrittstemperatursensor", "fr": "Défaut du capteur de température d'entrée"},
+    7: {"en": "Outlet temperature sensor fault", "nl": "Uitlaattemperatuursensor storing",
+        "de": "Störung am Austrittstemperatursensor", "fr": "Défaut du capteur de température de sortie"},
+    8: {"en": "Ambient temperature sensor fault", "nl": "Omgevingstemperatuursensor storing",
+        "de": "Störung am Außentemperatursensor", "fr": "Défaut du capteur de température extérieure"},
+    9: {"en": "Coil temperature sensor fault", "nl": "Spoeltemperatuursensor storing",
+        "de": "Störung am Verdampfertemperatursensor", "fr": "Défaut du capteur de température de la batterie"},
+    10: {"en": "Low water flow protection", "nl": "Lage waterdoorstroom beveiliging",
+        "de": "Schutz bei zu geringem Wasserdurchfluss", "fr": "Protection contre un débit d'eau trop faible"},
+    11: {"en": "Antifreeze protection active", "nl": "Vorstbeveiliging actief",
+        "de": "Frostschutz aktiv", "fr": "Protection antigel active"},
+    12: {"en": "Phase loss or reverse phase", "nl": "Faseuitval of omkeerde fase",
+        "de": "Phasenausfall oder falsche Phasenfolge", "fr": "Perte de phase ou inversion de phase"},
+    13: {"en": "Communication error", "nl": "Communicatiefout",
+        "de": "Kommunikationsfehler", "fr": "Erreur de communication"},
+    14: {"en": "EEV valve fault", "nl": "EEV-klep storing",
+        "de": "Störung am elektronischen Expansionsventil (EEV)", "fr": "Défaut du détendeur électronique (EEV)"},
+    15: {"en": "System pressure abnormal", "nl": "Systeemdruk abnormaal",
+        "de": "Systemdruck nicht normal", "fr": "Pression du système anormale"},
 }
+UNKNOWN_FAULT = {"en": "Unknown fault", "nl": "Onbekende storing", "de": "Unbekannte Störung", "fr": "Défaut inconnu"}
 
 
-def get_fault_description(fault_code: Any, language: str = "en") -> str | None:
-    """`description[language]`: voor een andere taal dan en/nl `undefined`, zoals de hoofdrepo."""
+def get_fault_description(fault_code: Any, language: str = "en") -> str:
+    """De beschrijving in de taal van de gebruiker; Engels voor een taal die de app niet heeft."""
+    if language not in UNKNOWN_FAULT:
+        language = "en"
     description = FAULT_CODE_DESCRIPTIONS.get(fault_code) if isinstance(fault_code, int) else None
-    if description:
-        return description.get(language)
-    if language == "nl":
-        return f"Onbekende storing (code: {js_str(fault_code)})"
-    return f"Unknown fault (code: {js_str(fault_code)})"
+    return description[language] if description else f"{UNKNOWN_FAULT[language]} (code: {js_str(fault_code)})"
 
 
 COMPRESSOR_FREQUENCY = "measure_frequency.compressor_strength"  # DPS 20
@@ -266,14 +281,12 @@ class TuyaDpsMixin:
                 self._defrost_start_time = node_compat.now_ms()
             elif self._defrost_start_time:
                 duration_sec = (node_compat.now_ms() - self._defrost_start_time) / 1000
-                # Zoals device.ts: het Tuya-device heeft geen van beide, dus 0 °C
-                outdoor = self.get_capability_value("measure_temperature.outdoor")
+                # De eigen sensor van de pomp, zoals bij Modbus; zonder meting valt er niets te leren
+                outdoor = self.get_capability_value("measure_temperature.around_temp")
                 if outdoor is None:
-                    outdoor = self.get_capability_value("measure_temperature")
-                if outdoor is None:
-                    outdoor = 0
+                    outdoor = self.get_outdoor_temperature_with_fallback()
                 coordinator = getattr(self, "coordinator", None)
-                if coordinator is not None:
+                if coordinator is not None and outdoor is not None:
                     coordinator.on_defrost_complete(outdoor, duration_sec)
                 self._defrost_start_time = None
                 self._record_defrost_event(duration_sec)

@@ -1,7 +1,7 @@
 """Golden tests van fase 3: COP, rolling COP, SCOP, vermogenskeuze en de COP-service tegen de TypeScript.
 
-tests/golden/cop.json komt uit tools/golden_cop.ts met de invoer van tools/golden_cop_scenarios.py. Klok en
-Math.random zijn in beide gelijk. Kommagetallen mogen in de laatste bits verschillen (sin/pow van de C-bibliotheek
+tests/golden/cop.json komt uit tools/golden_cop.ts met de invoer van tools/golden_cop_scenarios.py. De
+klok is in beide gelijk. Kommagetallen mogen in de laatste bits verschillen (sin/pow van de C-bibliotheek
 tegen die van V8), daarom vergelijkt `same` getallen met een relatieve marge van 1e-12.
 """
 from __future__ import annotations
@@ -25,7 +25,6 @@ from custom_components.adlar_heatpump.lib.modbus.services.scop_calculator import
 from custom_components.adlar_heatpump.lib.shared import node_compat
 from custom_components.adlar_heatpump.lib.shared.cop_diagnostics import describe_cop
 from custom_components.adlar_heatpump.lib.shared.measured_power import select_measured_power
-from custom_components.adlar_heatpump.lib.shared.services import cop_calculator
 from custom_components.adlar_heatpump.lib.shared.services.cop_calculator import COPCalculator
 from custom_components.adlar_heatpump.lib.shared.services.rolling_cop_calculator import RollingCOPCalculator, to_cop_sample
 from custom_components.adlar_heatpump.lib.shared.utils.cop_method_display import format_cop_method_display
@@ -74,17 +73,6 @@ def clock(monkeypatch):
     return c
 
 
-class Lcg:
-    """Dezelfde Math.random als tools/golden_cop.ts."""
-
-    def __init__(self) -> None:
-        self.seed = 1
-
-    def __call__(self) -> float:
-        self.seed = (self.seed * 16807) % 2147483647
-        return self.seed / 2147483647
-
-
 def nl(key: str) -> str:
     return translate("nl", key)
 
@@ -96,18 +84,28 @@ def en(key: str) -> str:
 # ── COPCalculator, describeCOP en formatCopMethodDisplay ─────────────────────
 
 @pytest.mark.parametrize("index", range(len(INPUT["copCases"])), ids=[c[0] for c in INPUT["copCases"]])
-def test_cop_calculator_matches_hoofdrepo(index, clock, monkeypatch):
+def test_cop_calculator_matches_hoofdrepo(index, clock):
     name, data, config = INPUT["copCases"][index]
     expected = EXPECTED["copCases"][index]
     clock.now = int(datetime(2026, 12, 10, 12, tzinfo=UTC).timestamp() * 1000)
-    rng = Lcg()
-    rng.seed = index + 1
-    monkeypatch.setattr(cop_calculator, "random_source", rng)
     result = COPCalculator.calculate_cop({k: v for k, v in data.items() if v is not None}, config)
     same(result, expected["result"])
     same(describe_cop(result, data), expected["describe"])
     same({"nl": format_cop_method_display(result, nl), "en": format_cop_method_display(result, en)},
          expected["display"])
+
+
+def test_missing_measurements_give_the_same_result_as_the_hoofdrepo():
+    """Elke methode, ook een vaste, met elke meting en elk paar metingen die ontbreekt."""
+    assert len(INPUT["missingCases"]) > 1000
+    for (method, missing), expected in zip(INPUT["missingCases"], EXPECTED["missingCases"], strict=True):
+        data = {key: value for key, value in INPUT["missingData"].items() if key not in missing}
+        result = COPCalculator.calculate_cop(data, {"forceMethod": method})
+        cop = result["cop"]
+        if not math.isfinite(cop):
+            cop = "NaN" if math.isnan(cop) else "Infinity" if cop > 0 else "-Infinity"
+        same([cop, result["method"], result["isOutlier"], describe_cop(result, data)["acceptedCOP"],
+              to_cop_sample(result, data)], expected, f"{method} zonder {missing}")
 
 
 # ── RollingCOPCalculator ─────────────────────────────────────────────────────
@@ -124,12 +122,9 @@ class TriggerDevice:
 
 
 @pytest.mark.parametrize("index", range(len(INPUT["sampleCases"])), ids=[c[0] for c in INPUT["sampleCases"]])
-def test_cop_sample_matches_hoofdrepo(index, clock, monkeypatch):
+def test_cop_sample_matches_hoofdrepo(index, clock):
     _name, data, config = INPUT["sampleCases"][index]
     clock.now = int(datetime(2026, 12, 10, 12, tzinfo=UTC).timestamp() * 1000)
-    rng = Lcg()
-    rng.seed = index + 1
-    monkeypatch.setattr(cop_calculator, "random_source", rng)
     data = {k: v for k, v in data.items() if v is not None}
     same(to_cop_sample(COPCalculator.calculate_cop(data, config), data), EXPECTED["sampleCases"][index])
 
@@ -283,3 +278,11 @@ async def test_cop_service_matches_hoofdrepo(index, clock):
     same(service.get_cop_diagnostic(), expected["diagnostic"])
     same(device.triggers, expected["triggers"])
     same(device.store, expected["store"])
+
+
+def test_a_cop_without_measured_power_is_unknown_and_not_an_outlier():
+    """De methode "vermogensmodule" deelt dan door 0 W; Home Assistant hoort daar geen oneindig van te krijgen."""
+    data = {"waterFlowRate": 20, "inletTemperature": 30, "outletTemperature": 35, "compressorFrequency": 50}
+    result = COPCalculator.calculate_cop(data, {"forceMethod": "power_module"})
+    assert math.isnan(result["cop"])
+    assert result["isOutlier"] is False

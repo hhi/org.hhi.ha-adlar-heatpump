@@ -32,28 +32,39 @@ def _round6(value: float) -> float:
     return js_round(value * 1e6) / 1e6
 
 
-def _average_per_hour(prices: Mapping[str, Any], price_range: Mapping[str, float]) -> dict[str, float]:
-    """Het gemiddelde per uur; de eerste prijs hoort bij het eerste kwartier van het huidige uur."""
+def _average_per_hour(prices: Mapping[str, Any], to_market_price: Callable[[float], float],
+                      price_range: Mapping[str, float]) -> dict[str, float]:
+    """Het gemiddelde van de kale prijzen per uur; de eerste prijs hoort bij het eerste kwartier van het huidige uur."""
     hours: dict[int, tuple[float, int]] = {}
     for key, price in prices.items():
         quarter = js_parse_int(key)
         # `>= 0` is ook onwaar bij NaN: geen getal als sleutel
-        if quarter >= 0 and js_is_finite_number(price) and price_range["MIN"] <= price <= price_range["MAX"]:
+        if not quarter >= 0 or not js_is_finite_number(price):
+            continue
+        market_price = to_market_price(price)
+        # Afgerond zoals de prijsoptimalisatie hem ziet, zodat de grens gelijk is aan die voor een prijs per uur
+        if price_range["MIN"] <= _round6(market_price) <= price_range["MAX"]:
             hour = int(quarter // QUARTERS_PER_HOUR)
             # Optellen zoals in TypeScript; sum() rondt onderweg anders af
             total, count = hours.get(hour, (0, 0))
-            hours[hour] = (total + price, count + 1)
+            hours[hour] = (total + market_price, count + 1)
     return {str(hour): _round6(total / count) for hour, (total, count) in hours.items()}
 
 
 def to_hourly_market_prices(prices: dict[str, Any], *, interval: str, price_type: str,
                             surcharges: Mapping[str, float], price_range: Mapping[str, float]) -> dict[str, Any]:
     """Kale marktprijzen per uur, met de uren vanaf nu als sleutel (0 = begin van het huidige uur)."""
-    hourly = _average_per_hour(prices, price_range) if interval == "quarter" else prices
-    if price_type != "all_in":
-        return hourly
     storage_fee, energy_tax = surcharges["storageFee"], surcharges["energyTax"]
     vat = 1 + surcharges["vatPercentage"] / 100
+    all_in = price_type == "all_in"
+
+    def to_market_price(price: float) -> float:
+        return (price - storage_fee - energy_tax) / vat if all_in else price
+
+    if interval == "quarter":
+        return _average_per_hour(prices, to_market_price, price_range)
+    if not all_in:
+        return prices
     # Wat geen getal is, blijft staan: de prijsoptimalisatie slaat het over en meldt het
-    return {hour: _round6((price - storage_fee - energy_tax) / vat) if js_is_finite_number(price) else price
-            for hour, price in hourly.items()}
+    return {hour: _round6(to_market_price(price)) if js_is_finite_number(price) else price
+            for hour, price in prices.items()}

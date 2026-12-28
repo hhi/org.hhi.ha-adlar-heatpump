@@ -990,7 +990,7 @@
   {
    "name": "temperature_difference",
    "result": {
-    "cop": 3.07,
+    "cop": 3.24,
     "method": "temperature_difference",
     "confidence": "low",
     "isOutlier": false,
@@ -1012,8 +1012,8 @@
    "describe": {
     "timestamp": 1796904000000,
     "quality": "valid",
-    "acceptedCOP": 3.07,
-    "rawCOP": 3.07,
+    "acceptedCOP": 3.24,
+    "rawCOP": 3.24,
     "reason": null,
     "method": "temperature_difference",
     "electricalPowerW": null,
@@ -1316,7 +1316,7 @@
   {
    "name": "forced_temperature_difference_1",
    "result": {
-    "cop": 1.54,
+    "cop": 1.61,
     "method": "temperature_difference",
     "confidence": "low",
     "isOutlier": false,
@@ -1338,8 +1338,8 @@
    "describe": {
     "timestamp": 1796904000000,
     "quality": "valid",
-    "acceptedCOP": 1.54,
-    "rawCOP": 1.54,
+    "acceptedCOP": 1.61,
+    "rawCOP": 1.61,
     "reason": null,
     "method": "temperature_difference",
     "electricalPowerW": null,
@@ -1354,7 +1354,7 @@
   {
    "name": "forced_temperature_difference_2",
    "result": {
-    "cop": 3.04,
+    "cop": 2.72,
     "method": "temperature_difference",
     "confidence": "low",
     "isOutlier": false,
@@ -1364,8 +1364,8 @@
       "source": "device"
      },
      "ambientTemperature": {
-      "value": 10,
-      "source": "estimated"
+      "value": 0,
+      "source": "device"
      },
      "compressorFrequency": {
       "value": 50,
@@ -1376,8 +1376,8 @@
    "describe": {
     "timestamp": 1796904000000,
     "quality": "valid",
-    "acceptedCOP": 3.04,
-    "rawCOP": 3.04,
+    "acceptedCOP": 2.72,
+    "rawCOP": 2.72,
     "reason": null,
     "method": "temperature_difference",
     "electricalPowerW": null,
@@ -1392,7 +1392,7 @@
   {
    "name": "forced_temperature_difference_3",
    "result": {
-    "cop": 3.53,
+    "cop": 3.7,
     "method": "temperature_difference",
     "confidence": "low",
     "isOutlier": false,
@@ -1414,8 +1414,8 @@
    "describe": {
     "timestamp": 1796904000000,
     "quality": "valid",
-    "acceptedCOP": 3.53,
-    "rawCOP": 3.53,
+    "acceptedCOP": 3.7,
+    "rawCOP": 3.7,
     "reason": null,
     "method": "temperature_difference",
     "electricalPowerW": null,
@@ -1430,7 +1430,7 @@
   {
    "name": "forced_temperature_difference_4",
    "result": {
-    "cop": 3.94,
+    "cop": 3.81,
     "method": "temperature_difference",
     "confidence": "low",
     "isOutlier": false,
@@ -1452,8 +1452,8 @@
    "describe": {
     "timestamp": 1796904000000,
     "quality": "valid",
-    "acceptedCOP": 3.94,
-    "rawCOP": 3.94,
+    "acceptedCOP": 3.81,
+    "rawCOP": 3.81,
     "reason": null,
     "method": "temperature_difference",
     "electricalPowerW": null,
@@ -1468,7 +1468,7 @@
   {
    "name": "forced_temperature_difference_5",
    "result": {
-    "cop": 2.58,
+    "cop": 2.43,
     "method": "temperature_difference",
     "confidence": "low",
     "isOutlier": false,
@@ -1490,8 +1490,8 @@
    "describe": {
     "timestamp": 1796904000000,
     "quality": "valid",
-    "acceptedCOP": 2.58,
-    "rawCOP": 2.58,
+    "acceptedCOP": 2.43,
+    "rawCOP": 2.43,
     "reason": null,
     "method": "temperature_difference",
     "electricalPowerW": null,
@@ -1544,7 +1544,7 @@
   {
    "name": "forced_temperature_difference_7",
    "result": {
-    "cop": 1.5,
+    "cop": 1.51,
     "method": "temperature_difference",
     "confidence": "low",
     "isOutlier": false,
@@ -1554,8 +1554,8 @@
       "source": "device"
      },
      "ambientTemperature": {
-      "value": 10,
-      "source": "estimated"
+      "value": 0,
+      "source": "device"
      },
      "compressorFrequency": {
       "value": 50,
@@ -1566,8 +1566,8 @@
    "describe": {
     "timestamp": 1796904000000,
     "quality": "valid",
-    "acceptedCOP": 1.5,
-    "rawCOP": 1.5,
+    "acceptedCOP": 1.51,
+    "rawCOP": 1.51,
     "reason": null,
     "method": "temperature_difference",
     "electricalPowerW": null,
@@ -1579,6 +1579,10678 @@
     "en": "Temperature Difference 🔴"
    }
   }
+ ],
+ "missingCases": [
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   0,
+   "insufficient_data",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "insufficient_data",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "insufficient_data",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "insufficient_data",
+   false,
+   null,
+   null
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   3.2,
+   "temperature_difference",
+   false,
+   3.2,
+   {
+    "estimatedCOP": 3.2
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   3.2,
+   "temperature_difference",
+   false,
+   3.2,
+   {
+    "estimatedCOP": 3.2
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   3.2,
+   "temperature_difference",
+   false,
+   3.2,
+   {
+    "estimatedCOP": 3.2
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   3.2,
+   "temperature_difference",
+   false,
+   3.2,
+   {
+    "estimatedCOP": 3.2
+   }
+  ],
+  [
+   3.2,
+   "temperature_difference",
+   false,
+   3.2,
+   {
+    "estimatedCOP": 3.2
+   }
+  ],
+  [
+   3.2,
+   "temperature_difference",
+   false,
+   3.2,
+   {
+    "estimatedCOP": 3.2
+   }
+  ],
+  [
+   3.2,
+   "temperature_difference",
+   false,
+   3.2,
+   {
+    "estimatedCOP": 3.2
+   }
+  ],
+  [
+   3.2,
+   "temperature_difference",
+   false,
+   3.2,
+   {
+    "estimatedCOP": 3.2
+   }
+  ],
+  [
+   3.2,
+   "temperature_difference",
+   false,
+   3.2,
+   {
+    "estimatedCOP": 3.2
+   }
+  ],
+  [
+   3.2,
+   "temperature_difference",
+   false,
+   3.2,
+   {
+    "estimatedCOP": 3.2
+   }
+  ],
+  [
+   3.2,
+   "temperature_difference",
+   false,
+   3.2,
+   {
+    "estimatedCOP": 3.2
+   }
+  ],
+  [
+   3.2,
+   "temperature_difference",
+   false,
+   3.2,
+   {
+    "estimatedCOP": 3.2
+   }
+  ],
+  [
+   3.2,
+   "temperature_difference",
+   false,
+   3.2,
+   {
+    "estimatedCOP": 3.2
+   }
+  ],
+  [
+   3.2,
+   "temperature_difference",
+   false,
+   3.2,
+   {
+    "estimatedCOP": 3.2
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.6833156249999996,
+   "refrigerant_circuit",
+   false,
+   3.68,
+   {
+    "estimatedCOP": 3.6833156249999996
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   3.1515,
+   "refrigerant_circuit",
+   false,
+   3.15,
+   {
+    "estimatedCOP": 3.1515
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   2.4214163668965774,
+   "valve_correlation",
+   false,
+   2.42,
+   {
+    "estimatedCOP": 2.4214163668965774
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   0,
+   "idle_mode",
+   false,
+   0,
+   null
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   4.485,
+   "power_module",
+   false,
+   4.49,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1400
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   6.102392298720875,
+   "power_estimation",
+   false,
+   6.1,
+   {
+    "estimatedCOP": 6.102392298720875
+   }
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   0,
+   "insufficient_data",
+   false,
+   null,
+   null
+  ],
+  [
+   4.186,
+   "direct_thermal",
+   false,
+   4.19,
+   {
+    "thermalOutput": 6279,
+    "electricalPower": 1500
+   }
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "direct_thermal",
+   false,
+   null,
+   null
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   4.897383928571428,
+   "carnot_estimation",
+   false,
+   4.9,
+   {
+    "estimatedCOP": 4.897383928571428
+   }
+  ],
+  [
+   "NaN",
+   "carnot_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   3.11,
+   "temperature_difference",
+   false,
+   3.11,
+   {
+    "estimatedCOP": 3.11
+   }
+  ],
+  [
+   "NaN",
+   "temperature_difference",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "refrigerant_circuit",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "valve_correlation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_module",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ],
+  [
+   "NaN",
+   "power_estimation",
+   false,
+   null,
+   null
+  ]
  ],
  "sampleCases": [
   {
@@ -1637,7 +12309,7 @@
    "estimatedCOP": 2.8070399999999998
   },
   {
-   "estimatedCOP": 3.07
+   "estimatedCOP": 3.24
   },
   null,
   null,
@@ -1650,23 +12322,23 @@
    "estimatedCOP": 1.5
   },
   {
-   "estimatedCOP": 1.54
+   "estimatedCOP": 1.61
   },
   {
-   "estimatedCOP": 3.04
+   "estimatedCOP": 2.72
   },
   {
-   "estimatedCOP": 3.53
+   "estimatedCOP": 3.7
   },
   {
-   "estimatedCOP": 3.94
+   "estimatedCOP": 3.81
   },
   {
-   "estimatedCOP": 2.58
+   "estimatedCOP": 2.43
   },
   null,
   {
-   "estimatedCOP": 1.5
+   "estimatedCOP": 1.51
   },
   null,
   null,
@@ -1918,7 +12590,7 @@
     "index": 231,
     "daily": {
      "averageCOP": 2.5,
-     "runtimeHours": 17.516666666666666,
+     "runtimeHours": 17.974685787037036,
      "measured": false
     },
     "weekly": null,
@@ -1956,7 +12628,7 @@
     "index": 289,
     "daily": {
      "averageCOP": 2.5,
-     "runtimeHours": 15.316666666666666,
+     "runtimeHours": 16.01632388888889,
      "measured": false
     },
     "weekly": null,
@@ -1977,7 +12649,7 @@
     "index": 318,
     "daily": {
      "averageCOP": 2.67,
-     "runtimeHours": 13.433333333333334,
+     "runtimeHours": 14.099657222222223,
      "measured": true
     },
     "weekly": null,
@@ -2018,8 +12690,8 @@
    {
     "index": 376,
     "daily": {
-     "averageCOP": 3.21,
-     "runtimeHours": 12.933333333333334,
+     "averageCOP": 3.2,
+     "runtimeHours": 13.00249212962963,
      "measured": true
     },
     "weekly": null,
@@ -2056,8 +12728,8 @@
    {
     "index": 434,
     "daily": {
-     "averageCOP": 3.7,
-     "runtimeHours": 12.683333333333334,
+     "averageCOP": 3.69,
+     "runtimeHours": 12.933076250000001,
      "measured": true
     },
     "weekly": null,
@@ -2077,8 +12749,8 @@
    {
     "index": 463,
     "daily": {
-     "averageCOP": 3.89,
-     "runtimeHours": 10.183333333333334,
+     "averageCOP": 3.9,
+     "runtimeHours": 10.35680162037037,
      "measured": true
     },
     "weekly": null,
@@ -2119,8 +12791,8 @@
    {
     "index": 521,
     "daily": {
-     "averageCOP": 4.05,
-     "runtimeHours": 12.35,
+     "averageCOP": 4.06,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": null,
@@ -2161,8 +12833,8 @@
    {
     "index": 579,
     "daily": {
-     "averageCOP": 3.88,
-     "runtimeHours": 12.1,
+     "averageCOP": 3.86,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
@@ -2236,8 +12908,8 @@
    {
     "index": 666,
     "daily": {
-     "averageCOP": 3.13,
-     "runtimeHours": 11.766666666666667,
+     "averageCOP": 3.23,
+     "runtimeHours": 12.599657222222223,
      "measured": true
     },
     "weekly": {
@@ -2286,8 +12958,8 @@
    {
     "index": 724,
     "daily": {
-     "averageCOP": 2.99,
-     "runtimeHours": 12.516666666666667,
+     "averageCOP": 3.02,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
@@ -2337,7 +13009,7 @@
     "index": 782,
     "daily": {
      "averageCOP": 2.94,
-     "runtimeHours": 12.85,
+     "runtimeHours": 12.891580972222222,
      "measured": true
     },
     "weekly": {
@@ -2386,8 +13058,8 @@
    {
     "index": 840,
     "daily": {
-     "averageCOP": 3.12,
-     "runtimeHours": 15.666666666666666,
+     "averageCOP": 3.07,
+     "runtimeHours": 15.999657222222224,
      "measured": true
     },
     "weekly": {
@@ -2437,7 +13109,7 @@
     "index": 898,
     "daily": {
      "averageCOP": 3.74,
-     "runtimeHours": 17.433333333333334,
+     "runtimeHours": 17.579080972222222,
      "measured": false
     },
     "weekly": {
@@ -2483,7 +13155,7 @@
     "index": 956,
     "daily": {
      "averageCOP": 3.74,
-     "runtimeHours": 15.433333333333334,
+     "runtimeHours": 16.01632388888889,
      "measured": false
     },
     "weekly": {
@@ -2508,7 +13180,7 @@
     "index": 985,
     "daily": {
      "averageCOP": 4.31,
-     "runtimeHours": 15.6,
+     "runtimeHours": 16.01632388888889,
      "measured": true
     },
     "weekly": {
@@ -2532,8 +13204,8 @@
    {
     "index": 1014,
     "daily": {
-     "averageCOP": 4.03,
-     "runtimeHours": 7.1,
+     "averageCOP": 4.15,
+     "runtimeHours": 8.099657222222222,
      "measured": true
     },
     "weekly": {
@@ -2647,7 +13319,7 @@
     },
     "weekly": {
      "averageCOP": 3.53,
-     "runtimeHours": 77.61666666666666,
+     "runtimeHours": 78.11632388888889,
      "measured": true
     },
     "monthly": null,
@@ -2672,7 +13344,7 @@
     },
     "weekly": {
      "averageCOP": 3.53,
-     "runtimeHours": 72.2,
+     "runtimeHours": 73.11632388888889,
      "measured": true
     },
     "monthly": null,
@@ -2687,13 +13359,13 @@
    {
     "index": 1217,
     "daily": {
-     "averageCOP": 3.4,
-     "runtimeHours": 12.316666666666666,
+     "averageCOP": 3.42,
+     "runtimeHours": 12.95801912037037,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.55,
-     "runtimeHours": 73.23333333333333,
+     "runtimeHours": 73.36160382407407,
      "measured": true
     },
     "monthly": null,
@@ -2712,13 +13384,13 @@
    {
     "index": 1246,
     "daily": {
-     "averageCOP": 3.45,
-     "runtimeHours": 10.433333333333334,
+     "averageCOP": 3.55,
+     "runtimeHours": 11.099657222222223,
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.65,
-     "runtimeHours": 73.51666666666667,
+     "averageCOP": 3.63,
+     "runtimeHours": 74.18299055555556,
      "measured": true
     },
     "monthly": null,
@@ -2762,13 +13434,13 @@
    {
     "index": 1304,
     "daily": {
-     "averageCOP": 4.11,
-     "runtimeHours": 12.933333333333334,
+     "averageCOP": 4.1,
+     "runtimeHours": 13.00249212962963,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.85,
-     "runtimeHours": 75.03333333333333,
+     "runtimeHours": 75.09557625,
      "measured": true
     },
     "monthly": null,
@@ -2808,13 +13480,13 @@
    {
     "index": 1362,
     "daily": {
-     "averageCOP": 4.76,
-     "runtimeHours": 12.683333333333334,
+     "averageCOP": 4.75,
+     "runtimeHours": 12.933076250000001,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.89,
-     "runtimeHours": 73.43333333333334,
+     "runtimeHours": 73.54988002777779,
      "measured": true
     },
     "monthly": null,
@@ -2834,12 +13506,12 @@
     "index": 1391,
     "daily": {
      "averageCOP": 4.96,
-     "runtimeHours": 10.183333333333334,
+     "runtimeHours": 10.35680162037037,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.93,
-     "runtimeHours": 72.68333333333334,
+     "runtimeHours": 73.09965722222222,
      "measured": true
     },
     "monthly": null,
@@ -2859,7 +13531,7 @@
     "index": 1420,
     "daily": {
      "averageCOP": 4.96,
-     "runtimeHours": 12.016666666666667,
+     "runtimeHours": 12.599800046296295,
      "measured": true
     },
     "weekly": {
@@ -2909,12 +13581,12 @@
     "index": 1478,
     "daily": {
      "averageCOP": 4.96,
-     "runtimeHours": 15.833333333333334,
+     "runtimeHours": 15.944215925925926,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.92,
-     "runtimeHours": 77.93333333333334,
+     "runtimeHours": 78.03035560185185,
      "measured": true
     },
     "monthly": null,
@@ -2934,12 +13606,12 @@
     "index": 1507,
     "daily": {
      "averageCOP": 3.43,
-     "runtimeHours": 15.25,
+     "runtimeHours": 15.999657222222224,
      "measured": false
     },
     "weekly": {
-     "averageCOP": 3.96,
-     "runtimeHours": 77.35,
+     "averageCOP": 3.94,
+     "runtimeHours": 78.09965722222222,
      "measured": true
     },
     "monthly": null,
@@ -2964,7 +13636,7 @@
     },
     "weekly": {
      "averageCOP": 4.01,
-     "runtimeHours": 77.7,
+     "runtimeHours": 77.87346828703704,
      "measured": true
     },
     "monthly": null,
@@ -2984,12 +13656,12 @@
     "index": 1565,
     "daily": {
      "averageCOP": 3.43,
-     "runtimeHours": 14.6,
+     "runtimeHours": 15.099657222222223,
      "measured": false
     },
     "weekly": {
      "averageCOP": 4.07,
-     "runtimeHours": 77.68333333333334,
+     "runtimeHours": 78.18299055555556,
      "measured": true
     },
     "monthly": null,
@@ -3009,7 +13681,7 @@
     "index": 1594,
     "daily": {
      "averageCOP": 3.43,
-     "runtimeHours": 15.6,
+     "runtimeHours": 15.773468287037037,
      "measured": false
     },
     "weekly": {
@@ -3034,7 +13706,7 @@
     "index": 1623,
     "daily": {
      "averageCOP": 4.5,
-     "runtimeHours": 15.766666666666667,
+     "runtimeHours": 16.01632388888889,
      "measured": true
     },
     "weekly": {
@@ -3059,12 +13731,12 @@
     "index": 1652,
     "daily": {
      "averageCOP": 4.45,
-     "runtimeHours": 12.683333333333334,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
-     "averageCOP": 4.03,
-     "runtimeHours": 77.76666666666667,
+     "averageCOP": 4.02,
+     "runtimeHours": 78.09965722222222,
      "measured": true
     },
     "monthly": null,
@@ -3083,13 +13755,13 @@
    {
     "index": 1681,
     "daily": {
-     "averageCOP": 3.77,
-     "runtimeHours": 12.016666666666667,
+     "averageCOP": 3.86,
+     "runtimeHours": 12.516495277777778,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.9,
-     "runtimeHours": 77.43333333333334,
+     "runtimeHours": 78.11643243518519,
      "measured": true
     },
     "monthly": null,
@@ -3113,8 +13785,8 @@
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.96,
-     "runtimeHours": 75.85,
+     "averageCOP": 3.93,
+     "runtimeHours": 76.68299055555556,
      "measured": true
     },
     "monthly": null,
@@ -3129,8 +13801,8 @@
    {
     "index": 1739,
     "daily": {
-     "averageCOP": 2.66,
-     "runtimeHours": 12.016666666666667,
+     "averageCOP": 2.68,
+     "runtimeHours": 12.433190509259259,
      "measured": true
     },
     "weekly": {
@@ -3154,8 +13826,8 @@
    {
     "index": 1768,
     "daily": {
-     "averageCOP": 2.71,
-     "runtimeHours": 12.183333333333334,
+     "averageCOP": 2.74,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
@@ -3204,13 +13876,13 @@
    {
     "index": 1826,
     "daily": {
-     "averageCOP": 3.02,
-     "runtimeHours": 12.433333333333334,
+     "averageCOP": 3,
+     "runtimeHours": 12.627663518518517,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.97,
-     "runtimeHours": 77.53333333333333,
+     "runtimeHours": 78.11632388888889,
      "measured": true
     },
     "monthly": null,
@@ -3235,7 +13907,7 @@
     },
     "weekly": {
      "averageCOP": 3.98,
-     "runtimeHours": 72.11666666666666,
+     "runtimeHours": 73.11632388888889,
      "measured": true
     },
     "monthly": null,
@@ -3250,13 +13922,13 @@
    {
     "index": 1884,
     "daily": {
-     "averageCOP": 3.72,
-     "runtimeHours": 12.433333333333334,
+     "averageCOP": 3.71,
+     "runtimeHours": 12.579080972222222,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.95,
-     "runtimeHours": 72.68333333333334,
+     "runtimeHours": 73.17887530555555,
      "measured": true
     },
     "monthly": null,
@@ -3275,8 +13947,8 @@
    {
     "index": 1913,
     "daily": {
-     "averageCOP": 3.77,
-     "runtimeHours": 12.6,
+     "averageCOP": 3.76,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
@@ -3300,13 +13972,13 @@
    {
     "index": 1942,
     "daily": {
-     "averageCOP": 3.62,
-     "runtimeHours": 7.1,
+     "averageCOP": 3.71,
+     "runtimeHours": 8.099657222222222,
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.89,
-     "runtimeHours": 69.2,
+     "averageCOP": 3.88,
+     "runtimeHours": 70.19965722222223,
      "measured": true
     },
     "monthly": null,
@@ -3440,7 +14112,7 @@
     },
     "weekly": {
      "averageCOP": 3.85,
-     "runtimeHours": 77.1,
+     "runtimeHours": 78.01635245370372,
      "measured": true
     },
     "monthly": null,
@@ -3465,7 +14137,7 @@
     },
     "weekly": {
      "averageCOP": 3.85,
-     "runtimeHours": 77.51666666666667,
+     "runtimeHours": 78.09965722222222,
      "measured": true
     },
     "monthly": null,
@@ -3514,7 +14186,7 @@
     "index": 2203,
     "daily": {
      "averageCOP": 3.12,
-     "runtimeHours": 17.183333333333334,
+     "runtimeHours": 18.01632388888889,
      "measured": false
     },
     "weekly": {
@@ -3548,7 +14220,7 @@
     },
     "weekly": {
      "averageCOP": 3.8,
-     "runtimeHours": 76.6,
+     "runtimeHours": 76.66241430555556,
      "measured": true
     },
     "monthly": {
@@ -3568,7 +14240,7 @@
     "index": 2261,
     "daily": {
      "averageCOP": 3.12,
-     "runtimeHours": 15.933333333333334,
+     "runtimeHours": 16.01632388888889,
      "measured": false
     },
     "weekly": {
@@ -3597,12 +14269,12 @@
     "index": 2290,
     "daily": {
      "averageCOP": 2.92,
-     "runtimeHours": 12.85,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.77,
-     "runtimeHours": 77.93333333333334,
+     "runtimeHours": 78.09965722222222,
      "measured": true
     },
     "monthly": {
@@ -3631,7 +14303,7 @@
     },
     "weekly": {
      "averageCOP": 3.77,
-     "runtimeHours": 77.28333333333333,
+     "runtimeHours": 77.76924449074075,
      "measured": true
     },
     "monthly": {
@@ -3654,8 +14326,8 @@
    {
     "index": 2348,
     "daily": {
-     "averageCOP": 3.93,
-     "runtimeHours": 11.433333333333334,
+     "averageCOP": 3.9,
+     "runtimeHours": 11.599657222222223,
      "measured": true
     },
     "weekly": {
@@ -3712,8 +14384,8 @@
    {
     "index": 2406,
     "daily": {
-     "averageCOP": 4.26,
-     "runtimeHours": 12.35,
+     "averageCOP": 4.21,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
@@ -3746,8 +14418,8 @@
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.7,
-     "runtimeHours": 77.35,
+     "averageCOP": 3.69,
+     "runtimeHours": 78.09965722222222,
      "measured": true
     },
     "monthly": {
@@ -3776,7 +14448,7 @@
     },
     "weekly": {
      "averageCOP": 3.71,
-     "runtimeHours": 77.7,
+     "runtimeHours": 77.87346828703704,
      "measured": true
     },
     "monthly": {
@@ -3799,13 +14471,13 @@
    {
     "index": 2493,
     "daily": {
-     "averageCOP": 4.6,
-     "runtimeHours": 10.183333333333334,
+     "averageCOP": 4.61,
+     "runtimeHours": 10.391523842592592,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.76,
-     "runtimeHours": 74.7,
+     "runtimeHours": 75.19965722222223,
      "measured": true
     },
     "monthly": {
@@ -3834,7 +14506,7 @@
     },
     "weekly": {
      "averageCOP": 3.77,
-     "runtimeHours": 72.7,
+     "runtimeHours": 73.11632388888889,
      "measured": true
     },
     "monthly": {
@@ -3857,8 +14529,8 @@
    {
     "index": 2551,
     "daily": {
-     "averageCOP": 4.5,
-     "runtimeHours": 12.766666666666667,
+     "averageCOP": 4.49,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
@@ -3891,8 +14563,8 @@
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.68,
-     "runtimeHours": 72.76666666666667,
+     "averageCOP": 3.69,
+     "runtimeHours": 73.09965722222222,
      "measured": true
     },
     "monthly": {
@@ -3915,13 +14587,13 @@
    {
     "index": 2609,
     "daily": {
-     "averageCOP": 4.08,
-     "runtimeHours": 12.016666666666667,
+     "averageCOP": 4.12,
+     "runtimeHours": 12.516495277777778,
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.6,
-     "runtimeHours": 74.11666666666666,
+     "averageCOP": 3.59,
+     "runtimeHours": 74.53319050925926,
      "measured": true
     },
     "monthly": {
@@ -3969,13 +14641,13 @@
    {
     "index": 2667,
     "daily": {
-     "averageCOP": 3.44,
-     "runtimeHours": 12.016666666666667,
+     "averageCOP": 3.46,
+     "runtimeHours": 12.433190509259259,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.59,
-     "runtimeHours": 72.43333333333334,
+     "runtimeHours": 73.11643243518519,
      "measured": true
     },
     "monthly": {
@@ -3998,8 +14670,8 @@
    {
     "index": 2696,
     "daily": {
-     "averageCOP": 3.46,
-     "runtimeHours": 12.183333333333334,
+     "averageCOP": 3.5,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
@@ -4032,8 +14704,8 @@
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.78,
-     "runtimeHours": 72.43333333333334,
+     "averageCOP": 3.76,
+     "runtimeHours": 73.12057625,
      "measured": true
     },
     "monthly": {
@@ -4057,7 +14729,7 @@
     "index": 2754,
     "daily": {
      "averageCOP": 3.34,
-     "runtimeHours": 12.833333333333334,
+     "runtimeHours": 13.174765768518519,
      "measured": true
     },
     "weekly": {
@@ -4115,12 +14787,12 @@
     "index": 2812,
     "daily": {
      "averageCOP": 2.81,
-     "runtimeHours": 15.333333333333334,
+     "runtimeHours": 15.999657222222224,
      "measured": false
     },
     "weekly": {
      "averageCOP": 3.8,
-     "runtimeHours": 77.43333333333334,
+     "runtimeHours": 78.09965722222222,
      "measured": true
     },
     "monthly": {
@@ -4173,7 +14845,7 @@
     "index": 2870,
     "daily": {
      "averageCOP": 2.81,
-     "runtimeHours": 17.1,
+     "runtimeHours": 18.01632388888889,
      "measured": false
     },
     "weekly": {
@@ -4207,7 +14879,7 @@
     },
     "weekly": {
      "averageCOP": 3.93,
-     "runtimeHours": 75.85,
+     "runtimeHours": 76.1552413425926,
      "measured": true
     },
     "monthly": {
@@ -4227,7 +14899,7 @@
     "index": 2928,
     "daily": {
      "averageCOP": 2.81,
-     "runtimeHours": 15.95,
+     "runtimeHours": 16.01632388888889,
      "measured": false
     },
     "weekly": {
@@ -4256,12 +14928,12 @@
     "index": 2957,
     "daily": {
      "averageCOP": 4.92,
-     "runtimeHours": 14.1,
+     "runtimeHours": 14.599657222222223,
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.98,
-     "runtimeHours": 79.18333333333334,
+     "averageCOP": 3.97,
+     "runtimeHours": 79.68299055555556,
      "measured": true
     },
     "monthly": {
@@ -4284,8 +14956,8 @@
    {
     "index": 2986,
     "daily": {
-     "averageCOP": 4.49,
-     "runtimeHours": 4.1,
+     "averageCOP": 4.45,
+     "runtimeHours": 5.0996572222222225,
      "measured": true
     },
     "weekly": {
@@ -4361,7 +15033,7 @@
     },
     "weekly": {
      "averageCOP": 3.97,
-     "runtimeHours": 77.51666666666667,
+     "runtimeHours": 78.09965722222222,
      "measured": true
     },
     "monthly": {
@@ -4419,7 +15091,7 @@
     },
     "weekly": {
      "averageCOP": 3.8,
-     "runtimeHours": 77.28333333333333,
+     "runtimeHours": 78.11632388888889,
      "measured": true
     },
     "monthly": {
@@ -4448,7 +15120,7 @@
     },
     "weekly": {
      "averageCOP": 3.78,
-     "runtimeHours": 72.86666666666666,
+     "runtimeHours": 73.11632388888889,
      "measured": true
     },
     "monthly": {
@@ -4468,12 +15140,12 @@
     "index": 3189,
     "daily": {
      "averageCOP": 2.63,
-     "runtimeHours": 12.933333333333334,
+     "runtimeHours": 13.009408009259259,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.75,
-     "runtimeHours": 73.85,
+     "runtimeHours": 73.86521493518518,
      "measured": true
     },
     "monthly": {
@@ -4496,13 +15168,13 @@
    {
     "index": 3218,
     "daily": {
-     "averageCOP": 2.59,
-     "runtimeHours": 10.6,
+     "averageCOP": 2.6,
+     "runtimeHours": 10.641580972222222,
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.85,
-     "runtimeHours": 72.93333333333334,
+     "averageCOP": 3.84,
+     "runtimeHours": 73.09965722222222,
      "measured": true
     },
     "monthly": {
@@ -4554,13 +15226,13 @@
    {
     "index": 3276,
     "daily": {
-     "averageCOP": 3.48,
-     "runtimeHours": 11.433333333333334,
+     "averageCOP": 3.45,
+     "runtimeHours": 11.599657222222223,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.94,
-     "runtimeHours": 73.53333333333333,
+     "runtimeHours": 73.69965722222223,
      "measured": true
     },
     "monthly": {
@@ -4589,7 +15261,7 @@
     },
     "weekly": {
      "averageCOP": 3.91,
-     "runtimeHours": 72.28333333333333,
+     "runtimeHours": 72.76924449074075,
      "measured": true
     },
     "monthly": {
@@ -4612,8 +15284,8 @@
    {
     "index": 3334,
     "daily": {
-     "averageCOP": 3.63,
-     "runtimeHours": 12.35,
+     "averageCOP": 3.6,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
@@ -4646,8 +15318,8 @@
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.83,
-     "runtimeHours": 72.35,
+     "averageCOP": 3.85,
+     "runtimeHours": 73.09965722222222,
      "measured": true
     },
     "monthly": {
@@ -4671,7 +15343,7 @@
     "index": 3392,
     "daily": {
      "averageCOP": 3.78,
-     "runtimeHours": 12.683333333333334,
+     "runtimeHours": 12.877577824074073,
      "measured": true
     },
     "weekly": {
@@ -4728,13 +15400,13 @@
    {
     "index": 3450,
     "daily": {
-     "averageCOP": 2.5,
-     "runtimeHours": 15.5,
-     "measured": false
+     "averageCOP": 3.74,
+     "runtimeHours": 15.999657222222224,
+     "measured": true
     },
     "weekly": {
      "averageCOP": 3.82,
-     "runtimeHours": 77.6,
+     "runtimeHours": 78.09965722222222,
      "measured": true
     },
     "monthly": {
@@ -4758,12 +15430,12 @@
     "index": 3479,
     "daily": {
      "averageCOP": 2.5,
-     "runtimeHours": 15.35,
+     "runtimeHours": 15.454023842592592,
      "measured": false
     },
     "weekly": {
-     "averageCOP": 3.8,
-     "runtimeHours": 76.86666666666666,
+     "averageCOP": 3.81,
+     "runtimeHours": 77.11632388888889,
      "measured": true
     },
     "monthly": {
@@ -4816,12 +15488,12 @@
     "index": 3537,
     "daily": {
      "averageCOP": 2.5,
-     "runtimeHours": 14.766666666666667,
+     "runtimeHours": 15.01632388888889,
      "measured": false
     },
     "weekly": {
-     "averageCOP": 3.8,
-     "runtimeHours": 77.85,
+     "averageCOP": 3.81,
+     "runtimeHours": 78.09965722222222,
      "measured": true
     },
     "monthly": {
@@ -4845,8 +15517,8 @@
      "measured": false
     },
     "weekly": {
-     "averageCOP": 3.74,
-     "runtimeHours": 77.68333333333334,
+     "averageCOP": 3.75,
+     "runtimeHours": 78.16924449074074,
      "measured": true
     },
     "monthly": {
@@ -4869,9 +15541,9 @@
    {
     "index": 3595,
     "daily": {
-     "averageCOP": 4.12,
-     "runtimeHours": 17.35,
-     "measured": true
+     "averageCOP": 2.5,
+     "runtimeHours": 18.01632388888889,
+     "measured": false
     },
     "weekly": {
      "averageCOP": 3.74,
@@ -4899,12 +15571,12 @@
     "index": 3624,
     "daily": {
      "averageCOP": 4.02,
-     "runtimeHours": 11.2,
+     "runtimeHours": 12.032990555555557,
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.68,
-     "runtimeHours": 76.53333333333333,
+     "averageCOP": 3.7,
+     "runtimeHours": 77.15807625,
      "measured": true
     },
     "monthly": {
@@ -4927,8 +15599,8 @@
    {
     "index": 3653,
     "daily": {
-     "averageCOP": 3.55,
-     "runtimeHours": 12.6,
+     "averageCOP": 3.56,
+     "runtimeHours": 12.808161944444445,
      "measured": true
     },
     "weekly": {
@@ -4961,8 +15633,8 @@
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.63,
-     "runtimeHours": 77.26666666666667,
+     "averageCOP": 3.6,
+     "runtimeHours": 78.09965722222222,
      "measured": true
     },
     "monthly": {
@@ -4981,13 +15653,13 @@
    {
     "index": 3711,
     "daily": {
-     "averageCOP": 3.13,
-     "runtimeHours": 12.6,
+     "averageCOP": 3.14,
+     "runtimeHours": 12.773468287037037,
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.69,
-     "runtimeHours": 77.93333333333334,
+     "averageCOP": 3.68,
+     "runtimeHours": 78.24557625,
      "measured": true
     },
     "monthly": {
@@ -5010,8 +15682,8 @@
    {
     "index": 3740,
     "daily": {
-     "averageCOP": 3.19,
-     "runtimeHours": 12.766666666666667,
+     "averageCOP": 3.2,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
@@ -5044,8 +15716,8 @@
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.66,
-     "runtimeHours": 76.78333333333333,
+     "averageCOP": 3.67,
+     "runtimeHours": 77.16496356481483,
      "measured": true
     },
     "monthly": {
@@ -5068,13 +15740,13 @@
    {
     "index": 3798,
     "daily": {
-     "averageCOP": 3.7,
-     "runtimeHours": 12.016666666666667,
+     "averageCOP": 3.55,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.72,
-     "runtimeHours": 79.11666666666666,
+     "runtimeHours": 79.19997143518519,
      "measured": true
     },
     "monthly": {
@@ -5103,7 +15775,7 @@
     },
     "weekly": {
      "averageCOP": 3.74,
-     "runtimeHours": 74.7,
+     "runtimeHours": 75.11632388888889,
      "measured": true
     },
     "monthly": {
@@ -5123,12 +15795,12 @@
     "index": 3856,
     "daily": {
      "averageCOP": 4.29,
-     "runtimeHours": 12.916666666666666,
+     "runtimeHours": 12.941580972222223,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.74,
-     "runtimeHours": 75.01666666666667,
+     "runtimeHours": 75.11632388888889,
      "measured": true
     },
     "monthly": {
@@ -5151,8 +15823,8 @@
    {
     "index": 3885,
     "daily": {
-     "averageCOP": 4.46,
-     "runtimeHours": 11.1,
+     "averageCOP": 4.48,
+     "runtimeHours": 12.099657222222223,
      "measured": true
     },
     "weekly": {
@@ -5180,8 +15852,8 @@
    {
     "index": 3914,
     "daily": {
-     "averageCOP": 4.07,
-     "runtimeHours": 5.1,
+     "averageCOP": 4.04,
+     "runtimeHours": 6.0996572222222225,
      "measured": true
     },
     "weekly": {
@@ -5372,8 +16044,8 @@
      "measured": false
     },
     "weekly": {
-     "averageCOP": 3.62,
-     "runtimeHours": 79.1,
+     "averageCOP": 3.61,
+     "runtimeHours": 80.09965722222222,
      "measured": true
     },
     "monthly": {
@@ -5426,7 +16098,7 @@
     "index": 4175,
     "daily": {
      "averageCOP": 3.74,
-     "runtimeHours": 14.266666666666667,
+     "runtimeHours": 14.599657222222223,
      "measured": false
     },
     "weekly": {
@@ -5455,12 +16127,12 @@
     "index": 4204,
     "daily": {
      "averageCOP": 3.74,
-     "runtimeHours": 15.35,
+     "runtimeHours": 15.849742916666667,
      "measured": false
     },
     "weekly": {
-     "averageCOP": 3.69,
-     "runtimeHours": 77.43333333333334,
+     "averageCOP": 3.66,
+     "runtimeHours": 78.09965722222222,
      "measured": true
     },
     "monthly": {
@@ -5484,7 +16156,7 @@
     "index": 4233,
     "daily": {
      "averageCOP": 3.13,
-     "runtimeHours": 15.516666666666667,
+     "runtimeHours": 16.01632388888889,
      "measured": true
     },
     "weekly": {
@@ -5513,12 +16185,12 @@
     "index": 4262,
     "daily": {
      "averageCOP": 3.31,
-     "runtimeHours": 10.183333333333334,
+     "runtimeHours": 10.305492712962963,
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.77,
-     "runtimeHours": 76.45,
+     "averageCOP": 3.78,
+     "runtimeHours": 77.11632388888889,
      "measured": true
     },
     "monthly": {
@@ -5571,8 +16243,8 @@
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.89,
-     "runtimeHours": 77.51666666666667,
+     "averageCOP": 3.9,
+     "runtimeHours": 78.18299055555556,
      "measured": true
     },
     "monthly": {
@@ -5597,7 +16269,7 @@
     },
     "weekly": {
      "averageCOP": 3.89,
-     "runtimeHours": 77.85,
+     "runtimeHours": 78.09965722222222,
      "measured": true
     },
     "monthly": {
@@ -5621,7 +16293,7 @@
     "index": 4378,
     "daily": {
      "averageCOP": 4.67,
-     "runtimeHours": 12.933333333333334,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
@@ -5650,12 +16322,12 @@
     "index": 4407,
     "daily": {
      "averageCOP": 4.84,
-     "runtimeHours": 10.433333333333334,
+     "runtimeHours": 10.52071336111111,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.98,
-     "runtimeHours": 76.86666666666666,
+     "runtimeHours": 77.11632388888889,
      "measured": true
     },
     "monthly": {
@@ -5678,8 +16350,8 @@
    {
     "index": 4436,
     "daily": {
-     "averageCOP": 5.01,
-     "runtimeHours": 12.183333333333334,
+     "averageCOP": 5,
+     "runtimeHours": 12.73866037037037,
      "measured": true
     },
     "weekly": {
@@ -5713,7 +16385,7 @@
     },
     "weekly": {
      "averageCOP": 4.09,
-     "runtimeHours": 74.86666666666666,
+     "runtimeHours": 75.11632388888889,
      "measured": true
     },
     "monthly": {
@@ -5732,13 +16404,13 @@
    {
     "index": 4494,
     "daily": {
-     "averageCOP": 4.52,
-     "runtimeHours": 12.183333333333334,
+     "averageCOP": 4.51,
+     "runtimeHours": 12.66924449074074,
      "measured": true
     },
     "weekly": {
      "averageCOP": 4.04,
-     "runtimeHours": 74.28333333333333,
+     "runtimeHours": 75.11632388888889,
      "measured": true
     },
     "monthly": {
@@ -5761,13 +16433,13 @@
    {
     "index": 4523,
     "daily": {
-     "averageCOP": 4.39,
-     "runtimeHours": 12.35,
+     "averageCOP": 4.37,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
      "averageCOP": 4.02,
-     "runtimeHours": 74.93333333333334,
+     "runtimeHours": 75.27760067592594,
      "measured": true
     },
     "monthly": {
@@ -5819,13 +16491,13 @@
    {
     "index": 4581,
     "daily": {
-     "averageCOP": 3.58,
-     "runtimeHours": 12.6,
+     "averageCOP": 3.62,
+     "runtimeHours": 12.808161944444445,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.87,
-     "runtimeHours": 74.7,
+     "runtimeHours": 74.87346828703704,
      "measured": true
     },
     "monthly": {
@@ -5859,7 +16531,7 @@
     },
     "monthly": {
      "averageCOP": 3.77,
-     "runtimeHours": 329.6333333333333,
+     "runtimeHours": 330.4663238888889,
      "measured": true
     },
     "trend": {
@@ -5874,17 +16546,17 @@
     "index": 4639,
     "daily": {
      "averageCOP": 2.68,
-     "runtimeHours": 12.6,
+     "runtimeHours": 12.773468287037037,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.8,
-     "runtimeHours": 73.01666666666667,
+     "runtimeHours": 73.30115465740741,
      "measured": true
     },
     "monthly": {
      "averageCOP": 3.77,
-     "runtimeHours": 330.05,
+     "runtimeHours": 330.4663238888889,
      "measured": true
     },
     "trend": {
@@ -5903,7 +16575,7 @@
     "index": 4668,
     "daily": {
      "averageCOP": 2.82,
-     "runtimeHours": 12.766666666666667,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
@@ -5936,13 +16608,13 @@
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.94,
-     "runtimeHours": 73.01666666666667,
+     "averageCOP": 3.93,
+     "runtimeHours": 73.26640958333333,
      "measured": true
     },
     "monthly": {
      "averageCOP": 3.77,
-     "runtimeHours": 330.1333333333333,
+     "runtimeHours": 330.4663238888889,
      "measured": true
     },
     "trend": {
@@ -5971,7 +16643,7 @@
     },
     "monthly": {
      "averageCOP": 3.77,
-     "runtimeHours": 329.55,
+     "runtimeHours": 330.4663238888889,
      "measured": true
     },
     "trend": {
@@ -5989,18 +16661,18 @@
    {
     "index": 4755,
     "daily": {
-     "averageCOP": 2.71,
-     "runtimeHours": 15.5,
+     "averageCOP": 2.69,
+     "runtimeHours": 15.666552407407407,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.94,
-     "runtimeHours": 77.6,
+     "runtimeHours": 77.72491430555556,
      "measured": true
     },
     "monthly": {
      "averageCOP": 3.77,
-     "runtimeHours": 329.96666666666664,
+     "runtimeHours": 330.4663238888889,
      "measured": true
     },
     "trend": {
@@ -6019,17 +16691,17 @@
     "index": 4784,
     "daily": {
      "averageCOP": 3.43,
-     "runtimeHours": 15.916666666666666,
+     "runtimeHours": 15.999657222222224,
      "measured": false
     },
     "weekly": {
      "averageCOP": 3.95,
-     "runtimeHours": 78.01666666666667,
+     "runtimeHours": 78.09965722222222,
      "measured": true
     },
     "monthly": {
      "averageCOP": 3.77,
-     "runtimeHours": 331.2,
+     "runtimeHours": 331.2152149351852,
      "measured": true
     },
     "trend": {
@@ -6053,12 +16725,12 @@
     },
     "weekly": {
      "averageCOP": 3.95,
-     "runtimeHours": 77.36666666666666,
+     "runtimeHours": 77.42913810185186,
      "measured": true
     },
     "monthly": {
-     "averageCOP": 3.81,
-     "runtimeHours": 329.71666666666664,
+     "averageCOP": 3.8,
+     "runtimeHours": 330.4663238888889,
      "measured": true
     },
     "trend": {
@@ -6077,7 +16749,7 @@
     "index": 4842,
     "daily": {
      "averageCOP": 3.43,
-     "runtimeHours": 17.683333333333334,
+     "runtimeHours": 18.01632388888889,
      "measured": false
     },
     "weekly": {
@@ -6106,7 +16778,7 @@
     "index": 4871,
     "daily": {
      "averageCOP": 3.43,
-     "runtimeHours": 15.266666666666667,
+     "runtimeHours": 15.32913810185185,
      "measured": false
     },
     "weekly": {
@@ -6116,7 +16788,7 @@
     },
     "monthly": {
      "averageCOP": 3.82,
-     "runtimeHours": 329.71666666666664,
+     "runtimeHours": 330.4663238888889,
      "measured": true
     },
     "trend": {
@@ -6135,7 +16807,7 @@
     "index": 4900,
     "daily": {
      "averageCOP": 3.43,
-     "runtimeHours": 15.433333333333334,
+     "runtimeHours": 16.01632388888889,
      "measured": false
     },
     "weekly": {
@@ -6145,7 +16817,7 @@
     },
     "monthly": {
      "averageCOP": 3.81,
-     "runtimeHours": 330.46666666666664,
+     "runtimeHours": 330.70957939814815,
      "measured": true
     },
     "trend": {
@@ -6164,12 +16836,12 @@
     "index": 4929,
     "daily": {
      "averageCOP": 3.95,
-     "runtimeHours": 12.35,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.88,
-     "runtimeHours": 77.43333333333334,
+     "averageCOP": 3.87,
+     "runtimeHours": 78.09965722222222,
      "measured": true
     },
     "monthly": {
@@ -6191,7 +16863,11 @@
    },
    {
     "index": 4958,
-    "daily": null,
+    "daily": {
+     "averageCOP": 3.74,
+     "runtimeHours": 1.0163524537037036,
+     "measured": false
+    },
     "weekly": {
      "averageCOP": 3.85,
      "runtimeHours": 75.1,
@@ -6199,7 +16875,7 @@
     },
     "monthly": {
      "averageCOP": 3.81,
-     "runtimeHours": 320.53333333333336,
+     "runtimeHours": 321.53299055555556,
      "measured": true
     },
     "trend": null,
@@ -6241,7 +16917,7 @@
     },
     "monthly": {
      "averageCOP": 3.8,
-     "runtimeHours": 319.53333333333336,
+     "runtimeHours": 320.44965722222224,
      "measured": true
     },
     "trend": null,
@@ -6261,7 +16937,7 @@
     },
     "weekly": {
      "averageCOP": 3.84,
-     "runtimeHours": 77.1,
+     "runtimeHours": 78.09965722222222,
      "measured": true
     },
     "monthly": {
@@ -6290,12 +16966,12 @@
     },
     "weekly": {
      "averageCOP": 3.74,
-     "runtimeHours": 77.45,
+     "runtimeHours": 77.94974291666666,
      "measured": true
     },
     "monthly": {
      "averageCOP": 3.79,
-     "runtimeHours": 319.78333333333336,
+     "runtimeHours": 320.00544129629634,
      "measured": true
     },
     "trend": {
@@ -6319,7 +16995,7 @@
     },
     "weekly": {
      "averageCOP": 3.67,
-     "runtimeHours": 74.36666666666666,
+     "runtimeHours": 74.69965722222223,
      "measured": true
     },
     "monthly": {
@@ -6348,12 +17024,12 @@
     },
     "weekly": {
      "averageCOP": 3.67,
-     "runtimeHours": 72.45,
+     "runtimeHours": 73.11632388888889,
      "measured": true
     },
     "monthly": {
      "averageCOP": 3.8,
-     "runtimeHours": 319.78333333333336,
+     "runtimeHours": 319.9499143055555,
      "measured": true
     },
     "trend": {
@@ -6371,8 +17047,8 @@
    {
     "index": 5161,
     "daily": {
-     "averageCOP": 3.09,
-     "runtimeHours": 12.516666666666667,
+     "averageCOP": 3.11,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
@@ -6382,7 +17058,7 @@
     },
     "monthly": {
      "averageCOP": 3.8,
-     "runtimeHours": 319.95,
+     "runtimeHours": 320.44965722222224,
      "measured": true
     },
     "trend": {
@@ -6401,7 +17077,7 @@
     "index": 5190,
     "daily": {
      "averageCOP": 2.98,
-     "runtimeHours": 10.183333333333334,
+     "runtimeHours": 10.305492712962963,
      "measured": true
     },
     "weekly": {
@@ -6411,7 +17087,7 @@
     },
     "monthly": {
      "averageCOP": 3.81,
-     "runtimeHours": 316.8,
+     "runtimeHours": 317.4663238888889,
      "measured": true
     },
     "trend": {
@@ -6436,7 +17112,7 @@
     },
     "monthly": {
      "averageCOP": 3.82,
-     "runtimeHours": 317.21666666666664,
+     "runtimeHours": 317.4663238888889,
      "measured": true
     },
     "trend": {
@@ -6485,12 +17161,12 @@
     },
     "weekly": {
      "averageCOP": 3.83,
-     "runtimeHours": 72.86666666666666,
+     "runtimeHours": 73.01230004629629,
      "measured": true
     },
     "monthly": {
      "averageCOP": 3.82,
-     "runtimeHours": 315.2,
+     "runtimeHours": 315.24160953703705,
      "measured": true
     },
     "trend": {
@@ -6508,8 +17184,8 @@
    {
     "index": 5306,
     "daily": {
-     "averageCOP": 4.22,
-     "runtimeHours": 12.933333333333334,
+     "averageCOP": 4.21,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
@@ -6519,7 +17195,7 @@
     },
     "monthly": {
      "averageCOP": 3.81,
-     "runtimeHours": 315.3666666666667,
+     "runtimeHours": 315.44965722222224,
      "measured": true
     },
     "trend": {
@@ -6542,8 +17218,8 @@
      "measured": true
     },
     "weekly": {
-     "averageCOP": 3.74,
-     "runtimeHours": 72.93333333333334,
+     "averageCOP": 3.75,
+     "runtimeHours": 73.09965722222222,
      "measured": true
     },
     "monthly": {
@@ -6567,7 +17243,7 @@
     "index": 5364,
     "daily": {
      "averageCOP": 4.34,
-     "runtimeHours": 12.916666666666666,
+     "runtimeHours": 13.179046694444446,
      "measured": true
     },
     "weekly": {
@@ -6577,7 +17253,7 @@
     },
     "monthly": {
      "averageCOP": 3.81,
-     "runtimeHours": 316.7,
+     "runtimeHours": 317.44965722222224,
      "measured": true
     },
     "trend": {
@@ -6606,7 +17282,7 @@
     },
     "monthly": {
      "averageCOP": 3.81,
-     "runtimeHours": 317.1166666666667,
+     "runtimeHours": 317.44965722222224,
      "measured": true
     },
     "trend": {
@@ -6625,17 +17301,17 @@
     "index": 5422,
     "daily": {
      "averageCOP": 3.12,
-     "runtimeHours": 15.083333333333334,
+     "runtimeHours": 15.999657222222224,
      "measured": false
     },
     "weekly": {
-     "averageCOP": 3.71,
-     "runtimeHours": 77.18333333333334,
+     "averageCOP": 3.72,
+     "runtimeHours": 78.09965722222222,
      "measured": true
     },
     "monthly": {
      "averageCOP": 3.81,
-     "runtimeHours": 317.45,
+     "runtimeHours": 317.52636032407406,
      "measured": true
     },
     "trend": {
@@ -6683,17 +17359,17 @@
     "index": 5480,
     "daily": {
      "averageCOP": 3.12,
-     "runtimeHours": 17.85,
+     "runtimeHours": 17.947022268518516,
      "measured": false
     },
     "weekly": {
      "averageCOP": 3.76,
-     "runtimeHours": 78.43333333333334,
+     "runtimeHours": 78.51926734259258,
      "measured": true
     },
     "monthly": {
      "averageCOP": 3.83,
-     "runtimeHours": 321.2,
+     "runtimeHours": 321.21386032407406,
      "measured": true
     },
     "trend": {
@@ -6716,8 +17392,8 @@
      "measured": false
     },
     "weekly": {
-     "averageCOP": 3.62,
-     "runtimeHours": 75.93333333333334,
+     "averageCOP": 3.63,
+     "runtimeHours": 76.27341115740741,
      "measured": true
     },
     "monthly": {
@@ -6737,7 +17413,7 @@
     "index": 5538,
     "daily": {
      "averageCOP": 3.12,
-     "runtimeHours": 15.65,
+     "runtimeHours": 16.01632388888889,
      "measured": false
     },
     "weekly": {
@@ -6766,12 +17442,12 @@
     "index": 5567,
     "daily": {
      "averageCOP": 4.51,
-     "runtimeHours": 13.766666666666667,
+     "runtimeHours": 14.099657222222223,
      "measured": true
     },
     "weekly": {
      "averageCOP": 3.67,
-     "runtimeHours": 78.85,
+     "runtimeHours": 79.18299055555556,
      "measured": true
     },
     "monthly": {
@@ -6823,8 +17499,8 @@
    {
     "index": 5625,
     "daily": {
-     "averageCOP": 3.68,
-     "runtimeHours": 12.266666666666667,
+     "averageCOP": 3.77,
+     "runtimeHours": 13.01632388888889,
      "measured": true
     },
     "weekly": {
@@ -6855,8 +17531,8 @@
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 2.5,
-     "previous_daily_cop": 3.44,
-     "change": -0.94
+     "previous_daily_cop": 3.33,
+     "change": -0.83
     },
     {
      "condition": "below",
@@ -6890,21 +17566,33 @@
    [
     "daily_cop_efficiency_changed",
     {
-     "current_daily_cop": 3.21,
-     "previous_daily_cop": 2.84,
-     "change": 0.37
+     "current_daily_cop": 2.84,
+     "previous_daily_cop": 2.5,
+     "change": 0.34
     },
     {
      "condition": "above",
-     "cop_value": 3.21
+     "cop_value": 2.84
+    }
+   ],
+   [
+    "daily_cop_efficiency_changed",
+    {
+     "current_daily_cop": 3.2,
+     "previous_daily_cop": 2.84,
+     "change": 0.36
+    },
+    {
+     "condition": "above",
+     "cop_value": 3.2
     }
    ],
    [
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 3.81,
-     "previous_daily_cop": 3.21,
-     "change": 0.6
+     "previous_daily_cop": 3.2,
+     "change": 0.61
     },
     {
      "condition": "above",
@@ -6921,6 +17609,18 @@
     },
     {
      "trend": "stable"
+    }
+   ],
+   [
+    "daily_cop_efficiency_changed",
+    {
+     "current_daily_cop": 4.06,
+     "previous_daily_cop": 3.81,
+     "change": 0.25
+    },
+    {
+     "condition": "above",
+     "cop_value": 4.06
     }
    ],
    [
@@ -6945,6 +17645,30 @@
     },
     {
      "trend": "stable"
+    }
+   ],
+   [
+    "daily_cop_efficiency_changed",
+    {
+     "current_daily_cop": 3.86,
+     "previous_daily_cop": 4.06,
+     "change": -0.2
+    },
+    {
+     "condition": "below",
+     "cop_value": 3.86
+    }
+   ],
+   [
+    "daily_cop_efficiency_changed",
+    {
+     "current_daily_cop": 4.06,
+     "previous_daily_cop": 3.86,
+     "change": 0.2
+    },
+    {
+     "condition": "above",
+     "cop_value": 4.06
     }
    ],
    [
@@ -6974,13 +17698,25 @@
    [
     "daily_cop_efficiency_changed",
     {
-     "current_daily_cop": 3.13,
+     "current_daily_cop": 3.23,
      "previous_daily_cop": 3.72,
-     "change": -0.59
+     "change": -0.49
     },
     {
      "condition": "below",
-     "cop_value": 3.13
+     "cop_value": 3.23
+    }
+   ],
+   [
+    "daily_cop_efficiency_changed",
+    {
+     "current_daily_cop": 2.99,
+     "previous_daily_cop": 3.23,
+     "change": -0.24
+    },
+    {
+     "condition": "below",
+     "cop_value": 2.99
     }
    ],
    [
@@ -7023,8 +17759,8 @@
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 3.74,
-     "previous_daily_cop": 3.12,
-     "change": 0.62
+     "previous_daily_cop": 2.99,
+     "change": 0.75
     },
     {
      "condition": "above",
@@ -7082,21 +17818,9 @@
    [
     "daily_cop_efficiency_changed",
     {
-     "current_daily_cop": 4.03,
-     "previous_daily_cop": 4.31,
-     "change": -0.28
-    },
-    {
-     "condition": "below",
-     "cop_value": 4.03
-    }
-   ],
-   [
-    "daily_cop_efficiency_changed",
-    {
      "current_daily_cop": 3.71,
-     "previous_daily_cop": 4.03,
-     "change": -0.32
+     "previous_daily_cop": 4.31,
+     "change": -0.6
     },
     {
      "condition": "below",
@@ -7190,21 +17914,33 @@
    [
     "daily_cop_efficiency_changed",
     {
-     "current_daily_cop": 4.11,
-     "previous_daily_cop": 3.64,
-     "change": 0.47
+     "current_daily_cop": 3.55,
+     "previous_daily_cop": 3.28,
+     "change": 0.27
     },
     {
      "condition": "above",
-     "cop_value": 4.11
+     "cop_value": 3.55
+    }
+   ],
+   [
+    "daily_cop_efficiency_changed",
+    {
+     "current_daily_cop": 4.1,
+     "previous_daily_cop": 3.55,
+     "change": 0.55
+    },
+    {
+     "condition": "above",
+     "cop_value": 4.1
     }
    ],
    [
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 4.89,
-     "previous_daily_cop": 4.11,
-     "change": 0.78
+     "previous_daily_cop": 4.1,
+     "change": 0.79
     },
     {
      "condition": "above",
@@ -7224,18 +17960,6 @@
     }
    ],
    [
-    "daily_cop_efficiency_changed",
-    {
-     "current_daily_cop": 4.96,
-     "previous_daily_cop": 4.76,
-     "change": 0.2
-    },
-    {
-     "condition": "above",
-     "cop_value": 4.96
-    }
-   ],
-   [
     "cop_trend_detected",
     {
      "trend_direction": "degrading",
@@ -7251,8 +17975,8 @@
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 3.43,
-     "previous_daily_cop": 4.96,
-     "change": -1.53
+     "previous_daily_cop": 4.89,
+     "change": -1.46
     },
     {
      "condition": "below",
@@ -7310,21 +18034,21 @@
    [
     "daily_cop_efficiency_changed",
     {
-     "current_daily_cop": 3.77,
-     "previous_daily_cop": 4.45,
-     "change": -0.68
+     "current_daily_cop": 3.86,
+     "previous_daily_cop": 4.5,
+     "change": -0.64
     },
     {
      "condition": "below",
-     "cop_value": 3.77
+     "cop_value": 3.86
     }
    ],
    [
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 2.56,
-     "previous_daily_cop": 3.77,
-     "change": -1.21
+     "previous_daily_cop": 3.86,
+     "change": -1.3
     },
     {
      "condition": "below",
@@ -7358,21 +18082,21 @@
    [
     "daily_cop_efficiency_changed",
     {
-     "current_daily_cop": 3.02,
-     "previous_daily_cop": 2.64,
-     "change": 0.38
+     "current_daily_cop": 3,
+     "previous_daily_cop": 2.56,
+     "change": 0.44
     },
     {
      "condition": "above",
-     "cop_value": 3.02
+     "cop_value": 3
     }
    ],
    [
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 3.81,
-     "previous_daily_cop": 3.02,
-     "change": 0.79
+     "previous_daily_cop": 3,
+     "change": 0.81
     },
     {
      "condition": "above",
@@ -7407,8 +18131,8 @@
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 3.37,
-     "previous_daily_cop": 3.62,
-     "change": -0.25
+     "previous_daily_cop": 3.81,
+     "change": -0.44
     },
     {
      "condition": "below",
@@ -7526,21 +18250,21 @@
    [
     "daily_cop_efficiency_changed",
     {
-     "current_daily_cop": 3.93,
+     "current_daily_cop": 3.9,
      "previous_daily_cop": 3.23,
-     "change": 0.7
+     "change": 0.67
     },
     {
      "condition": "above",
-     "cop_value": 3.93
+     "cop_value": 3.9
     }
    ],
    [
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 4.2,
-     "previous_daily_cop": 3.93,
-     "change": 0.27
+     "previous_daily_cop": 3.9,
+     "change": 0.3
     },
     {
      "condition": "above",
@@ -7563,8 +18287,8 @@
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 4.47,
-     "previous_daily_cop": 4.26,
-     "change": 0.21
+     "previous_daily_cop": 4.2,
+     "change": 0.27
     },
     {
      "condition": "above",
@@ -7610,21 +18334,21 @@
    [
     "daily_cop_efficiency_changed",
     {
-     "current_daily_cop": 4.08,
-     "previous_daily_cop": 4.64,
-     "change": -0.56
+     "current_daily_cop": 4.12,
+     "previous_daily_cop": 4.47,
+     "change": -0.35
     },
     {
      "condition": "below",
-     "cop_value": 4.08
+     "cop_value": 4.12
     }
    ],
    [
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 3.29,
-     "previous_daily_cop": 4.08,
-     "change": -0.79
+     "previous_daily_cop": 4.12,
+     "change": -0.83
     },
     {
      "condition": "below",
@@ -7641,6 +18365,18 @@
     },
     {
      "trend": "stable"
+    }
+   ],
+   [
+    "daily_cop_efficiency_changed",
+    {
+     "current_daily_cop": 3.5,
+     "previous_daily_cop": 3.29,
+     "change": 0.21
+    },
+    {
+     "condition": "above",
+     "cop_value": 3.5
     }
    ],
    [
@@ -7671,8 +18407,8 @@
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 2.81,
-     "previous_daily_cop": 3.34,
-     "change": -0.53
+     "previous_daily_cop": 3.5,
+     "change": -0.69
     },
     {
      "condition": "below",
@@ -7730,21 +18466,21 @@
    [
     "daily_cop_efficiency_changed",
     {
-     "current_daily_cop": 4.49,
+     "current_daily_cop": 4.45,
      "previous_daily_cop": 4.92,
-     "change": -0.43
+     "change": -0.47
     },
     {
      "condition": "below",
-     "cop_value": 4.49
+     "cop_value": 4.45
     }
    ],
    [
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 3,
-     "previous_daily_cop": 4.49,
-     "change": -1.49
+     "previous_daily_cop": 4.45,
+     "change": -1.45
     },
     {
      "condition": "below",
@@ -7851,8 +18587,8 @@
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 2.86,
-     "previous_daily_cop": 2.59,
-     "change": 0.27
+     "previous_daily_cop": 2.54,
+     "change": 0.32
     },
     {
      "condition": "above",
@@ -7862,13 +18598,13 @@
    [
     "daily_cop_efficiency_changed",
     {
-     "current_daily_cop": 3.48,
+     "current_daily_cop": 3.45,
      "previous_daily_cop": 2.86,
-     "change": 0.62
+     "change": 0.59
     },
     {
      "condition": "above",
-     "cop_value": 3.48
+     "cop_value": 3.45
     }
    ],
    [
@@ -7881,6 +18617,18 @@
     },
     {
      "trend": "stable"
+    }
+   ],
+   [
+    "daily_cop_efficiency_changed",
+    {
+     "current_daily_cop": 3.78,
+     "previous_daily_cop": 3.45,
+     "change": 0.33
+    },
+    {
+     "condition": "above",
+     "cop_value": 3.78
     }
    ],
    [
@@ -7920,18 +18668,6 @@
     }
    ],
    [
-    "daily_cop_efficiency_changed",
-    {
-     "current_daily_cop": 4.12,
-     "previous_daily_cop": 2.5,
-     "change": 1.62
-    },
-    {
-     "condition": "above",
-     "cop_value": 4.12
-    }
-   ],
-   [
     "cop_trend_detected",
     {
      "trend_direction": "degrading",
@@ -7946,21 +18682,33 @@
    [
     "daily_cop_efficiency_changed",
     {
-     "current_daily_cop": 3.55,
+     "current_daily_cop": 4.02,
+     "previous_daily_cop": 2.5,
+     "change": 1.52
+    },
+    {
+     "condition": "above",
+     "cop_value": 4.02
+    }
+   ],
+   [
+    "daily_cop_efficiency_changed",
+    {
+     "current_daily_cop": 3.56,
      "previous_daily_cop": 4.02,
-     "change": -0.47
+     "change": -0.46
     },
     {
      "condition": "below",
-     "cop_value": 3.55
+     "cop_value": 3.56
     }
    ],
    [
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 2.99,
-     "previous_daily_cop": 3.55,
-     "change": -0.56
+     "previous_daily_cop": 3.56,
+     "change": -0.57
     },
     {
      "condition": "below",
@@ -7980,6 +18728,18 @@
     }
    ],
    [
+    "daily_cop_efficiency_changed",
+    {
+     "current_daily_cop": 3.2,
+     "previous_daily_cop": 2.99,
+     "change": 0.21
+    },
+    {
+     "condition": "above",
+     "cop_value": 3.2
+    }
+   ],
+   [
     "cop_trend_detected",
     {
      "trend_direction": "improving",
@@ -7994,21 +18754,21 @@
    [
     "daily_cop_efficiency_changed",
     {
-     "current_daily_cop": 3.7,
-     "previous_daily_cop": 3.15,
-     "change": 0.55
+     "current_daily_cop": 3.55,
+     "previous_daily_cop": 3.2,
+     "change": 0.35
     },
     {
      "condition": "above",
-     "cop_value": 3.7
+     "cop_value": 3.55
     }
    ],
    [
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 4.37,
-     "previous_daily_cop": 3.7,
-     "change": 0.67
+     "previous_daily_cop": 3.55,
+     "change": 0.82
     },
     {
      "condition": "above",
@@ -8042,21 +18802,21 @@
    [
     "daily_cop_efficiency_changed",
     {
-     "current_daily_cop": 4.07,
-     "previous_daily_cop": 4.46,
-     "change": -0.39
+     "current_daily_cop": 4.04,
+     "previous_daily_cop": 4.37,
+     "change": -0.33
     },
     {
      "condition": "below",
-     "cop_value": 4.07
+     "cop_value": 4.04
     }
    ],
    [
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 3.69,
-     "previous_daily_cop": 4,
-     "change": -0.31
+     "previous_daily_cop": 4.04,
+     "change": -0.35
     },
     {
      "condition": "below",
@@ -8163,8 +18923,8 @@
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 3.76,
-     "previous_daily_cop": 3.31,
-     "change": 0.45
+     "previous_daily_cop": 3.13,
+     "change": 0.63
     },
     {
      "condition": "above",
@@ -8220,6 +18980,18 @@
     }
    ],
    [
+    "daily_cop_efficiency_changed",
+    {
+     "current_daily_cop": 5,
+     "previous_daily_cop": 4.78,
+     "change": 0.22
+    },
+    {
+     "condition": "above",
+     "cop_value": 5
+    }
+   ],
+   [
     "cop_trend_detected",
     {
      "trend_direction": "improving",
@@ -8246,21 +19018,21 @@
    [
     "daily_cop_efficiency_changed",
     {
-     "current_daily_cop": 4.52,
-     "previous_daily_cop": 4.91,
-     "change": -0.39
+     "current_daily_cop": 4.51,
+     "previous_daily_cop": 5,
+     "change": -0.49
     },
     {
      "condition": "below",
-     "cop_value": 4.52
+     "cop_value": 4.51
     }
    ],
    [
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 4.18,
-     "previous_daily_cop": 4.39,
-     "change": -0.21
+     "previous_daily_cop": 4.51,
+     "change": -0.33
     },
     {
      "condition": "below",
@@ -8270,21 +19042,21 @@
    [
     "daily_cop_efficiency_changed",
     {
-     "current_daily_cop": 3.58,
+     "current_daily_cop": 3.62,
      "previous_daily_cop": 4.18,
-     "change": -0.6
+     "change": -0.56
     },
     {
      "condition": "below",
-     "cop_value": 3.58
+     "cop_value": 3.62
     }
    ],
    [
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 2.52,
-     "previous_daily_cop": 3.58,
-     "change": -1.06
+     "previous_daily_cop": 3.62,
+     "change": -1.1
     },
     {
      "condition": "below",
@@ -8304,6 +19076,18 @@
     }
    ],
    [
+    "daily_cop_efficiency_changed",
+    {
+     "current_daily_cop": 2.82,
+     "previous_daily_cop": 2.52,
+     "change": 0.3
+    },
+    {
+     "condition": "above",
+     "cop_value": 2.82
+    }
+   ],
+   [
     "cop_trend_detected",
     {
      "trend_direction": "improving",
@@ -8319,8 +19103,8 @@
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 3.43,
-     "previous_daily_cop": 2.71,
-     "change": 0.72
+     "previous_daily_cop": 2.82,
+     "change": 0.61
     },
     {
      "condition": "above",
@@ -8378,13 +19162,13 @@
    [
     "daily_cop_efficiency_changed",
     {
-     "current_daily_cop": 3.63,
+     "current_daily_cop": 3.74,
      "previous_daily_cop": 3.95,
-     "change": -0.32
+     "change": -0.21
     },
     {
      "condition": "below",
-     "cop_value": 3.63
+     "cop_value": 3.74
     }
    ],
    [
@@ -8402,21 +19186,9 @@
    [
     "daily_cop_efficiency_changed",
     {
-     "current_daily_cop": 3.79,
-     "previous_daily_cop": 3.55,
-     "change": 0.24
-    },
-    {
-     "condition": "above",
-     "cop_value": 3.79
-    }
-   ],
-   [
-    "daily_cop_efficiency_changed",
-    {
      "current_daily_cop": 3.21,
-     "previous_daily_cop": 3.79,
-     "change": -0.58
+     "previous_daily_cop": 3.74,
+     "change": -0.53
     },
     {
      "condition": "below",
@@ -8463,8 +19235,8 @@
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 3.37,
-     "previous_daily_cop": 2.98,
-     "change": 0.39
+     "previous_daily_cop": 2.93,
+     "change": 0.44
     },
     {
      "condition": "above",
@@ -8511,8 +19283,8 @@
     "daily_cop_efficiency_changed",
     {
      "current_daily_cop": 3.12,
-     "previous_daily_cop": 4.34,
-     "change": -1.22
+     "previous_daily_cop": 4.3,
+     "change": -1.18
     },
     {
      "condition": "below",
@@ -8570,13 +19342,13 @@
    [
     "daily_cop_efficiency_changed",
     {
-     "current_daily_cop": 3.68,
+     "current_daily_cop": 3.77,
      "previous_daily_cop": 4.24,
-     "change": -0.56
+     "change": -0.47
     },
     {
      "condition": "below",
-     "cop_value": 3.68
+     "cop_value": 3.77
     }
    ]
   ],
@@ -11919,7 +22691,7 @@
    },
    {
     "averageCOP": 3.81,
-    "runtimeHours": 328.21666666666664,
+    "runtimeHours": 328.54965722222227,
     "measured": true
    },
    {
