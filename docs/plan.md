@@ -699,3 +699,11 @@ bestanden in `build/hoofdrepo` en vervalt als `HOOFDREPO_VERSIE` op v3.19.0 of n
 
 - `insight` en `recommendation` hebben elk een eigen tekst (`lib/shared/adaptive/building_insight_texts.py`).
 - Duurt 2 °C opwarmen bij het huidige weer langer dan 48 uur, dan staat dat ook in `insight`.
+
+## Modbus-verzoeken zonder antwoord (2026-12-29)
+
+`lib/modbus/protocol/timeout_watch.py` bestaat alleen hier; de Modbus-bibliotheek van de hoofdrepo logt dit niet.
+
+- pymodbus logt bij elk gemist antwoord een fout met de laatste berichten van alle Modbus-verbindingen in Home
+  Assistant. Voor eigen verzoeken vervalt die regel, behalve met debug aan. Regels van andere integraties blijven.
+- Na 10 gemiste antwoorden in een kwartier volgt één waarschuwing met de registers die zonder antwoord bleven.

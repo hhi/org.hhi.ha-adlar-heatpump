@@ -31,6 +31,7 @@ from ..protocol.modbus_tcp_service import (
     RegisterChangeEntry,
     RegisterChangeLogMode,
 )
+from ..protocol.timeout_watch import TimeoutWatch
 from ..protocol.watched_registers import ADLAR2_WATCHED_BASELINE_STORE_KEY
 from ..protocol.parameter_bank_service import ParameterBankRange
 from ...shared.adaptive.positional_pi_controller import diy_curve_to_app_curve
@@ -94,6 +95,7 @@ class ServiceCoordinator:
         self._degraded_since_timer: Any = None
         self._last_error_context: str | None = None
         self._error_count_by_context: dict[str, int] = {}
+        self._timeout_watch = TimeoutWatch()
         self._latest_snapshot: DataSnapshot | None = None
         self._diy_polled = False  # de medium-groep (DIY-curve L27–L29) is sinds de start gelezen
 
@@ -466,6 +468,9 @@ class ServiceCoordinator:
         if isinstance(err, ModbusResponseMismatchError) or (isinstance(err, ModbusBlockError)
                                                               and err.code == "mismatch"):
             self.warn(f"ServiceCoordinator: Modbus response rejected [{context}]:", str(err))
+        elif (isinstance(err, ModbusBlockError) and err.code == "timeout"
+              and self._timeout_watch.missed(err.block_start, now_ms())):
+            self.warn(f"{self.device.get_name()}: {self._timeout_watch.message(self._homey.get_language())}")
 
         # Foutindeling en tellers
         self._last_error_context = context
