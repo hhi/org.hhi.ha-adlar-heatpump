@@ -156,7 +156,7 @@ async def test_tuya_an_hour_of_heat_is_counted_whatever_the_cop_does(monkeypatch
     assert pump.heat == pytest.approx(3488, abs=5)
 
 
-def test_tuya_defrosting_is_subtracted_and_nothing_counts_without_a_connection(monkeypatch):
+def test_tuya_defrosting_is_subtracted_and_a_lost_connection_counts_for_at_most_a_minute(monkeypatch):
     pump = Pump(monkeypatch)
     pump.power_after(0)
     pump.values.update({"measure_temperature.temp_bottom": 28, "adlar_state_defrost_state": True})
@@ -164,13 +164,21 @@ def test_tuya_defrosting_is_subtracted_and_nothing_counts_without_a_connection(m
     heating = pump.heat
     pump.connected = False
     pump.power_after(1)
-    defrosted = pump.heat
-    assert defrosted == pytest.approx(heating - 1395 / 60, abs=0.1)
     pump.power_after(1)
+    assert pump.heat == heating
     pump.connected = True
     pump.values.update({"measure_temperature.temp_bottom": 35, "adlar_state_defrost_state": False})
     pump.power_after(5)
-    assert pump.heat == defrosted
+    assert pump.heat == pytest.approx(heating - 1395 / 60, abs=0.1)
+
+
+def test_tuya_a_short_loss_of_the_connection_costs_no_heat(monkeypatch):
+    pump = Pump(monkeypatch)
+    pump.power_after(0)
+    for step in range(1, 121):
+        pump.connected = step % 5 != 3
+        pump.power_after(0.5)
+    assert pump.heat == pytest.approx(3488, abs=5)
 
 
 async def test_tuya_a_flow_from_an_action_counts_for_one_hour(monkeypatch):

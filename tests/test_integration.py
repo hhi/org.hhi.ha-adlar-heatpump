@@ -155,8 +155,6 @@ async def test_cop_and_energy_like_homey(hass: HomeAssistant, adlar: FakeAdlar, 
 
     await wait_for(hass, "sensor.adlar_heatpump_modbus_adlar_cop", "5.81")
     await wait_for(hass, "sensor.adlar_heatpump_modbus_adlar_cop_method", "Direct Thermal 🟢")  # taal van HA: Engels
-    await wait_for(hass, "sensor.adlar_heatpump_modbus_adlar_scop_quality",
-                   "Insufficient data - 1 of 400 hours with measurements")
     await wait_for(hass, "sensor.adlar_heatpump_modbus_measure_power", "1200")
 
     # Zonder geldige COP (geen temperatuurverschil) zet de service null: de sensor wordt 'unknown'
@@ -168,7 +166,9 @@ async def test_cop_and_energy_like_homey(hass: HomeAssistant, adlar: FakeAdlar, 
     rolling = stored["rolling_cop_data"]
     assert rolling["version"] == 2
     assert sum(hour[1] for hour in rolling["hours"]) > sum(hour[2] for hour in rolling["hours"]) > 0
-    assert stored["scop_data"]["dailyData"][0][1]["totalHours"] == 1
+    # Het uur staat klaar en telt voor SCOP zodra het gemiddelde bekend is (eens per 5 minuten)
+    [scop_hour] = stored["scop_data"]["dailyData"][0][1]["measurements"]
+    assert scop_hour["runtimeHours"] == 0
     assert stored["energy_tracking_day"]
     assert stored["last_energy_update"] > 0
 

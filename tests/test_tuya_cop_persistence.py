@@ -252,3 +252,19 @@ async def test_a_fixed_method_without_its_measurements_gives_no_cop_and_no_error
     assert errors == []
     assert rig.value("adlar_cop") is None
     assert len(updates) == 1
+
+
+async def test_scop_follows_the_cop_over_the_whole_hour_not_that_just_after_a_start(monkeypatch):
+    clock = Clock(monkeypatch)
+    rig = await Rig().start()
+    normal = dict(rig.measured)
+    for _ in range(8):
+        rig.measured.update(normal, outletTemperature=31)
+        await rig.run(clock, 1)
+        rig.measured.update(normal)
+        await rig.run(clock, 39)
+        rig.measured.update(compressorFrequency=0)
+        await rig.run(clock, 50)
+    rig.device._update_scop_capabilities()
+    assert rig.value("adlar_cop_daily") > 3
+    assert rig.value("adlar_scop") == pytest.approx(rig.value("adlar_cop_daily"), abs=0.1)

@@ -27,10 +27,10 @@ KNOWN = {
         "modbus/services/performance-report-service.ts", ("4508d6098d1c5185", "4db469442d14c0eb"),
         "geen druk- en condensortemperaturen"),
     "services/scop-calculator.ts": (
-        "modbus/services/scop-calculator.ts", ("6ba470e02a8e3424", "70804e3f88ac19f2"),
+        "modbus/services/scop-calculator.ts", ("d9a6c614c8e7350b", "383944bdda2e194d"),
         "geen refrigerant_circuit"),
     "services/modbus-cop-service.ts": (
-        "modbus/services/modbus-cop-service.ts", ("89f6c5e4a52e5cd7", "8b04068ba2e74fdb"),
+        "modbus/services/modbus-cop-service.ts", ("d0ed306f59748348", "a95c66685947e2a0"),
         "COP uitgeschakeld wist de capabilities, geen cop_max_threshold, databronnen van Aurora III (ventilator in RPM)"),
     "services/building-model-service.ts": (
         "modbus/services/building-model-service.ts", ("87a46aa4a47e93b8", "f22889719f555760"),

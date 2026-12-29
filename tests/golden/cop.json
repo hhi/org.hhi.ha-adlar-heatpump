@@ -24191,14 +24191,6 @@
      [
       "adlar_cop_trend",
       null
-     ],
-     [
-      "adlar_scop",
-      5.81
-     ],
-     [
-      "adlar_scop_quality",
-      "Insufficient data - 1 of 400 hours with measurements"
      ]
     ],
     [
@@ -24349,6 +24341,40 @@
      [
       "adlar_cop_daily",
       null
+     ],
+     [
+      "adlar_cop_weekly",
+      null
+     ],
+     [
+      "adlar_cop_monthly",
+      null
+     ],
+     [
+      "adlar_cop_trend",
+      null
+     ],
+     [
+      "adlar_scop",
+      5.81
+     ],
+     [
+      "adlar_scop_quality",
+      "Insufficient data - 1 of 400 hours with measurements"
+     ]
+    ],
+    [
+     [
+      "adlar_cop",
+      5.81
+     ],
+     [
+      "adlar_cop_method",
+      "Direct Thermisch 🟢"
+     ],
+     [
+      "adlar_cop_daily",
+      5.81
      ],
      [
       "adlar_cop_weekly",
@@ -25389,40 +25415,6 @@
      [
       "adlar_scop_quality",
       "Insufficient data - 3 of 400 hours with measurements"
-     ]
-    ],
-    [
-     [
-      "adlar_cop",
-      5.81
-     ],
-     [
-      "adlar_cop_method",
-      "Direct Thermisch 🟢"
-     ],
-     [
-      "adlar_cop_daily",
-      5.81
-     ],
-     [
-      "adlar_cop_weekly",
-      null
-     ],
-     [
-      "adlar_cop_monthly",
-      null
-     ],
-     [
-      "adlar_cop_trend",
-      null
-     ],
-     [
-      "adlar_scop",
-      5.81
-     ],
-     [
-      "adlar_scop_quality",
-      "Insufficient data - 4 of 400 hours with measurements"
      ]
     ],
     [
@@ -25548,7 +25540,7 @@
        {
         "date": "2026-12-10",
         "dayOfYear": 344,
-        "weightedCOP": 5.813888888888888,
+        "weightedCOP": 5.8100000000000005,
         "totalHours": 4,
         "methodBreakdown": {
          "direct_thermal": 4
@@ -25557,36 +25549,40 @@
         "ambientTempAverage": 8,
         "measurements": [
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796882400000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796886000000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796889600000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796893200000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 0.25
          }
         ]
        }
@@ -25665,14 +25661,6 @@
      [
       "adlar_cop_trend",
       null
-     ],
-     [
-      "adlar_scop",
-      5.83
-     ],
-     [
-      "adlar_scop_quality",
-      "Insufficient data - 1 of 400 hours with measurements"
      ]
     ],
     [
@@ -25823,6 +25811,40 @@
      [
       "adlar_cop_daily",
       null
+     ],
+     [
+      "adlar_cop_weekly",
+      null
+     ],
+     [
+      "adlar_cop_monthly",
+      null
+     ],
+     [
+      "adlar_cop_trend",
+      null
+     ],
+     [
+      "adlar_scop",
+      5.83
+     ],
+     [
+      "adlar_scop_quality",
+      "Insufficient data - 1 of 400 hours with measurements"
+     ]
+    ],
+    [
+     [
+      "adlar_cop",
+      5.83
+     ],
+     [
+      "adlar_cop_method",
+      "Direct Thermisch 🟢"
+     ],
+     [
+      "adlar_cop_daily",
+      5.83
      ],
      [
       "adlar_cop_weekly",
@@ -26863,40 +26885,6 @@
      [
       "adlar_scop_quality",
       "Insufficient data - 3 of 400 hours with measurements"
-     ]
-    ],
-    [
-     [
-      "adlar_cop",
-      5.83
-     ],
-     [
-      "adlar_cop_method",
-      "Direct Thermisch 🟢"
-     ],
-     [
-      "adlar_cop_daily",
-      5.83
-     ],
-     [
-      "adlar_cop_weekly",
-      null
-     ],
-     [
-      "adlar_cop_monthly",
-      null
-     ],
-     [
-      "adlar_cop_trend",
-      null
-     ],
-     [
-      "adlar_scop",
-      5.83
-     ],
-     [
-      "adlar_scop_quality",
-      "Insufficient data - 4 of 400 hours with measurements"
      ]
     ],
     [
@@ -27022,7 +27010,7 @@
        {
         "date": "2026-12-10",
         "dayOfYear": 344,
-        "weightedCOP": 5.833333333333333,
+        "weightedCOP": 5.83,
         "totalHours": 4,
         "methodBreakdown": {
          "direct_thermal": 4
@@ -27031,36 +27019,40 @@
         "ambientTempAverage": 8,
         "measurements": [
          {
-          "cop": 5.833333333333333,
+          "cop": 5.83,
           "method": "direct_thermal",
           "timestamp": 1796882400000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 5.833333333333333,
+          "cop": 5.83,
           "method": "direct_thermal",
           "timestamp": 1796886000000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 5.833333333333333,
+          "cop": 5.83,
           "method": "direct_thermal",
           "timestamp": 1796889600000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 5.833333333333333,
+          "cop": 5.83,
           "method": "direct_thermal",
           "timestamp": 1796893200000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 0.25
          }
         ]
        }
@@ -28211,14 +28203,6 @@
      [
       "adlar_cop_trend",
       null
-     ],
-     [
-      "adlar_scop",
-      3.7
-     ],
-     [
-      "adlar_scop_quality",
-      "Insufficient data - 1 of 400 hours with measurements"
      ]
     ],
     [
@@ -28369,6 +28353,40 @@
      [
       "adlar_cop_daily",
       null
+     ],
+     [
+      "adlar_cop_weekly",
+      null
+     ],
+     [
+      "adlar_cop_monthly",
+      null
+     ],
+     [
+      "adlar_cop_trend",
+      null
+     ],
+     [
+      "adlar_scop",
+      3.7
+     ],
+     [
+      "adlar_scop_quality",
+      "Insufficient data - 1 of 400 hours with measurements"
+     ]
+    ],
+    [
+     [
+      "adlar_cop",
+      6.77
+     ],
+     [
+      "adlar_cop_method",
+      "Vermogen Schatting 🟢"
+     ],
+     [
+      "adlar_cop_daily",
+      6.77
      ],
      [
       "adlar_cop_weekly",
@@ -29409,40 +29427,6 @@
      [
       "adlar_scop_quality",
       "Insufficient data - 3 of 400 hours with measurements"
-     ]
-    ],
-    [
-     [
-      "adlar_cop",
-      6.77
-     ],
-     [
-      "adlar_cop_method",
-      "Vermogen Schatting 🟢"
-     ],
-     [
-      "adlar_cop_daily",
-      6.77
-     ],
-     [
-      "adlar_cop_weekly",
-      null
-     ],
-     [
-      "adlar_cop_monthly",
-      null
-     ],
-     [
-      "adlar_cop_trend",
-      null
-     ],
-     [
-      "adlar_scop",
-      3.7
-     ],
-     [
-      "adlar_scop_quality",
-      "Insufficient data - 4 of 400 hours with measurements"
      ]
     ],
     [
@@ -29568,7 +29552,7 @@
        {
         "date": "2026-12-10",
         "dayOfYear": 344,
-        "weightedCOP": 6.767282006404045,
+        "weightedCOP": 6.77,
         "totalHours": 4,
         "methodBreakdown": {
          "power_estimation": 4
@@ -29577,36 +29561,40 @@
         "ambientTempAverage": 8,
         "measurements": [
          {
-          "cop": 6.767282006404045,
+          "cop": 6.77,
           "method": "power_estimation",
           "timestamp": 1796882400000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 6.767282006404045,
+          "cop": 6.77,
           "method": "power_estimation",
           "timestamp": 1796886000000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 6.767282006404045,
+          "cop": 6.77,
           "method": "power_estimation",
           "timestamp": 1796889600000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 6.767282006404045,
+          "cop": 6.77,
           "method": "power_estimation",
           "timestamp": 1796893200000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 0.25
          }
         ]
        }
@@ -34019,14 +34007,6 @@
      [
       "adlar_cop_trend",
       null
-     ],
-     [
-      "adlar_scop",
-      4.36
-     ],
-     [
-      "adlar_scop_quality",
-      "Insufficient data - 1 of 400 hours with measurements"
      ]
     ],
     [
@@ -34177,6 +34157,40 @@
      [
       "adlar_cop_daily",
       null
+     ],
+     [
+      "adlar_cop_weekly",
+      null
+     ],
+     [
+      "adlar_cop_monthly",
+      null
+     ],
+     [
+      "adlar_cop_trend",
+      null
+     ],
+     [
+      "adlar_scop",
+      4.36
+     ],
+     [
+      "adlar_scop_quality",
+      "Insufficient data - 1 of 400 hours with measurements"
+     ]
+    ],
+    [
+     [
+      "adlar_cop",
+      4.36
+     ],
+     [
+      "adlar_cop_method",
+      "Direct Thermisch 🟢"
+     ],
+     [
+      "adlar_cop_daily",
+      4.36
      ],
      [
       "adlar_cop_weekly",
@@ -35217,40 +35231,6 @@
      [
       "adlar_scop_quality",
       "Insufficient data - 3 of 400 hours with measurements"
-     ]
-    ],
-    [
-     [
-      "adlar_cop",
-      4.36
-     ],
-     [
-      "adlar_cop_method",
-      "Direct Thermisch 🟢"
-     ],
-     [
-      "adlar_cop_daily",
-      4.36
-     ],
-     [
-      "adlar_cop_weekly",
-      null
-     ],
-     [
-      "adlar_cop_monthly",
-      null
-     ],
-     [
-      "adlar_cop_trend",
-      null
-     ],
-     [
-      "adlar_scop",
-      4.36
-     ],
-     [
-      "adlar_scop_quality",
-      "Insufficient data - 4 of 400 hours with measurements"
      ]
     ],
     [
@@ -35376,7 +35356,7 @@
        {
         "date": "2026-12-10",
         "dayOfYear": 344,
-        "weightedCOP": 4.360416666666667,
+        "weightedCOP": 4.36,
         "totalHours": 4,
         "methodBreakdown": {
          "direct_thermal": 4
@@ -35385,36 +35365,40 @@
         "ambientTempAverage": 3,
         "measurements": [
          {
-          "cop": 4.360416666666667,
+          "cop": 4.36,
           "method": "direct_thermal",
           "timestamp": 1796882400000,
           "ambientTemperature": 3,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 4.360416666666667,
+          "cop": 4.36,
           "method": "direct_thermal",
           "timestamp": 1796886000000,
           "ambientTemperature": 3,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 4.360416666666667,
+          "cop": 4.36,
           "method": "direct_thermal",
           "timestamp": 1796889600000,
           "ambientTemperature": 3,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 4.360416666666667,
+          "cop": 4.36,
           "method": "direct_thermal",
           "timestamp": 1796893200000,
           "ambientTemperature": 3,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 0.25
          }
         ]
        }
@@ -36579,14 +36563,6 @@
      [
       "adlar_cop_trend",
       null
-     ],
-     [
-      "adlar_scop",
-      5.81
-     ],
-     [
-      "adlar_scop_quality",
-      "Insufficient data - 1 of 400 hours with measurements"
      ]
     ],
     [
@@ -36737,6 +36713,40 @@
      [
       "adlar_cop_daily",
       null
+     ],
+     [
+      "adlar_cop_weekly",
+      null
+     ],
+     [
+      "adlar_cop_monthly",
+      null
+     ],
+     [
+      "adlar_cop_trend",
+      null
+     ],
+     [
+      "adlar_scop",
+      5.81
+     ],
+     [
+      "adlar_scop_quality",
+      "Insufficient data - 1 of 400 hours with measurements"
+     ]
+    ],
+    [
+     [
+      "adlar_cop",
+      5.81
+     ],
+     [
+      "adlar_cop_method",
+      "Direct Thermisch 🟢"
+     ],
+     [
+      "adlar_cop_daily",
+      5.81
      ],
      [
       "adlar_cop_weekly",
@@ -37777,40 +37787,6 @@
      [
       "adlar_scop_quality",
       "Insufficient data - 3 of 400 hours with measurements"
-     ]
-    ],
-    [
-     [
-      "adlar_cop",
-      5.81
-     ],
-     [
-      "adlar_cop_method",
-      "Direct Thermisch 🟢"
-     ],
-     [
-      "adlar_cop_daily",
-      5.81
-     ],
-     [
-      "adlar_cop_weekly",
-      null
-     ],
-     [
-      "adlar_cop_monthly",
-      null
-     ],
-     [
-      "adlar_cop_trend",
-      null
-     ],
-     [
-      "adlar_scop",
-      5.81
-     ],
-     [
-      "adlar_scop_quality",
-      "Insufficient data - 4 of 400 hours with measurements"
      ]
     ],
     [
@@ -37936,7 +37912,7 @@
        {
         "date": "2026-12-10",
         "dayOfYear": 344,
-        "weightedCOP": 5.813888888888888,
+        "weightedCOP": 5.8100000000000005,
         "totalHours": 4,
         "methodBreakdown": {
          "direct_thermal": 4
@@ -37945,36 +37921,40 @@
         "ambientTempAverage": 8,
         "measurements": [
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796882400000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796886000000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796889600000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796893200000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 0.25
          }
         ]
        }
@@ -39127,14 +39107,6 @@
      [
       "adlar_cop_trend",
       null
-     ],
-     [
-      "adlar_scop",
-      5.81
-     ],
-     [
-      "adlar_scop_quality",
-      "Insufficient data - 1 of 400 hours with measurements"
      ]
     ],
     [
@@ -39285,6 +39257,40 @@
      [
       "adlar_cop_daily",
       null
+     ],
+     [
+      "adlar_cop_weekly",
+      null
+     ],
+     [
+      "adlar_cop_monthly",
+      null
+     ],
+     [
+      "adlar_cop_trend",
+      null
+     ],
+     [
+      "adlar_scop",
+      5.81
+     ],
+     [
+      "adlar_scop_quality",
+      "Insufficient data - 1 of 400 hours with measurements"
+     ]
+    ],
+    [
+     [
+      "adlar_cop",
+      5.81
+     ],
+     [
+      "adlar_cop_method",
+      "Direct Thermisch 🟢"
+     ],
+     [
+      "adlar_cop_daily",
+      5.81
      ],
      [
       "adlar_cop_weekly",
@@ -40325,40 +40331,6 @@
      [
       "adlar_scop_quality",
       "Insufficient data - 3 of 400 hours with measurements"
-     ]
-    ],
-    [
-     [
-      "adlar_cop",
-      5.81
-     ],
-     [
-      "adlar_cop_method",
-      "Direct Thermisch 🟢"
-     ],
-     [
-      "adlar_cop_daily",
-      5.81
-     ],
-     [
-      "adlar_cop_weekly",
-      null
-     ],
-     [
-      "adlar_cop_monthly",
-      null
-     ],
-     [
-      "adlar_cop_trend",
-      null
-     ],
-     [
-      "adlar_scop",
-      5.81
-     ],
-     [
-      "adlar_scop_quality",
-      "Insufficient data - 4 of 400 hours with measurements"
      ]
     ],
     [
@@ -40484,7 +40456,7 @@
        {
         "date": "2026-12-10",
         "dayOfYear": 344,
-        "weightedCOP": 5.813888888888888,
+        "weightedCOP": 5.8100000000000005,
         "totalHours": 4,
         "methodBreakdown": {
          "direct_thermal": 4
@@ -40493,36 +40465,40 @@
         "ambientTempAverage": 8,
         "measurements": [
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796882400000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796886000000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796889600000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796893200000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 0.25
          }
         ]
        }
@@ -40602,14 +40578,6 @@
      [
       "adlar_cop_trend",
       null
-     ],
-     [
-      "adlar_scop",
-      5.81
-     ],
-     [
-      "adlar_scop_quality",
-      "Insufficient data - 1 of 400 hours with measurements"
      ]
     ],
     [
@@ -40760,6 +40728,40 @@
      [
       "adlar_cop_daily",
       null
+     ],
+     [
+      "adlar_cop_weekly",
+      null
+     ],
+     [
+      "adlar_cop_monthly",
+      null
+     ],
+     [
+      "adlar_cop_trend",
+      null
+     ],
+     [
+      "adlar_scop",
+      5.81
+     ],
+     [
+      "adlar_scop_quality",
+      "Insufficient data - 1 of 400 hours with measurements"
+     ]
+    ],
+    [
+     [
+      "adlar_cop",
+      5.81
+     ],
+     [
+      "adlar_cop_method",
+      "Direct Thermisch 🟢"
+     ],
+     [
+      "adlar_cop_daily",
+      5.81
      ],
      [
       "adlar_cop_weekly",
@@ -41800,40 +41802,6 @@
      [
       "adlar_scop_quality",
       "Insufficient data - 3 of 400 hours with measurements"
-     ]
-    ],
-    [
-     [
-      "adlar_cop",
-      5.81
-     ],
-     [
-      "adlar_cop_method",
-      "Direct Thermisch 🟢"
-     ],
-     [
-      "adlar_cop_daily",
-      5.81
-     ],
-     [
-      "adlar_cop_weekly",
-      null
-     ],
-     [
-      "adlar_cop_monthly",
-      null
-     ],
-     [
-      "adlar_cop_trend",
-      null
-     ],
-     [
-      "adlar_scop",
-      5.81
-     ],
-     [
-      "adlar_scop_quality",
-      "Insufficient data - 4 of 400 hours with measurements"
      ]
     ],
     [
@@ -41959,7 +41927,7 @@
        {
         "date": "2026-12-10",
         "dayOfYear": 344,
-        "weightedCOP": 5.813888888888888,
+        "weightedCOP": 5.8100000000000005,
         "totalHours": 4,
         "methodBreakdown": {
          "direct_thermal": 4
@@ -41968,36 +41936,40 @@
         "ambientTempAverage": 8,
         "measurements": [
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796882400000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796886000000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796889600000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 1
          },
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796893200000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 0.25
          }
         ]
        }
@@ -42076,6 +42048,32 @@
      [
       "adlar_cop_trend",
       null
+     ]
+    ],
+    [
+     [
+      "adlar_cop",
+      5.81
+     ],
+     [
+      "adlar_cop_method",
+      "Direct Thermisch 🟢"
+     ],
+     [
+      "adlar_cop_daily",
+      null
+     ],
+     [
+      "adlar_cop_weekly",
+      null
+     ],
+     [
+      "adlar_cop_monthly",
+      null
+     ],
+     [
+      "adlar_cop_trend",
+      null
      ],
      [
       "adlar_scop",
@@ -43049,40 +43047,6 @@
      ],
      [
       "adlar_cop_daily",
-      null
-     ],
-     [
-      "adlar_cop_weekly",
-      null
-     ],
-     [
-      "adlar_cop_monthly",
-      null
-     ],
-     [
-      "adlar_cop_trend",
-      null
-     ],
-     [
-      "adlar_scop",
-      5.81
-     ],
-     [
-      "adlar_scop_quality",
-      "Insufficient data - 3 of 400 hours with measurements"
-     ]
-    ],
-    [
-     [
-      "adlar_cop",
-      5.81
-     ],
-     [
-      "adlar_cop_method",
-      "Direct Thermisch 🟢"
-     ],
-     [
-      "adlar_cop_daily",
       5.81
      ],
      [
@@ -43307,7 +43271,7 @@
      ],
      [
       "adlar_scop_quality",
-      "Insufficient data - 4 of 400 hours with measurements"
+      "Insufficient data - 3 of 400 hours with measurements"
      ]
     ],
     [
@@ -43433,7 +43397,7 @@
        {
         "date": "2026-12-10",
         "dayOfYear": 344,
-        "weightedCOP": 5.813888888888888,
+        "weightedCOP": 5.809999999999998,
         "totalHours": 4,
         "methodBreakdown": {
          "direct_thermal": 4
@@ -43442,36 +43406,40 @@
         "ambientTempAverage": 8,
         "measurements": [
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796882400000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 0.2
          },
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796886000000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 0.2
          },
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796889600000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 0.2
          },
          {
-          "cop": 5.813888888888888,
+          "cop": 5.81,
           "method": "direct_thermal",
           "timestamp": 1796893200000,
           "ambientTemperature": 8,
           "loadRatio": 0.75,
-          "confidence": "high"
+          "confidence": "high",
+          "runtimeHours": 0.05
          }
         ]
        }

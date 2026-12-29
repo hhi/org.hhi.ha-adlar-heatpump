@@ -700,6 +700,16 @@ bestanden in `build/hoofdrepo` en vervalt als `HOOFDREPO_VERSIE` op v3.19.0 of n
 - `insight` en `recommendation` hebben elk een eigen tekst (`lib/shared/adaptive/building_insight_texts.py`).
 - Duurt 2 °C opwarmen bij het huidige weer langer dan 48 uur, dan staat dat ook in `insight`.
 
+## SCOP per uur en de warmteteller van Tuya (2026-12-29)
+
+`tools/scop-per-uur.patch` zet dezelfde wijziging als in de hoofdrepo in `build/hoofdrepo` en vervalt als
+`HOOFDREPO_VERSIE` op een versie staat die haar bevat.
+
+- SCOP gebruikte de eerste COP van elk uur, na een stilstand die van vlak na de start. Nu telt de gemiddelde COP over
+  het uur, gewogen naar draaitijd. Uren waarvan het gemiddelde nog bekend is (30 dagen), worden gecorrigeerd.
+- Tuya: een korte onderbreking van de verbinding kost geen geleverde warmte meer; de volgende meting vult hooguit een
+  minuut aan.
+
 ## Modbus-verzoeken zonder antwoord (2026-12-29)
 
 `lib/modbus/protocol/timeout_watch.py` bestaat alleen hier; de Modbus-bibliotheek van de hoofdrepo logt dit niet.
