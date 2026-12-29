@@ -691,3 +691,11 @@ bestanden in `build/hoofdrepo` en vervalt als `HOOFDREPO_VERSIE` op v3.19.0 of n
 - Een startwaarde die even goed past als de beste kandidaat, blijft staan. 0 minuten wordt nooit gekozen.
 - Een andere startwaarde wordt meteen beoordeeld met de uren die er al zijn.
 - Het gebouwmodel resetten wist ook de geleerde vertraging en haar uren.
+
+## Gebouwinzichten (2026-12-29)
+
+`tools/gebouwinzichten.patch` zet dezelfde wijziging als in de hoofdrepo in `build/hoofdrepo` en vervalt als
+`HOOFDREPO_VERSIE` op een versie staat die haar bevat.
+
+- `insight` en `recommendation` hebben elk een eigen tekst (`lib/shared/adaptive/building_insight_texts.py`).
+- Duurt 2 °C opwarmen bij het huidige weer langer dan 48 uur, dan staat dat ook in `insight`.

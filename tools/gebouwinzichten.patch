@@ -1,0 +1,1228 @@
+diff --color -ruN a/lib/aurora3/services/building-insights-service.ts b/lib/aurora3/services/building-insights-service.ts
+--- a/lib/aurora3/services/building-insights-service.ts
++++ b/lib/aurora3/services/building-insights-service.ts
+@@ -23,6 +23,7 @@
+ import type { AdaptiveControlService } from './adaptive-control-service';
+ import { BUILDING_PROFILES, type BuildingProfileType } from '../../shared/adaptive/building-model-learner';
+ import { shouldShowBlocked } from '../../shared/adaptive/building-model-blocking';
++import { getBuildingInsightTexts, type BuildingInsightTexts } from '../../shared/adaptive/building-insight-texts';
+ 
+ type BuildingModelDiagnostics = Awaited<ReturnType<BuildingModelService['getDiagnosticStatus']>>;
+ 
+@@ -106,10 +107,10 @@
+   }
+ 
+   /**
+-   * Get current Homey language (nl/en)
++   * Insight texts in the language of the Homey
+    */
+-  private getLanguage(): string {
+-    return this.device.homey.i18n.getLanguage();
++  private getTexts(): BuildingInsightTexts {
++    return getBuildingInsightTexts(this.device.homey.i18n.getLanguage());
+   }
+ 
+   /**
+@@ -341,7 +342,7 @@
+    */
+   private detectInsulationInsights(diagnostics: BuildingModelDiagnostics): Insight | null {
+     const model = this.buildingModel.getLearner().getModel();
+-    const lang = this.getLanguage();
++    const texts = this.getTexts();
+ 
+     // v2.8.1: Guard rail - show blocked status if external data source not connected
+     // v3.4.3: transient reasons (no COP, defrost, hot water, aux heating) only once they persist
+@@ -367,9 +368,7 @@
+         priority: 10,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: lang === 'nl'
+-          ? `⏳ Aan het leren (${diagnostics.confidence.toFixed(1)}%)`
+-          : `⏳ Learning (${diagnostics.confidence.toFixed(1)}%)`,
++        insight: texts.learning(diagnostics.confidence.toFixed(1)),
+         recommendation: '',
+         status: 'new',
+       };
+@@ -394,53 +393,41 @@
+     // High heat loss detected (UA > 1.5× expected OR absolute high)
+     if (model.UA > expectedUA * 1.5 || model.UA > 0.5) {
+       // v3.4.2: no estimated amount; a predicted saving cannot be substantiated
+-      const recommendation = lang === 'nl'
+-        ? '🔴 Hoog verlies • Dak/muren/ramen'
+-        : '🔴 High loss • Roof/walls/windows';
+-
+       return {
+         id: `insulation_poor_${Date.now()}`,
+         category: 'insulation_performance',
+         priority: 85,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: recommendation,
+-        recommendation,
++        insight: texts.insulation.poor,
++        recommendation: texts.advice.checkInsulation,
+         status: 'new',
+       };
+     }
+ 
+     // Good insulation (better than expected)
+     if (model.UA < expectedUA * 0.7) {
+-      const recommendation = lang === 'nl'
+-        ? '✅ Goed geïsoleerd'
+-        : '✅ Well insulated';
+-
+       return {
+         id: `insulation_good_${Date.now()}`,
+         category: 'insulation_performance',
+         priority: 30,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: recommendation,
+-        recommendation,
++        insight: texts.insulation.good,
++        recommendation: texts.advice.nothingToDo,
+         status: 'new',
+       };
+     }
+ 
+     // Average insulation (within expectations)
+-    const recommendation = lang === 'nl'
+-      ? '✅ Binnen verwachting'
+-      : '✅ Within expectations';
+-
+     return {
+       id: `insulation_average_${Date.now()}`,
+       category: 'insulation_performance',
+       priority: 30,
+       confidence: diagnostics.confidence,
+       detectedAt: Date.now(),
+-      insight: recommendation,
+-      recommendation,
++      insight: texts.insulation.average,
++      recommendation: texts.advice.nothingToDo,
+       status: 'new',
+     };
+   }
+@@ -453,7 +440,7 @@
+    */
+   private detectPreHeatingInsights(diagnostics: BuildingModelDiagnostics): Insight | null {
+     const model = this.buildingModel.getPreHeatModel(); // G19: mean over the past day
+-    const lang = this.getLanguage();
++    const texts = this.getTexts();
+ 
+     // v2.8.1: Guard rail - show blocked status if external data source not connected
+     // v3.4.3: transient reasons (no COP, defrost, hot water, aux heating) only once they persist
+@@ -479,9 +466,7 @@
+         priority: 10,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: lang === 'nl'
+-          ? `⏳ Aan het leren (${diagnostics.confidence.toFixed(1)}%)`
+-          : `⏳ Learning (${diagnostics.confidence.toFixed(1)}%)`,
++        insight: texts.learning(diagnostics.confidence.toFixed(1)),
+         recommendation: '',
+         status: 'new',
+       };
+@@ -509,30 +494,23 @@
+     // Use central helper for pre-heat category
+     const { category, hoursFor2DegC, priority } = getPreHeatCategory(tau);
+ 
+-    // Generate localized recommendation text
+-    const recommendationTexts: Record<string, { nl: string; en: string }> = {
+-      very_fast_response: { nl: 'Zeer snel (~2 uur voor 2°C)', en: 'Very fast (~2 hours for 2°C)' },
+-      fast_response: { nl: 'Snel (~4 uur voor 2°C)', en: 'Fast (~4 hours for 2°C)' },
+-      medium_response: { nl: 'Normaal (~8 uur voor 2°C)', en: 'Normal (~8 hours for 2°C)' },
+-      slow_response: { nl: 'Langzaam (~16 uur voor 2°C)', en: 'Slow (~16 hours for 2°C)' },
+-      very_slow_response: { nl: 'Zeer langzaam (~24 uur voor 2°C)', en: 'Very slow (~24 hours for 2°C)' },
+-      extremely_slow_response: { nl: 'Extreem langzaam (~32 uur voor 2°C)', en: 'Extremely slow (~32 hours for 2°C)' },
+-    };
+-    let recommendation = lang === 'nl'
+-      ? recommendationTexts[category]?.nl || `~${hoursFor2DegC} uur voor 2°C`
+-      : recommendationTexts[category]?.en || `~${hoursFor2DegC} hours for 2°C`;
++    let insight = texts.preHeat[category] ?? texts.preHeatOther(hoursFor2DegC);
++    let recommendation = texts.advice.startPreHeating(hoursFor2DegC);
+ 
+     // G14 (ADR-062 B7): the time for 2 °C at the current weather and the measured heating power
+     const conditions = this.buildingModel.getPreHeatConditions?.() ?? null;
+     const targetTemp = this.device.getCapabilityValue('target_temperature.indoor') as number | null;
+     if (conditions && typeof targetTemp === 'number') {
+       const hoursNow = estimatePreHeatDuration(tau, targetTemp - 2, targetTemp, conditions);
++      const outdoor = Math.round(conditions.outdoorTemp);
+       if (hoursNow < 48) {
+         const hours = Math.max(1, Math.round(hoursNow));
+-        const outdoor = Math.round(conditions.outdoorTemp);
+-        recommendation += lang === 'nl'
+-          ? ` · bij ${outdoor}°C buiten nu ~${hours} uur`
+-          : ` · at ${outdoor}°C outside now ~${hours} hours`;
++        insight += texts.preHeatNow(outdoor, hours);
++        recommendation = texts.advice.startPreHeating(hours);
++      } else {
++        // Not within 48 hours in this weather: a number of hours would be a false promise
++        insight += texts.preHeatNowLong(outdoor);
++        recommendation = texts.advice.startPreHeatingEarly;
+       }
+     }
+ 
+@@ -542,7 +520,7 @@
+       priority,
+       confidence: diagnostics.confidence,
+       detectedAt: Date.now(),
+-      insight: recommendation,
++      insight,
+       recommendation,
+       status: 'new',
+     };
+@@ -557,7 +535,7 @@
+    */
+   private detectThermalStorageInsights(diagnostics: BuildingModelDiagnostics): Insight | null {
+     const model = this.buildingModel.getLearner().getModel();
+-    const lang = this.getLanguage();
++    const texts = this.getTexts();
+ 
+     // v2.8.1: Guard rail - show blocked status if external data source not connected
+     // v3.4.3: transient reasons (no COP, defrost, hot water, aux heating) only once they persist
+@@ -583,9 +561,7 @@
+         priority: 10,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: lang === 'nl'
+-          ? `⏳ Aan het leren (${diagnostics.confidence.toFixed(1)}%)`
+-          : `⏳ Learning (${diagnostics.confidence.toFixed(1)}%)`,
++        insight: texts.learning(diagnostics.confidence.toFixed(1)),
+         recommendation: '',
+         status: 'new',
+       };
+@@ -637,29 +613,18 @@
+       lossCategory = 'low';
+     }
+ 
+-    // Build insight text based on matrix position
+-    const bufferTexts = {
+-      small: { nl: 'Kleine buffer', en: 'Small buffer' },
+-      medium: { nl: 'Gem. buffer', en: 'Med. buffer' },
+-      large: { nl: 'Grote buffer', en: 'Large buffer' },
+-    };
+-
+-    const lossTexts = {
+-      high: { nl: 'Veel verlies', en: 'High loss' },
+-      medium: { nl: 'Gem. verlies', en: 'Med. loss' },
+-      low: { nl: 'Weinig verlies', en: 'Low loss' },
+-    };
+-
+     // Determine emoji and priority based on matrix position
+     // 🔴 = not suitable, 🟠 = marginal, 🟡 = limited, 🟢 = suitable
+     let emoji: string;
+     let priority: number;
++    let recommendation = texts.advice.storageLimited;
+     let suitableForOptimization = false;
+ 
+     if (bufferCategory === 'small' && lossCategory === 'high') {
+       // C < 10, τ < 12: Not suitable
+       emoji = '🔴';
+       priority = 20;
++      recommendation = texts.advice.storageUseless;
+     } else if (bufferCategory === 'small') {
+       // C < 10, τ >= 12: Limited (good insulation but small buffer)
+       emoji = '🟡';
+@@ -668,6 +633,7 @@
+       // C >= 10, τ < 12: Marginal (buffer exists but leaks fast)
+       emoji = '🟠';
+       priority = 50;
++      recommendation = texts.advice.storageUseless;
+     } else {
+       // C >= 10, τ >= 12: Suitable for optimization
+       emoji = '🟢';
+@@ -675,18 +641,16 @@
+       suitableForOptimization = true;
+     }
+ 
+-    const bufferText = lang === 'nl' ? bufferTexts[bufferCategory].nl : bufferTexts[bufferCategory].en;
+-    const lossText = lang === 'nl' ? lossTexts[lossCategory].nl : lossTexts[lossCategory].en;
+-    let recommendation = `${emoji} ${bufferText} • ${lossText}`;
++    let insight = `${emoji} ${texts.buffer[bufferCategory]} • ${texts.loss[lossCategory]}`;
+ 
+     // v3.4.2: no estimated amount; with dynamic prices the saving is not known in advance
+     if (suitableForOptimization && hasDynamicPricing) {
+       priority = 90;
++      recommendation = texts.advice.storageUseCheapHours;
+     } else if (suitableForOptimization && !hasDynamicPricing) {
+       // Suitable but no dynamic pricing configured
+-      recommendation += lang === 'nl'
+-        ? ' • Voeg dynamische prijzen toe'
+-        : ' • Add dynamic pricing';
++      insight += texts.addDynamicPricing;
++      recommendation = texts.advice.storageAfterPrices;
+     }
+ 
+     return {
+@@ -695,7 +659,7 @@
+       priority,
+       confidence: diagnostics.confidence,
+       detectedAt: Date.now(),
+-      insight: recommendation,
++      insight,
+       recommendation,
+       status: 'new',
+     };
+@@ -710,7 +674,7 @@
+    */
+   private detectProfileMismatch(diagnostics: BuildingModelDiagnostics): Insight | null {
+     const model = this.buildingModel.getLearner().getModel();
+-    const lang = this.getLanguage();
++    const texts = this.getTexts();
+ 
+     // v2.8.1: Guard rail - show blocked status if external data source not connected
+     // v3.4.3: transient reasons (no COP, defrost, hot water, aux heating) only once they persist
+@@ -739,9 +703,7 @@
+         priority: 10,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: lang === 'nl'
+-          ? `🔄 Profiel '${activeProfile}' actief — wordt geverifieerd (${diagnostics.confidence.toFixed(1)}%)`
+-          : `🔄 Profile '${activeProfile}' active — verifying (${diagnostics.confidence.toFixed(1)}%)`,
++        insight: texts.profileVerifying(activeProfile, diagnostics.confidence.toFixed(1)),
+         recommendation: '',
+         status: 'new',
+       };
+@@ -781,51 +743,39 @@
+       // This can happen when model has diverged or profile is at boundary
+       if (suggestedProfile === currentProfile) {
+         // Current profile is already the closest match - show as "matches well"
+-        const recommendation = lang === 'nl'
+-          ? `✅ Profiel '${currentProfile}' is passend (τ wijkt ${Math.round(deviation * 100)}% af)`
+-          : `✅ Profile '${currentProfile}' is appropriate (τ deviates ${Math.round(deviation * 100)}%)`;
+-
+         return {
+           id: `profile_matches_${Date.now()}`,
+           category: 'profile_mismatch',
+           priority: 30,
+           confidence: diagnostics.confidence,
+           detectedAt: Date.now(),
+-          insight: recommendation,
+-          recommendation,
++          insight: texts.profileAppropriate(currentProfile, Math.round(deviation * 100)),
++          recommendation: texts.advice.nothingToDo,
+           status: 'new',
+         };
+       }
+ 
+-      const recommendation = lang === 'nl'
+-        ? `🔄 Wijzig naar '${suggestedProfile}' profiel`
+-        : `🔄 Change to '${suggestedProfile}' profile`;
+-
+       return {
+         id: `profile_mismatch_${Date.now()}`,
+         category: 'profile_mismatch',
+         priority: 40,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: recommendation,
+-        recommendation,
++        insight: texts.profileChange(suggestedProfile),
++        recommendation: texts.advice.chooseProfile,
+         status: 'new',
+       };
+     }
+ 
+     // Profile matches well (≤30% deviation)
+-    const recommendation = lang === 'nl'
+-      ? `✅ Profiel '${currentProfile}' past goed`
+-      : `✅ Profile '${currentProfile}' matches well`;
+-
+     return {
+       id: `profile_matches_${Date.now()}`,
+       category: 'profile_mismatch',
+       priority: 30,
+       confidence: diagnostics.confidence,
+       detectedAt: Date.now(),
+-      insight: recommendation,
+-      recommendation,
++      insight: texts.profileMatches(currentProfile),
++      recommendation: texts.advice.nothingToDo,
+       status: 'new',
+     };
+   }
+diff --color -ruN a/lib/modbus/services/building-insights-service.ts b/lib/modbus/services/building-insights-service.ts
+--- a/lib/modbus/services/building-insights-service.ts
++++ b/lib/modbus/services/building-insights-service.ts
+@@ -23,6 +23,7 @@
+ import type { AdaptiveControlService } from './adaptive-control-service';
+ import { BUILDING_PROFILES, type BuildingProfileType } from '../../shared/adaptive/building-model-learner';
+ import { shouldShowBlocked } from '../../shared/adaptive/building-model-blocking';
++import { getBuildingInsightTexts, type BuildingInsightTexts } from '../../shared/adaptive/building-insight-texts';
+ 
+ type BuildingModelDiagnostics = Awaited<ReturnType<BuildingModelService['getDiagnosticStatus']>>;
+ 
+@@ -106,10 +107,10 @@
+   }
+ 
+   /**
+-   * Get current Homey language (nl/en)
++   * Insight texts in the language of the Homey
+    */
+-  private getLanguage(): string {
+-    return this.device.homey.i18n.getLanguage();
++  private getTexts(): BuildingInsightTexts {
++    return getBuildingInsightTexts(this.device.homey.i18n.getLanguage());
+   }
+ 
+   /**
+@@ -341,7 +342,7 @@
+    */
+   private detectInsulationInsights(diagnostics: BuildingModelDiagnostics): Insight | null {
+     const model = this.buildingModel.getLearner().getModel();
+-    const lang = this.getLanguage();
++    const texts = this.getTexts();
+ 
+     // v2.8.1: Guard rail - show blocked status if external data source not connected
+     // v3.4.3: transient reasons (no COP, defrost, hot water, aux heating) only once they persist
+@@ -367,9 +368,7 @@
+         priority: 10,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: lang === 'nl'
+-          ? `⏳ Aan het leren (${diagnostics.confidence.toFixed(1)}%)`
+-          : `⏳ Learning (${diagnostics.confidence.toFixed(1)}%)`,
++        insight: texts.learning(diagnostics.confidence.toFixed(1)),
+         recommendation: '',
+         status: 'new',
+       };
+@@ -394,53 +393,41 @@
+     // High heat loss detected (UA > 1.5× expected OR absolute high)
+     if (model.UA > expectedUA * 1.5 || model.UA > 0.5) {
+       // v3.4.2: no estimated amount; a predicted saving cannot be substantiated
+-      const recommendation = lang === 'nl'
+-        ? '🔴 Hoog verlies • Dak/muren/ramen'
+-        : '🔴 High loss • Roof/walls/windows';
+-
+       return {
+         id: `insulation_poor_${Date.now()}`,
+         category: 'insulation_performance',
+         priority: 85,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: recommendation,
+-        recommendation,
++        insight: texts.insulation.poor,
++        recommendation: texts.advice.checkInsulation,
+         status: 'new',
+       };
+     }
+ 
+     // Good insulation (better than expected)
+     if (model.UA < expectedUA * 0.7) {
+-      const recommendation = lang === 'nl'
+-        ? '✅ Goed geïsoleerd'
+-        : '✅ Well insulated';
+-
+       return {
+         id: `insulation_good_${Date.now()}`,
+         category: 'insulation_performance',
+         priority: 30,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: recommendation,
+-        recommendation,
++        insight: texts.insulation.good,
++        recommendation: texts.advice.nothingToDo,
+         status: 'new',
+       };
+     }
+ 
+     // Average insulation (within expectations)
+-    const recommendation = lang === 'nl'
+-      ? '✅ Binnen verwachting'
+-      : '✅ Within expectations';
+-
+     return {
+       id: `insulation_average_${Date.now()}`,
+       category: 'insulation_performance',
+       priority: 30,
+       confidence: diagnostics.confidence,
+       detectedAt: Date.now(),
+-      insight: recommendation,
+-      recommendation,
++      insight: texts.insulation.average,
++      recommendation: texts.advice.nothingToDo,
+       status: 'new',
+     };
+   }
+@@ -453,7 +440,7 @@
+    */
+   private detectPreHeatingInsights(diagnostics: BuildingModelDiagnostics): Insight | null {
+     const model = this.buildingModel.getPreHeatModel(); // G19: mean over the past day
+-    const lang = this.getLanguage();
++    const texts = this.getTexts();
+ 
+     // v2.8.1: Guard rail - show blocked status if external data source not connected
+     // v3.4.3: transient reasons (no COP, defrost, hot water, aux heating) only once they persist
+@@ -479,9 +466,7 @@
+         priority: 10,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: lang === 'nl'
+-          ? `⏳ Aan het leren (${diagnostics.confidence.toFixed(1)}%)`
+-          : `⏳ Learning (${diagnostics.confidence.toFixed(1)}%)`,
++        insight: texts.learning(diagnostics.confidence.toFixed(1)),
+         recommendation: '',
+         status: 'new',
+       };
+@@ -509,30 +494,23 @@
+     // Use central helper for pre-heat category
+     const { category, hoursFor2DegC, priority } = getPreHeatCategory(tau);
+ 
+-    // Generate localized recommendation text
+-    const recommendationTexts: Record<string, { nl: string; en: string }> = {
+-      very_fast_response: { nl: 'Zeer snel (~2 uur voor 2°C)', en: 'Very fast (~2 hours for 2°C)' },
+-      fast_response: { nl: 'Snel (~4 uur voor 2°C)', en: 'Fast (~4 hours for 2°C)' },
+-      medium_response: { nl: 'Normaal (~8 uur voor 2°C)', en: 'Normal (~8 hours for 2°C)' },
+-      slow_response: { nl: 'Langzaam (~16 uur voor 2°C)', en: 'Slow (~16 hours for 2°C)' },
+-      very_slow_response: { nl: 'Zeer langzaam (~24 uur voor 2°C)', en: 'Very slow (~24 hours for 2°C)' },
+-      extremely_slow_response: { nl: 'Extreem langzaam (~32 uur voor 2°C)', en: 'Extremely slow (~32 hours for 2°C)' },
+-    };
+-    let recommendation = lang === 'nl'
+-      ? recommendationTexts[category]?.nl || `~${hoursFor2DegC} uur voor 2°C`
+-      : recommendationTexts[category]?.en || `~${hoursFor2DegC} hours for 2°C`;
++    let insight = texts.preHeat[category] ?? texts.preHeatOther(hoursFor2DegC);
++    let recommendation = texts.advice.startPreHeating(hoursFor2DegC);
+ 
+     // G14 (ADR-062 B7): the time for 2 °C at the current weather and the measured heating power
+     const conditions = this.buildingModel.getPreHeatConditions?.() ?? null;
+     const targetTemp = this.device.getCapabilityValue('target_temperature.indoor') as number | null;
+     if (conditions && typeof targetTemp === 'number') {
+       const hoursNow = estimatePreHeatDuration(tau, targetTemp - 2, targetTemp, conditions);
++      const outdoor = Math.round(conditions.outdoorTemp);
+       if (hoursNow < 48) {
+         const hours = Math.max(1, Math.round(hoursNow));
+-        const outdoor = Math.round(conditions.outdoorTemp);
+-        recommendation += lang === 'nl'
+-          ? ` · bij ${outdoor}°C buiten nu ~${hours} uur`
+-          : ` · at ${outdoor}°C outside now ~${hours} hours`;
++        insight += texts.preHeatNow(outdoor, hours);
++        recommendation = texts.advice.startPreHeating(hours);
++      } else {
++        // Not within 48 hours in this weather: a number of hours would be a false promise
++        insight += texts.preHeatNowLong(outdoor);
++        recommendation = texts.advice.startPreHeatingEarly;
+       }
+     }
+ 
+@@ -542,7 +520,7 @@
+       priority,
+       confidence: diagnostics.confidence,
+       detectedAt: Date.now(),
+-      insight: recommendation,
++      insight,
+       recommendation,
+       status: 'new',
+     };
+@@ -557,7 +535,7 @@
+    */
+   private detectThermalStorageInsights(diagnostics: BuildingModelDiagnostics): Insight | null {
+     const model = this.buildingModel.getLearner().getModel();
+-    const lang = this.getLanguage();
++    const texts = this.getTexts();
+ 
+     // v2.8.1: Guard rail - show blocked status if external data source not connected
+     // v3.4.3: transient reasons (no COP, defrost, hot water, aux heating) only once they persist
+@@ -583,9 +561,7 @@
+         priority: 10,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: lang === 'nl'
+-          ? `⏳ Aan het leren (${diagnostics.confidence.toFixed(1)}%)`
+-          : `⏳ Learning (${diagnostics.confidence.toFixed(1)}%)`,
++        insight: texts.learning(diagnostics.confidence.toFixed(1)),
+         recommendation: '',
+         status: 'new',
+       };
+@@ -637,29 +613,18 @@
+       lossCategory = 'low';
+     }
+ 
+-    // Build insight text based on matrix position
+-    const bufferTexts = {
+-      small: { nl: 'Kleine buffer', en: 'Small buffer' },
+-      medium: { nl: 'Gem. buffer', en: 'Med. buffer' },
+-      large: { nl: 'Grote buffer', en: 'Large buffer' },
+-    };
+-
+-    const lossTexts = {
+-      high: { nl: 'Veel verlies', en: 'High loss' },
+-      medium: { nl: 'Gem. verlies', en: 'Med. loss' },
+-      low: { nl: 'Weinig verlies', en: 'Low loss' },
+-    };
+-
+     // Determine emoji and priority based on matrix position
+     // 🔴 = not suitable, 🟠 = marginal, 🟡 = limited, 🟢 = suitable
+     let emoji: string;
+     let priority: number;
++    let recommendation = texts.advice.storageLimited;
+     let suitableForOptimization = false;
+ 
+     if (bufferCategory === 'small' && lossCategory === 'high') {
+       // C < 10, τ < 12: Not suitable
+       emoji = '🔴';
+       priority = 20;
++      recommendation = texts.advice.storageUseless;
+     } else if (bufferCategory === 'small') {
+       // C < 10, τ >= 12: Limited (good insulation but small buffer)
+       emoji = '🟡';
+@@ -668,6 +633,7 @@
+       // C >= 10, τ < 12: Marginal (buffer exists but leaks fast)
+       emoji = '🟠';
+       priority = 50;
++      recommendation = texts.advice.storageUseless;
+     } else {
+       // C >= 10, τ >= 12: Suitable for optimization
+       emoji = '🟢';
+@@ -675,18 +641,16 @@
+       suitableForOptimization = true;
+     }
+ 
+-    const bufferText = lang === 'nl' ? bufferTexts[bufferCategory].nl : bufferTexts[bufferCategory].en;
+-    const lossText = lang === 'nl' ? lossTexts[lossCategory].nl : lossTexts[lossCategory].en;
+-    let recommendation = `${emoji} ${bufferText} • ${lossText}`;
++    let insight = `${emoji} ${texts.buffer[bufferCategory]} • ${texts.loss[lossCategory]}`;
+ 
+     // v3.4.2: no estimated amount; with dynamic prices the saving is not known in advance
+     if (suitableForOptimization && hasDynamicPricing) {
+       priority = 90;
++      recommendation = texts.advice.storageUseCheapHours;
+     } else if (suitableForOptimization && !hasDynamicPricing) {
+       // Suitable but no dynamic pricing configured
+-      recommendation += lang === 'nl'
+-        ? ' • Voeg dynamische prijzen toe'
+-        : ' • Add dynamic pricing';
++      insight += texts.addDynamicPricing;
++      recommendation = texts.advice.storageAfterPrices;
+     }
+ 
+     return {
+@@ -695,7 +659,7 @@
+       priority,
+       confidence: diagnostics.confidence,
+       detectedAt: Date.now(),
+-      insight: recommendation,
++      insight,
+       recommendation,
+       status: 'new',
+     };
+@@ -710,7 +674,7 @@
+    */
+   private detectProfileMismatch(diagnostics: BuildingModelDiagnostics): Insight | null {
+     const model = this.buildingModel.getLearner().getModel();
+-    const lang = this.getLanguage();
++    const texts = this.getTexts();
+ 
+     // v2.8.1: Guard rail - show blocked status if external data source not connected
+     // v3.4.3: transient reasons (no COP, defrost, hot water, aux heating) only once they persist
+@@ -739,9 +703,7 @@
+         priority: 10,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: lang === 'nl'
+-          ? `🔄 Profiel '${activeProfile}' actief — wordt geverifieerd (${diagnostics.confidence.toFixed(1)}%)`
+-          : `🔄 Profile '${activeProfile}' active — verifying (${diagnostics.confidence.toFixed(1)}%)`,
++        insight: texts.profileVerifying(activeProfile, diagnostics.confidence.toFixed(1)),
+         recommendation: '',
+         status: 'new',
+       };
+@@ -781,51 +743,39 @@
+       // This can happen when model has diverged or profile is at boundary
+       if (suggestedProfile === currentProfile) {
+         // Current profile is already the closest match - show as "matches well"
+-        const recommendation = lang === 'nl'
+-          ? `✅ Profiel '${currentProfile}' is passend (τ wijkt ${Math.round(deviation * 100)}% af)`
+-          : `✅ Profile '${currentProfile}' is appropriate (τ deviates ${Math.round(deviation * 100)}%)`;
+-
+         return {
+           id: `profile_matches_${Date.now()}`,
+           category: 'profile_mismatch',
+           priority: 30,
+           confidence: diagnostics.confidence,
+           detectedAt: Date.now(),
+-          insight: recommendation,
+-          recommendation,
++          insight: texts.profileAppropriate(currentProfile, Math.round(deviation * 100)),
++          recommendation: texts.advice.nothingToDo,
+           status: 'new',
+         };
+       }
+ 
+-      const recommendation = lang === 'nl'
+-        ? `🔄 Wijzig naar '${suggestedProfile}' profiel`
+-        : `🔄 Change to '${suggestedProfile}' profile`;
+-
+       return {
+         id: `profile_mismatch_${Date.now()}`,
+         category: 'profile_mismatch',
+         priority: 40,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: recommendation,
+-        recommendation,
++        insight: texts.profileChange(suggestedProfile),
++        recommendation: texts.advice.chooseProfile,
+         status: 'new',
+       };
+     }
+ 
+     // Profile matches well (≤30% deviation)
+-    const recommendation = lang === 'nl'
+-      ? `✅ Profiel '${currentProfile}' past goed`
+-      : `✅ Profile '${currentProfile}' matches well`;
+-
+     return {
+       id: `profile_matches_${Date.now()}`,
+       category: 'profile_mismatch',
+       priority: 30,
+       confidence: diagnostics.confidence,
+       detectedAt: Date.now(),
+-      insight: recommendation,
+-      recommendation,
++      insight: texts.profileMatches(currentProfile),
++      recommendation: texts.advice.nothingToDo,
+       status: 'new',
+     };
+   }
+diff --color -ruN a/lib/shared/adaptive/building-insight-texts.ts b/lib/shared/adaptive/building-insight-texts.ts
+--- a/lib/shared/adaptive/building-insight-texts.ts
++++ b/lib/shared/adaptive/building-insight-texts.ts
+@@ -0,0 +1,192 @@
++/**
++ * Texts of the building insights in the four languages of the app.
++ *
++ * Every insight has two texts: the insight itself (what was found, also shown on the device)
++ * and the recommendation (what the user can do with it). Flows can show both next to each other,
++ * so they must never be the same text.
++ */
++
++export interface BuildingInsightTexts {
++  learning: (percent: string) => string;
++  insulation: { poor: string; good: string; average: string };
++  /** Time to heat 2 °C per pre-heat category, see getPreHeatCategory() */
++  preHeat: Record<string, string>;
++  preHeatOther: (hours: number) => string;
++  preHeatNow: (outdoor: number, hours: number) => string;
++  /** Not within 48 hours at the current weather */
++  preHeatNowLong: (outdoor: number) => string;
++  buffer: { small: string; medium: string; large: string };
++  loss: { high: string; medium: string; low: string };
++  addDynamicPricing: string;
++  profileVerifying: (profile: string, percent: string) => string;
++  profileAppropriate: (profile: string, deviationPercent: number) => string;
++  profileChange: (profile: string) => string;
++  profileMatches: (profile: string) => string;
++  advice: {
++    nothingToDo: string;
++    checkInsulation: string;
++    startPreHeating: (hours: number) => string;
++    startPreHeatingEarly: string;
++    storageUseless: string;
++    storageLimited: string;
++    storageUseCheapHours: string;
++    storageAfterPrices: string;
++    chooseProfile: string;
++  };
++}
++
++const TEXTS: Record<'nl' | 'en' | 'de' | 'fr', BuildingInsightTexts> = {
++  nl: {
++    learning: (percent) => `⏳ Aan het leren (${percent}%)`,
++    insulation: {
++      poor: '🔴 Hoog verlies • Dak/muren/ramen',
++      good: '✅ Goed geïsoleerd',
++      average: '✅ Binnen verwachting',
++    },
++    preHeat: {
++      very_fast_response: 'Zeer snel (~2 uur voor 2°C)',
++      fast_response: 'Snel (~4 uur voor 2°C)',
++      medium_response: 'Normaal (~8 uur voor 2°C)',
++      slow_response: 'Langzaam (~16 uur voor 2°C)',
++      very_slow_response: 'Zeer langzaam (~24 uur voor 2°C)',
++      extremely_slow_response: 'Extreem langzaam (~32 uur voor 2°C)',
++    },
++    preHeatOther: (hours) => `~${hours} uur voor 2°C`,
++    preHeatNow: (outdoor, hours) => ` · bij ${outdoor}°C buiten nu ~${hours} uur`,
++    preHeatNowLong: (outdoor) => ` · bij ${outdoor}°C buiten nu 2 dagen of langer`,
++    buffer: { small: 'Kleine buffer', medium: 'Gem. buffer', large: 'Grote buffer' },
++    loss: { high: 'Veel verlies', medium: 'Gem. verlies', low: 'Weinig verlies' },
++    addDynamicPricing: ' • Voeg dynamische prijzen toe',
++    profileVerifying: (profile, percent) => `🔄 Profiel '${profile}' actief — wordt geverifieerd (${percent}%)`,
++    profileAppropriate: (profile, deviation) => `✅ Profiel '${profile}' is passend (τ wijkt ${deviation}% af)`,
++    profileChange: (profile) => `🔄 Wijzig naar '${profile}' profiel`,
++    profileMatches: (profile) => `✅ Profiel '${profile}' past goed`,
++    advice: {
++      nothingToDo: 'Je hoeft niets te doen.',
++      checkInsulation: 'Laat de isolatie van dak, muren en ramen controleren.',
++      startPreHeating: (hours) => `Begin ongeveer ${hours} uur van tevoren met verwarmen voor 2 °C warmer.`,
++      startPreHeatingEarly: 'Begin ruim op tijd met verwarmen: 2 °C warmer duurt bij dit weer 2 dagen of langer.',
++      storageUseless: 'Warmte vooraf opslaan heeft weinig zin.',
++      storageLimited: 'Warmte vooraf opslaan levert weinig op.',
++      storageUseCheapHours: 'Verwarm extra in goedkope uren.',
++      storageAfterPrices: 'Verwarm dan extra in goedkope uren.',
++      chooseProfile: 'Kies dit gebouwprofiel in de instellingen.',
++    },
++  },
++  en: {
++    learning: (percent) => `⏳ Learning (${percent}%)`,
++    insulation: {
++      poor: '🔴 High loss • Roof/walls/windows',
++      good: '✅ Well insulated',
++      average: '✅ Within expectations',
++    },
++    preHeat: {
++      very_fast_response: 'Very fast (~2 hours for 2°C)',
++      fast_response: 'Fast (~4 hours for 2°C)',
++      medium_response: 'Normal (~8 hours for 2°C)',
++      slow_response: 'Slow (~16 hours for 2°C)',
++      very_slow_response: 'Very slow (~24 hours for 2°C)',
++      extremely_slow_response: 'Extremely slow (~32 hours for 2°C)',
++    },
++    preHeatOther: (hours) => `~${hours} hours for 2°C`,
++    preHeatNow: (outdoor, hours) => ` · at ${outdoor}°C outside now ~${hours} hours`,
++    preHeatNowLong: (outdoor) => ` · at ${outdoor}°C outside now 2 days or more`,
++    buffer: { small: 'Small buffer', medium: 'Med. buffer', large: 'Large buffer' },
++    loss: { high: 'High loss', medium: 'Med. loss', low: 'Low loss' },
++    addDynamicPricing: ' • Add dynamic pricing',
++    profileVerifying: (profile, percent) => `🔄 Profile '${profile}' active — verifying (${percent}%)`,
++    profileAppropriate: (profile, deviation) => `✅ Profile '${profile}' is appropriate (τ deviates ${deviation}%)`,
++    profileChange: (profile) => `🔄 Change to '${profile}' profile`,
++    profileMatches: (profile) => `✅ Profile '${profile}' matches well`,
++    advice: {
++      nothingToDo: 'You do not need to do anything.',
++      checkInsulation: 'Have the insulation of the roof, walls and windows checked.',
++      startPreHeating: (hours) => `Start heating about ${hours} ${hours === 1 ? 'hour' : 'hours'} ahead to get 2 °C warmer.`,
++      startPreHeatingEarly: 'Start heating well ahead: getting 2 °C warmer takes 2 days or more in this weather.',
++      storageUseless: 'Storing heat in advance is of little use.',
++      storageLimited: 'Storing heat in advance gains little.',
++      storageUseCheapHours: 'Heat extra during cheap hours.',
++      storageAfterPrices: 'Then heat extra during cheap hours.',
++      chooseProfile: 'Choose this building profile in the settings.',
++    },
++  },
++  de: {
++    learning: (percent) => `⏳ Lernt noch (${percent}%)`,
++    insulation: {
++      poor: '🔴 Hoher Verlust • Dach/Wände/Fenster',
++      good: '✅ Gut gedämmt',
++      average: '✅ Im erwarteten Bereich',
++    },
++    preHeat: {
++      very_fast_response: 'Sehr schnell (~2 Std. für 2°C)',
++      fast_response: 'Schnell (~4 Std. für 2°C)',
++      medium_response: 'Normal (~8 Std. für 2°C)',
++      slow_response: 'Langsam (~16 Std. für 2°C)',
++      very_slow_response: 'Sehr langsam (~24 Std. für 2°C)',
++      extremely_slow_response: 'Extrem langsam (~32 Std. für 2°C)',
++    },
++    preHeatOther: (hours) => `~${hours} Std. für 2°C`,
++    preHeatNow: (outdoor, hours) => ` · bei ${outdoor}°C außen jetzt ~${hours} Std.`,
++    preHeatNowLong: (outdoor) => ` · bei ${outdoor}°C außen jetzt 2 Tage oder länger`,
++    buffer: { small: 'Kleiner Puffer', medium: 'Mittl. Puffer', large: 'Großer Puffer' },
++    loss: { high: 'Hoher Verlust', medium: 'Mittl. Verlust', low: 'Geringer Verlust' },
++    addDynamicPricing: ' • Dynamische Preise hinzufügen',
++    profileVerifying: (profile, percent) => `🔄 Profil '${profile}' aktiv — wird überprüft (${percent}%)`,
++    profileAppropriate: (profile, deviation) => `✅ Profil '${profile}' ist passend (τ weicht ${deviation}% ab)`,
++    profileChange: (profile) => `🔄 Zum Profil '${profile}' wechseln`,
++    profileMatches: (profile) => `✅ Profil '${profile}' passt gut`,
++    advice: {
++      nothingToDo: 'Sie müssen nichts tun.',
++      checkInsulation: 'Lassen Sie die Dämmung von Dach, Wänden und Fenstern prüfen.',
++      startPreHeating: (hours) => `Beginnen Sie etwa ${hours} ${hours === 1 ? 'Stunde' : 'Stunden'} vorher mit dem Heizen, um 2 °C wärmer zu werden.`,
++      startPreHeatingEarly: 'Beginnen Sie frühzeitig mit dem Heizen: 2 °C wärmer dauert bei diesem Wetter 2 Tage oder länger.',
++      storageUseless: 'Wärme im Voraus zu speichern ist kaum sinnvoll.',
++      storageLimited: 'Wärme im Voraus zu speichern bringt wenig.',
++      storageUseCheapHours: 'Heizen Sie in günstigen Stunden zusätzlich.',
++      storageAfterPrices: 'Heizen Sie dann in günstigen Stunden zusätzlich.',
++      chooseProfile: 'Wählen Sie dieses Gebäudeprofil in den Einstellungen.',
++    },
++  },
++  fr: {
++    learning: (percent) => `⏳ Apprentissage (${percent}%)`,
++    insulation: {
++      poor: '🔴 Pertes élevées • Toit/murs/fenêtres',
++      good: '✅ Bien isolé',
++      average: '✅ Conforme aux attentes',
++    },
++    preHeat: {
++      very_fast_response: 'Très rapide (~2 h pour 2°C)',
++      fast_response: 'Rapide (~4 h pour 2°C)',
++      medium_response: 'Normal (~8 h pour 2°C)',
++      slow_response: 'Lent (~16 h pour 2°C)',
++      very_slow_response: 'Très lent (~24 h pour 2°C)',
++      extremely_slow_response: 'Extrêmement lent (~32 h pour 2°C)',
++    },
++    preHeatOther: (hours) => `~${hours} h pour 2°C`,
++    preHeatNow: (outdoor, hours) => ` · à ${outdoor}°C dehors, ~${hours} h actuellement`,
++    preHeatNowLong: (outdoor) => ` · à ${outdoor}°C dehors, 2 jours ou plus actuellement`,
++    buffer: { small: 'Petit tampon', medium: 'Tampon moyen', large: 'Grand tampon' },
++    loss: { high: 'Pertes élevées', medium: 'Pertes moyennes', low: 'Pertes faibles' },
++    addDynamicPricing: ' • Ajoutez des prix dynamiques',
++    profileVerifying: (profile, percent) => `🔄 Profil '${profile}' actif — vérification en cours (${percent}%)`,
++    profileAppropriate: (profile, deviation) => `✅ Profil '${profile}' adapté (τ s'écarte de ${deviation}%)`,
++    profileChange: (profile) => `🔄 Passez au profil '${profile}'`,
++    profileMatches: (profile) => `✅ Profil '${profile}' bien adapté`,
++    advice: {
++      nothingToDo: 'Vous n\'avez rien à faire.',
++      checkInsulation: 'Faites contrôler l\'isolation du toit, des murs et des fenêtres.',
++      startPreHeating: (hours) => `Commencez à chauffer environ ${hours} ${hours === 1 ? 'heure' : 'heures'} à l'avance pour gagner 2 °C.`,
++      startPreHeatingEarly: 'Commencez à chauffer bien à l\'avance : gagner 2 °C prend 2 jours ou plus par ce temps.',
++      storageUseless: 'Stocker de la chaleur à l\'avance n\'est guère utile.',
++      storageLimited: 'Stocker de la chaleur à l\'avance rapporte peu.',
++      storageUseCheapHours: 'Chauffez davantage pendant les heures bon marché.',
++      storageAfterPrices: 'Chauffez alors davantage pendant les heures bon marché.',
++      chooseProfile: 'Choisissez ce profil de bâtiment dans les paramètres.',
++    },
++  },
++};
++
++/** Texts in the language of the Homey; English for every other language. */
++export function getBuildingInsightTexts(language: string): BuildingInsightTexts {
++  return TEXTS[language as keyof typeof TEXTS] ?? TEXTS.en;
++}
+diff --color -ruN a/lib/tuya/services/building-insights-service.ts b/lib/tuya/services/building-insights-service.ts
+--- a/lib/tuya/services/building-insights-service.ts
++++ b/lib/tuya/services/building-insights-service.ts
+@@ -23,6 +23,7 @@
+ import type { AdaptiveControlService } from './adaptive-control-service';
+ import { BUILDING_PROFILES, type BuildingProfileType } from '../../shared/adaptive/building-model-learner';
+ import { shouldShowBlocked } from '../../shared/adaptive/building-model-blocking';
++import { getBuildingInsightTexts, type BuildingInsightTexts } from '../../shared/adaptive/building-insight-texts';
+ 
+ type BuildingModelDiagnostics = Awaited<ReturnType<BuildingModelService['getDiagnosticStatus']>>;
+ 
+@@ -106,10 +107,10 @@
+   }
+ 
+   /**
+-   * Get current Homey language (nl/en)
++   * Insight texts in the language of the Homey
+    */
+-  private getLanguage(): string {
+-    return this.device.homey.i18n.getLanguage();
++  private getTexts(): BuildingInsightTexts {
++    return getBuildingInsightTexts(this.device.homey.i18n.getLanguage());
+   }
+ 
+   /**
+@@ -341,7 +342,7 @@
+    */
+   private detectInsulationInsights(diagnostics: BuildingModelDiagnostics): Insight | null {
+     const model = this.buildingModel.getLearner().getModel();
+-    const lang = this.getLanguage();
++    const texts = this.getTexts();
+ 
+     // v2.8.1: Guard rail - show blocked status if external data source not connected
+     // v3.4.3: transient reasons (no COP, defrost, hot water, aux heating) only once they persist
+@@ -367,9 +368,7 @@
+         priority: 10,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: lang === 'nl'
+-          ? `⏳ Aan het leren (${diagnostics.confidence.toFixed(1)}%)`
+-          : `⏳ Learning (${diagnostics.confidence.toFixed(1)}%)`,
++        insight: texts.learning(diagnostics.confidence.toFixed(1)),
+         recommendation: '',
+         status: 'new',
+       };
+@@ -394,53 +393,41 @@
+     // High heat loss detected (UA > 1.5× expected OR absolute high)
+     if (model.UA > expectedUA * 1.5 || model.UA > 0.5) {
+       // v3.4.2: no estimated amount; a predicted saving cannot be substantiated
+-      const recommendation = lang === 'nl'
+-        ? '🔴 Hoog verlies • Dak/muren/ramen'
+-        : '🔴 High loss • Roof/walls/windows';
+-
+       return {
+         id: `insulation_poor_${Date.now()}`,
+         category: 'insulation_performance',
+         priority: 85,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: recommendation,
+-        recommendation,
++        insight: texts.insulation.poor,
++        recommendation: texts.advice.checkInsulation,
+         status: 'new',
+       };
+     }
+ 
+     // Good insulation (better than expected)
+     if (model.UA < expectedUA * 0.7) {
+-      const recommendation = lang === 'nl'
+-        ? '✅ Goed geïsoleerd'
+-        : '✅ Well insulated';
+-
+       return {
+         id: `insulation_good_${Date.now()}`,
+         category: 'insulation_performance',
+         priority: 30,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: recommendation,
+-        recommendation,
++        insight: texts.insulation.good,
++        recommendation: texts.advice.nothingToDo,
+         status: 'new',
+       };
+     }
+ 
+     // Average insulation (within expectations)
+-    const recommendation = lang === 'nl'
+-      ? '✅ Binnen verwachting'
+-      : '✅ Within expectations';
+-
+     return {
+       id: `insulation_average_${Date.now()}`,
+       category: 'insulation_performance',
+       priority: 30,
+       confidence: diagnostics.confidence,
+       detectedAt: Date.now(),
+-      insight: recommendation,
+-      recommendation,
++      insight: texts.insulation.average,
++      recommendation: texts.advice.nothingToDo,
+       status: 'new',
+     };
+   }
+@@ -453,7 +440,7 @@
+    */
+   private detectPreHeatingInsights(diagnostics: BuildingModelDiagnostics): Insight | null {
+     const model = this.buildingModel.getPreHeatModel(); // G19: mean over the past day
+-    const lang = this.getLanguage();
++    const texts = this.getTexts();
+ 
+     // v2.8.1: Guard rail - show blocked status if external data source not connected
+     // v3.4.3: transient reasons (no COP, defrost, hot water, aux heating) only once they persist
+@@ -479,9 +466,7 @@
+         priority: 10,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: lang === 'nl'
+-          ? `⏳ Aan het leren (${diagnostics.confidence.toFixed(1)}%)`
+-          : `⏳ Learning (${diagnostics.confidence.toFixed(1)}%)`,
++        insight: texts.learning(diagnostics.confidence.toFixed(1)),
+         recommendation: '',
+         status: 'new',
+       };
+@@ -509,30 +494,23 @@
+     // Use central helper for pre-heat category
+     const { category, hoursFor2DegC, priority } = getPreHeatCategory(tau);
+ 
+-    // Generate localized recommendation text
+-    const recommendationTexts: Record<string, { nl: string; en: string }> = {
+-      very_fast_response: { nl: 'Zeer snel (~2 uur voor 2°C)', en: 'Very fast (~2 hours for 2°C)' },
+-      fast_response: { nl: 'Snel (~4 uur voor 2°C)', en: 'Fast (~4 hours for 2°C)' },
+-      medium_response: { nl: 'Normaal (~8 uur voor 2°C)', en: 'Normal (~8 hours for 2°C)' },
+-      slow_response: { nl: 'Langzaam (~16 uur voor 2°C)', en: 'Slow (~16 hours for 2°C)' },
+-      very_slow_response: { nl: 'Zeer langzaam (~24 uur voor 2°C)', en: 'Very slow (~24 hours for 2°C)' },
+-      extremely_slow_response: { nl: 'Extreem langzaam (~32 uur voor 2°C)', en: 'Extremely slow (~32 hours for 2°C)' },
+-    };
+-    let recommendation = lang === 'nl'
+-      ? recommendationTexts[category]?.nl || `~${hoursFor2DegC} uur voor 2°C`
+-      : recommendationTexts[category]?.en || `~${hoursFor2DegC} hours for 2°C`;
++    let insight = texts.preHeat[category] ?? texts.preHeatOther(hoursFor2DegC);
++    let recommendation = texts.advice.startPreHeating(hoursFor2DegC);
+ 
+     // G14 (ADR-062 B7): the time for 2 °C at the current weather and the measured heating power
+     const conditions = this.buildingModel.getPreHeatConditions?.() ?? null;
+     const targetTemp = this.device.getCapabilityValue('target_temperature.indoor') as number | null;
+     if (conditions && typeof targetTemp === 'number') {
+       const hoursNow = estimatePreHeatDuration(tau, targetTemp - 2, targetTemp, conditions);
++      const outdoor = Math.round(conditions.outdoorTemp);
+       if (hoursNow < 48) {
+         const hours = Math.max(1, Math.round(hoursNow));
+-        const outdoor = Math.round(conditions.outdoorTemp);
+-        recommendation += lang === 'nl'
+-          ? ` · bij ${outdoor}°C buiten nu ~${hours} uur`
+-          : ` · at ${outdoor}°C outside now ~${hours} hours`;
++        insight += texts.preHeatNow(outdoor, hours);
++        recommendation = texts.advice.startPreHeating(hours);
++      } else {
++        // Not within 48 hours in this weather: a number of hours would be a false promise
++        insight += texts.preHeatNowLong(outdoor);
++        recommendation = texts.advice.startPreHeatingEarly;
+       }
+     }
+ 
+@@ -542,7 +520,7 @@
+       priority,
+       confidence: diagnostics.confidence,
+       detectedAt: Date.now(),
+-      insight: recommendation,
++      insight,
+       recommendation,
+       status: 'new',
+     };
+@@ -557,7 +535,7 @@
+    */
+   private detectThermalStorageInsights(diagnostics: BuildingModelDiagnostics): Insight | null {
+     const model = this.buildingModel.getLearner().getModel();
+-    const lang = this.getLanguage();
++    const texts = this.getTexts();
+ 
+     // v2.8.1: Guard rail - show blocked status if external data source not connected
+     // v3.4.3: transient reasons (no COP, defrost, hot water, aux heating) only once they persist
+@@ -583,9 +561,7 @@
+         priority: 10,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: lang === 'nl'
+-          ? `⏳ Aan het leren (${diagnostics.confidence.toFixed(1)}%)`
+-          : `⏳ Learning (${diagnostics.confidence.toFixed(1)}%)`,
++        insight: texts.learning(diagnostics.confidence.toFixed(1)),
+         recommendation: '',
+         status: 'new',
+       };
+@@ -637,29 +613,18 @@
+       lossCategory = 'low';
+     }
+ 
+-    // Build insight text based on matrix position
+-    const bufferTexts = {
+-      small: { nl: 'Kleine buffer', en: 'Small buffer' },
+-      medium: { nl: 'Gem. buffer', en: 'Med. buffer' },
+-      large: { nl: 'Grote buffer', en: 'Large buffer' },
+-    };
+-
+-    const lossTexts = {
+-      high: { nl: 'Veel verlies', en: 'High loss' },
+-      medium: { nl: 'Gem. verlies', en: 'Med. loss' },
+-      low: { nl: 'Weinig verlies', en: 'Low loss' },
+-    };
+-
+     // Determine emoji and priority based on matrix position
+     // 🔴 = not suitable, 🟠 = marginal, 🟡 = limited, 🟢 = suitable
+     let emoji: string;
+     let priority: number;
++    let recommendation = texts.advice.storageLimited;
+     let suitableForOptimization = false;
+ 
+     if (bufferCategory === 'small' && lossCategory === 'high') {
+       // C < 10, τ < 12: Not suitable
+       emoji = '🔴';
+       priority = 20;
++      recommendation = texts.advice.storageUseless;
+     } else if (bufferCategory === 'small') {
+       // C < 10, τ >= 12: Limited (good insulation but small buffer)
+       emoji = '🟡';
+@@ -668,6 +633,7 @@
+       // C >= 10, τ < 12: Marginal (buffer exists but leaks fast)
+       emoji = '🟠';
+       priority = 50;
++      recommendation = texts.advice.storageUseless;
+     } else {
+       // C >= 10, τ >= 12: Suitable for optimization
+       emoji = '🟢';
+@@ -675,18 +641,16 @@
+       suitableForOptimization = true;
+     }
+ 
+-    const bufferText = lang === 'nl' ? bufferTexts[bufferCategory].nl : bufferTexts[bufferCategory].en;
+-    const lossText = lang === 'nl' ? lossTexts[lossCategory].nl : lossTexts[lossCategory].en;
+-    let recommendation = `${emoji} ${bufferText} • ${lossText}`;
++    let insight = `${emoji} ${texts.buffer[bufferCategory]} • ${texts.loss[lossCategory]}`;
+ 
+     // v3.4.2: no estimated amount; with dynamic prices the saving is not known in advance
+     if (suitableForOptimization && hasDynamicPricing) {
+       priority = 90;
++      recommendation = texts.advice.storageUseCheapHours;
+     } else if (suitableForOptimization && !hasDynamicPricing) {
+       // Suitable but no dynamic pricing configured
+-      recommendation += lang === 'nl'
+-        ? ' • Voeg dynamische prijzen toe'
+-        : ' • Add dynamic pricing';
++      insight += texts.addDynamicPricing;
++      recommendation = texts.advice.storageAfterPrices;
+     }
+ 
+     return {
+@@ -695,7 +659,7 @@
+       priority,
+       confidence: diagnostics.confidence,
+       detectedAt: Date.now(),
+-      insight: recommendation,
++      insight,
+       recommendation,
+       status: 'new',
+     };
+@@ -710,7 +674,7 @@
+    */
+   private detectProfileMismatch(diagnostics: BuildingModelDiagnostics): Insight | null {
+     const model = this.buildingModel.getLearner().getModel();
+-    const lang = this.getLanguage();
++    const texts = this.getTexts();
+ 
+     // v2.8.1: Guard rail - show blocked status if external data source not connected
+     // v3.4.3: transient reasons (no COP, defrost, hot water, aux heating) only once they persist
+@@ -739,9 +703,7 @@
+         priority: 10,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: lang === 'nl'
+-          ? `🔄 Profiel '${activeProfile}' actief — wordt geverifieerd (${diagnostics.confidence.toFixed(1)}%)`
+-          : `🔄 Profile '${activeProfile}' active — verifying (${diagnostics.confidence.toFixed(1)}%)`,
++        insight: texts.profileVerifying(activeProfile, diagnostics.confidence.toFixed(1)),
+         recommendation: '',
+         status: 'new',
+       };
+@@ -781,51 +743,39 @@
+       // This can happen when model has diverged or profile is at boundary
+       if (suggestedProfile === currentProfile) {
+         // Current profile is already the closest match - show as "matches well"
+-        const recommendation = lang === 'nl'
+-          ? `✅ Profiel '${currentProfile}' is passend (τ wijkt ${Math.round(deviation * 100)}% af)`
+-          : `✅ Profile '${currentProfile}' is appropriate (τ deviates ${Math.round(deviation * 100)}%)`;
+-
+         return {
+           id: `profile_matches_${Date.now()}`,
+           category: 'profile_mismatch',
+           priority: 30,
+           confidence: diagnostics.confidence,
+           detectedAt: Date.now(),
+-          insight: recommendation,
+-          recommendation,
++          insight: texts.profileAppropriate(currentProfile, Math.round(deviation * 100)),
++          recommendation: texts.advice.nothingToDo,
+           status: 'new',
+         };
+       }
+ 
+-      const recommendation = lang === 'nl'
+-        ? `🔄 Wijzig naar '${suggestedProfile}' profiel`
+-        : `🔄 Change to '${suggestedProfile}' profile`;
+-
+       return {
+         id: `profile_mismatch_${Date.now()}`,
+         category: 'profile_mismatch',
+         priority: 40,
+         confidence: diagnostics.confidence,
+         detectedAt: Date.now(),
+-        insight: recommendation,
+-        recommendation,
++        insight: texts.profileChange(suggestedProfile),
++        recommendation: texts.advice.chooseProfile,
+         status: 'new',
+       };
+     }
+ 
+     // Profile matches well (≤30% deviation)
+-    const recommendation = lang === 'nl'
+-      ? `✅ Profiel '${currentProfile}' past goed`
+-      : `✅ Profile '${currentProfile}' matches well`;
+-
+     return {
+       id: `profile_matches_${Date.now()}`,
+       category: 'profile_mismatch',
+       priority: 30,
+       confidence: diagnostics.confidence,
+       detectedAt: Date.now(),
+-      insight: recommendation,
+-      recommendation,
++      insight: texts.profileMatches(currentProfile),
++      recommendation: texts.advice.nothingToDo,
+       status: 'new',
+     };
+   }

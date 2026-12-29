@@ -14,4 +14,5 @@ patch -s -p1 -d build/hoofdrepo < tools/adaptieve-meldingen.patch
 patch -s -p1 -d build/hoofdrepo < tools/prijsinvoer.patch
 patch -s -p1 -d build/hoofdrepo < tools/warmte-en-gemiddelde.patch
 patch -s -p1 -d build/hoofdrepo < tools/afgiftevertraging.patch
+patch -s -p1 -d build/hoofdrepo < tools/gebouwinzichten.patch
 echo "hoofdrepo $VERSIE uitgepakt in build/hoofdrepo"

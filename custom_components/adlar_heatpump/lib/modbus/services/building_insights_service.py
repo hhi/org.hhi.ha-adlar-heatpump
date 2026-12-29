@@ -17,6 +17,7 @@ from typing import Any
 
 from ..constants_data import DEVICE_CONSTANTS
 from ...shared import node_compat
+from ...shared.adaptive.building_insight_texts import get_building_insight_texts, start_pre_heating_advice
 from ...shared.adaptive.building_model_blocking import should_show_blocked
 from ...shared.adaptive.building_model_learner import BUILDING_PROFILES
 from ...shared.js_compat import js_json_stringify, js_round, js_str, js_to_fixed_str
@@ -28,22 +29,6 @@ CATEGORY_CAPABILITIES = {
     "thermal_storage": "building_insight_thermal_storage",
     "profile_mismatch": "building_insight_profile",
 }
-
-_PRE_HEAT_TEXTS = {
-    "very_fast_response": {"nl": "Zeer snel (~2 uur voor 2°C)", "en": "Very fast (~2 hours for 2°C)"},
-    "fast_response": {"nl": "Snel (~4 uur voor 2°C)", "en": "Fast (~4 hours for 2°C)"},
-    "medium_response": {"nl": "Normaal (~8 uur voor 2°C)", "en": "Normal (~8 hours for 2°C)"},
-    "slow_response": {"nl": "Langzaam (~16 uur voor 2°C)", "en": "Slow (~16 hours for 2°C)"},
-    "very_slow_response": {"nl": "Zeer langzaam (~24 uur voor 2°C)", "en": "Very slow (~24 hours for 2°C)"},
-    "extremely_slow_response": {"nl": "Extreem langzaam (~32 uur voor 2°C)",
-                                "en": "Extremely slow (~32 hours for 2°C)"},
-}
-_BUFFER_TEXTS = {"small": {"nl": "Kleine buffer", "en": "Small buffer"},
-                 "medium": {"nl": "Gem. buffer", "en": "Med. buffer"},
-                 "large": {"nl": "Grote buffer", "en": "Large buffer"}}
-_LOSS_TEXTS = {"high": {"nl": "Veel verlies", "en": "High loss"},
-               "medium": {"nl": "Gem. verlies", "en": "Med. loss"},
-               "low": {"nl": "Weinig verlies", "en": "Low loss"}}
 
 _FATIGUE_PERIOD_MS = 12 * 60 * 60 * 1000
 _PRE_HEAT_FATIGUE_MS = 4 * 60 * 60 * 1000
@@ -73,11 +58,9 @@ class BuildingInsightsService:
         min_confidence = self._device.get_setting("insights_min_confidence")
         self._min_confidence = 70 if min_confidence is None else min_confidence
 
-    def _get_language(self) -> str:
-        return self._device.homey.get_language()
-
-    def _text(self, nl: str, en: str) -> str:
-        return nl if self._get_language() == "nl" else en
+    def _texts(self) -> dict[str, Any]:
+        """De teksten in de taal van de app."""
+        return get_building_insight_texts(self._device.homey.get_language())
 
     # ── Levenscyclus ───────────────────────────────────────────────────────────
 
@@ -215,7 +198,7 @@ class BuildingInsightsService:
         if confidence < self._min_confidence:
             fixed = js_to_fixed_str(confidence, 1)
             return self._insight(f"{prefix}_learning", category, 10, confidence,
-                                 self._text(f"⏳ Aan het leren ({fixed}%)", f"⏳ Learning ({fixed}%)"), "")
+                                 self._texts()["learning"].format(percent=fixed), "")
         return None
 
     def _detect_insulation_insights(self, diagnostics: dict) -> dict | None:
@@ -233,14 +216,14 @@ class BuildingInsightsService:
             return None
         expected_ua = BUILDING_PROFILES[profile]["UA"]
         confidence = diagnostics["confidence"]
+        texts = self._texts()
+        kind, priority, advice = "average", 30, "nothing_to_do"
         if ua > expected_ua * 1.5 or ua > 0.5:
-            text = self._text("🔴 Hoog verlies • Dak/muren/ramen", "🔴 High loss • Roof/walls/windows")
-            return self._insight("insulation_poor", "insulation_performance", 85, confidence, text, text)
-        if ua < expected_ua * 0.7:
-            text = self._text("✅ Goed geïsoleerd", "✅ Well insulated")
-            return self._insight("insulation_good", "insulation_performance", 30, confidence, text, text)
-        text = self._text("✅ Binnen verwachting", "✅ Within expectations")
-        return self._insight("insulation_average", "insulation_performance", 30, confidence, text, text)
+            kind, priority, advice = "poor", 85, "check_insulation"
+        elif ua < expected_ua * 0.7:
+            kind = "good"
+        return self._insight(f"insulation_{kind}", "insulation_performance", priority, confidence,
+                             texts["insulation"][kind], texts["advice"][advice])
 
     def _detect_pre_heating_insights(self, diagnostics: dict) -> dict | None:
         model = self._building_model.get_pre_heat_model()  # G19: gemiddelde over de afgelopen dag
@@ -259,23 +242,27 @@ class BuildingInsightsService:
             self._logger("BuildingInsightsService: Invalid tau calculated for pre-heating:", tau)
             return None
         category = get_pre_heat_category(tau)
-        texts = _PRE_HEAT_TEXTS.get(category["category"])
-        hours_2 = js_str(category["hoursFor2DegC"])
-        recommendation = (texts["nl"] if self._get_language() == "nl" else texts["en"]) if texts else self._text(
-            f"~{hours_2} uur voor 2°C", f"~{hours_2} hours for 2°C")
+        texts = self._texts()
+        hours_2 = category["hoursFor2DegC"]
+        insight = texts["pre_heat"].get(category["category"]) or texts["pre_heat_other"].format(hours=hours_2)
+        recommendation = start_pre_heating_advice(texts, hours_2)
 
         # G14: de tijd voor 2 °C bij het huidige weer en het gemeten verwarmingsvermogen
         conditions = self._pre_heat_conditions()
         target = self._device.get_capability_value("target_temperature.indoor")
         if conditions and _finite(target):
             hours_now = estimate_pre_heat_duration(tau, target - 2, target, conditions)
+            outdoor = js_round(conditions["outdoorTemp"])
             if hours_now < 48:
                 hours = max(1, js_round(hours_now))
-                outdoor = js_round(conditions["outdoorTemp"])
-                recommendation += self._text(f" · bij {outdoor}°C buiten nu ~{hours} uur",
-                                             f" · at {outdoor}°C outside now ~{hours} hours")
+                insight += texts["pre_heat_now"].format(outdoor=outdoor, hours=hours)
+                recommendation = start_pre_heating_advice(texts, hours)
+            else:
+                # Niet binnen 48 uur bij dit weer: een aantal uren zou een valse belofte zijn
+                insight += texts["pre_heat_now_long"].format(outdoor=outdoor)
+                recommendation = texts["advice"]["start_pre_heating_early"]
         return self._insight(f"pre_heating_{category['category']}", "pre_heating", category["priority"],
-                             diagnostics["confidence"], recommendation, recommendation)
+                             diagnostics["confidence"], insight, recommendation)
 
     def _pre_heat_conditions(self) -> dict | None:
         """``getPreHeatConditions?.() ?? null``."""
@@ -304,36 +291,39 @@ class BuildingInsightsService:
         buffer = "small" if c < 10 else ("medium" if c <= 18 else "large")
         loss = "high" if tau < 12 else ("medium" if tau <= 40 else "low")
         suitable = False
+        advice = "storage_limited"
         if buffer == "small" and loss == "high":
-            emoji, priority = "🔴", 20
+            emoji, priority, advice = "🔴", 20, "storage_useless"
         elif buffer == "small":
             emoji, priority = "🟡", 40
         elif loss == "high":
-            emoji, priority = "🟠", 50
+            emoji, priority, advice = "🟠", 50, "storage_useless"
         else:
             emoji, priority = "🟢", 75
             suitable = True
-        lang = "nl" if self._get_language() == "nl" else "en"
-        recommendation = f"{emoji} {_BUFFER_TEXTS[buffer][lang]} • {_LOSS_TEXTS[loss][lang]}"
+        texts = self._texts()
+        insight = f"{emoji} {texts['buffer'][buffer]} • {texts['loss'][loss]}"
         if suitable and has_dynamic_pricing:
-            priority = 90
+            priority, advice = 90, "storage_use_cheap_hours"
         elif suitable:
-            recommendation += self._text(" • Voeg dynamische prijzen toe", " • Add dynamic pricing")
+            insight += texts["add_dynamic_pricing"]
+            advice = "storage_after_prices"
         return self._insight(f"thermal_storage_{buffer}_{loss}", "thermal_storage", priority,
-                             diagnostics["confidence"], recommendation, recommendation)
+                             diagnostics["confidence"], insight, texts["advice"][advice])
 
     def _detect_profile_mismatch(self, diagnostics: dict) -> dict | None:
         model = self._building_model.get_learner().get_model()
         confidence = diagnostics["confidence"]
+        texts = self._texts()
+        nothing_to_do = texts["advice"]["nothing_to_do"]
         if should_show_blocked(diagnostics):
             reason = self._get_short_blocked_reason(diagnostics.get("blockingReasonKey"))
             return self._insight("profile_blocked", "profile_mismatch", 10, confidence, f"🚫 {reason}", "")
         if confidence < 50:
             active = self._device.get_setting("building_profile") or "average"
             fixed = js_to_fixed_str(confidence, 1)
-            return self._insight("profile_learning", "profile_mismatch", 10, confidence, self._text(
-                f"🔄 Profiel '{active}' actief — wordt geverifieerd ({fixed}%)",
-                f"🔄 Profile '{active}' active — verifying ({fixed}%)"), "")
+            return self._insight("profile_learning", "profile_mismatch", 10, confidence,
+                                 texts["profile_verifying"].format(profile=active, percent=fixed), "")
         c, ua = model["C"], model["UA"]
         if not _finite(c) or c <= 0 or not _finite(ua) or ua <= 0:
             self._logger("BuildingInsightsService: Invalid C or UA for profile mismatch detection")
@@ -352,14 +342,12 @@ class BuildingInsightsService:
         if deviation > 0.3:
             suggested = self._find_closest_profile(model)
             if suggested == current:
-                percent = js_round(deviation * 100)
-                text = self._text(f"✅ Profiel '{current}' is passend (τ wijkt {percent}% af)",
-                                  f"✅ Profile '{current}' is appropriate (τ deviates {percent}%)")
-                return self._insight("profile_matches", "profile_mismatch", 30, confidence, text, text)
-            text = self._text(f"🔄 Wijzig naar '{suggested}' profiel", f"🔄 Change to '{suggested}' profile")
-            return self._insight("profile_mismatch", "profile_mismatch", 40, confidence, text, text)
-        text = self._text(f"✅ Profiel '{current}' past goed", f"✅ Profile '{current}' matches well")
-        return self._insight("profile_matches", "profile_mismatch", 30, confidence, text, text)
+                text = texts["profile_appropriate"].format(profile=current, deviation=js_round(deviation * 100))
+                return self._insight("profile_matches", "profile_mismatch", 30, confidence, text, nothing_to_do)
+            return self._insight("profile_mismatch", "profile_mismatch", 40, confidence,
+                                 texts["profile_change"].format(profile=suggested), texts["advice"]["choose_profile"])
+        return self._insight("profile_matches", "profile_mismatch", 30, confidence,
+                             texts["profile_matches"].format(profile=current), nothing_to_do)
 
     @staticmethod
     def _prioritize_insights(insights: list[dict]) -> list[dict]:
