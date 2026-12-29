@@ -70,6 +70,14 @@ def test_unusable_quarters_do_not_count():
     assert convert(prices, "quarter", "market") == {"0": 0.2}
 
 
+def test_the_price_limit_applies_to_the_bare_price_per_quarter_as_per_hour():
+    limit = all_in(RANGE["MAX"])
+    for price in (5.2, all_in(0.3), limit, all_in(RANGE["MIN"]), -0.95):
+        assert convert(offsets([price] * 4), "quarter", "all_in") == convert({"0": price}, "hour", "all_in"), price
+    assert convert(offsets([limit + 0.01, all_in(0.1), all_in(0.3), 90]), "quarter", "all_in") == {"0": 0.2}
+    assert convert(offsets([5.2, 0.1, 0.3, 0.2]), "quarter", "market") == {"0": 0.2}
+
+
 def test_all_in_prices_lose_the_surcharges_once():
     market = [0.08, 0.04, 0, -0.05]
     assert convert(offsets(map(all_in, market)), "hour", "all_in") == offsets(market)

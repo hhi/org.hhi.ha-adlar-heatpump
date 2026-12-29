@@ -233,10 +233,12 @@ class ServiceCoordinator(_ModbusServiceCoordinator):
         elif not defrosting and self._prev_defrosting and self._defrost_started_at is not None:
             duration_sec = (now_ms() - self._defrost_started_at) / 1000
             ambient = snapshot.sensors.get("ambientT4")
-            outdoor_temp = ambient.value if ambient is not None and ambient.value is not None else 0
+            outdoor_temp = ambient.value if ambient is not None and ambient.value is not None \
+                else self.device.get_outdoor_temperature_with_fallback()
             self._defrost_started_at = None
-            node_compat.spawn(self.adaptive_control.on_defrost_complete(outdoor_temp, duration_sec),
-                              lambda err: self.logger("ServiceCoordinator: onDefrostComplete failed", err))
+            if outdoor_temp is not None:  # zonder buitentemperatuur valt er niets van deze ontdooiing te leren
+                node_compat.spawn(self.adaptive_control.on_defrost_complete(outdoor_temp, duration_sec),
+                                  lambda err: self.logger("ServiceCoordinator: onDefrostComplete failed", err))
         self._prev_defrosting = defrosting
 
         snapshot.diagnostics = self._diagnostics()

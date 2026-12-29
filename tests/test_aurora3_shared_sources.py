@@ -30,10 +30,10 @@ KNOWN = {
         "modbus/services/scop-calculator.ts", ("6ba470e02a8e3424", "70804e3f88ac19f2"),
         "geen refrigerant_circuit"),
     "services/modbus-cop-service.ts": (
-        "modbus/services/modbus-cop-service.ts", ("771d6843c61ecbfd", "18d1117e7eb0c3be"),
+        "modbus/services/modbus-cop-service.ts", ("89f6c5e4a52e5cd7", "8b04068ba2e74fdb"),
         "COP uitgeschakeld wist de capabilities, geen cop_max_threshold, databronnen van Aurora III (ventilator in RPM)"),
     "services/building-model-service.ts": (
-        "modbus/services/building-model-service.ts", ("c62d022cd72f7847", "1ee859d7d8599cc4"),
+        "modbus/services/building-model-service.ts", ("87a46aa4a47e93b8", "f22889719f555760"),
         "moduscapability en -waarden, tapwaterpoort, afgiftevertraging zonder modus"),
     "services/capability-health-service.ts": (
         "modbus/services/capability-health-service.ts", ("91a2003b7b5f791f", "1741a86b8020d187"),
@@ -42,7 +42,7 @@ KNOWN = {
         "modbus/services/modbus-connection-service.ts", ("77b962b943100732", "2c00e05268ed97fb"),
         "set_feature, FC04, geen parameterbanken en stooklijnen, timeoutMs, logregel"),
     "services/cop-calculator.ts": (
-        "shared/services/cop-calculator.ts", ("b53ed5a6b7ed26af", "2ad6e6d0430868e0"),
+        "shared/services/cop-calculator.ts", ("569407ad9b1e12f8", "62a5b88d674c2fad"),
         "geen methode refrigerant_circuit, hulpfunctie waterDeltaT, constanten van Aurora III"),
     "services/adaptive-control-service.ts": (
         "modbus/services/adaptive-control-service.ts", ("923fd9432ecb0328", "a62da25eeed120a7"),

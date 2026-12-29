@@ -12,6 +12,7 @@ from typing import Any
 
 from ...shared import node_compat
 from ...shared.error_types import CategorizedError
+from ..constants_data import DEVICE_CONSTANTS
 from ..definitions.adlar_mapping import ALL_ARRAYS_SWAPPED
 from .adaptive_control_service import AdaptiveControlService
 from .building_insights_service import BuildingInsightsService
@@ -285,23 +286,21 @@ class ServiceCoordinator:
             try:
                 await self.adaptive_control.get_building_model_service().soft_reset(new_profile)
                 self.logger("ServiceCoordinator: Building model soft-reset for new profile:", new_profile)
-                # Een verouderd advies "wijzig naar X" vervangen door de controle van het nieuwe profiel
-                await self.building_insights.evaluate_insights()
-                self.logger("ServiceCoordinator: Building insights re-evaluated after profile change")
             except Exception as err:  # noqa: BLE001
                 self.logger("ServiceCoordinator: Building model soft-reset failed (non-critical)", err)
 
+        # Beoordeelt opnieuw zodra de instellingen bewaard zijn: een verouderd advies "wijzig naar X" maakt dan plaats
+        # voor de controle van het nieuwe profiel
         try:
             await self.building_insights.on_settings_changed(new_settings)
         except Exception as err:  # noqa: BLE001
             self.logger("ServiceCoordinator: BuildingInsights settings update failed (non-critical)", err)
 
         if any(key in REPORT_DOMAIN_KEYS for key in changed_keys):
-            try:
-                await self.flow_card_manager.refresh_performance_report_silently()
-            except Exception as err:  # noqa: BLE001
-                self.logger("ServiceCoordinator: Performance report refresh after settings change failed "
-                            "(non-critical)", err)
+            # Het rapport leest de bewaarde instellingen, en Homey bewaart ze pas na on_settings
+            homey = self.device.homey
+            homey.set_timeout(lambda: homey.spawn(self.flow_card_manager.refresh_performance_report_silently()),
+                              DEVICE_CONSTANTS["SETTINGS_DEFER_DELAY_MS"])
 
     async def update_flow_cards(self) -> None:
         capabilities = await self.capability_health.detect_capabilities_with_data()

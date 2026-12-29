@@ -83,6 +83,25 @@ def test_complex_conditions():
     assert not check("temperature_differential", differential="4")  # geen getal: false
 
 
+@pytest.mark.parametrize("missing", [None, float("nan")])
+def test_a_missing_temperature_is_not_zero_degrees(missing):
+    """Zie test/unit/temperature-differential-condition.test.js in de hoofdrepo."""
+    device = make_device()
+    values = {}
+    device.get_capability_value = values.get
+
+    def check(inlet, outlet, differential: float = 5) -> bool:
+        values.update({"measure_temperature.temp_top": inlet, "measure_temperature.temp_bottom": outlet})
+        card = device.homey.flow.get_condition_card("temperature_differential")
+        return card.run({"differential": differential, "device": device})
+
+    assert check(0, 6)  # gemeten 0 °C telt gewoon mee
+    assert not check(-3, 0)
+    assert not check(missing, 35)
+    assert not check(35, missing)
+    assert not check(missing, missing)
+
+
 async def test_linear_heating_curve_like_app_ts():
     device = make_device()
     card = device.homey.flow.get_action_card("calculate_linear_heating_curve")

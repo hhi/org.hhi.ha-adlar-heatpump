@@ -19,6 +19,7 @@ Verschillen met de hoofdrepo (transport, niet het gedrag):
   - TCP keep-alive en de socket-idle-timeout van Node bestaan hier niet; een weggevallen verbinding merkt
     pymodbus bij het volgende verzoek of via ``trace_connect``.
   - Foutmeldingen van pymodbus worden vertaald naar teksten die ``classify_error`` herkent (zoals bij jsmodbus).
+  - De foutregel die pymodbus zelf logt bij een onbeantwoord verzoek vervalt (``timeout_watch``).
   - pymodbus koppelt een antwoord net als jsmodbus op transactie-ID en functiecode; het aantal registers en de
     schrijfecho controleert deze service zelf, zoals de hoofdrepo.
 """
@@ -33,6 +34,7 @@ from pymodbus.client import AsyncModbusTcpClient
 from pymodbus.exceptions import ConnectionException, ModbusException, ModbusIOException
 
 from ...shared.node_compat import GLOBAL_TIMER_PROVIDER, EventEmitter, TimerProvider, now_ms, spawn
+from .timeout_watch import own_request
 from .write_origin import WriteOrigin, current_write_origin, without_write_origin
 
 _LOGGER = logging.getLogger(__name__)
@@ -547,7 +549,8 @@ class ModbusTcpService(EventEmitter):
         async with self._request_lock:
             self._assert_active(socket)
             try:
-                result = await call()
+                with own_request():
+                    result = await call()
             except ModbusIOException as err:
                 raise TimeoutError(f"Timeout: {err}") from err
             except ConnectionException as err:

@@ -70,6 +70,11 @@ class EmitterDelayTracker:
         self._emitter_type = start["type"]
         return self._estimator.set_start_minutes(start["minutes"])
 
+    async def reset(self) -> None:
+        """Reset van het gebouwmodel: ook de geleerde vertraging en haar uren vervallen."""
+        self._estimator = EmitterDelayEstimator(self._estimator.get_diagnostics()["startMinutes"], self._logger)
+        await self.persist()
+
     async def add_sample(self, sample: dict) -> dict:
         """Eén geaccepteerd monster (gemeten vermogen); slaat op na een volledig uur."""
         result = self._estimator.add_sample(sample)

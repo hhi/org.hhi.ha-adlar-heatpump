@@ -8,7 +8,7 @@
 De hoofdrepo draait elke test voor tuya, modbus en aurora3; de port heeft alleen de Modbus-driver. Het deel van
 transient-blocking over het prestatierapport volgt met die service in fase 6.
 
-Daarna tests van de twee reparaties uit Homey 3.16.2.
+Daarna tests van de twee reparaties uit Homey 3.16.2 en van inzicht en aanbeveling als aparte teksten.
 """
 from __future__ import annotations
 
@@ -16,12 +16,18 @@ import asyncio
 from types import SimpleNamespace
 from typing import Any
 
+import pytest
+
 from custom_components.adlar_heatpump.lib.modbus.services.building_insights_service import BuildingInsightsService
 from custom_components.adlar_heatpump.lib.shared import node_compat
 from custom_components.adlar_heatpump.lib.shared.adaptive.building_model_blocking import (
     TRANSIENT_BLOCK_CYCLES,
     is_transient_blocking_key,
     should_show_blocked,
+)
+from custom_components.adlar_heatpump.lib.shared.adaptive.building_insight_texts import (
+    get_building_insight_texts,
+    start_pre_heating_advice,
 )
 from custom_components.adlar_heatpump.lib.shared.utils.preheat_calculator import estimate_pre_heat_duration
 from tests.adaptive_helpers import TestDevice, building_device, make_building_model
@@ -92,18 +98,18 @@ def test_insulation_insight_shows_the_verdict_without_an_amount():
         service = create_service(insights_device({"building_profile": "average"}, lang), INSULATION_MODEL)
         insight = service._detect_insulation_insights(DIAGNOSTICS)
         assert insight, lang
-        assert "€" not in insight["recommendation"]
+        assert "€" not in insight["insight"] + insight["recommendation"]
         assert "estimatedSavings" not in insight
     service = create_service(insights_device({"building_profile": "average"}, "nl"), INSULATION_MODEL)
-    assert service._detect_insulation_insights(DIAGNOSTICS)["recommendation"] == "🔴 Hoog verlies • Dak/muren/ramen"
+    assert service._detect_insulation_insights(DIAGNOSTICS)["insight"] == "🔴 Hoog verlies • Dak/muren/ramen"
 
 
 def test_thermal_storage_insight_shows_the_verdict_without_an_amount_also_with_dynamic_prices():
     model = {"C": 40, "UA": 0.1, "g": 0.5, "pInt": 0.3, "tau": 400, "confidence": 90}
     service = create_service(insights_device({"building_profile": "average"}, "nl"), model)
     insight = service._detect_thermal_storage_insights(DIAGNOSTICS)
-    assert "Grote buffer • Weinig verlies" in insight["recommendation"]
-    assert "€" not in insight["recommendation"]
+    assert "Grote buffer • Weinig verlies" in insight["insight"]
+    assert "€" not in insight["insight"] + insight["recommendation"]
     assert insight["priority"] == 90
 
 
@@ -159,9 +165,9 @@ def test_g14_the_pre_heat_insight_names_the_time_at_the_current_weather():
 
     service, _ = preheat_service(CONDITIONS)
     insight = service._detect_pre_heating_insights({"confidence": 80})
-    assert re.fullmatch(r"Very slow \(~24 hours for 2°C\) · at 5°C outside now ~\d+ hours", insight["recommendation"])
+    assert re.fullmatch(r"Very slow \(~24 hours for 2°C\) · at 5°C outside now ~\d+ hours", insight["insight"])
     without_history, _ = preheat_service(None)
-    assert (without_history._detect_pre_heating_insights({"confidence": 80})["recommendation"]
+    assert (without_history._detect_pre_heating_insights({"confidence": 80})["insight"]
             == "Very slow (~24 hours for 2°C)")
 
 
@@ -378,3 +384,76 @@ async def test_capabilities_diagnostics_and_store_after_an_evaluation():
     restored = create_service(device, None)
     await restored._restore_state()
     assert restored.is_insight_active("thermal_storage")
+
+
+# ── Inzicht en aanbeveling zijn twee teksten (melding 25) ────────────────────
+
+WEATHER = {"UA": 0.3, "pInt": 0.3, "outdoorTemp": 10, "maxHeatingPowerKw": 8}
+OUTCOMES = {
+    "isolatie slecht": ("insulation", {"C": 20, "UA": 0.8}, {},
+                        "🔴 Hoog verlies • Dak/muren/ramen", "Laat de isolatie van dak, muren en ramen controleren."),
+    "isolatie goed": ("insulation", {"C": 20, "UA": 0.1}, {}, "✅ Goed geïsoleerd", "Je hoeft niets te doen."),
+    "isolatie gewoon": ("insulation", {"C": 20, "UA": 0.3}, {}, "✅ Binnen verwachting", "Je hoeft niets te doen."),
+    "voorverwarmen, klassen": (
+        "pre_heating", {"C": 15, "UA": 0.3}, {"conditions": None},
+        "Zeer langzaam (~24 uur voor 2°C)", "Begin ongeveer 24 uur van tevoren met verwarmen voor 2 °C warmer."),
+    "voorverwarmen, dit weer": (
+        "pre_heating", {"C": 15, "UA": 0.3}, {"conditions": WEATHER},
+        "Zeer langzaam (~24 uur voor 2°C) · bij 10°C buiten nu ~7 uur",
+        "Begin ongeveer 7 uur van tevoren met verwarmen voor 2 °C warmer."),
+    "voorverwarmen, niet binnen 48 uur": (
+        "pre_heating", {"C": 15, "UA": 0.3}, {"conditions": {**WEATHER, "outdoorTemp": -10, "maxHeatingPowerKw": 3}},
+        "Zeer langzaam (~24 uur voor 2°C) · bij -10°C buiten nu 2 dagen of langer",
+        "Begin ruim op tijd met verwarmen: 2 °C warmer duurt bij dit weer 2 dagen of langer."),
+    "opslag klein en lek": ("thermal_storage", {"C": 5, "UA": 0.8}, {},
+                            "🔴 Kleine buffer • Veel verlies", "Warmte vooraf opslaan heeft weinig zin."),
+    "opslag klein": ("thermal_storage", {"C": 9, "UA": 0.1}, {},
+                     "🟡 Kleine buffer • Weinig verlies", "Warmte vooraf opslaan levert weinig op."),
+    "opslag lek": ("thermal_storage", {"C": 12, "UA": 1.5}, {},
+                   "🟠 Gem. buffer • Veel verlies", "Warmte vooraf opslaan heeft weinig zin."),
+    "opslag geschikt, prijzen": ("thermal_storage", {"C": 40, "UA": 0.1}, {},
+                                 "🟢 Grote buffer • Weinig verlies", "Verwarm extra in goedkope uren."),
+    "opslag geschikt, geen prijzen": (
+        "thermal_storage", {"C": 40, "UA": 0.1}, {"dynamic_pricing": False},
+        "🟢 Grote buffer • Weinig verlies • Voeg dynamische prijzen toe",
+        "Verwarm dan extra in goedkope uren."),
+}
+
+
+@pytest.mark.parametrize("name", OUTCOMES)
+async def test_the_flow_gets_two_different_texts_in_every_language(name: str):
+    category, model, options, dutch_insight, dutch_recommendation = OUTCOMES[name]
+    insights, recommendations = set(), set()
+    for lang in ("nl", "en", "de", "fr"):
+        device = insights_device({"building_profile": "average"}, lang, values={"target_temperature.indoor": 21})
+        service = create_service(device, model, **options)
+        found = getattr(service, f"_detect_{category}_insights")(DIAGNOSTICS)
+        await service._trigger_insight_flow_card(found)
+        fired, = device.triggers
+        assert fired["id"] == "building_insight_detected"
+        insight, recommendation = fired["tokens"]["insight"], fired["tokens"]["recommendation"]
+        assert insight and recommendation and "{" not in insight + recommendation
+        assert insight not in recommendation and recommendation not in insight
+        if lang == "nl":
+            assert (insight, recommendation) == (dutch_insight, dutch_recommendation)
+        insights.add(insight)
+        recommendations.add(recommendation)
+    assert len(insights) == len(recommendations) == 4, "vertaald in alle vier de talen"
+
+
+def test_profile_insights_have_their_own_recommendation():
+    def detect(model: dict) -> dict:
+        service = create_service(insights_device({"building_profile": "average"}, "nl"), model)
+        return service._detect_profile_mismatch(DIAGNOSTICS)
+
+    matches, mismatch = detect({"C": 15, "UA": 0.3}), detect({"C": 40, "UA": 0.05})
+    assert matches["insight"].startswith("✅ Profiel 'average'")
+    assert matches["recommendation"] == "Je hoeft niets te doen."
+    assert mismatch["insight"].startswith("🔄 Wijzig naar '")
+    assert mismatch["recommendation"] == "Kies dit gebouwprofiel in de instellingen."
+
+
+def test_one_hour_is_singular():
+    for lang, words in (("en", " 1 hour ahead"), ("de", " 1 Stunde vorher"), ("fr", " 1 heure à")):
+        assert words in start_pre_heating_advice(get_building_insight_texts(lang), 1)
+    assert get_building_insight_texts("sv") is get_building_insight_texts("en")

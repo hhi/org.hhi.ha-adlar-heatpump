@@ -1,0 +1,647 @@
+--- a/lib/aurora3/services/cop-calculator.ts
++++ b/lib/aurora3/services/cop-calculator.ts
+@@ -215,6 +215,9 @@
+         break;
+     }
+ 
++    // Without a measured power the division gives Infinity: the COP is then unknown, not an outlier
++    if (!Number.isFinite(result.cop)) result.cop = NaN;
++
+     // Apply outlier detection
+     if (config.enableOutlierDetection !== false) {
+       this.detectOutliers(result, config.customOutlierThresholds);
+@@ -347,7 +350,7 @@
+ 
+   /**
+    * Method 3: Enhanced Temperature Difference Estimation (Basic - ±30% accuracy)
+-   * Uses empirical relationships based on multiple factors for realistic COP variation
++   * Uses empirical relationships based on multiple factors; equal measurements give an equal COP
+    * Considers ambient temperature, system load, operating conditions, and heat pump physics
+    */
+   private static calculateTemperatureDifference(data: COPDataSources): COPCalculationResult {
+@@ -356,7 +359,7 @@
+     const temperatureDifference = this.waterDeltaT(outletTemp, inletTemp); // °C
+ 
+     // Get additional data for enhanced calculation
+-    const ambientTemp = data.ambientTemperature || 10; // Default 10°C if unknown
++    const ambientTemp = data.ambientTemperature ?? 10; // Default 10°C if unknown; 0 °C is a measurement
+     const compressorFreq = data.compressorFrequency || 0; // Use actual frequency, default to 0 if unknown
+     const isDefrosting = data.isDefrosting || false;
+ 
+@@ -393,10 +396,6 @@
+     const operationCorrection = this.calculateOperationCorrection(inletTemp, outletTemp, ambientTemp);
+     baseCOP *= operationCorrection;
+ 
+-    // Apply seasonal/environmental variations (add realistic randomness)
+-    const environmentalCorrection = this.calculateEnvironmentalVariation(temperatureDifference, ambientTemp);
+-    baseCOP *= environmentalCorrection;
+-
+     // Adjust for defrosting
+     if (isDefrosting) {
+       baseCOP = Math.max(baseCOP * 0.5, DeviceConstants.COP_RANGES.DURING_DEFROST_MIN);
+@@ -412,7 +411,7 @@
+       isOutlier: false,
+       dataSources: {
+         temperatureDifference: { value: temperatureDifference, source: 'device' },
+-        ambientTemperature: { value: ambientTemp, source: data.ambientTemperature ? 'device' : 'estimated' },
++        ambientTemperature: { value: ambientTemp, source: this.isMeasuredTemperature(data.ambientTemperature) ? 'device' : 'estimated' },
+         compressorFrequency: { value: compressorFreq, source: data.compressorFrequency ? 'device' : 'estimated' },
+       },
+     };
+@@ -427,36 +426,33 @@
+ 
+     if (tempDiff <= 1) {
+       // Very low temperature difference suggests system issues or low load
+-      return 1.8 + Math.random() * 0.4; // 1.8-2.2
++      return 2.0;
+     }
+ 
+     if (tempDiff <= 3) {
+       // Low temperature difference - system running efficiently at low load
+-      return 2.2 + (tempDiff - 1) * 0.25 + (Math.random() - 0.5) * 0.3; // 2.2-2.9 with variation
++      return 2.2 + (tempDiff - 1) * 0.25; // 2.2-2.7
+     }
+ 
+     if (tempDiff <= 6) {
+       // Moderate temperature difference - normal operation
+-      const baseCOP = 2.7 + (tempDiff - 3) * 0.2;
+-      return baseCOP + (Math.random() - 0.5) * 0.4; // Add realistic variation
++      return 2.7 + (tempDiff - 3) * 0.2;
+     }
+ 
+     if (tempDiff <= 10) {
+       // Higher temperature difference - higher load operation
+-      const baseCOP = 3.3 + (tempDiff - 6) * 0.15;
+-      return baseCOP + (Math.random() - 0.5) * 0.3;
++      return 3.3 + (tempDiff - 6) * 0.15;
+     }
+ 
+     if (tempDiff <= 15) {
+       // High temperature difference - near maximum load
+-      const baseCOP = 3.9 + (tempDiff - 10) * 0.08;
+-      return baseCOP + (Math.random() - 0.5) * 0.25;
++      return 3.9 + (tempDiff - 10) * 0.08;
+     }
+ 
+     // Very high temperature difference - maximum load with decreasing efficiency
+     const maxCOP = 4.3;
+     const efficiencyPenalty = Math.max(0, (tempDiff - 15) * 0.05);
+-    return Math.max(3.5, maxCOP - efficiencyPenalty + (Math.random() - 0.5) * 0.2);
++    return Math.max(3.5, maxCOP - efficiencyPenalty);
+   }
+ 
+   /**
+@@ -532,31 +528,6 @@
+   }
+ 
+   /**
+-   * Calculate environmental variation factors
+-   * Add realistic variations based on unmeasured factors
+-   */
+-  private static calculateEnvironmentalVariation(tempDiff: number, ambientTemp: number): number {
+-    // Base variation increases with less certain operating conditions
+-    const baseVariation = 0.08; // ±8% base variation
+-
+-    // More variation in extreme conditions
+-    let variationRange = baseVariation;
+-    if (ambientTemp < 0 || ambientTemp > 25) {
+-      variationRange *= 1.3; // Higher uncertainty in extreme weather
+-    }
+-    if (tempDiff < 2 || tempDiff > 12) {
+-      variationRange *= 1.2; // Higher uncertainty at extreme loads
+-    }
+-
+-    // Generate realistic variation (normal distribution approximation)
+-    const variation1 = (Math.random() - 0.5) * 2; // -1 to 1
+-    const variation2 = (Math.random() - 0.5) * 2; // -1 to 1
+-    const normalVariation = (variation1 + variation2) / 2; // Approximate normal distribution
+-
+-    return 1.0 + normalVariation * variationRange;
+-  }
+-
+-  /**
+    * Method 5: Valve Position Correlation (New - Supplementary Method)
+    * Uses EEV and EVI valve positions to estimate system efficiency
+    */
+@@ -928,6 +899,13 @@
+   }
+ 
+   /**
++   * Check if a temperature was measured; unlike the values above, 0 °C and below are normal outdoors
++   */
++  private static isMeasuredTemperature(value: number | null | undefined): boolean {
++    return typeof value === 'number' && Number.isFinite(value);
++  }
++
++  /**
+    * Generate diagnostic information about why COP calculation failed
+    */
+   private static generateDiagnosticInfo(data: COPDataSources): {
+@@ -946,7 +924,7 @@
+     const hasWaterFlow = this.isValidValue(data.waterFlowRate);
+     const hasTemperatureDifference = this.isValidValue(data.inletTemperature) && this.isValidValue(data.outletTemperature);
+     const hasCompressorData = this.isValidValue(data.compressorFrequency);
+-    const hasAmbientTemp = this.isValidValue(data.ambientTemperature);
++    const hasAmbientTemp = this.isMeasuredTemperature(data.ambientTemperature);
+ 
+     // Determine primary issue
+     if (!hasElectricalPower) {
+--- a/lib/aurora3/services/modbus-cop-service.ts
++++ b/lib/aurora3/services/modbus-cop-service.ts
+@@ -215,10 +215,12 @@
+ 
+   private addSCOPMeasurement(result: COPCalculationResult, data: COPDataSources, snap: DataSnapshot): void {
+     const now = Date.now();
+-    const ambientTemperature = data.ambientTemperature ?? 0;
++    const { ambientTemperature } = data;
+     const { method } = result;
+ 
+     if (!SCOP_SUPPORTED_METHODS.has(method as COPMeasurement['method'])) return;
++    // SCOP places every day in an outdoor temperature bin: without one there is nothing to place
++    if (ambientTemperature === null || ambientTemperature === undefined) return;
+     if (now - this.lastScopMeasurementMs < SCOP_MEASUREMENT_INTERVAL_MS) return;
+     this.lastScopMeasurementMs = now;
+ 
+--- a/lib/modbus/services/modbus-cop-service.ts
++++ b/lib/modbus/services/modbus-cop-service.ts
+@@ -208,10 +208,12 @@
+ 
+   private addSCOPMeasurement(result: COPCalculationResult, data: COPDataSources, snap: DataSnapshot): void {
+     const now = Date.now();
+-    const ambientTemperature = data.ambientTemperature ?? 0;
++    const { ambientTemperature } = data;
+     const { method } = result;
+ 
+     if (!SCOP_SUPPORTED_METHODS.has(method as COPMeasurement['method'])) return;
++    // SCOP places every day in an outdoor temperature bin: without one there is nothing to place
++    if (ambientTemperature === null || ambientTemperature === undefined) return;
+     if (now - this.lastScopMeasurementMs < SCOP_MEASUREMENT_INTERVAL_MS) return;
+     this.lastScopMeasurementMs = now;
+ 
+--- a/lib/shared/adaptive/external-price-input.ts
++++ b/lib/shared/adaptive/external-price-input.ts
+@@ -1,5 +1,5 @@
+ /**
+- * v3.17.0: converts the energy prices a user sends to what the EnergyPriceOptimizer works with:
++ * v3.18.0: converts the energy prices a user sends to what the EnergyPriceOptimizer works with:
+  * one bare market price (€/kWh excl. VAT, supplier fee and energy tax) per hour.
+  *
+  * The device settings tell what is sent:
+@@ -18,13 +18,13 @@
+   type: PriceInputType;
+   /** The surcharges of the optimizer, so that adding them again gives the price that was sent */
+   surcharges: { storageFee: number; energyTax: number; vatPercentage: number };
+-  /** Prices outside this range (€/kWh, as sent) are left out of the average of an hour */
++  /** Bare market prices outside this range (€/kWh) are left out of the average of an hour */
+   range: { MIN: number; MAX: number };
+ }
+ 
+ const QUARTERS_PER_HOUR = 4;
+ 
+-/** Missing or unknown values (devices added before v3.17.0) give the defaults. */
++/** Missing or unknown values (devices added before v3.18.0) give the defaults. */
+ export function resolvePriceInput(
+   getSetting: (key: string) => unknown,
+ ): { interval: PriceInputInterval; type: PriceInputType } {
+@@ -37,15 +37,21 @@
+ /** Rounded to 6 decimals: a price of exactly a threshold must not end up just below it. */
+ const round6 = (value: number): number => Math.round(value * 1e6) / 1e6;
+ 
+-/** Average per hour; the first price belongs to the first quarter of the current hour. */
+-function averagePerHour(prices: Record<string, number>, range: { MIN: number; MAX: number }): Record<string, number> {
++type Convert = (price: number) => number;
++
++/** Average of the bare prices per hour; the first price belongs to the first quarter of the current hour. */
++function averagePerHour(
++  prices: Record<string, number>, toMarketPrice: Convert, range: { MIN: number; MAX: number },
++): Record<string, number> {
+   const hours = new Map<number, number[]>();
+   for (const [key, price] of Object.entries(prices)) {
+     const quarter = parseInt(key, 10);
+-    const valid = typeof price === 'number' && Number.isFinite(price) && price >= range.MIN && price <= range.MAX;
++    const marketPrice = typeof price === 'number' && Number.isFinite(price) ? toMarketPrice(price) : NaN;
++    // Rounded as the optimizer sees it, so the limit is the same as for a price per hour
++    const valid = round6(marketPrice) >= range.MIN && round6(marketPrice) <= range.MAX;
+     if (!Number.isNaN(quarter) && quarter >= 0 && valid) {
+       const hour = Math.floor(quarter / QUARTERS_PER_HOUR);
+-      hours.set(hour, [...(hours.get(hour) ?? []), price]);
++      hours.set(hour, [...(hours.get(hour) ?? []), marketPrice]);
+     }
+   }
+   return Object.fromEntries(
+@@ -64,17 +70,17 @@
+   prices: Record<string, number>,
+   options: PriceInputOptions,
+ ): Record<string, number> {
+-  const hourly = options.interval === 'quarter' ? averagePerHour(prices, options.range) : prices;
+-  if (options.type !== 'all_in') return hourly;
+-
+   const { storageFee, energyTax, vatPercentage } = options.surcharges;
++  const allIn = options.type === 'all_in';
++  const toMarketPrice: Convert = (price) => (allIn ? (price - storageFee - energyTax) / (1 + vatPercentage / 100) : price);
++
++  if (options.interval === 'quarter') return averagePerHour(prices, toMarketPrice, options.range);
++  if (!allIn) return prices;
+   return Object.fromEntries(
+-    Object.entries(hourly).map(([hour, price]) => [
++    Object.entries(prices).map(([hour, price]) => [
+       hour,
+       // Values that are not a number stay as they are; the optimizer skips and reports them
+-      typeof price === 'number' && Number.isFinite(price)
+-        ? round6((price - storageFee - energyTax) / (1 + vatPercentage / 100))
+-        : price,
++      typeof price === 'number' && Number.isFinite(price) ? round6(toMarketPrice(price)) : price,
+     ]),
+   );
+ }
+--- a/lib/shared/services/cop-calculator.ts
++++ b/lib/shared/services/cop-calculator.ts
+@@ -224,6 +224,9 @@
+         break;
+     }
+ 
++    // Without a measured power the division gives Infinity: the COP is then unknown, not an outlier
++    if (!Number.isFinite(result.cop)) result.cop = NaN;
++
+     // Apply outlier detection
+     if (config.enableOutlierDetection !== false) {
+       this.detectOutliers(result, config.customOutlierThresholds);
+@@ -356,7 +359,7 @@
+ 
+   /**
+    * Method 3: Enhanced Temperature Difference Estimation (Basic - ±30% accuracy)
+-   * Uses empirical relationships based on multiple factors for realistic COP variation
++   * Uses empirical relationships based on multiple factors; equal measurements give an equal COP
+    * Considers ambient temperature, system load, operating conditions, and heat pump physics
+    */
+   private static calculateTemperatureDifference(data: COPDataSources): COPCalculationResult {
+@@ -365,7 +368,7 @@
+     const temperatureDifference = outletTemp - inletTemp; // °C
+ 
+     // Get additional data for enhanced calculation
+-    const ambientTemp = data.ambientTemperature || 10; // Default 10°C if unknown
++    const ambientTemp = data.ambientTemperature ?? 10; // Default 10°C if unknown; 0 °C is a measurement
+     const compressorFreq = data.compressorFrequency || 0; // Use actual frequency, default to 0 if unknown
+     const isDefrosting = data.isDefrosting || false;
+ 
+@@ -402,10 +405,6 @@
+     const operationCorrection = this.calculateOperationCorrection(inletTemp, outletTemp, ambientTemp);
+     baseCOP *= operationCorrection;
+ 
+-    // Apply seasonal/environmental variations (add realistic randomness)
+-    const environmentalCorrection = this.calculateEnvironmentalVariation(temperatureDifference, ambientTemp);
+-    baseCOP *= environmentalCorrection;
+-
+     // Adjust for defrosting
+     if (isDefrosting) {
+       baseCOP = Math.max(baseCOP * 0.5, DeviceConstants.COP_RANGES.DURING_DEFROST_MIN);
+@@ -421,7 +420,7 @@
+       isOutlier: false,
+       dataSources: {
+         temperatureDifference: { value: temperatureDifference, source: 'device' },
+-        ambientTemperature: { value: ambientTemp, source: data.ambientTemperature ? 'device' : 'estimated' },
++        ambientTemperature: { value: ambientTemp, source: this.isMeasuredTemperature(data.ambientTemperature) ? 'device' : 'estimated' },
+         compressorFrequency: { value: compressorFreq, source: data.compressorFrequency ? 'device' : 'estimated' },
+       },
+     };
+@@ -436,36 +435,33 @@
+ 
+     if (tempDiff <= 1) {
+       // Very low temperature difference suggests system issues or low load
+-      return 1.8 + Math.random() * 0.4; // 1.8-2.2
++      return 2.0;
+     }
+ 
+     if (tempDiff <= 3) {
+       // Low temperature difference - system running efficiently at low load
+-      return 2.2 + (tempDiff - 1) * 0.25 + (Math.random() - 0.5) * 0.3; // 2.2-2.9 with variation
++      return 2.2 + (tempDiff - 1) * 0.25; // 2.2-2.7
+     }
+ 
+     if (tempDiff <= 6) {
+       // Moderate temperature difference - normal operation
+-      const baseCOP = 2.7 + (tempDiff - 3) * 0.2;
+-      return baseCOP + (Math.random() - 0.5) * 0.4; // Add realistic variation
++      return 2.7 + (tempDiff - 3) * 0.2;
+     }
+ 
+     if (tempDiff <= 10) {
+       // Higher temperature difference - higher load operation
+-      const baseCOP = 3.3 + (tempDiff - 6) * 0.15;
+-      return baseCOP + (Math.random() - 0.5) * 0.3;
++      return 3.3 + (tempDiff - 6) * 0.15;
+     }
+ 
+     if (tempDiff <= 15) {
+       // High temperature difference - near maximum load
+-      const baseCOP = 3.9 + (tempDiff - 10) * 0.08;
+-      return baseCOP + (Math.random() - 0.5) * 0.25;
++      return 3.9 + (tempDiff - 10) * 0.08;
+     }
+ 
+     // Very high temperature difference - maximum load with decreasing efficiency
+     const maxCOP = 4.3;
+     const efficiencyPenalty = Math.max(0, (tempDiff - 15) * 0.05);
+-    return Math.max(3.5, maxCOP - efficiencyPenalty + (Math.random() - 0.5) * 0.2);
++    return Math.max(3.5, maxCOP - efficiencyPenalty);
+   }
+ 
+   /**
+@@ -541,31 +537,6 @@
+   }
+ 
+   /**
+-   * Calculate environmental variation factors
+-   * Add realistic variations based on unmeasured factors
+-   */
+-  private static calculateEnvironmentalVariation(tempDiff: number, ambientTemp: number): number {
+-    // Base variation increases with less certain operating conditions
+-    const baseVariation = 0.08; // ±8% base variation
+-
+-    // More variation in extreme conditions
+-    let variationRange = baseVariation;
+-    if (ambientTemp < 0 || ambientTemp > 25) {
+-      variationRange *= 1.3; // Higher uncertainty in extreme weather
+-    }
+-    if (tempDiff < 2 || tempDiff > 12) {
+-      variationRange *= 1.2; // Higher uncertainty at extreme loads
+-    }
+-
+-    // Generate realistic variation (normal distribution approximation)
+-    const variation1 = (Math.random() - 0.5) * 2; // -1 to 1
+-    const variation2 = (Math.random() - 0.5) * 2; // -1 to 1
+-    const normalVariation = (variation1 + variation2) / 2; // Approximate normal distribution
+-
+-    return 1.0 + normalVariation * variationRange;
+-  }
+-
+-  /**
+    * Method 4: Refrigerant Circuit Analysis (New - High Accuracy without External Power)
+    * Uses thermodynamic cycle analysis with pressure/temperature relationships
+    * COP = (H_discharge - H_suction) / W_compressor_theoretical
+@@ -1029,6 +1000,13 @@
+   }
+ 
+   /**
++   * Check if a temperature was measured; unlike the values above, 0 °C and below are normal outdoors
++   */
++  private static isMeasuredTemperature(value: number | null | undefined): boolean {
++    return typeof value === 'number' && Number.isFinite(value);
++  }
++
++  /**
+    * Generate diagnostic information about why COP calculation failed
+    */
+   private static generateDiagnosticInfo(data: COPDataSources): {
+@@ -1047,7 +1025,7 @@
+     const hasWaterFlow = this.isValidValue(data.waterFlowRate);
+     const hasTemperatureDifference = this.isValidValue(data.inletTemperature) && this.isValidValue(data.outletTemperature);
+     const hasCompressorData = this.isValidValue(data.compressorFrequency);
+-    const hasAmbientTemp = this.isValidValue(data.ambientTemperature);
++    const hasAmbientTemp = this.isMeasuredTemperature(data.ambientTemperature);
+     const hasRefrigerantData = this.isValidValue(data.highPressureTemperature) && this.isValidValue(data.lowPressureTemperature);
+ 
+     // Determine primary issue
+--- a/lib/shared/services/rolling-cop-calculator.ts
++++ b/lib/shared/services/rolling-cop-calculator.ts
+@@ -11,6 +11,8 @@
+  * and standstill do not.
+  */
+ 
++import { MAX_PLAUSIBLE_THERMAL_KW, mayBeCooling } from '../water-heat';
++
+ const MS_PER_HOUR = 60 * 60 * 1000;
+ const HOURS_PER_DAY = 24;
+ const MONTH_HOURS = 30 * HOURS_PER_DAY;
+@@ -22,8 +24,6 @@
+ const MIN_RECORDED_MONTH_MS = 14 * HOURS_PER_DAY * MS_PER_HOUR;
+ /** Measured totals are used from this share of the compressor time; below it the estimates count. */
+ const MIN_MEASURED_SHARE = 0.5;
+-/** No supported heat pump exchanges this much heat: a larger value is a misread sensor. */
+-const MAX_PLAUSIBLE_THERMAL_W = 40000;
+ const TREND_SENSITIVITY = 0.15;
+ const MIN_TREND_HOURS = 3;
+ 
+@@ -102,12 +102,11 @@
+   const electricalPower = result.method === 'power_module'
+     ? result.calculationDetails?.calculatedPower : inputs.electricalPower;
+   if (thermalOutput === undefined || electricalPower === undefined || !(electricalPower > 0)
+-    || !(Math.abs(thermalOutput) <= MAX_PLAUSIBLE_THERMAL_W)) return null;
++    || !(Math.abs(thermalOutput) <= MAX_PLAUSIBLE_THERMAL_KW * 1000)) return null;
+ 
+   if (result.isOutlier && result.cop > 1) return null; // Above the maximum: impossible, so a sensor error
+   if (result.isOutlier || result.cop < 0) { // Outlier detection can be switched off
+-    const canCool = inputs.systemMode === undefined || /cool|cold|auto/i.test(inputs.systemMode);
+-    if (canCool && !inputs.isDefrosting) return null;
++    if (mayBeCooling(inputs.systemMode) && !inputs.isDefrosting) return null;
+   }
+   return { thermalOutput, electricalPower };
+ }
+@@ -175,19 +174,19 @@
+ 
+   /** COP over the last 24 hours, or null when the compressor hardly ran. */
+   public getDailyCOP(): RollingCOPResult | null {
+-    return averageOf(this.hoursInWindow(HOURS_PER_DAY), MIN_RUNTIME_SECONDS);
++    return this.averageOver(HOURS_PER_DAY);
+   }
+ 
+   /** COP over the last 7 days, or null in the first 3 days. */
+   public getWeeklyCOP(): RollingCOPResult | null {
+     if (this.recordedMs() < MIN_RECORDED_WEEK_MS) return null;
+-    return averageOf(this.hoursInWindow(7 * HOURS_PER_DAY), MIN_RUNTIME_SECONDS);
++    return this.averageOver(7 * HOURS_PER_DAY);
+   }
+ 
+   /** COP over the last 30 days, or null in the first 14 days. */
+   public getMonthlyCOP(): RollingCOPResult | null {
+     if (this.recordedMs() < MIN_RECORDED_MONTH_MS) return null;
+-    return averageOf(this.hoursInWindow(MONTH_HOURS), MIN_RUNTIME_SECONDS);
++    return this.averageOver(MONTH_HOURS);
+   }
+ 
+   /**
+@@ -239,7 +238,7 @@
+     };
+   }
+ 
+-  /** Restore stored totals. The separate COP values of versions before 3.17.0 hold no usable totals. */
++  /** Restore stored totals. The separate COP values of versions before 3.18.0 hold no usable totals. */
+   public importData(data: unknown): void {
+     const stored = data as Partial<RollingCOPData> | null | undefined;
+     if (stored?.version !== 2 || !Array.isArray(stored.hours)) return;
+@@ -278,15 +277,13 @@
+     }, { trend });
+   }
+ 
+-  /** Fire the daily and monthly flow cards when the average changed by 0.2 or more. */
++  /** Fire the daily and monthly flow cards when the average changed by 0.2 or more since the last time they fired. */
+   public checkAndTriggerCOPChanges(dailyCOP?: number, monthlyCOP?: number): void {
+     if (dailyCOP !== undefined && dailyCOP > 0) {
+-      this.triggerCOPChange('daily', this.lastDailyCOP, dailyCOP);
+-      this.lastDailyCOP = dailyCOP;
++      this.lastDailyCOP = this.triggerCOPChange('daily', this.lastDailyCOP, dailyCOP);
+     }
+     if (monthlyCOP !== undefined && monthlyCOP > 0) {
+-      this.triggerCOPChange('monthly', this.lastMonthlyCOP, monthlyCOP);
+-      this.lastMonthlyCOP = monthlyCOP;
++      this.lastMonthlyCOP = this.triggerCOPChange('monthly', this.lastMonthlyCOP, monthlyCOP);
+     }
+   }
+ 
+@@ -295,10 +292,12 @@
+     this.previous = null;
+   }
+ 
+-  private triggerCOPChange(period: 'daily' | 'monthly', previous: number, current: number): void {
++  /** Returns the average to compare the next one with: that of the last trigger, so that a slow change adds up. */
++  private triggerCOPChange(period: 'daily' | 'monthly', previous: number, current: number): number {
+     // The calculator reports COP to two decimals. Compare at that precision, including exactly 0.20.
+     const change = Math.round((current - previous) * 100) / 100;
+-    if (previous <= 0 || Math.abs(change) < 0.2) return;
++    if (previous <= 0) return current;
++    if (Math.abs(change) < 0.2) return previous;
+     this.trigger(`${period}_cop_efficiency_changed`, {
+       [`current_${period}_cop`]: current,
+       [`previous_${period}_cop`]: previous,
+@@ -307,6 +306,7 @@
+       condition: change > 0 ? 'above' : 'below',
+       cop_value: current,
+     });
++    return current;
+   }
+ 
+   private trigger(card: string, tokens: Record<string, unknown>, state: Record<string, unknown>): void {
+@@ -330,6 +330,28 @@
+     return totals;
+   }
+ 
++  /**
++   * Average over a period that ends now. It starts within a clock hour: that hour counts for the part that is
++   * still in the period. Its runtime counts in full for the minimum, so a run does not leave too early.
++   */
++  private averageOver(window: number): RollingCOPResult | null {
++    const now = Date.now();
++    const recent = this.hoursInWindow(window);
++    const oldest = this.hours.find((entry) => entry.hour === Math.floor(now / MS_PER_HOUR) - window);
++    if (!oldest) return averageOf(recent, MIN_RUNTIME_SECONDS);
++    if (!averageOf([oldest, ...recent], MIN_RUNTIME_SECONDS)) return null;
++
++    const share = 1 - (now % MS_PER_HOUR) / MS_PER_HOUR;
++    return averageOf([{
++      hour: oldest.hour,
++      heatWh: oldest.heatWh * share,
++      electricityWh: oldest.electricityWh * share,
++      measuredSeconds: oldest.measuredSeconds * share,
++      estimatedSeconds: oldest.estimatedSeconds * share,
++      estimatedCOPSeconds: oldest.estimatedCOPSeconds * share,
++    }, ...recent], 0);
++  }
++
+   /** The current clock hour and the ones before it. */
+   private hoursInWindow(window: number): HourTotals[] {
+     const current = Math.floor(Date.now() / MS_PER_HOUR);
+@@ -338,7 +360,7 @@
+ 
+   private removeOldHours(): void {
+     const oldest = Math.floor(Date.now() / MS_PER_HOUR) - MONTH_HOURS;
+-    this.hours = this.hours.filter((entry) => entry.hour > oldest);
++    this.hours = this.hours.filter((entry) => entry.hour >= oldest);
+   }
+ 
+   private recordedMs(): number {
+--- a/lib/shared/water-heat.ts
++++ b/lib/shared/water-heat.ts
+@@ -0,0 +1,93 @@
++/**
++ * Heat output on the water side (v3.19.0), for the sensor, live monitoring and the widget of all drivers, and the
++ * meter that adds it up to the total delivered heat.
++ *
++ * @module lib/shared/water-heat
++ */
++
++/** Water: 4.186 kJ/(kg·K), 1 kg per litre, per minute */
++const THERMAL_POWER_FACTOR_KW_PER_LPM_PER_C = 0.0698;
++
++/** No supported heat pump exchanges this much heat: a larger value is a misread sensor. */
++export const MAX_PLAUSIBLE_THERMAL_KW = 40;
++
++export const THERMAL_POWER = 'adlar_thermal_power';
++
++/** Whether the heat pump may be cooling, going by its mode; an unknown mode may be. */
++export function mayBeCooling(systemMode: string | undefined): boolean {
++  return systemMode === undefined || /cool|cold|auto/i.test(systemMode);
++}
++
++/**
++ * Heat output in kW, also while cooling; null without a flow or temperature difference, or when the value is
++ * impossibly high. Water that comes back colder in a mode that cannot cool, as just after a start, is not heat: 0.
++ *
++ * @param exchanging compressor on and not defrosting; otherwise ΔT does not represent delivered heat
++ * @param systemMode name or ID of the mode
++ */
++export function thermalPowerKw(
++  flowLpm: number | null, deltaTC: number | null, exchanging: boolean, systemMode: string | undefined,
++): number | null {
++  if (flowLpm === null || deltaTC === null) return null;
++  if (!exchanging) return 0;
++  const power = Math.abs(flowLpm * deltaTC * THERMAL_POWER_FACTOR_KW_PER_LPM_PER_C);
++  if (!(power <= MAX_PLAUSIBLE_THERMAL_KW)) return null;
++  return deltaTC < 0 && !mayBeCooling(systemMode) ? 0 : power;
++}
++
++/** Value of the sensor: a heat pump that stands still delivers no heat, whatever is measured. */
++export function thermalPowerSensorValue(
++  data: { waterFlowRate?: number; inletTemperature?: number; outletTemperature?: number; systemMode?: string },
++  exchanging: boolean,
++): number | null {
++  if (!exchanging) return 0;
++  const { waterFlowRate: flow, inletTemperature: inlet, outletTemperature: outlet } = data;
++  const deltaT = inlet === undefined || outlet === undefined ? null : outlet - inlet;
++  const power = thermalPowerKw(flow ?? null, deltaT, true, data.systemMode);
++  return power === null ? null : Math.round(power * 10) / 10;
++}
++
++/**
++ * Heat to the water in W for the total delivered heat; negative while defrosting and just after a start, when the
++ * water gives off heat. Null when nothing must count: standstill, cooling, or a missing or impossible value.
++ *
++ * Needs no electricity measurement and does not depend on the COP or its settings.
++ */
++export function heatToWaterW(
++  data: {
++    waterFlowRate?: number; inletTemperature?: number; outletTemperature?: number;
++    isDefrosting?: boolean; systemMode?: string;
++  },
++  compressorOn: boolean,
++): number | null {
++  const { waterFlowRate: flow, inletTemperature: inlet, outletTemperature: outlet } = data;
++  if (!compressorOn || flow === undefined || inlet === undefined || outlet === undefined) return null;
++  const power = flow * (outlet - inlet) * THERMAL_POWER_FACTOR_KW_PER_LPM_PER_C;
++  if (!(Math.abs(power) <= MAX_PLAUSIBLE_THERMAL_KW)) return null;
++  if (power < 0 && !data.isDefrosting && mayBeCooling(data.systemMode)) return null;
++  return power * 1000;
++}
++
++const MS_PER_HOUR = 60 * 60 * 1000;
++const DEFAULT_MAX_GAP_MS = 60 * 1000;
++
++/** Adds up heat output over time. */
++export class HeatMeter {
++  private previous: { timestamp: number; heatW: number } | null = null;
++  private readonly onHeat: (heatWh: number) => void;
++
++  /** @param onHeat heat since the previous measurement in Wh; negative while defrosting */
++  constructor(onHeat: (heatWh: number) => void) {
++    this.onHeat = onHeat;
++  }
++
++  /** The previous measurement counts for the time since then, up to maxGapMs. Null: nothing counts from now on. */
++  measure(heatW: number | null, maxGapMs: number = DEFAULT_MAX_GAP_MS): void {
++    const now = Date.now();
++    const { previous } = this;
++    this.previous = heatW === null ? null : { timestamp: now, heatW };
++    if (!previous) return;
++    const elapsed = Math.min(now - previous.timestamp, maxGapMs);
++    if (elapsed > 0) this.onHeat((previous.heatW * elapsed) / MS_PER_HOUR);
++  }
++}

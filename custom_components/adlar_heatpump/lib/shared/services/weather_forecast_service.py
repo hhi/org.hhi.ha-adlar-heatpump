@@ -7,7 +7,7 @@ convectie over de verdamper) en voor ontdooien (geleerd, of een statisch vochtmo
 from __future__ import annotations
 
 import math
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
 from typing import Any
 
@@ -85,9 +85,12 @@ class WeatherForecastService:
             self._update_interval = None
             self._logger("WeatherForecastService: Stopped updates")
 
-    async def update_forecast(self) -> dict | None:
-        """Verwachting ophalen; bij een fout de laatste (hoogstens 6 uur oud) of None."""
-        settings = self._device.get_settings()
+    async def update_forecast(self, settings: Mapping[str, Any] | None = None) -> dict | None:
+        """Verwachting ophalen; bij een fout de laatste (hoogstens 6 uur oud) of None.
+
+        ``settings`` zijn de nieuwe instellingen tijdens on_settings; Homey bewaart ze pas daarna."""
+        if settings is None:
+            settings = self._device.get_settings()
         lat = settings.get("forecast_location_lat")
         lon = settings.get("forecast_location_lon")
         lat = self.DEFAULT_LAT if lat is None else lat

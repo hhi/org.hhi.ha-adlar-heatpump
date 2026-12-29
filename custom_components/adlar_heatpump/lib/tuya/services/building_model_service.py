@@ -807,6 +807,8 @@ class BuildingModelService:
             profile = pick("buildingProfile", "building_profile", "average")
             dynamic = pick("enableDynamicPInt", "enable_dynamic_pint", True)
             forgetting = pick("forgettingFactor", "building_model_forgetting_factor", 0.999)
+            # De geleerde afgiftevertraging hoort bij het model dat gewist wordt
+            await self._emitter_delay.reset()
             self._learner = BuildingModelLearner({
                 "forgettingFactor": forgetting, "initialCovariance": 100, "minSamplesForConfidence": _MIN_SAMPLES,
                 "buildingProfile": profile, "enableDynamicPInt": dynamic,

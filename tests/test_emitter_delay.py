@@ -6,6 +6,8 @@ import json
 import math
 from datetime import UTC, datetime
 
+import pytest
+
 from custom_components.adlar_heatpump.lib.shared.adaptive.building_model_learner import BuildingModelLearner
 from custom_components.adlar_heatpump.lib.shared.adaptive.emitter_delay import (
     EmitterDelayEstimator,
@@ -30,8 +32,8 @@ def sample(k: int, p_heating: float) -> dict:
             "solarRadiation": 0, "deltaTPerHour": 0}
 
 
-def house(days: float, lag_min: float) -> list[dict]:
-    return emitter_house(T0, days, lag_min)
+def house(days: float, lag_min: float, seed: int = 7) -> list[dict]:
+    return emitter_house(T0, days, lag_min, seed)
 
 
 # ── D1: filter in de learner ──
@@ -151,16 +153,81 @@ def test_d3_an_interrupted_hour_is_not_stored():
     assert est.get_diagnostics()["usableHours"] == 1
 
 
-def test_d5_a_new_start_value_drops_the_learned_delay_and_keeps_the_hours():
+def give_residuals(monkeypatch, residuals: dict[int, float]) -> None:
+    """De uren zijn echt, de restfout per kandidaat is gegeven: alleen de keuze wordt getoetst."""
+    monkeypatch.setattr(EmitterDelayEstimator, "_fit_residual", staticmethod(
+        lambda _rows, i: residuals.get(EmitterDelayEstimator.CANDIDATES[i], 2)))
+
+
+def test_d3_a_start_value_that_fits_equally_well_stays(monkeypatch):
+    give_residuals(monkeypatch, {0: 1, 15: 1, 30: 1.001, 45: 1.001})
+    est = EmitterDelayEstimator(30)
+    for s in house(4, 30):
+        est.add_sample(s)
+    assert est.get_delay_minutes() == 30
+    assert est.get_source() == "start"
+    assert est.get_diagnostics()["lastEvaluation"]["reason"] == "kept"
+
+
+def test_d3_a_start_value_between_two_candidates_is_judged_by_the_closest_one(monkeypatch):
+    give_residuals(monkeypatch, {60: 1, 90: 1})
+    est = EmitterDelayEstimator(100)
+    for s in house(4, 30):
+        est.add_sample(s)
+    assert est.get_delay_minutes() == 100
+
+
+def test_d3_0_minutes_is_never_chosen_not_even_as_the_best_fit(monkeypatch):
+    give_residuals(monkeypatch, {0: 0.5, 15: 1})
+    est = EmitterDelayEstimator(60)
+    for s in house(4, 30):
+        est.add_sample(s)
+    assert est.get_delay_minutes() == 15
+    assert est.get_source() == "learned"
+    assert est.get_diagnostics()["lastEvaluation"]["sseZero"] == 0.5
+
+
+@pytest.mark.parametrize("seed", [1, 2, 3, 4, 5, 6])
+def test_d3_a_house_with_a_short_delay_never_ends_at_0_minutes(seed):
+    est = EmitterDelayEstimator(30)
+    for s in house(5, 15, seed):
+        est.add_sample(s)
+        assert est.get_delay_minutes() >= 15
+
+
+def test_d5_a_new_start_value_is_judged_right_away_without_a_jump_back():
     est = EmitterDelayEstimator(60)
     for s in house(7, 150):
         est.add_sample(s)
     hours = est.get_diagnostics()["usableHours"]
     assert est.get_source() == "learned"
-    est.set_start_minutes(240)
-    assert est.get_source() == "start"
-    assert est.get_delay_minutes() == 240
+    est.set_start_minutes(30)
+    assert 120 <= est.get_delay_minutes() <= 180
+    assert est.get_source() == "learned"
+    assert est.get_diagnostics()["startMinutes"] == 30
     assert est.get_diagnostics()["usableHours"] == hours
+
+
+def test_d5_with_too_few_hours_a_new_start_value_applies():
+    est = EmitterDelayEstimator(60)
+    for s in house(2, 150):
+        est.add_sample(s)
+    assert est.set_start_minutes(240) is True
+    assert est.get_delay_minutes() == 240
+    assert est.get_source() == "start"
+
+
+def test_d3_a_stored_delay_of_0_minutes_is_judged_again_after_the_update():
+    est = EmitterDelayEstimator(30)
+    for s in house(5, 30):
+        est.add_sample(s)
+    stored = json.loads(json.dumps({**est.get_state(), "learnedMinutes": 0}))
+    again = EmitterDelayEstimator(30)
+    assert again.restore_state(stored) is True
+    assert again.get_delay_minutes() >= 15
+    few = EmitterDelayEstimator(30)
+    assert few.restore_state({**stored, "rows": stored["rows"][-10:]}) is True
+    assert few.get_delay_minutes() == 30
 
 
 def test_d3_state_survives_a_save_and_restore_and_a_corrupt_state_is_ignored():

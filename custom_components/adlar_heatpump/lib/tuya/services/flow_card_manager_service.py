@@ -43,12 +43,14 @@ Args = dict[str, Any]
 
 
 class TuyaExternalDataActions(ExternalDataActions):
-    """De invoerhandlers van Tuya: ontdooien is DPS 33, en het tijdstip van ontvangst wordt niet bijgehouden."""
+    """De invoerhandlers van Tuya: ontdooien is DPS 33, en alleen het debiet houdt hier een tijdstip van ontvangst bij."""
 
     DEFROST_CAPABILITY = "adlar_state_defrost_state"
 
     def _register_received(self, capability: str) -> None:
-        pass
+        """Vermogen en buitentemperatuur hebben hun eigen tijdstip van ontvangst."""
+        if capability == "adlar_external_flow":
+            self._device.register_external_flow_received()
 
 
 def _js_default(value: Any, default: Any) -> Any:

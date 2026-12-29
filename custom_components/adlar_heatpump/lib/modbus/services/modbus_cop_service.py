@@ -66,13 +66,11 @@ class ModbusCOPService:
     scop_supported_methods: frozenset[str] = SCOP_SUPPORTED_METHODS
 
     def __init__(self, *, device: Any, is_external_capability_fresh: Callable[[str], bool] | None = None,
-                 logger: Callable[..., None] | None = None,
-                 on_heat: Callable[[float], None] | None = None) -> None:
+                 logger: Callable[..., None] | None = None) -> None:
         self.device = device
         self._is_external_capability_fresh = is_external_capability_fresh or (lambda _cap: True)
         self._logger = logger or (lambda *args: None)
-        self.rolling_cop = RollingCOPCalculator({"logger": self._logger, "device": _RollingDevice(self),
-                                                 "onHeat": on_heat})
+        self.rolling_cop = RollingCOPCalculator({"logger": self._logger, "device": _RollingDevice(self)})
         self.scop_calc = self.scop_calculator_class(device)
         self._last_capability_update_ms = 0
         self._last_scop_measurement_ms = 0
@@ -214,15 +212,16 @@ class ModbusCOPService:
 
     def _add_scop_measurement(self, result: dict, data: dict, snap: Any) -> None:
         now = node_compat.now_ms()
-        if result["method"] not in self.scop_supported_methods \
+        ambient = data.get("ambientTemperature")
+        # SCOP deelt elke dag in bij een buitentemperatuur: zonder die temperatuur valt er niets in te delen
+        if ambient is None or result["method"] not in self.scop_supported_methods \
                 or now - self._last_scop_measurement_ms < SCOP_MEASUREMENT_INTERVAL_MS:
             return
         self._last_scop_measurement_ms = now
-        ambient = data.get("ambientTemperature")
         freq = _sensor(snap, "compRunningFreq")
         if self.scop_calc.add_cop_measurement({
             "cop": result["cop"], "method": result["method"], "timestamp": now,
-            "ambientTemperature": 0 if ambient is None else ambient,
+            "ambientTemperature": ambient,
             "loadRatio": min(1, (0 if freq is None else freq) / 60), "confidence": result["confidence"],
         }):
             self._save_in_background(rolling=False, scop=True)

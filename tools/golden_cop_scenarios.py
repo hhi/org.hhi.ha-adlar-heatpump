@@ -4,6 +4,7 @@ Daarna: TZ=UTC node --import ./tools/ts_register.mjs tools/golden_cop.ts → tes
 """
 from __future__ import annotations
 
+import itertools
 import json
 from datetime import UTC, datetime
 from pathlib import Path
@@ -148,7 +149,29 @@ scop_measurements.append({"cop": 3, "method": "direct_thermal", "timestamp": ms(
 scop_measurements.append({"cop": 3, "method": "direct_thermal", "timestamp": ms(2020, 12, 1, 12),
                           "ambientTemperature": 5, "loadRatio": 0.5, "confidence": "high"})
 
+# Elke methode met elke meting (en elk paar metingen) die ontbreekt: een vaste methode rekent dan toch
+FULL = {
+    "electricalPower": 1500, "waterFlowRate": 18, "inletTemperature": 30, "outletTemperature": 35,
+    "ambientTemperature": 7, "compressorFrequency": 45, "fanMotorFrequency": 40, "highPressureTemperature": 42,
+    "lowPressureTemperature": 2, "suctionTemperature": 5, "dischargeTemperature": 70, "eevPulseSteps": 250,
+    "eviPulseSteps": 120, "powerModuleType": 1, "internalPower": 1400, "isDefrosting": False, "systemMode": "heating",
+}
+missing_cases = [
+    [method, list(missing)]
+    for method in ("auto", "direct_thermal", "carnot_estimation", "temperature_difference", "refrigerant_circuit",
+                   "valve_correlation", "power_module", "power_estimation")
+    for count in range(3) for missing in itertools.combinations(FULL, count)
+]
+# Wat Tuya aanlevert: zonder koudemiddel, kleppen, ventilator en vermogensmodule
+TUYA_MISSING = [key for key in FULL if key not in (
+    "electricalPower", "waterFlowRate", "inletTemperature", "outletTemperature", "ambientTemperature",
+    "compressorFrequency", "isDefrosting", "systemMode")]
+missing_cases += [[method, [*TUYA_MISSING, *extra]] for method in dict.fromkeys(m for m, _ in missing_cases)
+                  for extra in ([], ["electricalPower"], ["waterFlowRate"], ["outletTemperature"])]
+
 data = {
+    "missingData": FULL,
+    "missingCases": missing_cases,
     "copCases": cop_cases,
     "sampleCases": sample_cases,
     "rolling": {"start": rolling_start, "samples": rolling_samples, "checkEvery": 29},

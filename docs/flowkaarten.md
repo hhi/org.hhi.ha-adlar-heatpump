@@ -84,9 +84,13 @@ triggers:
 actions:
   - action: persistent_notification.create
     data:
-      title: "Gebouwinzicht: {{ trigger.tokens.category }}"
+      title: >-
+        Gebouwinzicht: {{ {'insulation_performance': 'isolatie', 'pre_heating': 'voorverwarmen',
+        'thermal_storage': 'warmteopslag'}.get(trigger.tokens.category, trigger.tokens.category) }}
       message: "{{ trigger.tokens.insight }} {{ trigger.tokens.recommendation }}"
 ```
+
+`insight` zegt wat er gevonden is, `recommendation` wat je ermee kunt.
 
 Het `device_id` vult de editor zelf in. Wil je de YAML zien of overnemen, maak de trigger dan in de editor en kies
 *⋮ → Bewerken in YAML*.

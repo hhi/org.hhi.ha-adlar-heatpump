@@ -73,7 +73,9 @@ class FakeTuyaDevice:
             return None
         if payload.startswith(H.PROTOCOL_VERSION_BYTES_33):
             payload = payload[len(H.PROTOCOL_33_HEADER):]
-        return json.loads(self._cipher.decrypt(payload, False, decode_text=False))
+        # De hartslag van tuyapi is versleutelde lege tekst
+        text = self._cipher.decrypt(payload, False, decode_text=False)
+        return json.loads(text) if text else None
 
     def _status_payload(self, dps: dict[str, Any]) -> bytes:
         return self._encrypt({"devId": DEVICE_ID, "dps": dps, "t": int(time.time())}, with_header=True)

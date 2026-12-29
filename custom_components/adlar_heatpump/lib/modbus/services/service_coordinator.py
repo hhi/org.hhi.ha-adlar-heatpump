@@ -31,6 +31,7 @@ from ..protocol.modbus_tcp_service import (
     RegisterChangeEntry,
     RegisterChangeLogMode,
 )
+from ..protocol.timeout_watch import TimeoutWatch
 from ..protocol.watched_registers import ADLAR2_WATCHED_BASELINE_STORE_KEY
 from ..protocol.parameter_bank_service import ParameterBankRange
 from ...shared.adaptive.positional_pi_controller import diy_curve_to_app_curve
@@ -94,6 +95,7 @@ class ServiceCoordinator:
         self._degraded_since_timer: Any = None
         self._last_error_context: str | None = None
         self._error_count_by_context: dict[str, int] = {}
+        self._timeout_watch = TimeoutWatch()
         self._latest_snapshot: DataSnapshot | None = None
         self._diy_polled = False  # de medium-groep (DIY-curve L27–L29) is sinds de start gelezen
 
@@ -376,9 +378,11 @@ class ServiceCoordinator:
             self._defrost_started_at = None
             self._record_defrost24h(duration_sec)
             ambient = snapshot.sensors.get("ambientT1")
-            outdoor_temp = ambient.value if ambient is not None and ambient.value is not None else 0
-            node_compat.spawn(self.adaptive_control.on_defrost_complete(outdoor_temp, duration_sec),
-                              lambda err: self.logger("ServiceCoordinator: onDefrostComplete failed", err))
+            outdoor_temp = ambient.value if ambient is not None and ambient.value is not None \
+                else self.device.get_outdoor_temperature_with_fallback()
+            if outdoor_temp is not None:  # zonder buitentemperatuur valt er niets van deze ontdooiing te leren
+                node_compat.spawn(self.adaptive_control.on_defrost_complete(outdoor_temp, duration_sec),
+                                  lambda err: self.logger("ServiceCoordinator: onDefrostComplete failed", err))
         self._prev_defrosting = defrosting
 
         # Diagnostics aan de snapshot toevoegen voordat die doorgaat
@@ -464,6 +468,9 @@ class ServiceCoordinator:
         if isinstance(err, ModbusResponseMismatchError) or (isinstance(err, ModbusBlockError)
                                                               and err.code == "mismatch"):
             self.warn(f"ServiceCoordinator: Modbus response rejected [{context}]:", str(err))
+        elif (isinstance(err, ModbusBlockError) and err.code == "timeout"
+              and self._timeout_watch.missed(err.block_start, now_ms())):
+            self.warn(f"{self.device.get_name()}: {self._timeout_watch.message(self._homey.get_language())}")
 
         # Foutindeling en tellers
         self._last_error_context = context
@@ -647,13 +654,11 @@ class ServiceCoordinator:
                 try:
                     await self.adaptive_control.get_building_model_service().soft_reset(new_profile)
                     self.logger("ServiceCoordinator: Building model soft-reset for new profile:", new_profile)
-                    if self.building_insights:
-                        # Een verouderd advies "wijzig naar X" vervangen door de controle van het nieuwe profiel
-                        await self.building_insights.evaluate_insights()
-                        self.logger("ServiceCoordinator: Building insights re-evaluated after profile change")
                 except Exception as err:  # noqa: BLE001
                     self.logger("ServiceCoordinator: Building model soft-reset failed (non-critical)", err)
         if self.building_insights:
+            # Beoordeelt opnieuw zodra de instellingen bewaard zijn: een verouderd advies "wijzig naar X" maakt dan plaats
+            # voor de controle van het nieuwe profiel
             try:
                 await self.building_insights.on_settings_changed(new_settings)
             except Exception as err:  # noqa: BLE001

@@ -762,17 +762,17 @@ async def test_daily_and_monthly_cop_cards_fire_and_filter():
     calculator = RollingCOPCalculator({"device": SimpleNamespace(trigger_flow_card=trigger_flow_card)})
     calculator.check_and_trigger_cop_changes(2.9)       # eerste dagwaarde, maand nog onbekend
     calculator.check_and_trigger_cop_changes(3.0, 3.0) # +0,1 en eerste maandwaarde
-    calculator.check_and_trigger_cop_changes(3.2)       # +0,20 op twee decimalen
+    calculator.check_and_trigger_cop_changes(3.1)       # +0,20 op twee decimalen sinds 2,9
     calculator.check_and_trigger_cop_changes(monthly_cop=2.8)
     for _ in range(5):
         await node_compat.asyncio.sleep(0)
     assert started == ["boven 3"]
     assert fired == [
-        {"current_daily_cop": 3.2, "previous_daily_cop": 3.0, "change": 0.2},
+        {"current_daily_cop": 3.1, "previous_daily_cop": 2.9, "change": 0.2},
         {"current_monthly_cop": 2.8, "previous_monthly_cop": 3.0, "change": -0.2},
     ]
     started.clear()
-    calculator.check_and_trigger_cop_changes(2.8, 3.0)   # −0,7 naar 2,8
+    calculator.check_and_trigger_cop_changes(2.8, 3.0)   # −0,3 naar 2,8
     for _ in range(5):
         await node_compat.asyncio.sleep(0)
     assert started == ["onder 3"]
