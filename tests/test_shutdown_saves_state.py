@@ -27,7 +27,7 @@ from .test_tuya_integration import tuya_entry
 fake = test_tuya_integration.fake
 _tuya = test_tuya_integration._tuya
 
-MEASUREMENT = {"timestamp": 1, "outdoorTemp": 6.4, "supplyTemp": 44, "cop": 4.02, "compressorFreq": 77}
+LEARNED_RUN = {"timestamp": 1500000, "outdoorTemp": 6.4, "setpoint": 44, "cop": 4.02, "minutes": 20}
 
 
 @pytest.fixture(autouse=True)
@@ -52,13 +52,17 @@ async def learn_and_stop(hass: HomeAssistant, entry, hass_storage, setpoint: str
     runtime = entry.runtime_data
     if runtime.init_task:
         await runtime.init_task
-    runtime.device.coordinator.get_adaptive_control().get_cop_optimizer().add_measurement(dict(MEASUREMENT))
+    optimizer = runtime.device.coordinator.get_adaptive_control().get_cop_optimizer()
+    optimizer.compressor_stopped(0)
+    for minute in range(5, 30, 5):
+        optimizer.add_measurement({"timestamp": minute * 60000, "outdoorTemp": 6.4, "setpoint": 44, "cop": 4.02})
+    optimizer.compressor_stopped(30 * 60000)
     await runtime.device.set_store_value("vlak_voor_het_stoppen", 1)
 
     await stop_home_assistant(hass)
 
     stored = hass_storage[f"{DOMAIN}.{entry.entry_id}"]["data"]
-    assert stored["cop_optimizer_state"]["history"] == [MEASUREMENT]
+    assert stored["cop_optimizer_state"]["history"] == [LEARNED_RUN]
     assert stored["vlak_voor_het_stoppen"] == 1
     assert hass_storage[values_store_key(entry.entry_id)]["data"]["target_temperature"] == 45
 
@@ -112,7 +116,7 @@ async def test_stopping_during_startup_leaves_the_saved_state_alone(
     monkeypatch.setattr(AdlarTuyaDevice, "on_uninit", on_uninit)
     entry = tuya_entry(fake, monkeypatch)
     key = f"{DOMAIN}.{entry.entry_id}"
-    saved = {"device_id": "x", "cop_optimizer_state": {"history": [MEASUREMENT], "optimalSettings": []}}
+    saved = {"device_id": "x", "cop_optimizer_state": {"history": [LEARNED_RUN], "optimalSettings": []}}
     hass_storage[key] = {"version": 1, "minor_version": 1, "key": key, "data": saved}
     entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry.entry_id)
@@ -120,5 +124,5 @@ async def test_stopping_during_startup_leaves_the_saved_state_alone(
     await stop_home_assistant(hass)
 
     assert uninit == []
-    assert hass_storage[key]["data"]["cop_optimizer_state"]["history"] == [MEASUREMENT]
+    assert hass_storage[key]["data"]["cop_optimizer_state"]["history"] == [LEARNED_RUN]
     entry.runtime_data.init_task.cancel()

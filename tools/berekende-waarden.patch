@@ -1,0 +1,1365 @@
+diff --color -ruN a/.homeycompose/capabilities/adlar_energy_cost_hourly.json b/.homeycompose/capabilities/adlar_energy_cost_hourly.json
+--- a/.homeycompose/capabilities/adlar_energy_cost_hourly.json
++++ b/.homeycompose/capabilities/adlar_energy_cost_hourly.json
+@@ -2,22 +2,22 @@
+   "id": "adlar_energy_cost_hourly",
+   "type": "number",
+   "title": {
+-    "en": "Hourly Energy Cost",
+-    "nl": "Uurlijkse Energiekosten",
+-    "de": "Stündliche Energiekosten",
+-    "fr": "Coût Énergétique Horaire"
++    "en": "Energy Cost This Hour",
++    "nl": "Energiekosten dit uur",
++    "de": "Energiekosten dieser Stunde",
++    "fr": "Coût énergétique de cette heure"
+   },
+   "units": {
+-    "en": "€/h",
+-    "nl": "€/u",
+-    "de": "€/h",
+-    "fr": "€/h"
++    "en": "€",
++    "nl": "€",
++    "de": "€",
++    "fr": "€"
+   },
+   "desc": {
+-    "en": "Current energy cost per hour (power × price)",
+-    "nl": "Huidige energiekosten per uur (vermogen × prijs)",
+-    "de": "Aktuelle Energiekosten pro Stunde (Leistung × Preis)",
+-    "fr": "Coût énergétique actuel par heure (puissance × prix)"
++    "en": "Cost of this hour so far",
++    "nl": "Kosten van dit uur tot nu toe",
++    "de": "Kosten dieser Stunde bis jetzt",
++    "fr": "Coût de cette heure jusqu'à présent"
+   },
+   "decimals": 4,
+   "getable": true,
+diff --color -ruN a/lib/modbus/adaptive/cop-optimizer.ts b/lib/modbus/adaptive/cop-optimizer.ts
+--- a/lib/modbus/adaptive/cop-optimizer.ts
++++ b/lib/modbus/adaptive/cop-optimizer.ts
+@@ -5,11 +5,16 @@
+  * between outdoor temperature, supply temperature, and actual COP achieved.
+  *
+  * Strategy:
+- * - Collect COP measurements with outdoor temp and supply temp
+- * - Build historical database grouped by outdoor temperature buckets
+- * - Find optimal supply temperature for each outdoor temperature
+- * - Recommend adjustments to improve COP
++ * - Combine the measurements of one compressor run into one COP (heat divided by electricity)
++ * - Group the runs by outdoor temperature and by the set water temperature
++ * - Find the set temperature with the best COP for each outdoor temperature
++ * - Recommend a lower set temperature when that was more efficient, never a higher one
+  *
++ * v3.19.2: whole runs instead of single measurements. The COP is low during the first minutes of a
++ * run, when the water is still cool, so single measurements made a high temperature look efficient.
++ * The runs are grouped by the set temperature, because that is what the advice changes; the measured
++ * supply temperature rises several degrees above it.
++ *
+  * Uses existing Adlar capabilities:
+  * - adlar_cop (real-time COP)
+  * - adlar_cop_daily (24-hour average)
+@@ -24,18 +29,43 @@
+ export interface COPDataPoint {
+   timestamp: number;
+   outdoorTemp: number;
+-  supplyTemp: number; // DPS 4 (target_temperature)
++  setpoint: number; // Set water temperature, the value the advice changes
++  supplyTemp?: number | null; // Measured; recognizes a hot water run
+   cop: number;
+-  compressorFreq: number;
++  electricPower?: number | null; // W; weighs the measurement within the run
+ }
+ 
++/** One compressor run, or a part of a run that lasts longer than MAX_RUN_MINUTES */
++export interface COPRun {
++  timestamp: number; // End of the run
++  outdoorTemp: number;
++  setpoint: number;
++  cop: number;
++  minutes: number;
++}
++
++interface OpenRun {
++  start: number;
++  last: number;
++  count: number;
++  outdoorSum: number;
++  setpointSum: number;
++  supplySum: number;
++  supplyCount: number;
++  heat: number;
++  electricity: number;
++  weighed: boolean; // Every measurement so far had an electric power
++  copSum: number;
++  complete: boolean; // The start was seen: standstill, or the end of the previous part, just before it
++}
++
+ export interface COPOptimizerConfig {
+   minAcceptableCOP: number; // 2.5
+   targetCOP: number; // 3.5
+   strategy: 'conservative' | 'balanced' | 'aggressive';
+   minSupplyTemp: number; // 25°C
+   maxSupplyTemp: number; // 55°C
+-  historySize: number; // 1000 data points
++  historySize: number; // Number of runs
+   logger?: (msg: string, ...args: unknown[]) => void;
+   onDiagnosticsUpdate?: (diagnosticsJson: string) => Promise<void>; // v2.6.1: callback for diagnostics capability
+ }
+@@ -57,7 +87,23 @@
+  */
+ export class COPOptimizer {
+   private config: COPOptimizerConfig;
+-  private history: COPDataPoint[] = [];
++  /** Shorter runs say little: the start weighs too heavily */
++  static readonly MIN_RUN_MINUTES = 20;
++  /** A longer run counts as several, so continuous operation is learned from as well */
++  static readonly MAX_RUN_MINUTES = 4 * 60;
++  /** With a longer gap between two measurements the run is incomplete and does not count */
++  static readonly MAX_GAP_MINUTES = 16;
++  /** Water this far above the set temperature is hot water, not heating */
++  static readonly HOT_WATER_MARGIN = 10;
++  /** Runs needed per outdoor temperature, and per set temperature, before they count */
++  static readonly MIN_RUNS = 5;
++  static readonly MEDIUM_CONFIDENCE_RUNS = 10;
++  static readonly HIGH_CONFIDENCE_RUNS = 20;
++
++  private history: COPRun[] = [];
++  private openRun: OpenRun | null = null;
++  /** Last moment at which the compressor was seen, running or standing still */
++  private lastSeen: number | null = null;
+   private logger: (msg: string, ...args: unknown[]) => void;
+ 
+   // Optimal settings lookup: outdoor temp → optimal supply temp
+@@ -69,30 +115,107 @@
+   }
+ 
+   /**
+-   * Add new COP measurement to history
++   * Add a measurement of a running compressor to the current run.
++   * @returns true when this completed a run (a part of a long run), so the caller knows to store the state
+    */
+-  public addMeasurement(dataPoint: COPDataPoint): void {
+-    this.history.push(dataPoint);
++  public addMeasurement(dataPoint: COPDataPoint): boolean {
++    const {
++      timestamp, outdoorTemp, setpoint, cop,
++    } = dataPoint;
++    if (![timestamp, outdoorTemp, setpoint, cop].every(Number.isFinite) || cop <= 0) return false;
+ 
+-    // Keep history size manageable
+-    if (this.history.length > this.config.historySize) {
+-      this.history.shift();
++    let run = this.openRun;
++    if (run && (timestamp <= run.last || timestamp - run.last > COPOptimizer.MAX_GAP_MINUTES * 60000)) {
++      this.logger('COPOptimizer: Gap in the measurements — run not used');
++      run = null;
+     }
++    const complete = this.lastSeen !== null && timestamp > this.lastSeen
++      && timestamp - this.lastSeen <= COPOptimizer.MAX_GAP_MINUTES * 60000;
++    this.lastSeen = timestamp;
++    if (!run) {
++      run = {
++        start: timestamp,
++        last: timestamp,
++        count: 0,
++        outdoorSum: 0,
++        setpointSum: 0,
++        supplySum: 0,
++        supplyCount: 0,
++        heat: 0,
++        electricity: 0,
++        weighed: true,
++        copSum: 0,
++        complete,
++      };
++      this.openRun = run;
++    }
+ 
+-    // Update optimal settings lookup
+-    this.updateOptimalSettings();
++    const power = dataPoint.electricPower;
++    if (typeof power === 'number' && Number.isFinite(power) && power > 0) {
++      run.heat += cop * power;
++      run.electricity += power;
++    } else {
++      run.weighed = false;
++    }
++    run.copSum += cop;
++    run.outdoorSum += outdoorTemp;
++    run.setpointSum += setpoint;
++    if (typeof dataPoint.supplyTemp === 'number' && Number.isFinite(dataPoint.supplyTemp)) {
++      run.supplySum += dataPoint.supplyTemp;
++      run.supplyCount++;
++    }
++    run.count++;
++    run.last = timestamp;
+ 
+-    // Log milestone
+-    if (this.history.length % 100 === 0) {
+-      this.logger(`COPOptimizer: Collected ${this.history.length} data points`);
++    return timestamp - run.start >= COPOptimizer.MAX_RUN_MINUTES * 60000 ? this.closeRun() : false;
++  }
++
++  /**
++   * The compressor stands still: the current run is complete.
++   * @returns true when the run counts, so the caller knows to store the state
++   */
++  public compressorStopped(timestamp: number): boolean {
++    this.lastSeen = timestamp;
++    const run = this.openRun;
++    if (!run) return false;
++    if (timestamp - run.last > COPOptimizer.MAX_GAP_MINUTES * 60000) {
++      this.logger('COPOptimizer: Gap in the measurements — run not used');
++      this.openRun = null;
++      return false;
+     }
++    return this.closeRun();
++  }
+ 
+-    // v2.6.1: Update diagnostics capability periodically (every 10 samples)
+-    if (this.history.length % 10 === 0 && this.config.onDiagnosticsUpdate) {
+-      this.updateDiagnosticsCapability().catch((error) => {
+-        this.logger(`COPOptimizer: Failed to update diagnostics capability: ${error}`);
+-      });
++  private closeRun(): boolean {
++    const run = this.openRun;
++    this.openRun = null;
++    if (!run || !run.complete) return false;
++    const minutes = (run.last - run.start) / 60000;
++    if (minutes < COPOptimizer.MIN_RUN_MINUTES) return false;
++    if (run.supplyCount > 0
++      && run.supplySum / run.supplyCount - run.setpointSum / run.count > COPOptimizer.HOT_WATER_MARGIN) {
++      this.logger('COPOptimizer: Hot water run — not used');
++      return false;
+     }
++
++    const round = (value: number, factor: number) => Math.round(value * factor) / factor;
++    this.history.push({
++      timestamp: run.last,
++      outdoorTemp: round(run.outdoorSum / run.count, 10),
++      setpoint: round(run.setpointSum / run.count, 10),
++      cop: round(run.weighed ? run.heat / run.electricity : run.copSum / run.count, 1000),
++      minutes: Math.round(minutes),
++    });
++    while (this.history.length > this.config.historySize) this.history.shift();
++
++    this.updateOptimalSettings();
++    this.logger(`COPOptimizer: Run ${this.history.length} added`, this.history[this.history.length - 1]);
++
++    // v2.6.1: show the learning status in the diagnostics capability
++    this.updateDiagnosticsCapability().catch((error) => {
++      this.logger(`COPOptimizer: Failed to update diagnostics capability: ${error}`);
++    });
++    return true;
+   }
+ 
+   /**
+@@ -124,53 +247,42 @@
+   }
+ 
+   /**
+-   * Update optimal supply temperature for each outdoor temperature bucket
++   * Find the set temperature with the best COP for each outdoor temperature (steps of 2 °C).
+    *
+-   * Groups historical data by outdoor temperature (±2°C buckets) and finds
+-   * the supply temperature that achieved the best average COP in each bucket.
++   * Both the outdoor temperature and the set temperature need MIN_RUNS runs, so one outlier decides nothing.
+    */
+   private updateOptimalSettings(): void {
+-    // Group by outdoor temperature (rounded to nearest 2°C)
+-    const grouped = new Map<number, COPDataPoint[]>();
+-
+-    this.history.forEach((point) => {
+-      const tempBucket = Math.round(point.outdoorTemp / 2) * 2;
+-      if (!grouped.has(tempBucket)) {
+-        grouped.set(tempBucket, []);
+-      }
+-      grouped.get(tempBucket)!.push(point);
+-    });
+-
+-    // For each temperature bucket, find supply temp with best average COP
+-    grouped.forEach((points, outdoorTemp) => {
+-      if (points.length < 5) return; // Need minimum samples
+-
+-      // Group by supply temp
+-      const bySupply = new Map<number, number[]>();
+-      points.forEach((p) => {
+-        const supplyBucket = Math.round(p.supplyTemp / 2) * 2;
+-        if (!bySupply.has(supplyBucket)) {
+-          bySupply.set(supplyBucket, []);
+-        }
+-        bySupply.get(supplyBucket)!.push(p.cop);
+-      });
+-
+-      // Find supply temp with highest average COP
+-      let bestSupply = 40; // Default
++    this.optimalSettings.clear();
++    this.groupRuns((run) => run.outdoorTemp, this.history).forEach((runs, outdoorTemp) => {
++      let bestSetpoint: number | null = null;
+       let bestCOP = 0;
+-
+-      bySupply.forEach((cops, supply) => {
+-        const avgCOP = cops.reduce((a, b) => a + b, 0) / cops.length;
+-        if (avgCOP > bestCOP) {
+-          bestCOP = avgCOP;
+-          bestSupply = supply;
++      this.groupRuns((run) => run.setpoint, runs).forEach((sameSetpoint, setpoint) => {
++        const average = COPOptimizer.averageCop(sameSetpoint);
++        if (average > bestCOP) {
++          bestCOP = average;
++          bestSetpoint = setpoint;
+         }
+       });
++      if (bestSetpoint !== null) this.optimalSettings.set(outdoorTemp, bestSetpoint);
++    });
++  }
+ 
+-      this.optimalSettings.set(outdoorTemp, bestSupply);
++  /** Runs per step of 2 °C of the given temperature; groups with fewer than MIN_RUNS runs are left out */
++  private groupRuns(temperature: (run: COPRun) => number, runs: COPRun[]): Map<number, COPRun[]> {
++    const groups = new Map<number, COPRun[]>();
++    runs.forEach((run) => {
++      const bucket = Math.round(temperature(run) / 2) * 2;
++      const group = groups.get(bucket);
++      if (group) group.push(run);
++      else groups.set(bucket, [run]);
+     });
++    return new Map(Array.from(groups).filter(([, group]) => group.length >= COPOptimizer.MIN_RUNS));
+   }
+ 
++  private static averageCop(runs: COPRun[]): number {
++    return runs.reduce((sum, run) => sum + run.cop, 0) / runs.length;
++  }
++
+   /**
+    * Calculate recommended action based on current COP performance
+    */
+@@ -185,12 +297,12 @@
+       // COP too low - try to improve
+       const optimalSupply = this.getOptimalSupplyTemp(outdoorTemp);
+ 
+-      if (optimalSupply && Math.abs(currentSupplyTemp - optimalSupply) > 2) {
+-        // Historical data suggests different supply temp is better
++      if (optimalSupply && currentSupplyTemp - optimalSupply > 2) {
++        // Earlier runs with a lower temperature were more efficient
+         const adjustment = this.calculateAdjustment(currentSupplyTemp, optimalSupply, this.config.strategy);
+ 
+         return {
+-          action: adjustment > 0 ? 'increase' : 'decrease',
++          action: 'decrease',
+           magnitude: Math.abs(adjustment),
+           priority: 'high',
+           reason:
+@@ -240,11 +352,12 @@
+       };
+       const threshold = thresholdMap[subPriority];
+ 
+-      if (optimalSupply && Math.abs(currentSupplyTemp - optimalSupply) > threshold) {
++      // v3.19.2: only downwards; a higher temperature costs efficiency and is up to the room control
++      if (optimalSupply && currentSupplyTemp - optimalSupply > threshold) {
+         const adjustment = this.calculateAdjustment(currentSupplyTemp, optimalSupply, this.config.strategy);
+ 
+         return {
+-          action: adjustment > 0 ? 'increase' : 'decrease',
++          action: 'decrease',
+           magnitude: Math.abs(adjustment),
+           priority: subPriority,
+           reason:
+@@ -294,9 +407,9 @@
+   }
+ 
+   /**
+-   * Get history data points
++   * Get the learned runs
+    */
+-  public getHistory(): COPDataPoint[] {
++  public getHistory(): COPRun[] {
+     return this.history;
+   }
+ 
+@@ -311,7 +424,7 @@
+    * Estimate COP at a given outdoor temperature using learned data.
+    *
+    * Three-layer lookup strategy:
+-   * 1. Exact bucket match (2°C buckets, ≥5 samples)
++   * 1. Exact bucket match (2°C buckets, ≥5 runs)
+    * 2. Linear interpolation between two nearest known buckets
+    * 3. Linear extrapolation from the two nearest edge buckets
+    *
+@@ -373,26 +486,12 @@
+   }
+ 
+   /**
+-   * Get average COP per outdoor temperature bucket (2°C buckets, ≥5 samples)
++   * Average COP of the runs per outdoor temperature (steps of 2 °C, at least MIN_RUNS runs)
+    */
+   private getAverageCopPerBucket(): Map<number, number> {
+-    const grouped = new Map<number, number[]>();
+-
+-    this.history.forEach((point) => {
+-      const bucket = Math.round(point.outdoorTemp / 2) * 2;
+-      if (!grouped.has(bucket)) {
+-        grouped.set(bucket, []);
+-      }
+-      grouped.get(bucket)!.push(point.cop);
+-    });
+-
+     const result = new Map<number, number>();
+-    grouped.forEach((cops, bucket) => {
+-      if (cops.length >= 5) { // Same threshold as updateOptimalSettings
+-        result.set(bucket, cops.reduce((a, b) => a + b, 0) / cops.length);
+-      }
+-    });
+-
++    this.groupRuns((run) => run.outdoorTemp, this.history)
++      .forEach((runs, bucket) => result.set(bucket, COPOptimizer.averageCop(runs)));
+     return result;
+   }
+ 
+@@ -407,12 +506,20 @@
+   }
+ 
+   /**
+-   * Restore state from persistence
++   * Restore state from persistence. Single measurements from before 3.19.2 are dropped: they cannot be
++   * combined into runs, and what was learned from them is wrong.
+    */
+-  public restoreState(state: { history: COPDataPoint[]; optimalSettings: [number, number][] }): void {
+-    this.history = state.history || [];
+-    this.optimalSettings = new Map(state.optimalSettings || []);
+-    this.logger(`COPOptimizer: Restored state with ${this.history.length} data points`);
++  public restoreState(state: { history?: unknown[]; optimalSettings?: unknown }): void {
++    const stored = Array.isArray(state.history) ? state.history : [];
++    this.history = stored.filter((entry): entry is COPRun => {
++      const run = entry as Partial<COPRun> | null;
++      return !!run && [run.timestamp, run.outdoorTemp, run.setpoint, run.cop, run.minutes].every(Number.isFinite)
++        && (run.cop as number) > 0;
++    }).slice(-this.config.historySize);
++    this.openRun = null;
++    this.lastSeen = null;
++    this.updateOptimalSettings();
++    this.logger(`COPOptimizer: Restored ${this.history.length} runs (${stored.length - this.history.length} old entries dropped)`);
+   }
+ 
+   /**
+@@ -454,9 +561,9 @@
+         const sampleCount = bucketSamples.get(outdoorTemp) || 0;
+         let confidence: 'low' | 'medium' | 'high';
+ 
+-        if (sampleCount < 10) {
++        if (sampleCount < COPOptimizer.MEDIUM_CONFIDENCE_RUNS) {
+           confidence = 'low';
+-        } else if (sampleCount < 30) {
++        } else if (sampleCount < COPOptimizer.HIGH_CONFIDENCE_RUNS) {
+           confidence = 'medium';
+         } else {
+           confidence = 'high';
+@@ -500,23 +607,23 @@
+     this.logger('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+     this.logger('');
+     this.logger('📊 Data Collection Status:');
+-    this.logger(`  • Total samples: ${diag.samplesCollected}`);
+-    this.logger(`  • History capacity: ${diag.historyCapacity} samples`);
++    this.logger(`  • Total runs: ${diag.samplesCollected}`);
++    this.logger(`  • History capacity: ${diag.historyCapacity} runs`);
+     this.logger(`  • Fill level: ${diag.fillPercentage}%`);
+     this.logger('');
+     this.logger('📈 Learning Status:');
+     this.logger(`  • Outdoor temp buckets learned: ${diag.bucketsLearned}`);
+ 
+     if (diag.bucketDetails.length === 0) {
+-      this.logger('  • ⚠️ No optimal settings learned yet (need minimum 5 samples per bucket)');
++      this.logger('  • ⚠️ No optimal settings learned yet (need at least 5 runs per outdoor temperature)');
+     } else {
+       const lowConf = diag.bucketDetails.filter((b) => b.confidence === 'low').length;
+       const medConf = diag.bucketDetails.filter((b) => b.confidence === 'medium').length;
+       const highConf = diag.bucketDetails.filter((b) => b.confidence === 'high').length;
+ 
+-      this.logger(`  • Low confidence buckets: ${lowConf} (5-9 samples)`);
+-      this.logger(`  • Medium confidence buckets: ${medConf} (10-29 samples)`);
+-      this.logger(`  • High confidence buckets: ${highConf} (30+ samples)`);
++      this.logger(`  • Low confidence buckets: ${lowConf} (5-9 runs)`);
++      this.logger(`  • Medium confidence buckets: ${medConf} (10-19 runs)`);
++      this.logger(`  • High confidence buckets: ${highConf} (20+ runs)`);
+     }
+ 
+     this.logger('');
+@@ -537,7 +644,7 @@
+ 
+         this.logger(
+           `  • ${bucket.outdoorTemp}°C outdoor → ${bucket.optimalSupplyTemp}°C supply `
+-          + `(${bucket.sampleCount} samples) ${confidenceSymbol} ${bucket.confidence}`,
++          + `(${bucket.sampleCount} runs) ${confidenceSymbol} ${bucket.confidence}`,
+         );
+       });
+     }
+@@ -549,7 +656,7 @@
+     this.logger(`  • Strategy: ${diag.configuration.strategy}`);
+     this.logger(`  • Temperature range: ${diag.configuration.tempRange}`);
+     this.logger('');
+-    this.logger('💾 Persistence: State is saved after each temperature adjustment');
++    this.logger('💾 Persistence: State is saved after each run');
+     this.logger('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+   }
+ 
+@@ -589,8 +696,9 @@
+     const settingsSize = this.optimalSettings.size;
+ 
+     this.history = [];
++    this.openRun = null;
+     this.optimalSettings.clear();
+ 
+-    this.logger(`COPOptimizer: Destroyed - released ${historySize} data points, ${settingsSize} optimal settings`);
++    this.logger(`COPOptimizer: Destroyed - released ${historySize} runs, ${settingsSize} optimal settings`);
+   }
+ }
+diff --color -ruN a/lib/shared/adaptive/building-insight-texts.ts b/lib/shared/adaptive/building-insight-texts.ts
+--- a/lib/shared/adaptive/building-insight-texts.ts
++++ b/lib/shared/adaptive/building-insight-texts.ts
+@@ -52,8 +52,8 @@
+       extremely_slow_response: 'Extreem langzaam (~32 uur voor 2°C)',
+     },
+     preHeatOther: (hours) => `~${hours} uur voor 2°C`,
+-    preHeatNow: (outdoor, hours) => ` · bij ${outdoor}°C buiten nu ~${hours} uur`,
+-    preHeatNowLong: (outdoor) => ` · bij ${outdoor}°C buiten nu 2 dagen of langer`,
++    preHeatNow: (outdoor, hours) => `Ongeveer ${hours} uur voor 2°C (bij ${outdoor}°C buiten)`,
++    preHeatNowLong: (outdoor) => `2 dagen of langer voor 2°C (bij ${outdoor}°C buiten)`,
+     buffer: { small: 'Kleine buffer', medium: 'Gem. buffer', large: 'Grote buffer' },
+     loss: { high: 'Veel verlies', medium: 'Gem. verlies', low: 'Weinig verlies' },
+     addDynamicPricing: ' • Voeg dynamische prijzen toe',
+@@ -89,8 +89,8 @@
+       extremely_slow_response: 'Extremely slow (~32 hours for 2°C)',
+     },
+     preHeatOther: (hours) => `~${hours} hours for 2°C`,
+-    preHeatNow: (outdoor, hours) => ` · at ${outdoor}°C outside now ~${hours} hours`,
+-    preHeatNowLong: (outdoor) => ` · at ${outdoor}°C outside now 2 days or more`,
++    preHeatNow: (outdoor, hours) => `About ${hours} ${hours === 1 ? 'hour' : 'hours'} for 2°C (at ${outdoor}°C outside)`,
++    preHeatNowLong: (outdoor) => `2 days or more for 2°C (at ${outdoor}°C outside)`,
+     buffer: { small: 'Small buffer', medium: 'Med. buffer', large: 'Large buffer' },
+     loss: { high: 'High loss', medium: 'Med. loss', low: 'Low loss' },
+     addDynamicPricing: ' • Add dynamic pricing',
+@@ -126,8 +126,8 @@
+       extremely_slow_response: 'Extrem langsam (~32 Std. für 2°C)',
+     },
+     preHeatOther: (hours) => `~${hours} Std. für 2°C`,
+-    preHeatNow: (outdoor, hours) => ` · bei ${outdoor}°C außen jetzt ~${hours} Std.`,
+-    preHeatNowLong: (outdoor) => ` · bei ${outdoor}°C außen jetzt 2 Tage oder länger`,
++    preHeatNow: (outdoor, hours) => `Etwa ${hours} Std. für 2°C (bei ${outdoor}°C außen)`,
++    preHeatNowLong: (outdoor) => `2 Tage oder länger für 2°C (bei ${outdoor}°C außen)`,
+     buffer: { small: 'Kleiner Puffer', medium: 'Mittl. Puffer', large: 'Großer Puffer' },
+     loss: { high: 'Hoher Verlust', medium: 'Mittl. Verlust', low: 'Geringer Verlust' },
+     addDynamicPricing: ' • Dynamische Preise hinzufügen',
+@@ -163,8 +163,8 @@
+       extremely_slow_response: 'Extrêmement lent (~32 h pour 2°C)',
+     },
+     preHeatOther: (hours) => `~${hours} h pour 2°C`,
+-    preHeatNow: (outdoor, hours) => ` · à ${outdoor}°C dehors, ~${hours} h actuellement`,
+-    preHeatNowLong: (outdoor) => ` · à ${outdoor}°C dehors, 2 jours ou plus actuellement`,
++    preHeatNow: (outdoor, hours) => `Environ ${hours} h pour 2°C (à ${outdoor}°C dehors)`,
++    preHeatNowLong: (outdoor) => `2 jours ou plus pour 2°C (à ${outdoor}°C dehors)`,
+     buffer: { small: 'Petit tampon', medium: 'Tampon moyen', large: 'Grand tampon' },
+     loss: { high: 'Pertes élevées', medium: 'Pertes moyennes', low: 'Pertes faibles' },
+     addDynamicPricing: ' • Ajoutez des prix dynamiques',
+diff --color -ruN a/lib/shared/adaptive/model-history.ts b/lib/shared/adaptive/model-history.ts
+--- a/lib/shared/adaptive/model-history.ts
++++ b/lib/shared/adaptive/model-history.ts
+@@ -1,14 +1,12 @@
+ /**
+  * Model History (G19)
+  *
+- * Keeps the mean of the learned building model (C, UA, P_int) per clock hour for the past day.
+- * The learned values follow a daily pattern: the time constant drops by a fifth within an hour
+- * on afternoons and recovers overnight. The pre-heat estimate uses the mean over the day, so
+- * its outcome does not depend on the hour at which it is asked.
++ * Keeps the mean of the learned building model (C, UA, g, P_int) per clock hour for the past week.
++ * The learned values follow a daily pattern, and they sway for days when something unknown heats or
++ * cools the house: the heat loss of the same house can differ by a factor of three within a week.
++ * The median over the week stays close to the real value, and is what the app shows and uses.
++ * The learner itself continues with its own momentary values.
+  *
+- * C, UA and P_int are averaged together: the estimate uses all three, and a mean time constant
+- * next to a momentary UA describes a building that does not exist.
+- *
+  * @module lib/shared/adaptive/model-history
+  */
+ 
+@@ -19,6 +17,8 @@
+   UA: number;
+   /** Internal heat gains (kW) */
+   pInt: number;
++  /** Solar gain factor; missing in hours that were stored before 3.19.2 */
++  g?: number;
+ }
+ 
+ export interface HourlyModelEntry extends ModelParameters {
+@@ -31,6 +31,11 @@
+   current: (ModelParameters & { hour: number; count: number }) | null;
+ }
+ 
++export interface MedianModel extends ModelParameters {
++  /** Uncertainty of UA as a fraction: how much the values differ, relative to the number of days */
++  uncertainty: number;
++}
++
+ const MS_PER_HOUR = 3600 * 1000;
+ 
+ function isValidModel(m: unknown): m is ModelParameters {
+@@ -39,12 +44,24 @@
+   return Number.isFinite(C) && C > 0 && Number.isFinite(UA) && UA > 0 && Number.isFinite(pInt);
+ }
+ 
++function round(value: number, decimals: number): number {
++  return Number(value.toFixed(decimals));
++}
++
++/** Value at the given fraction (0–1) of a sorted list, interpolated between two entries */
++function quantile(sorted: number[], fraction: number): number {
++  const position = (sorted.length - 1) * fraction;
++  const below = Math.floor(position);
++  const above = Math.min(below + 1, sorted.length - 1);
++  return sorted[below] + (sorted[above] - sorted[below]) * (position - below);
++}
++
+ export class ModelHistory {
+-  /** One day of hours */
+-  static readonly MAX_HOURS = 24;
++  /** One week of hours */
++  static readonly MAX_HOURS = 7 * 24;
+   /** An hour counts with at least half of its twelve 5-minute samples */
+   static readonly MIN_SAMPLES_PER_HOUR = 6;
+-  /** With fewer hours the mean leans on one part of the day; the caller keeps the momentary model */
++  /** With fewer hours the median leans on one part of the day; the caller keeps the momentary model */
+   static readonly MIN_HOURS = 18;
+ 
+   private hours: HourlyModelEntry[] = [];
+@@ -64,12 +81,14 @@
+     }
+     if (!this.current) {
+       this.current = {
+-        hour, C: 0, UA: 0, pInt: 0, count: 0,
++        hour, C: 0, UA: 0, pInt: 0, g: 0, count: 0,
+       };
+     }
+     this.current.C += model.C;
+     this.current.UA += model.UA;
+     this.current.pInt += model.pInt;
++    this.current.g = this.current.g === undefined || !Number.isFinite(model.g)
++      ? undefined : this.current.g + (model.g as number);
+     this.current.count++;
+ 
+     this.prune(hour);
+@@ -77,14 +96,31 @@
+   }
+ 
+   /**
+-   * Mean model over the completed hours of the past day, or null with fewer than MIN_HOURS hours.
++   * Median model over the completed hours of the past week, or null with fewer than MIN_HOURS hours.
++   * The median of each parameter separately: one disturbed day hardly moves it.
+    */
+-  getMean(nowMs: number): ModelParameters | null {
++  getMedian(nowMs: number): MedianModel | null {
+     const nowHour = Math.floor(nowMs / MS_PER_HOUR);
+     const recent = this.hours.filter((h) => h.hour >= nowHour - ModelHistory.MAX_HOURS && h.hour <= nowHour);
+     if (recent.length < ModelHistory.MIN_HOURS) return null;
+-    const mean = (pick: (h: HourlyModelEntry) => number) => recent.reduce((sum, h) => sum + pick(h), 0) / recent.length;
+-    return { C: mean((h) => h.C), UA: mean((h) => h.UA), pInt: mean((h) => h.pInt) };
++    const sorted = (pick: (h: HourlyModelEntry) => number | undefined) => recent
++      .map(pick)
++      .filter((v): v is number => typeof v === 'number')
++      .sort((a, b) => a - b);
++
++    const heatLoss = sorted((h) => h.UA);
++    const UA = quantile(heatLoss, 0.5);
++    // Hours of the same day resemble each other, so the number of days counts and not the number of hours
++    const days = recent.length / 24;
++    const spread = (quantile(heatLoss, 0.9) - quantile(heatLoss, 0.1)) / 2 / UA;
++    const solarGain = sorted((h) => h.g);
++    return {
++      C: quantile(sorted((h) => h.C), 0.5),
++      UA,
++      pInt: quantile(sorted((h) => h.pInt), 0.5),
++      ...(solarGain.length >= ModelHistory.MIN_HOURS ? { g: quantile(solarGain, 0.5) } : {}),
++      uncertainty: Math.min(1, spread / Math.sqrt(Math.max(1, days))),
++    };
+   }
+ 
+   getHourCount(): number {
+@@ -114,7 +150,7 @@
+       ? state.hours
+         .filter((h): h is HourlyModelEntry => isValidModel(h) && Number.isFinite((h as HourlyModelEntry).hour))
+         .map((h) => ({
+-          hour: h.hour, C: h.C, UA: h.UA, pInt: h.pInt,
++          hour: h.hour, C: h.C, UA: h.UA, pInt: h.pInt, ...(Number.isFinite(h.g) ? { g: h.g } : {}),
+         }))
+       : [];
+     this.hours.sort((a, b) => a.hour - b.hour);
+@@ -123,7 +159,7 @@
+     this.current = c && Number.isFinite(c.hour) && Number.isFinite(c.count) && c.count > 0
+       && isValidModel({ C: c.C / c.count, UA: c.UA / c.count, pInt: c.pInt / c.count })
+       ? {
+-        hour: c.hour, C: c.C, UA: c.UA, pInt: c.pInt, count: c.count,
++        hour: c.hour, C: c.C, UA: c.UA, pInt: c.pInt, g: Number.isFinite(c.g) ? c.g : undefined, count: c.count,
+       }
+       : null;
+     return this.hours.length > 0 || this.current !== null;
+@@ -133,8 +169,13 @@
+     const c = this.current;
+     this.current = null;
+     if (!c || c.count < ModelHistory.MIN_SAMPLES_PER_HOUR) return false;
++    // Rounded: a week of hours is written to the store every hour
+     this.hours.push({
+-      hour: c.hour, C: c.C / c.count, UA: c.UA / c.count, pInt: c.pInt / c.count,
++      hour: c.hour,
++      C: round(c.C / c.count, 2),
++      UA: round(c.UA / c.count, 4),
++      pInt: round(c.pInt / c.count, 3),
++      ...(c.g === undefined ? {} : { g: round(c.g / c.count, 3) }),
+     });
+     return true;
+   }
+diff --color -ruN a/lib/shared/energy-last-24h.ts b/lib/shared/energy-last-24h.ts
+--- a/lib/shared/energy-last-24h.ts
++++ b/lib/shared/energy-last-24h.ts
+@@ -0,0 +1,81 @@
++/**
++ * Electricity used during the past 24 hours, from the readings of a running meter.
++ *
++ * The counter of today starts at zero every midnight, so an amount "per day" that is based on it
++ * grows during the day. The past 24 hours always cover a whole day.
++ *
++ * @module lib/shared/energy-last-24h
++ */
++
++const MS_PER_HOUR = 3600 * 1000;
++
++export interface MeterReading {
++  at: number;
++  kwh: number;
++}
++
++export class EnergyLast24h {
++  static readonly WINDOW_HOURS = 24;
++  /** Below this the known part of the day says too little about the whole day */
++  static readonly MIN_HOURS = 6;
++
++  private readings: MeterReading[] = [];
++
++  /** Add a meter reading; one per hour is kept. Returns true when it was kept, so the caller can store the state. */
++  add(at: number, kwh: number): boolean {
++    if (!Number.isFinite(at) || !Number.isFinite(kwh)) return false;
++    const last = this.readings[this.readings.length - 1];
++    // A lower reading (meter reset) or a clock that went back: the old readings no longer fit
++    if (last && (kwh < last.kwh || at < last.at)) this.readings = [];
++    else if (last && at - last.at < MS_PER_HOUR) return false;
++
++    this.readings.push({ at, kwh });
++    // Keep one reading from before the window, to know the meter at its start
++    const windowStart = at - EnergyLast24h.WINDOW_HOURS * MS_PER_HOUR;
++    while (this.readings.length > 1 && this.readings[1].at <= windowStart) this.readings.shift();
++    return true;
++  }
++
++  /**
++   * Use during the 24 hours before now. With 6 to 24 hours of readings the known part is scaled to a
++   * whole day; with less the result is null.
++   */
++  getKwh(now: number, kwhNow: number): number | null {
++    const readings = this.readings.filter((r) => r.at < now && r.kwh <= kwhNow);
++    if (readings.length === 0 || readings.length < this.readings.filter((r) => r.at < now).length) return null;
++
++    const windowStart = now - EnergyLast24h.WINDOW_HOURS * MS_PER_HOUR;
++    const first = readings[0];
++    if (first.at > windowStart) {
++      const hours = (now - first.at) / MS_PER_HOUR;
++      if (hours < EnergyLast24h.MIN_HOURS) return null;
++      return ((kwhNow - first.kwh) * EnergyLast24h.WINDOW_HOURS) / hours;
++    }
++
++    let before = first;
++    let after: MeterReading = { at: now, kwh: kwhNow };
++    for (const reading of readings) {
++      if (reading.at <= windowStart) {
++        before = reading;
++      } else {
++        after = reading;
++        break;
++      }
++    }
++    const atStart = before.kwh + (after.kwh - before.kwh) * ((windowStart - before.at) / (after.at - before.at));
++    return kwhNow - atStart;
++  }
++
++  getState(): MeterReading[] {
++    return this.readings.map((r) => ({ ...r }));
++  }
++
++  restoreState(raw: unknown): void {
++    this.readings = [];
++    if (!Array.isArray(raw)) return;
++    this.readings = raw
++      .filter((r): r is MeterReading => !!r && Number.isFinite(r.at) && Number.isFinite(r.kwh))
++      .map((r) => ({ at: r.at, kwh: r.kwh }))
++      .sort((a, b) => a.at - b.at);
++  }
++}
+diff --color -ruN a/lib/shared/utils/clear-sky.ts b/lib/shared/utils/clear-sky.ts
+--- a/lib/shared/utils/clear-sky.ts
++++ b/lib/shared/utils/clear-sky.ts
+@@ -0,0 +1,76 @@
++/**
++ * Highest solar radiation that is possible at a place and moment, with a clear sky.
++ *
++ * Used to limit radiation from other sources. A Flow can deliver a wrong or old value, such as
++ * 500 W/m² at sunrise, and the building model would learn a wrong solar gain from it.
++ *
++ * @module lib/shared/utils/clear-sky
++ */
++
++const RAD = Math.PI / 180;
++/** Location of the settings as long as the user has not set one (Amsterdam) */
++const DEFAULT_LAT = 52.37;
++const DEFAULT_LON = 4.90;
++/** The house can then be further south, where the sun is stronger; this is the south of France */
++const SOUTHERNMOST_LAT = 43;
++/** Bright clouds beside the sun reflect extra light; measurements exceed the clear sky by up to a quarter */
++const CLOUD_MARGIN = 1.25;
++/** Light of the sky around sunrise and sunset (W/m²) */
++const TWILIGHT_MARGIN = 25;
++/** Below this height of the sun it is dark */
++const DARK_ELEVATION_SIN = Math.sin(-6 * RAD);
++/** The sun runs up to 16 minutes ahead of or behind the clock; 5 degrees is 20 minutes */
++const HOUR_ANGLE_MARGIN = 5;
++
++/** Sine of the height of the sun, at its highest within 20 minutes of the given moment */
++function sinElevation(date: Date, latitude: number, longitude: number): number {
++  const startOfYear = Date.UTC(date.getUTCFullYear(), 0, 0);
++  const dayOfYear = (date.getTime() - startOfYear) / 86400000;
++  const declination = 23.45 * Math.sin(((2 * Math.PI) / 365) * (dayOfYear - 81)) * RAD;
++  const utcHours = date.getUTCHours() + date.getUTCMinutes() / 60;
++  const solarHour = (((utcHours + longitude / 15) % 24) + 24) % 24;
++  const hourAngle = Math.max(0, Math.abs(solarHour - 12) * 15 - HOUR_ANGLE_MARGIN) * RAD;
++  return Math.sin(latitude * RAD) * Math.sin(declination)
++    + Math.cos(latitude * RAD) * Math.cos(declination) * Math.cos(hourAngle);
++}
++
++/** Highest radiation on a horizontal surface, as weather services report it (W/m²) */
++export function maxHorizontalRadiation(date: Date, latitude: number, longitude: number): number {
++  const sin = sinElevation(date, latitude, longitude);
++  if (sin <= DARK_ELEVATION_SIN) return 0;
++  // Haurwitz clear sky model
++  const clearSky = sin > 0 ? 1098 * sin * Math.exp(-0.057 / sin) : 0;
++  return clearSky * CLOUD_MARGIN + TWILIGHT_MARGIN;
++}
++
++/**
++ * Highest radiation on a surface that faces the sun (W/m²). Sloping solar panels catch more than a
++ * horizontal surface, in winter up to three times as much.
++ */
++export function maxTiltedRadiation(date: Date, latitude: number, longitude: number): number {
++  const sin = sinElevation(date, latitude, longitude);
++  const horizontal = maxHorizontalRadiation(date, latitude, longitude);
++  if (sin <= 0) return horizontal;
++  // Meinel: direct sunlight after the path through the atmosphere, plus the light of the sky
++  const direct = 1353 * 0.7 ** ((1 / Math.max(sin, 0.03)) ** 0.678);
++  return Math.max(horizontal, direct * CLOUD_MARGIN + 0.15 * horizontal + TWILIGHT_MARGIN);
++}
++
++/**
++ * Limit radiation (W/m²) to what a clear sky gives at this place and moment.
++ *
++ * @param surface - 'horizontal' for weather services, 'tilted' for radiation derived from solar panels
++ */
++export function limitToClearSky(
++  radiation: number,
++  surface: 'horizontal' | 'tilted',
++  date: Date,
++  latitude: number | null | undefined,
++  longitude: number | null | undefined,
++): number {
++  let lat = latitude ?? DEFAULT_LAT;
++  const lon = longitude ?? DEFAULT_LON;
++  if (Math.abs(lat - DEFAULT_LAT) <= 0.005 && Math.abs(lon - DEFAULT_LON) <= 0.005) lat = SOUTHERNMOST_LAT;
++  const max = surface === 'tilted' ? maxTiltedRadiation(date, lat, lon) : maxHorizontalRadiation(date, lat, lon);
++  return Math.min(radiation, max);
++}
+diff --color -ruN a/lib/tuya/adaptive/cop-optimizer.ts b/lib/tuya/adaptive/cop-optimizer.ts
+--- a/lib/tuya/adaptive/cop-optimizer.ts
++++ b/lib/tuya/adaptive/cop-optimizer.ts
+@@ -5,11 +5,16 @@
+  * between outdoor temperature, supply temperature, and actual COP achieved.
+  *
+  * Strategy:
+- * - Collect COP measurements with outdoor temp and supply temp
+- * - Build historical database grouped by outdoor temperature buckets
+- * - Find optimal supply temperature for each outdoor temperature
+- * - Recommend adjustments to improve COP
++ * - Combine the measurements of one compressor run into one COP (heat divided by electricity)
++ * - Group the runs by outdoor temperature and by the set water temperature
++ * - Find the set temperature with the best COP for each outdoor temperature
++ * - Recommend a lower set temperature when that was more efficient, never a higher one
+  *
++ * v3.19.2: whole runs instead of single measurements. The COP is low during the first minutes of a
++ * run, when the water is still cool, so single measurements made a high temperature look efficient.
++ * The runs are grouped by the set temperature, because that is what the advice changes; the measured
++ * supply temperature rises several degrees above it.
++ *
+  * Uses existing Adlar capabilities:
+  * - adlar_cop (real-time COP)
+  * - adlar_cop_daily (24-hour average)
+@@ -24,18 +29,43 @@
+ export interface COPDataPoint {
+   timestamp: number;
+   outdoorTemp: number;
+-  supplyTemp: number; // DPS 4 (target_temperature)
++  setpoint: number; // Set water temperature, the value the advice changes
++  supplyTemp?: number | null; // Measured; recognizes a hot water run
+   cop: number;
+-  compressorFreq: number;
++  electricPower?: number | null; // W; weighs the measurement within the run
+ }
+ 
++/** One compressor run, or a part of a run that lasts longer than MAX_RUN_MINUTES */
++export interface COPRun {
++  timestamp: number; // End of the run
++  outdoorTemp: number;
++  setpoint: number;
++  cop: number;
++  minutes: number;
++}
++
++interface OpenRun {
++  start: number;
++  last: number;
++  count: number;
++  outdoorSum: number;
++  setpointSum: number;
++  supplySum: number;
++  supplyCount: number;
++  heat: number;
++  electricity: number;
++  weighed: boolean; // Every measurement so far had an electric power
++  copSum: number;
++  complete: boolean; // The start was seen: standstill, or the end of the previous part, just before it
++}
++
+ export interface COPOptimizerConfig {
+   minAcceptableCOP: number; // 2.5
+   targetCOP: number; // 3.5
+   strategy: 'conservative' | 'balanced' | 'aggressive';
+   minSupplyTemp: number; // 25°C
+   maxSupplyTemp: number; // 55°C
+-  historySize: number; // 1000 data points
++  historySize: number; // Number of runs
+   logger?: (msg: string, ...args: unknown[]) => void;
+   onDiagnosticsUpdate?: (diagnosticsJson: string) => Promise<void>; // v2.6.1: callback for diagnostics capability
+ }
+@@ -57,7 +87,23 @@
+  */
+ export class COPOptimizer {
+   private config: COPOptimizerConfig;
+-  private history: COPDataPoint[] = [];
++  /** Shorter runs say little: the start weighs too heavily */
++  static readonly MIN_RUN_MINUTES = 20;
++  /** A longer run counts as several, so continuous operation is learned from as well */
++  static readonly MAX_RUN_MINUTES = 4 * 60;
++  /** With a longer gap between two measurements the run is incomplete and does not count */
++  static readonly MAX_GAP_MINUTES = 16;
++  /** Water this far above the set temperature is hot water, not heating */
++  static readonly HOT_WATER_MARGIN = 10;
++  /** Runs needed per outdoor temperature, and per set temperature, before they count */
++  static readonly MIN_RUNS = 5;
++  static readonly MEDIUM_CONFIDENCE_RUNS = 10;
++  static readonly HIGH_CONFIDENCE_RUNS = 20;
++
++  private history: COPRun[] = [];
++  private openRun: OpenRun | null = null;
++  /** Last moment at which the compressor was seen, running or standing still */
++  private lastSeen: number | null = null;
+   private logger: (msg: string, ...args: unknown[]) => void;
+ 
+   // Optimal settings lookup: outdoor temp → optimal supply temp
+@@ -69,30 +115,107 @@
+   }
+ 
+   /**
+-   * Add new COP measurement to history
++   * Add a measurement of a running compressor to the current run.
++   * @returns true when this completed a run (a part of a long run), so the caller knows to store the state
+    */
+-  public addMeasurement(dataPoint: COPDataPoint): void {
+-    this.history.push(dataPoint);
++  public addMeasurement(dataPoint: COPDataPoint): boolean {
++    const {
++      timestamp, outdoorTemp, setpoint, cop,
++    } = dataPoint;
++    if (![timestamp, outdoorTemp, setpoint, cop].every(Number.isFinite) || cop <= 0) return false;
+ 
+-    // Keep history size manageable
+-    if (this.history.length > this.config.historySize) {
+-      this.history.shift();
++    let run = this.openRun;
++    if (run && (timestamp <= run.last || timestamp - run.last > COPOptimizer.MAX_GAP_MINUTES * 60000)) {
++      this.logger('COPOptimizer: Gap in the measurements — run not used');
++      run = null;
+     }
++    const complete = this.lastSeen !== null && timestamp > this.lastSeen
++      && timestamp - this.lastSeen <= COPOptimizer.MAX_GAP_MINUTES * 60000;
++    this.lastSeen = timestamp;
++    if (!run) {
++      run = {
++        start: timestamp,
++        last: timestamp,
++        count: 0,
++        outdoorSum: 0,
++        setpointSum: 0,
++        supplySum: 0,
++        supplyCount: 0,
++        heat: 0,
++        electricity: 0,
++        weighed: true,
++        copSum: 0,
++        complete,
++      };
++      this.openRun = run;
++    }
+ 
+-    // Update optimal settings lookup
+-    this.updateOptimalSettings();
++    const power = dataPoint.electricPower;
++    if (typeof power === 'number' && Number.isFinite(power) && power > 0) {
++      run.heat += cop * power;
++      run.electricity += power;
++    } else {
++      run.weighed = false;
++    }
++    run.copSum += cop;
++    run.outdoorSum += outdoorTemp;
++    run.setpointSum += setpoint;
++    if (typeof dataPoint.supplyTemp === 'number' && Number.isFinite(dataPoint.supplyTemp)) {
++      run.supplySum += dataPoint.supplyTemp;
++      run.supplyCount++;
++    }
++    run.count++;
++    run.last = timestamp;
+ 
+-    // Log milestone
+-    if (this.history.length % 100 === 0) {
+-      this.logger(`COPOptimizer: Collected ${this.history.length} data points`);
++    return timestamp - run.start >= COPOptimizer.MAX_RUN_MINUTES * 60000 ? this.closeRun() : false;
++  }
++
++  /**
++   * The compressor stands still: the current run is complete.
++   * @returns true when the run counts, so the caller knows to store the state
++   */
++  public compressorStopped(timestamp: number): boolean {
++    this.lastSeen = timestamp;
++    const run = this.openRun;
++    if (!run) return false;
++    if (timestamp - run.last > COPOptimizer.MAX_GAP_MINUTES * 60000) {
++      this.logger('COPOptimizer: Gap in the measurements — run not used');
++      this.openRun = null;
++      return false;
+     }
++    return this.closeRun();
++  }
+ 
+-    // v2.6.1: Update diagnostics capability periodically (every 10 samples)
+-    if (this.history.length % 10 === 0 && this.config.onDiagnosticsUpdate) {
+-      this.updateDiagnosticsCapability().catch((error) => {
+-        this.logger(`COPOptimizer: Failed to update diagnostics capability: ${error}`);
+-      });
++  private closeRun(): boolean {
++    const run = this.openRun;
++    this.openRun = null;
++    if (!run || !run.complete) return false;
++    const minutes = (run.last - run.start) / 60000;
++    if (minutes < COPOptimizer.MIN_RUN_MINUTES) return false;
++    if (run.supplyCount > 0
++      && run.supplySum / run.supplyCount - run.setpointSum / run.count > COPOptimizer.HOT_WATER_MARGIN) {
++      this.logger('COPOptimizer: Hot water run — not used');
++      return false;
+     }
++
++    const round = (value: number, factor: number) => Math.round(value * factor) / factor;
++    this.history.push({
++      timestamp: run.last,
++      outdoorTemp: round(run.outdoorSum / run.count, 10),
++      setpoint: round(run.setpointSum / run.count, 10),
++      cop: round(run.weighed ? run.heat / run.electricity : run.copSum / run.count, 1000),
++      minutes: Math.round(minutes),
++    });
++    while (this.history.length > this.config.historySize) this.history.shift();
++
++    this.updateOptimalSettings();
++    this.logger(`COPOptimizer: Run ${this.history.length} added`, this.history[this.history.length - 1]);
++
++    // v2.6.1: show the learning status in the diagnostics capability
++    this.updateDiagnosticsCapability().catch((error) => {
++      this.logger(`COPOptimizer: Failed to update diagnostics capability: ${error}`);
++    });
++    return true;
+   }
+ 
+   /**
+@@ -124,53 +247,42 @@
+   }
+ 
+   /**
+-   * Update optimal supply temperature for each outdoor temperature bucket
++   * Find the set temperature with the best COP for each outdoor temperature (steps of 2 °C).
+    *
+-   * Groups historical data by outdoor temperature (±2°C buckets) and finds
+-   * the supply temperature that achieved the best average COP in each bucket.
++   * Both the outdoor temperature and the set temperature need MIN_RUNS runs, so one outlier decides nothing.
+    */
+   private updateOptimalSettings(): void {
+-    // Group by outdoor temperature (rounded to nearest 2°C)
+-    const grouped = new Map<number, COPDataPoint[]>();
+-
+-    this.history.forEach((point) => {
+-      const tempBucket = Math.round(point.outdoorTemp / 2) * 2;
+-      if (!grouped.has(tempBucket)) {
+-        grouped.set(tempBucket, []);
+-      }
+-      grouped.get(tempBucket)!.push(point);
+-    });
+-
+-    // For each temperature bucket, find supply temp with best average COP
+-    grouped.forEach((points, outdoorTemp) => {
+-      if (points.length < 5) return; // Need minimum samples
+-
+-      // Group by supply temp
+-      const bySupply = new Map<number, number[]>();
+-      points.forEach((p) => {
+-        const supplyBucket = Math.round(p.supplyTemp / 2) * 2;
+-        if (!bySupply.has(supplyBucket)) {
+-          bySupply.set(supplyBucket, []);
+-        }
+-        bySupply.get(supplyBucket)!.push(p.cop);
+-      });
+-
+-      // Find supply temp with highest average COP
+-      let bestSupply = 40; // Default
++    this.optimalSettings.clear();
++    this.groupRuns((run) => run.outdoorTemp, this.history).forEach((runs, outdoorTemp) => {
++      let bestSetpoint: number | null = null;
+       let bestCOP = 0;
+-
+-      bySupply.forEach((cops, supply) => {
+-        const avgCOP = cops.reduce((a, b) => a + b, 0) / cops.length;
+-        if (avgCOP > bestCOP) {
+-          bestCOP = avgCOP;
+-          bestSupply = supply;
++      this.groupRuns((run) => run.setpoint, runs).forEach((sameSetpoint, setpoint) => {
++        const average = COPOptimizer.averageCop(sameSetpoint);
++        if (average > bestCOP) {
++          bestCOP = average;
++          bestSetpoint = setpoint;
+         }
+       });
++      if (bestSetpoint !== null) this.optimalSettings.set(outdoorTemp, bestSetpoint);
++    });
++  }
+ 
+-      this.optimalSettings.set(outdoorTemp, bestSupply);
++  /** Runs per step of 2 °C of the given temperature; groups with fewer than MIN_RUNS runs are left out */
++  private groupRuns(temperature: (run: COPRun) => number, runs: COPRun[]): Map<number, COPRun[]> {
++    const groups = new Map<number, COPRun[]>();
++    runs.forEach((run) => {
++      const bucket = Math.round(temperature(run) / 2) * 2;
++      const group = groups.get(bucket);
++      if (group) group.push(run);
++      else groups.set(bucket, [run]);
+     });
++    return new Map(Array.from(groups).filter(([, group]) => group.length >= COPOptimizer.MIN_RUNS));
+   }
+ 
++  private static averageCop(runs: COPRun[]): number {
++    return runs.reduce((sum, run) => sum + run.cop, 0) / runs.length;
++  }
++
+   /**
+    * Calculate recommended action based on current COP performance
+    */
+@@ -185,12 +297,12 @@
+       // COP too low - try to improve
+       const optimalSupply = this.getOptimalSupplyTemp(outdoorTemp);
+ 
+-      if (optimalSupply && Math.abs(currentSupplyTemp - optimalSupply) > 2) {
+-        // Historical data suggests different supply temp is better
++      if (optimalSupply && currentSupplyTemp - optimalSupply > 2) {
++        // Earlier runs with a lower temperature were more efficient
+         const adjustment = this.calculateAdjustment(currentSupplyTemp, optimalSupply, this.config.strategy);
+ 
+         return {
+-          action: adjustment > 0 ? 'increase' : 'decrease',
++          action: 'decrease',
+           magnitude: Math.abs(adjustment),
+           priority: 'high',
+           reason:
+@@ -240,11 +352,12 @@
+       };
+       const threshold = thresholdMap[subPriority];
+ 
+-      if (optimalSupply && Math.abs(currentSupplyTemp - optimalSupply) > threshold) {
++      // v3.19.2: only downwards; a higher temperature costs efficiency and is up to the room control
++      if (optimalSupply && currentSupplyTemp - optimalSupply > threshold) {
+         const adjustment = this.calculateAdjustment(currentSupplyTemp, optimalSupply, this.config.strategy);
+ 
+         return {
+-          action: adjustment > 0 ? 'increase' : 'decrease',
++          action: 'decrease',
+           magnitude: Math.abs(adjustment),
+           priority: subPriority,
+           reason:
+@@ -294,9 +407,9 @@
+   }
+ 
+   /**
+-   * Get history data points
++   * Get the learned runs
+    */
+-  public getHistory(): COPDataPoint[] {
++  public getHistory(): COPRun[] {
+     return this.history;
+   }
+ 
+@@ -311,7 +424,7 @@
+    * Estimate COP at a given outdoor temperature using learned data.
+    *
+    * Three-layer lookup strategy:
+-   * 1. Exact bucket match (2°C buckets, ≥5 samples)
++   * 1. Exact bucket match (2°C buckets, ≥5 runs)
+    * 2. Linear interpolation between two nearest known buckets
+    * 3. Linear extrapolation from the two nearest edge buckets
+    *
+@@ -373,26 +486,12 @@
+   }
+ 
+   /**
+-   * Get average COP per outdoor temperature bucket (2°C buckets, ≥5 samples)
++   * Average COP of the runs per outdoor temperature (steps of 2 °C, at least MIN_RUNS runs)
+    */
+   private getAverageCopPerBucket(): Map<number, number> {
+-    const grouped = new Map<number, number[]>();
+-
+-    this.history.forEach((point) => {
+-      const bucket = Math.round(point.outdoorTemp / 2) * 2;
+-      if (!grouped.has(bucket)) {
+-        grouped.set(bucket, []);
+-      }
+-      grouped.get(bucket)!.push(point.cop);
+-    });
+-
+     const result = new Map<number, number>();
+-    grouped.forEach((cops, bucket) => {
+-      if (cops.length >= 5) { // Same threshold as updateOptimalSettings
+-        result.set(bucket, cops.reduce((a, b) => a + b, 0) / cops.length);
+-      }
+-    });
+-
++    this.groupRuns((run) => run.outdoorTemp, this.history)
++      .forEach((runs, bucket) => result.set(bucket, COPOptimizer.averageCop(runs)));
+     return result;
+   }
+ 
+@@ -407,12 +506,20 @@
+   }
+ 
+   /**
+-   * Restore state from persistence
++   * Restore state from persistence. Single measurements from before 3.19.2 are dropped: they cannot be
++   * combined into runs, and what was learned from them is wrong.
+    */
+-  public restoreState(state: { history: COPDataPoint[]; optimalSettings: [number, number][] }): void {
+-    this.history = state.history || [];
+-    this.optimalSettings = new Map(state.optimalSettings || []);
+-    this.logger(`COPOptimizer: Restored state with ${this.history.length} data points`);
++  public restoreState(state: { history?: unknown[]; optimalSettings?: unknown }): void {
++    const stored = Array.isArray(state.history) ? state.history : [];
++    this.history = stored.filter((entry): entry is COPRun => {
++      const run = entry as Partial<COPRun> | null;
++      return !!run && [run.timestamp, run.outdoorTemp, run.setpoint, run.cop, run.minutes].every(Number.isFinite)
++        && (run.cop as number) > 0;
++    }).slice(-this.config.historySize);
++    this.openRun = null;
++    this.lastSeen = null;
++    this.updateOptimalSettings();
++    this.logger(`COPOptimizer: Restored ${this.history.length} runs (${stored.length - this.history.length} old entries dropped)`);
+   }
+ 
+   /**
+@@ -454,9 +561,9 @@
+         const sampleCount = bucketSamples.get(outdoorTemp) || 0;
+         let confidence: 'low' | 'medium' | 'high';
+ 
+-        if (sampleCount < 10) {
++        if (sampleCount < COPOptimizer.MEDIUM_CONFIDENCE_RUNS) {
+           confidence = 'low';
+-        } else if (sampleCount < 30) {
++        } else if (sampleCount < COPOptimizer.HIGH_CONFIDENCE_RUNS) {
+           confidence = 'medium';
+         } else {
+           confidence = 'high';
+@@ -500,23 +607,23 @@
+     this.logger('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+     this.logger('');
+     this.logger('📊 Data Collection Status:');
+-    this.logger(`  • Total samples: ${diag.samplesCollected}`);
+-    this.logger(`  • History capacity: ${diag.historyCapacity} samples`);
++    this.logger(`  • Total runs: ${diag.samplesCollected}`);
++    this.logger(`  • History capacity: ${diag.historyCapacity} runs`);
+     this.logger(`  • Fill level: ${diag.fillPercentage}%`);
+     this.logger('');
+     this.logger('📈 Learning Status:');
+     this.logger(`  • Outdoor temp buckets learned: ${diag.bucketsLearned}`);
+ 
+     if (diag.bucketDetails.length === 0) {
+-      this.logger('  • ⚠️ No optimal settings learned yet (need minimum 5 samples per bucket)');
++      this.logger('  • ⚠️ No optimal settings learned yet (need at least 5 runs per outdoor temperature)');
+     } else {
+       const lowConf = diag.bucketDetails.filter((b) => b.confidence === 'low').length;
+       const medConf = diag.bucketDetails.filter((b) => b.confidence === 'medium').length;
+       const highConf = diag.bucketDetails.filter((b) => b.confidence === 'high').length;
+ 
+-      this.logger(`  • Low confidence buckets: ${lowConf} (5-9 samples)`);
+-      this.logger(`  • Medium confidence buckets: ${medConf} (10-29 samples)`);
+-      this.logger(`  • High confidence buckets: ${highConf} (30+ samples)`);
++      this.logger(`  • Low confidence buckets: ${lowConf} (5-9 runs)`);
++      this.logger(`  • Medium confidence buckets: ${medConf} (10-19 runs)`);
++      this.logger(`  • High confidence buckets: ${highConf} (20+ runs)`);
+     }
+ 
+     this.logger('');
+@@ -537,7 +644,7 @@
+ 
+         this.logger(
+           `  • ${bucket.outdoorTemp}°C outdoor → ${bucket.optimalSupplyTemp}°C supply `
+-          + `(${bucket.sampleCount} samples) ${confidenceSymbol} ${bucket.confidence}`,
++          + `(${bucket.sampleCount} runs) ${confidenceSymbol} ${bucket.confidence}`,
+         );
+       });
+     }
+@@ -549,7 +656,7 @@
+     this.logger(`  • Strategy: ${diag.configuration.strategy}`);
+     this.logger(`  • Temperature range: ${diag.configuration.tempRange}`);
+     this.logger('');
+-    this.logger('💾 Persistence: State is saved after each temperature adjustment');
++    this.logger('💾 Persistence: State is saved after each run');
+     this.logger('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+   }
+ 
+@@ -589,8 +696,9 @@
+     const settingsSize = this.optimalSettings.size;
+ 
+     this.history = [];
++    this.openRun = null;
+     this.optimalSettings.clear();
+ 
+-    this.logger(`COPOptimizer: Destroyed - released ${historySize} data points, ${settingsSize} optimal settings`);
++    this.logger(`COPOptimizer: Destroyed - released ${historySize} runs, ${settingsSize} optimal settings`);
+   }
+ }

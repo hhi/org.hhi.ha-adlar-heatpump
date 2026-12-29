@@ -1289,7 +1289,7 @@
         "name": "Tägliche Energiekosten"
       },
       "adlar_energy_cost_hourly": {
-        "name": "Stündliche Energiekosten"
+        "name": "Energiekosten dieser Stunde"
       },
       "adlar_external_energy_daily": {
         "name": "Geschätzter täglicher Energieverbrauch"

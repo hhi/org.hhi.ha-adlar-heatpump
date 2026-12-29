@@ -292,7 +292,7 @@ def _prepare_cycle(service: AdaptiveControlService, building_model_on: bool) -> 
                                      calculate_advice=lambda *_a: None)
     model = {"C": 15, "UA": 0.19, "g": 0.5, "pInt": 0.3, "tau": 79, "confidence": 80}
     service._building_model = Stub(
-        get_diagnostic_status=status, get_learner=lambda: Stub(get_model=lambda: model),
+        get_diagnostic_status=status, get_stable_model=lambda: model,
         calculate_thermal_adjustment=lambda *_a, **_k: {"adjustment": 0, "reason": "test thermal", "priority": "low"},
         apply_learning_settings=noop)
     service._energy_optimizer = Stub(get_price_data=lambda: [], calculate_action=lambda *_a, **_k: None,

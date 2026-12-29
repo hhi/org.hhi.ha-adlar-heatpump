@@ -1289,7 +1289,7 @@
         "name": "Coût Énergétique Quotidien"
       },
       "adlar_energy_cost_hourly": {
-        "name": "Coût Énergétique Horaire"
+        "name": "Coût énergétique de cette heure"
       },
       "adlar_external_energy_daily": {
         "name": "Consommation d'énergie quotidienne estimée"

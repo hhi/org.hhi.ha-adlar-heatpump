@@ -183,7 +183,7 @@ def test_pre_heat_conditions_combine_the_model_the_outdoor_temperature_and_the_h
     monkeypatch.setattr(node_compat, "now_ms", lambda: now)
     service = make_building_model(building_device(outdoor=-2))
     fill_hours(service._power_history, now - 30 * HOUR, 30, lambda h, _i: 7 if h == 10 else 3)
-    service.get_pre_heat_model = lambda: {"C": 15, "UA": 0.25, "pInt": 0.4}
+    service.get_stable_model = lambda: {"C": 15, "UA": 0.25, "pInt": 0.4}
     assert service.get_pre_heat_conditions() == {"UA": 0.25, "pInt": 0.4, "outdoorTemp": -2, "maxHeatingPowerKw": 7}
     service._device.get_outdoor_temperature_with_fallback = lambda: None
     assert service.get_pre_heat_conditions() is None

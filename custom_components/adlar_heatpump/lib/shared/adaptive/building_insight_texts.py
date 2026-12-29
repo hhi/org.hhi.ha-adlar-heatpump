@@ -24,8 +24,8 @@ _TEXTS: dict[str, dict[str, Any]] = {
             "extremely_slow_response": "Extreem langzaam (~32 uur voor 2°C)",
         },
         "pre_heat_other": "~{hours} uur voor 2°C",
-        "pre_heat_now": " · bij {outdoor}°C buiten nu ~{hours} uur",
-        "pre_heat_now_long": " · bij {outdoor}°C buiten nu 2 dagen of langer",
+        "pre_heat_now": "Ongeveer {hours} uur voor 2°C (bij {outdoor}°C buiten)",
+        "pre_heat_now_long": "2 dagen of langer voor 2°C (bij {outdoor}°C buiten)",
         "buffer": {
             "small": "Kleine buffer",
             "medium": "Gem. buffer",
@@ -71,8 +71,9 @@ _TEXTS: dict[str, dict[str, Any]] = {
             "extremely_slow_response": "Extremely slow (~32 hours for 2°C)",
         },
         "pre_heat_other": "~{hours} hours for 2°C",
-        "pre_heat_now": " · at {outdoor}°C outside now ~{hours} hours",
-        "pre_heat_now_long": " · at {outdoor}°C outside now 2 days or more",
+        "pre_heat_now": "About {hours} hours for 2°C (at {outdoor}°C outside)",
+        "pre_heat_now_one": "About 1 hour for 2°C (at {outdoor}°C outside)",
+        "pre_heat_now_long": "2 days or more for 2°C (at {outdoor}°C outside)",
         "buffer": {
             "small": "Small buffer",
             "medium": "Med. buffer",
@@ -118,8 +119,8 @@ _TEXTS: dict[str, dict[str, Any]] = {
             "extremely_slow_response": "Extrem langsam (~32 Std. für 2°C)",
         },
         "pre_heat_other": "~{hours} Std. für 2°C",
-        "pre_heat_now": " · bei {outdoor}°C außen jetzt ~{hours} Std.",
-        "pre_heat_now_long": " · bei {outdoor}°C außen jetzt 2 Tage oder länger",
+        "pre_heat_now": "Etwa {hours} Std. für 2°C (bei {outdoor}°C außen)",
+        "pre_heat_now_long": "2 Tage oder länger für 2°C (bei {outdoor}°C außen)",
         "buffer": {
             "small": "Kleiner Puffer",
             "medium": "Mittl. Puffer",
@@ -165,8 +166,8 @@ _TEXTS: dict[str, dict[str, Any]] = {
             "extremely_slow_response": "Extrêmement lent (~32 h pour 2°C)",
         },
         "pre_heat_other": "~{hours} h pour 2°C",
-        "pre_heat_now": " · à {outdoor}°C dehors, ~{hours} h actuellement",
-        "pre_heat_now_long": " · à {outdoor}°C dehors, 2 jours ou plus actuellement",
+        "pre_heat_now": "Environ {hours} h pour 2°C (à {outdoor}°C dehors)",
+        "pre_heat_now_long": "2 jours ou plus pour 2°C (à {outdoor}°C dehors)",
         "buffer": {
             "small": "Petit tampon",
             "medium": "Tampon moyen",
@@ -202,6 +203,12 @@ _TEXTS: dict[str, dict[str, Any]] = {
 def get_building_insight_texts(language: str) -> dict[str, Any]:
     """Teksten in de gekozen taal; Engels voor elke andere taal. Vul de plekken tussen accolades met ``str.format``."""
     return _TEXTS.get(language, _TEXTS["en"])
+
+
+def pre_heat_now_text(texts: dict[str, Any], outdoor: float, hours: float) -> str:
+    """De berekende tijd voor 2 °C; Engels heeft voor 1 uur een eigen vorm."""
+    text = texts.get("pre_heat_now_one") if hours == 1 else None
+    return (text or texts["pre_heat_now"]).format(outdoor=outdoor, hours=hours)
 
 
 def start_pre_heating_advice(texts: dict[str, Any], hours: float) -> str:

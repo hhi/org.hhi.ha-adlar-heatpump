@@ -765,8 +765,8 @@ class FlowCardManagerService:
         building_model = adaptive.get_building_model_service() if adaptive else None
         if not building_model:
             raise RuntimeError("Building model service not available")
-        confidence = building_model.get_learner().get_model()["confidence"]
-        model = building_model.get_pre_heat_model()
+        model = building_model.get_stable_model()
+        confidence = model["confidence"]
         tau = model["C"] / model["UA"]
         external = adaptive.get_external_temperature_service() if adaptive else None
         indoor = js_or(external.get_indoor_temperature() if external else None, None)

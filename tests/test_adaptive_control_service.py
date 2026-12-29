@@ -54,8 +54,7 @@ def create_service(device: TestDevice, adjustments: list[float] | None = None, i
 
     service._building_model = Stub(
         get_diagnostic_status=status,
-        get_learner=lambda: Stub(get_model=lambda: {"C": 15, "UA": 0.3, "g": 0.5, "pInt": 0.3, "tau": 50,
-                                                    "confidence": 0}),
+        get_stable_model=lambda: {"C": 15, "UA": 0.3, "g": 0.5, "pInt": 0.3, "tau": 50, "confidence": 0},
         calculate_thermal_adjustment=lambda *_a, **_k: {"adjustment": 0, "reason": "test thermal",
                                                         "priority": "low"},
         apply_learning_settings=_noop)

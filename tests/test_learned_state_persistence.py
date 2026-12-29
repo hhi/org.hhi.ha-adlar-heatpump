@@ -5,6 +5,7 @@ import copy
 
 import pytest
 
+from custom_components.adlar_heatpump.lib.shared import node_compat
 from custom_components.adlar_heatpump.lib.modbus.services import adaptive_control_service as modbus
 from custom_components.adlar_heatpump.lib.tuya.services import adaptive_control_service as tuya
 
@@ -44,10 +45,29 @@ async def start_service(service_type, store=None):
     return service, device
 
 
+@pytest.fixture
+def clock(monkeypatch):
+    now = {"ms": 1_797_000_000_000}
+    monkeypatch.setattr(node_compat, "now_ms", lambda: now["ms"])
+    return now
+
+
+async def compressor_run(service, device, clock) -> None:
+    """Stilstand, een run van 30 minuten in cycli van 5 minuten, en weer stilstand."""
+    for frequency in (0, *[60] * 7, 0):
+        device.set_capability_value("measure_frequency.compressor_freq", frequency)
+        device.set_capability_value("measure_frequency.compressor_strength", frequency)
+        device.set_capability_value("adlar_cop", 4.02 if frequency else 0)
+        await service.execute_control_cycle()
+        clock["ms"] += 5 * 60_000
+
+
 @pytest.mark.parametrize("service_type", SERVICES, ids=["modbus", "tuya"])
-async def test_learned_measurements_restore_without_destroy(service_type):
+async def test_learned_runs_restore_without_destroy(service_type, clock):
     service, device = await start_service(service_type)
-    await service.execute_control_cycle()
+    await compressor_run(service, device, clock)
+    [run] = device.store_data["cop_optimizer_state"]["history"]
+    assert (run["cop"], run["minutes"]) == (4.02, 30)
     await service.on_defrost_complete(1.5, 240)
 
     # De opslag van dit moment; het afsluiten hieronder ruimt alleen de timers van de test op
@@ -69,15 +89,15 @@ async def test_destroy_before_restore_preserves_learned_data(service_type):
 
 
 @pytest.mark.parametrize("service_type", SERVICES, ids=["modbus", "tuya"])
-async def test_the_cop_optimizer_learns_on_the_measured_supply_temperature(service_type):
+async def test_the_cop_optimizer_learns_on_the_set_temperature_and_skips_hot_water(service_type, clock):
     service, device = await start_service(service_type)
-    await service.execute_control_cycle()
-    # Zonder meting is het setpoint de beste schatting
-    device.set_capability_value("measure_temperature.outlet", None)
-    device.set_capability_value("measure_temperature.temp_bottom", None)
-    await service.execute_control_cycle()
+    await compressor_run(service, device, clock)  # ingesteld op 42 °C, de aanvoer is 43,5 °C
+    # Een aanvoer ver boven de ingestelde temperatuur is tapwater
+    device.set_capability_value("measure_temperature.outlet", 55)
+    device.set_capability_value("measure_temperature.temp_bottom", 55)
+    await compressor_run(service, device, clock)
     history = device.get_store_value("cop_optimizer_state")["history"]
-    assert [sample["supplyTemp"] for sample in history] == [43.5, 42]
+    assert [run["setpoint"] for run in history] == [42]
     await service.destroy()
 
 

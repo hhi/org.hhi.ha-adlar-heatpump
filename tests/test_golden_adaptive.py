@@ -36,9 +36,10 @@ from custom_components.adlar_heatpump.lib.shared.adaptive import (
     pi_controller_settings,
     positional_pi_controller,
 )
-from custom_components.adlar_heatpump.lib.shared import node_compat
+from custom_components.adlar_heatpump.lib.shared import energy_last_24h, node_compat
 from custom_components.adlar_heatpump.lib.shared.services import weather_forecast_service
 from custom_components.adlar_heatpump.lib.shared.utils import (
+    clear_sky,
     external_value_age,
     indoor_target,
     preheat_calculator,
@@ -52,7 +53,8 @@ EXPECTED = json.loads((GOLDEN / "adaptive.json").read_text())
 MODULES = (building_model_learner, emitter_delay, model_history, heating_power_history, positional_pi_controller,
            indoor_staleness, optimizer_settings, pi_controller_settings, building_model_blocking, defrost_learner,
            preheat_calculator, indoor_target, external_value_age, time_format, heating_controller,
-           weighted_decision_maker, cop_optimizer, energy_price_optimizer, weather_forecast_service)
+           weighted_decision_maker, cop_optimizer, energy_price_optimizer, weather_forecast_service,
+           clear_sky, energy_last_24h)
 NAMES = {"getPredictionRmse24h": "get_prediction_rmse_24h", "setDynamicDeadbandUA": "set_dynamic_deadband_ua"}
 REL = 1e-9
 
