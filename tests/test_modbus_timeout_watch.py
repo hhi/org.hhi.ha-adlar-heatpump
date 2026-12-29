@@ -27,6 +27,29 @@ from .fake_bridge import FakeBridge
 PYMODBUS = "pymodbus.logging"
 
 
+class _Logs(logging.Handler):
+    """Logopvang los van pytest: GitHub draait de tests met ``-p no:logging``, en dan bestaat ``caplog`` niet."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.records: list[logging.LogRecord] = []
+
+    def emit(self, record: logging.LogRecord) -> None:
+        self.records.append(record)
+
+
+@pytest.fixture
+def logs():
+    handler, loggers = _Logs(), (logging.getLogger(), logging.getLogger(PYMODBUS))
+    levels = [logger.level for logger in loggers]
+    loggers[0].addHandler(handler)
+    loggers[0].setLevel(logging.WARNING)
+    yield handler
+    loggers[0].removeHandler(handler)
+    for logger, level in zip(loggers, levels):
+        logger.setLevel(level)
+
+
 @pytest.fixture
 async def silent(socket_enabled):
     """Een warmtepomp die wel verbindt, maar nooit antwoordt."""
@@ -55,12 +78,11 @@ async def _other_integration(port: int) -> None:
         client.close()
 
 
-def _pymodbus_errors(caplog) -> list[str]:
-    return [r.getMessage() for r in caplog.records if r.name == PYMODBUS and r.levelno >= logging.ERROR]
+def _pymodbus_errors(logs) -> list[str]:
+    return [r.getMessage() for r in logs.records if r.name == PYMODBUS and r.levelno >= logging.ERROR]
 
 
-async def test_a_missed_answer_is_a_block_error_without_an_error_line_of_pymodbus(silent, caplog):
-    caplog.set_level(logging.WARNING)
+async def test_a_missed_answer_is_a_block_error_without_an_error_line_of_pymodbus(silent, logs):
     service = await _service(silent)
     errors: list = []
     service.on("error", lambda err, _ctx: errors.append(err))
@@ -69,11 +91,10 @@ async def test_a_missed_answer_is_a_block_error_without_an_error_line_of_pymodbu
     finally:
         await service.destroy()
     assert [(e.code, e.block_start) for e in errors] == [("timeout", 0x40)]
-    assert caplog.records == []
+    assert logs.records == []
 
 
-async def test_the_error_line_of_another_integration_stays_also_at_the_same_moment(silent, caplog):
-    caplog.set_level(logging.WARNING)
+async def test_the_error_line_of_another_integration_stays_also_at_the_same_moment(silent, logs):
     service = await _service(silent)
 
     async def ours() -> None:
@@ -82,22 +103,22 @@ async def test_the_error_line_of_another_integration_stays_also_at_the_same_mome
 
     try:
         await asyncio.gather(ours(), _other_integration(silent.port))
-        assert len(_pymodbus_errors(caplog)) == 1
+        assert len(_pymodbus_errors(logs)) == 1
         await ours()
-        assert len(_pymodbus_errors(caplog)) == 1
+        assert len(_pymodbus_errors(logs)) == 1
     finally:
         await service.destroy()
 
 
-async def test_with_pymodbus_on_debug_our_line_stays(silent, caplog):
-    caplog.set_level(logging.DEBUG, logger=PYMODBUS)
+async def test_with_pymodbus_on_debug_our_line_stays(silent, logs):
+    logging.getLogger(PYMODBUS).setLevel(logging.DEBUG)
     service = await _service(silent)
     try:
         with pytest.raises(TimeoutError):
             await service.read_holding_registers(0x40, 2)
     finally:
         await service.destroy()
-    assert any("No response received" in line for line in _pymodbus_errors(caplog))
+    assert any("No response received" in line for line in _pymodbus_errors(logs))
 
 
 def test_warns_once_when_it_persists_and_again_after_a_good_quarter():
