@@ -4,6 +4,8 @@ from __future__ import annotations
 import json
 from datetime import UTC, datetime
 
+import pytest
+
 from custom_components.adlar_heatpump.lib.modbus.services.scop_calculator import SCOPCalculator
 
 HOUR = 60 * 60 * 1000
@@ -90,3 +92,47 @@ def test_confidence_stays_low_below_400_hours_and_the_warning_is_logged_on_a_cha
     assert enough["totalHours"] == 400
     assert enough["confidence"] != "low"
     assert not enough["dataQuality"].startswith("Insufficient"), enough["dataQuality"]
+
+
+# ── Het gemiddelde over het uur, niet de eerste COP na een start (hoofdrepo 3.19.2) ─────
+
+
+def at_start(hour: int, cop: float) -> dict:
+    return {**measurement(START + hour * HOUR + 21 * 60_000, cop), "runtimeHours": 0}
+
+
+def hourly(*entries: tuple[int, float, float]) -> dict[int, dict]:
+    return {START // HOUR + hour: {"averageCOP": cop, "runtimeHours": runtime, "measured": True}
+            for hour, cop, runtime in entries}
+
+
+def test_a_new_hour_counts_once_its_average_is_known():
+    calc, _ = create_scop()
+    assert calc.add_cop_measurement(at_start(16, 0.87)) is True
+    assert calc.calculate_scop() is None
+    calc.apply_hourly_cop(hourly((16, 3.5, 0.6)))
+    assert calc.calculate_scop()["totalHours"] == 1
+    assert calc.calculate_scop()["scop"] == pytest.approx(3.5)
+    assert calc.export_data()["dailyData"][0][1]["methodBreakdown"] == {"direct_thermal": 1}
+
+
+def test_hours_count_by_compressor_time_within_a_day():
+    calc, _ = create_scop()
+    calc.add_cop_measurement(at_start(16, 0.87))
+    calc.add_cop_measurement(at_start(17, 2))
+    calc.apply_hourly_cop(hourly((16, 3.6, 0.9), (17, 1.6, 0.1)))
+    assert calc.calculate_scop()["scop"] == pytest.approx(3.4)
+    assert calc.calculate_scop()["totalHours"] == 2
+
+
+def test_stored_hours_are_corrected_when_their_average_is_known_others_keep_their_value():
+    calc, _ = create_scop()
+    calc.add_cop_measurement(measurement(START + 5 * HOUR, 3))  # opgeslagen vóór 0.4.0
+    calc.add_cop_measurement(measurement(START + 6 * HOUR, 0.9))
+    calc.apply_hourly_cop(hourly((6, 4, 1)))
+    scop = calc.calculate_scop()["scop"]
+    assert scop == pytest.approx(3.5)
+
+    again, _ = create_scop()
+    again.import_data(json.loads(json.dumps(calc.export_data())))
+    assert again.calculate_scop()["scop"] == scop

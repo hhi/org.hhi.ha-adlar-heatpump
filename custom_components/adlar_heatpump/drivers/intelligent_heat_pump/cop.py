@@ -126,6 +126,7 @@ class TuyaCOPMixin:
                 "cop": cop_result["cop"], "method": method, "timestamp": node_compat.now_ms(),
                 "ambientTemperature": ambient,
                 "loadRatio": self._estimate_load_ratio(combined), "confidence": cop_result["confidence"],
+                "runtimeHours": 0,  # telt zodra het gemiddelde over het uur bekend is
             }
             # De COP draait elke 30 s; SCOP houdt de eerste geldige meting per UTC-uur
             if not self.scop_calculator.add_cop_measurement(measurement):
@@ -136,6 +137,9 @@ class TuyaCOPMixin:
             self.error("Failed to add COP measurement to SCOP calculator:", err)
 
     def _write_scop_result(self, label: str) -> None:
+        # SCOP houdt de eerste COP van elk uur, vaak vlak na een start; het gemiddelde over het uur vervangt die
+        if self.rolling_cop_calculator:
+            self.scop_calculator.apply_hourly_cop(self.rolling_cop_calculator.get_hourly_cop())
         result = self.scop_calculator.calculate_scop()
         if result:
             rounded = js_round(result["scop"] * 10) / 10
@@ -512,8 +516,8 @@ class TuyaCOPMixin:
     def observe_compressor(self) -> None:
         """Tuya meldt alleen wijzigingen; tussendoor geldt de laatste stand, zolang er verbinding is."""
         self._expire_stale_external_flow()
+        # Tuya verliest de verbinding vaak een paar seconden: de volgende meting vult hooguit een minuut aan
         if not self._compressor_reported or not self._is_device_connected():
-            self.heat_meter.measure(None)
             return
         compressor_on = self.get_capability_value("adlar_state_compressor_state") is True
         defrosting = self.get_capability_value("adlar_state_defrost_state") is True

@@ -22,7 +22,7 @@ KNOWN = {
     "adaptive/heating-controller.ts": ("6e1cced16d25f4c7", "0387e93fa11701bd"),
     "adaptive/weighted-decision-maker.ts": ("187b652ec1e60f9c", "b201455bea6c1fae"),
     "adaptive/energy-price-optimizer.ts": ("091092383f95108f", "4fc45de3f72ee9ba"),
-    "services/scop-calculator.ts": ("6ba470e02a8e3424", "86e9d9ef498bcf6e"),
+    "services/scop-calculator.ts": ("d9a6c614c8e7350b", "b5deadcb4dc33a97"),
 }
 
 pytestmark = pytest.mark.skipif(not LIB.is_dir(), reason="build/hoofdrepo ontbreekt (sh tools/hoofdrepo.sh)")

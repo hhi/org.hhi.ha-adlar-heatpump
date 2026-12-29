@@ -13,6 +13,7 @@ from ...shared import node_compat
 from ...shared.js_compat import js_or, js_round, js_to_fixed_str
 from ..constants_data import DEVICE_CONSTANTS as DC
 
+MS_PER_HOUR = 60 * 60 * 1000
 HIGH_QUALITY_METHODS = ("direct_thermal", "power_module", "refrigerant_circuit", "carnot_estimation")
 
 
@@ -62,7 +63,11 @@ class SCOPCalculator:
             self.current_season_start = now.year - 1
 
     def add_cop_measurement(self, measurement: dict) -> bool:
-        """Eén meting per UTC-uur telt; geeft True als de meting is opgenomen."""
+        """Eén meting per UTC-uur telt; geeft True als de meting is opgenomen.
+
+        Dat is de eerste van het uur, vaak vlak na een start: `apply_hourly_cop` vervangt haar COP door het gemiddelde
+        over dat uur. Met `runtimeHours` 0 telt een meting pas mee als dat gemiddelde er is.
+        """
         if not self._is_in_heating_season(measurement["timestamp"]):
             return False
         date = _date_string(measurement["timestamp"])
@@ -74,12 +79,25 @@ class SCOPCalculator:
         if any(_hour_key(m["timestamp"]) == hour_key for m in daily["measurements"]):
             return False
         daily["measurements"].append(measurement)
-        daily["totalHours"] += 1
-        method = measurement["method"]
-        daily["methodBreakdown"][method] = js_or(daily["methodBreakdown"].get(method), 0) + 1
         self._update_daily_summary(daily)
         self._cleanup_old_seasonal_data()
         return True
+
+    def apply_hourly_cop(self, averages: dict[int, dict]) -> None:
+        """Geef de opgeslagen uren de gemiddelde COP over dat uur (hoofdrepo 3.19.2).
+
+        `averages` komt uit `RollingCOPCalculator.get_hourly_cop`: per uur sinds 1970.
+        """
+        for daily in self.daily_data.values():
+            changed = False
+            for m in daily["measurements"]:
+                average = averages.get(int(m["timestamp"] // MS_PER_HOUR))
+                if average and (m["cop"], m.get("runtimeHours")) != (average["averageCOP"], average["runtimeHours"]):
+                    m["cop"] = average["averageCOP"]
+                    m["runtimeHours"] = average["runtimeHours"]
+                    changed = True
+            if changed:
+                self._update_daily_summary(daily)
 
     def calculate_scop(self) -> dict | None:
         seasonal = self._current_season_data()
@@ -115,17 +133,26 @@ class SCOPCalculator:
 
     @classmethod
     def _update_daily_summary(cls, daily: dict) -> None:
-        measurements = daily["measurements"]
+        measurements = [m for m in daily["measurements"] if m.get("runtimeHours") != 0]
+        daily["totalHours"] = len(measurements)  # één meting per UTC-uur
+        daily["methodBreakdown"] = {}
+        for m in measurements:
+            daily["methodBreakdown"][m["method"]] = js_or(daily["methodBreakdown"].get(m["method"]), 0) + 1
         if not measurements:
+            daily["weightedCOP"] = 0
+            daily["qualityScore"] = 0
             return
+        # Naar kwaliteit en draaitijd, want een uur kan ook alleen het eind van een run bevatten
         total_weighted = total_weight = 0.0
         for m in measurements:
+            runtime = m.get("runtimeHours")  # ontbreekt in gegevens van vóór 0.4.0
             weight = js_or(cls.constants["SCOP_METHOD_WEIGHTS"].get(m["method"]), 0.1)
+            weight *= 1 if runtime is None else runtime
             total_weighted += m["cop"] * weight
             total_weight += weight
         daily["weightedCOP"] = total_weighted / total_weight if total_weight > 0 else 0
         high = len([m for m in measurements if m["method"] in cls.high_quality_methods])
-        daily["qualityScore"] = high / daily["totalHours"] if daily["totalHours"] > 0 else 0
+        daily["qualityScore"] = high / daily["totalHours"]
         daily["ambientTempAverage"] = sum(m["ambientTemperature"] for m in measurements) / len(measurements)
 
     def _map_to_temperature_bins(self, seasonal: list[dict]) -> list[dict]:
@@ -196,7 +223,8 @@ class SCOPCalculator:
 
     def _current_season_data(self) -> list[dict]:
         start = self.current_season_start
-        return [d for date, d in self.daily_data.items() if _year_of_date_string(date) in (start, start + 1)]
+        return [d for date, d in self.daily_data.items()
+                if d["totalHours"] != 0 and _year_of_date_string(date) in (start, start + 1)]
 
     @classmethod
     def _closest_temperature_bin(cls, temperature: float) -> int:
@@ -285,15 +313,7 @@ class SCOPCalculator:
             for m in sorted(daily["measurements"], key=lambda m: m["timestamp"]):
                 by_hour.setdefault(_hour_key(m["timestamp"]), m)
             daily["measurements"] = list(by_hour.values())
-            daily["totalHours"] = len(daily["measurements"])
-            daily["methodBreakdown"] = {}
-            for m in daily["measurements"]:
-                daily["methodBreakdown"][m["method"]] = js_or(daily["methodBreakdown"].get(m["method"]), 0) + 1
-            if not daily["measurements"]:
-                daily["weightedCOP"] = 0
-                daily["qualityScore"] = 0
-            else:
-                self._update_daily_summary(daily)
+            self._update_daily_summary(daily)
             after += daily["totalHours"]
         if before != after:
             self.homey.log(f"SCOPCalculator: Regrouped stored data to one measurement per UTC hour "

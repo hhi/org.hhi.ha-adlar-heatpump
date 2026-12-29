@@ -20,7 +20,6 @@ CapabilitySetter = Callable[[str, Any], None]
 
 COP_CAPABILITY_UPDATE_INTERVAL_MS = 5 * 60 * 1000
 MIN_ROLLING_GAP_MS = 60 * 1000
-SCOP_MEASUREMENT_INTERVAL_MS = 60 * 60 * 1000
 SINGLE_PHASE_POWER_MODULE = 1
 THREE_PHASE_POWER_MODULE = 2
 
@@ -73,7 +72,6 @@ class ModbusCOPService:
         self.rolling_cop = RollingCOPCalculator({"logger": self._logger, "device": _RollingDevice(self)})
         self.scop_calc = self.scop_calculator_class(device)
         self._last_capability_update_ms = 0
-        self._last_scop_measurement_ms = 0
         self._diagnostic: dict | None = None
         self._store_lock = asyncio.Lock()
         self._stopped = False
@@ -211,18 +209,16 @@ class ModbusCOPService:
         self.rolling_cop.add_sample(sample, self.max_gap_ms())
 
     def _add_scop_measurement(self, result: dict, data: dict, snap: Any) -> None:
-        now = node_compat.now_ms()
         ambient = data.get("ambientTemperature")
         # SCOP deelt elke dag in bij een buitentemperatuur: zonder die temperatuur valt er niets in te delen
-        if ambient is None or result["method"] not in self.scop_supported_methods \
-                or now - self._last_scop_measurement_ms < SCOP_MEASUREMENT_INTERVAL_MS:
+        if ambient is None or result["method"] not in self.scop_supported_methods:
             return
-        self._last_scop_measurement_ms = now
         freq = _sensor(snap, "compRunningFreq")
         if self.scop_calc.add_cop_measurement({
-            "cop": result["cop"], "method": result["method"], "timestamp": now,
+            "cop": result["cop"], "method": result["method"], "timestamp": node_compat.now_ms(),
             "ambientTemperature": ambient,
             "loadRatio": min(1, (0 if freq is None else freq) / 60), "confidence": result["confidence"],
+            "runtimeHours": 0,  # telt zodra het gemiddelde over het uur bekend is
         }):
             self._save_in_background(rolling=False, scop=True)
 
@@ -248,6 +244,7 @@ class ModbusCOPService:
         self.rolling_cop.check_and_trigger_cop_changes(cops["daily"], cops["monthly"])
         if self.rolling_cop.has_unsaved_data():
             self._save_in_background(rolling=True, scop=False)
+        self.scop_calc.apply_hourly_cop(self.rolling_cop.get_hourly_cop())
         scop = self.scop_calc.calculate_scop()
         if scop:
             set_value("adlar_scop", js_to_fixed(scop["scop"], 2))

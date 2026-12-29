@@ -149,6 +149,11 @@ class RollingCOPCalculator:
             return None
         return self._average_over(MONTH_HOURS)
 
+    def get_hourly_cop(self) -> dict[int, dict]:
+        """Gemiddelde COP per uur sinds 1970, hoe kort de compressor ook draaide; voor SCOP (hoofdrepo 3.19.2)."""
+        averages = {totals.hour: _average_of([totals], 0) for totals in self._hours}
+        return {hour: average for hour, average in averages.items() if average}
+
     def get_trend_analysis(self, hours: float = HOURS_PER_DAY) -> dict | None:
         """Vergelijk het eerste en laatste derde deel van de uren met draaitijd.
 
