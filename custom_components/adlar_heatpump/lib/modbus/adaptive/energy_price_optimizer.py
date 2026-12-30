@@ -17,6 +17,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from ...shared import node_compat
+from ...shared.adaptive.price_day_advantage import calculate_day_advantage
 from ...shared.js_compat import js_is_finite_number, js_object_entries, js_parse_int, js_str, js_to_fixed_str
 from ...shared.utils.time_format import start_of_local_day
 
@@ -50,6 +51,8 @@ def _total(values) -> float:
 class EnergyPriceOptimizer:
     EXTERNAL_PRICE_RANGE = {"MIN": -1, "MAX": 5}
     AUTO_THRESHOLDS = {"WINDOW_HOURS": 12, "MIN_SAMPLES": 12, "MIN_SPREAD": 0.03}
+    RECENT_HOURS = 25
+    """Zoveel voorbije uren blijven bewaard: een hele dag, ook als de klok teruggaat."""
 
     def __init__(self, config: dict[str, Any]) -> None:
         self._config = dict(config)
@@ -252,6 +255,15 @@ class EnergyPriceOptimizer:
     def find_cheapest_block(self, hours: int) -> dict | None:
         """Goedkoopste blok van N aaneengesloten uren (1–12), effectieve prijzen."""
         return self._find_block(hours, True)
+
+    def get_day_advantage(self, block_hours: int, timestamp: float, time_zone: str) -> float | None:
+        """Hoeveel goedkoper één kWh vandaag in het goedkoopste blok is dan gemiddeld (€/kWh); None met te weinig prijzen.
+
+        Anders dan ``find_cheapest_block`` over de uren van vandaag, ook de voorbije, en niet over die van morgen.
+        """
+        prices = [{"timestamp": p["timestamp"], "price": self._calculate_effective_price(p["price"])}
+                  for p in [*self._recent_prices, *self._price_data]]
+        return calculate_day_advantage(prices, block_hours, timestamp, time_zone)
 
     def find_most_expensive_block(self, hours: int) -> dict | None:
         """Duurste blok van N aaneengesloten uren (1–12), effectieve prijzen."""
@@ -486,8 +498,8 @@ class EnergyPriceOptimizer:
                          "€/kWh and were skipped")
 
     def _keep_recent_prices(self, current_hour_start: int) -> None:
-        """Voorbije uren (hoogstens WINDOW_HOURS terug) bewaren voor de automatische drempels."""
-        oldest = current_hour_start - self.AUTO_THRESHOLDS["WINDOW_HOURS"] * _HOUR
+        """Voorbije uren bewaren, voor de automatische drempels en het voordeel van vandaag."""
+        oldest = current_hour_start - self.RECENT_HOURS * _HOUR
         by_hour: dict[float, dict] = {}
         for p in [*self._recent_prices, *self._price_data]:
             if oldest <= p["timestamp"] < current_hour_start:

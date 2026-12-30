@@ -17,7 +17,9 @@ from typing import Any
 
 from ..constants_data import DEVICE_CONSTANTS
 from ...shared import node_compat
-from ...shared.adaptive.building_insight_texts import get_building_insight_texts, start_pre_heating_advice
+from ...shared.adaptive.building_insight_texts import (
+    get_building_insight_texts, pre_heat_now_text, start_pre_heating_advice,
+)
 from ...shared.adaptive.building_model_blocking import should_show_blocked
 from ...shared.adaptive.building_model_learner import BUILDING_PROFILES
 from ...shared.js_compat import js_json_stringify, js_round, js_str, js_to_fixed_str
@@ -202,7 +204,7 @@ class BuildingInsightsService:
         return None
 
     def _detect_insulation_insights(self, diagnostics: dict) -> dict | None:
-        model = self._building_model.get_learner().get_model()
+        model = self._building_model.get_display_model()
         early = self._blocked_or_learning("insulation", "insulation_performance", diagnostics)
         if early:
             return early
@@ -247,7 +249,8 @@ class BuildingInsightsService:
         insight = texts["pre_heat"].get(category["category"]) or texts["pre_heat_other"].format(hours=hours_2)
         recommendation = start_pre_heating_advice(texts, hours_2)
 
-        # G14: de tijd voor 2 °C bij het huidige weer en het gemeten verwarmingsvermogen
+        # G14: de tijd voor 2 °C bij het huidige weer en het gemeten verwarmingsvermogen. Alleen zolang die niet te
+        # berekenen is, blijft de tabel naar gebouwtype staan
         conditions = self._pre_heat_conditions()
         target = self._device.get_capability_value("target_temperature.indoor")
         if conditions and _finite(target):
@@ -255,11 +258,11 @@ class BuildingInsightsService:
             outdoor = js_round(conditions["outdoorTemp"])
             if hours_now < 48:
                 hours = max(1, js_round(hours_now))
-                insight += texts["pre_heat_now"].format(outdoor=outdoor, hours=hours)
-                recommendation = start_pre_heating_advice(texts, hours)
+                insight = pre_heat_now_text(texts, outdoor, hours)
+                recommendation = start_pre_heating_advice(texts, hours, full_power=True)
             else:
                 # Niet binnen 48 uur bij dit weer: een aantal uren zou een valse belofte zijn
-                insight += texts["pre_heat_now_long"].format(outdoor=outdoor)
+                insight = texts["pre_heat_now_long"].format(outdoor=outdoor)
                 recommendation = texts["advice"]["start_pre_heating_early"]
         return self._insight(f"pre_heating_{category['category']}", "pre_heating", category["priority"],
                              diagnostics["confidence"], insight, recommendation)
@@ -270,7 +273,7 @@ class BuildingInsightsService:
         return getter() if getter else None
 
     def _detect_thermal_storage_insights(self, diagnostics: dict) -> dict | None:
-        model = self._building_model.get_learner().get_model()
+        model = self._building_model.get_display_model()
         early = self._blocked_or_learning("thermal_storage", "thermal_storage", diagnostics)
         if early:
             return early
@@ -312,7 +315,7 @@ class BuildingInsightsService:
                              diagnostics["confidence"], insight, texts["advice"][advice])
 
     def _detect_profile_mismatch(self, diagnostics: dict) -> dict | None:
-        model = self._building_model.get_learner().get_model()
+        model = self._building_model.get_display_model()
         confidence = diagnostics["confidence"]
         texts = self._texts()
         nothing_to_do = texts["advice"]["nothing_to_do"]
@@ -371,7 +374,7 @@ class BuildingInsightsService:
         flow = self._device.homey.flow
         try:
             if insight["category"] == "profile_mismatch":
-                model = self._building_model.get_learner().get_model()
+                model = self._building_model.get_display_model()
                 current = self._device.get_setting("building_profile") or "average"
                 params = BUILDING_PROFILES[current]
                 learned_tau = model["C"] / model["UA"]
@@ -451,7 +454,7 @@ class BuildingInsightsService:
     async def _trigger_pre_heat_recommendation(self) -> None:
         if not self._enabled:
             return
-        model = self._building_model.get_pre_heat_model()
+        model = self._building_model.get_pre_heat_model()  # G19: gemiddelde over de afgelopen dag
         diagnostics = await self._building_model.get_diagnostic_status()
         if diagnostics["confidence"] < self._min_confidence:
             self._logger("BuildingInsightsService: Insufficient confidence for pre-heat recommendation")

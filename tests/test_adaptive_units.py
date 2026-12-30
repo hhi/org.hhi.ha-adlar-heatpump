@@ -391,13 +391,12 @@ async def test_a_changed_optimizer_setting_is_read_from_the_new_settings():
 
 async def test_the_strategy_sets_the_step_below_the_minimum_cop():
     service = make_service(TestDevice({"cop_strategy": "aggressive"}, with_defaults=False))
-    assert (await _maybe(service._cop_optimizer.calculate_action(2.0, 2.0, 5, 40)))["magnitude"] == 3
+    now = 1_797_000_000_000
+    service._cop_optimizer.restore_state({"history": [
+        {"timestamp": now, "outdoorTemp": 5, "setpoint": 40, "cop": 2, "minutes": 40}]})
+    assert service._cop_optimizer.calculate_action(2.0, 5, 40, now)["magnitude"] == 3
     await service.on_settings({}, {"cop_strategy": "balanced"}, ["cop_strategy"])
-    assert (await _maybe(service._cop_optimizer.calculate_action(2.0, 2.0, 5, 40)))["magnitude"] == 2
-
-
-async def _maybe(value):
-    return await value if asyncio.iscoroutine(value) else value
+    assert service._cop_optimizer.calculate_action(2.0, 5, 40, now)["magnitude"] == 2
 
 
 def test_the_positional_recommendation_holds_around_a_half_and_respects_the_range():

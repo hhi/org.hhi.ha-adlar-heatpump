@@ -334,7 +334,7 @@
           "cop_strategy": "Optimierungsstrategie"
         },
         "data_description": {
-          "cop_optimizer_enabled": "Optimieren Sie die Vorlauftemperatur für maximale Effizienz basierend auf historischen COP-Daten. Lernt optimale Einstellungen für jede Außentemperatur. Geschätzte Einsparungen: €200–300/Jahr. ⚠️ Voraussetzung: COP-Berechnung muss aktiviert sein.",
+          "cop_optimizer_enabled": "Optimieren Sie die Vorlauftemperatur für maximale Effizienz basierend auf historischen COP-Daten. Lernt optimale Einstellungen für jede Außentemperatur. ⚠️ Voraussetzung: COP-Berechnung muss aktiviert sein.",
           "cop_min_acceptable": "Optimierung starten, wenn COP unter diesen Wert fällt. Standard: 2.5",
           "cop_target": "Zieleffizienz anzustreben. System versucht COP auf diesen Wert zu verbessern. Standard: 3.5",
           "cop_strategy": "Wie aggressiv zu optimieren. Konservativ = langsame sichere Anpassungen, Ausgewogen = moderat (empfohlen), Aggressiv = schnelle experimentelle Anpassungen."
@@ -602,7 +602,7 @@
           "cop_strategy": "Optimierungsstrategie"
         },
         "data_description": {
-          "cop_optimizer_enabled": "Optimieren Sie die Vorlauftemperatur für maximale Effizienz basierend auf historischen COP-Daten. Lernt optimale Einstellungen für jede Außentemperatur. Geschätzte Einsparungen: €200-300/Jahr. ⚠️ Voraussetzung: COP-Berechnung muss aktiviert sein.",
+          "cop_optimizer_enabled": "Optimieren Sie die Vorlauftemperatur für maximale Effizienz basierend auf historischen COP-Daten. Lernt optimale Einstellungen für jede Außentemperatur. ⚠️ Voraussetzung: COP-Berechnung muss aktiviert sein.",
           "cop_min_acceptable": "Optimierung starten, wenn COP unter diesen Wert fällt. Standard: 2.5",
           "cop_target": "Zieleffizienz anzustreben. System versucht COP auf diesen Wert zu verbessern. Standard: 3.5",
           "cop_strategy": "Wie aggressiv zu optimieren. Konservativ = langsame sichere Anpassungen, Ausgewogen = moderat (empfohlen), Aggressiv = schnelle experimentelle Anpassungen."
@@ -875,7 +875,7 @@
           "cop_strategy": "Optimierungsstrategie"
         },
         "data_description": {
-          "cop_optimizer_enabled": "Optimieren Sie die Vorlauftemperatur für maximale Effizienz basierend auf historischen COP-Daten. Lernt optimale Einstellungen für jede Außentemperatur. Geschätzte Einsparungen: €200–300/Jahr. ⚠️ Voraussetzung: COP-Berechnung muss aktiviert sein.",
+          "cop_optimizer_enabled": "Optimieren Sie die Vorlauftemperatur für maximale Effizienz basierend auf historischen COP-Daten. Lernt optimale Einstellungen für jede Außentemperatur. ⚠️ Voraussetzung: COP-Berechnung muss aktiviert sein.",
           "cop_min_acceptable": "Optimierung starten, wenn COP unter diesen Wert fällt. Standard: 2.5",
           "cop_target": "Zieleffizienz anzustreben. System versucht COP auf diesen Wert zu verbessern. Standard: 3.5",
           "cop_strategy": "Wie aggressiv zu optimieren. Konservativ = langsame sichere Anpassungen, Ausgewogen = moderat (empfohlen), Aggressiv = schnelle experimentelle Anpassungen."
@@ -1283,13 +1283,13 @@
         "name": "Günstigster Block Beginnt"
       },
       "adlar_price_savings_potential": {
-        "name": "Tägliches Einsparpotenzial"
+        "name": "Vorteil pro kWh im günstigsten Block"
       },
       "adlar_energy_cost_daily": {
         "name": "Tägliche Energiekosten"
       },
       "adlar_energy_cost_hourly": {
-        "name": "Stündliche Energiekosten"
+        "name": "Energiekosten dieser Stunde"
       },
       "adlar_external_energy_daily": {
         "name": "Geschätzter täglicher Energieverbrauch"

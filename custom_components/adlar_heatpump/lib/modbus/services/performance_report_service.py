@@ -158,11 +158,13 @@ class PerformanceReportService:
         cop_daily = self._get_cap_num("adlar_cop_daily")
         scop = self._get_cap_num("adlar_scop")
         parts = []
-        if cop is not None:
+        # 0 betekent dat er niets gemeten is, bijvoorbeeld met de compressor uit
+        compressor_off = self._get_cap_num(self.caps["compressorFreq"]) == 0
+        if cop is not None and cop > 0 and not compressor_off:
             parts.append(fill(t["detail"]["cop"], {"value": js_to_fixed_str(cop, 1)}))
-        if cop_daily is not None:
+        if cop_daily is not None and cop_daily > 0:
             parts.append(fill(t["detail"]["cop_daily"], {"value": js_to_fixed_str(cop_daily, 1)}))
-        if scop is not None:
+        if scop is not None and scop > 0:
             parts.append(fill(t["detail"]["scop"], {"value": js_to_fixed_str(scop, 1)}))
         ratios = [s["carnot"] for s in self._samples if _is_number(s.get("carnot"))]
         if not ratios:

@@ -334,7 +334,7 @@
           "cop_strategy": "Stratégie d'Optimisation"
         },
         "data_description": {
-          "cop_optimizer_enabled": "Optimisez la température d'alimentation pour une efficacité maximale basée sur les données COP historiques. Apprend les paramètres optimaux pour chaque température extérieure. Économies estimées: €200–300/an. ⚠️ Prérequis: Le calcul COP doit être activé.",
+          "cop_optimizer_enabled": "Optimisez la température d'alimentation pour une efficacité maximale basée sur les données COP historiques. Apprend les paramètres optimaux pour chaque température extérieure. ⚠️ Prérequis: Le calcul COP doit être activé.",
           "cop_min_acceptable": "Déclencher l'optimisation lorsque le COP descend en dessous de cette valeur. Défaut: 2.5",
           "cop_target": "Efficacité cible à viser. Le système essaiera d'améliorer le COP vers cette valeur. Défaut: 3.5",
           "cop_strategy": "Comment optimiser de manière agressive. Conservateur = ajustements lents et sûrs, Équilibré = modéré (recommandé), Agressif = ajustements rapides expérimentaux."
@@ -602,7 +602,7 @@
           "cop_strategy": "Stratégie d'Optimisation"
         },
         "data_description": {
-          "cop_optimizer_enabled": "Optimisez la température d'alimentation pour une efficacité maximale basée sur les données COP historiques. Apprend les paramètres optimaux pour chaque température extérieure. Économies estimées: €200-300/an. ⚠️ Prérequis: Le calcul COP doit être activé.",
+          "cop_optimizer_enabled": "Optimisez la température d'alimentation pour une efficacité maximale basée sur les données COP historiques. Apprend les paramètres optimaux pour chaque température extérieure. ⚠️ Prérequis: Le calcul COP doit être activé.",
           "cop_min_acceptable": "Déclencher l'optimisation lorsque le COP descend en dessous de cette valeur. Défaut: 2.5",
           "cop_target": "Efficacité cible à viser. Le système essaiera d'améliorer le COP vers cette valeur. Défaut: 3.5",
           "cop_strategy": "Comment optimiser de manière agressive. Conservateur = ajustements lents et sûrs, Équilibré = modéré (recommandé), Agressif = ajustements rapides expérimentaux."
@@ -875,7 +875,7 @@
           "cop_strategy": "Stratégie d'Optimisation"
         },
         "data_description": {
-          "cop_optimizer_enabled": "Optimisez la température d'alimentation pour une efficacité maximale basée sur les données COP historiques. Apprend les paramètres optimaux pour chaque température extérieure. Économies estimées: €200–300/an. ⚠️ Prérequis: Le calcul COP doit être activé.",
+          "cop_optimizer_enabled": "Optimisez la température d'alimentation pour une efficacité maximale basée sur les données COP historiques. Apprend les paramètres optimaux pour chaque température extérieure. ⚠️ Prérequis: Le calcul COP doit être activé.",
           "cop_min_acceptable": "Déclencher l'optimisation lorsque le COP descend en dessous de cette valeur. Défaut: 2.5",
           "cop_target": "Efficacité cible à viser. Le système essaiera d'améliorer le COP vers cette valeur. Défaut: 3.5",
           "cop_strategy": "Comment optimiser de manière agressive. Conservateur = ajustements lents et sûrs, Équilibré = modéré (recommandé), Agressif = ajustements rapides expérimentaux."
@@ -1283,13 +1283,13 @@
         "name": "Bloc le Moins Cher Commence"
       },
       "adlar_price_savings_potential": {
-        "name": "Potentiel d'Économies Quotidiennes"
+        "name": "Avantage par kWh dans le bloc le moins cher"
       },
       "adlar_energy_cost_daily": {
         "name": "Coût Énergétique Quotidien"
       },
       "adlar_energy_cost_hourly": {
-        "name": "Coût Énergétique Horaire"
+        "name": "Coût énergétique de cette heure"
       },
       "adlar_external_energy_daily": {
         "name": "Consommation d'énergie quotidienne estimée"

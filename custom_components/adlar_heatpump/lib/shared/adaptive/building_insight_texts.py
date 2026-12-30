@@ -24,8 +24,8 @@ _TEXTS: dict[str, dict[str, Any]] = {
             "extremely_slow_response": "Extreem langzaam (~32 uur voor 2°C)",
         },
         "pre_heat_other": "~{hours} uur voor 2°C",
-        "pre_heat_now": " · bij {outdoor}°C buiten nu ~{hours} uur",
-        "pre_heat_now_long": " · bij {outdoor}°C buiten nu 2 dagen of langer",
+        "pre_heat_now": "Ongeveer {hours} uur voor 2°C, bij {outdoor}°C buiten en vol vermogen",
+        "pre_heat_now_long": "2 dagen of langer voor 2°C, bij {outdoor}°C buiten en vol vermogen",
         "buffer": {
             "small": "Kleine buffer",
             "medium": "Gem. buffer",
@@ -53,6 +53,10 @@ _TEXTS: dict[str, dict[str, Any]] = {
             "storage_after_prices": "Verwarm dan extra in goedkope uren.",
             "choose_profile": "Kies dit gebouwprofiel in de instellingen.",
             "start_pre_heating_one": "Begin ongeveer 1 uur van tevoren met verwarmen voor 2 °C warmer.",
+            "start_pre_heating_full_power": ("Begin ongeveer {hours} uur van tevoren met verwarmen op vol vermogen voor "
+                                             "2 °C warmer."),
+            "start_pre_heating_full_power_one": ("Begin ongeveer 1 uur van tevoren met verwarmen op vol vermogen voor 2 °C "
+                                                 "warmer."),
         },
     },
     "en": {
@@ -71,8 +75,9 @@ _TEXTS: dict[str, dict[str, Any]] = {
             "extremely_slow_response": "Extremely slow (~32 hours for 2°C)",
         },
         "pre_heat_other": "~{hours} hours for 2°C",
-        "pre_heat_now": " · at {outdoor}°C outside now ~{hours} hours",
-        "pre_heat_now_long": " · at {outdoor}°C outside now 2 days or more",
+        "pre_heat_now": "About {hours} hours for 2°C, at {outdoor}°C outside and full power",
+        "pre_heat_now_one": "About 1 hour for 2°C, at {outdoor}°C outside and full power",
+        "pre_heat_now_long": "2 days or more for 2°C, at {outdoor}°C outside and full power",
         "buffer": {
             "small": "Small buffer",
             "medium": "Med. buffer",
@@ -100,6 +105,8 @@ _TEXTS: dict[str, dict[str, Any]] = {
             "storage_after_prices": "Then heat extra during cheap hours.",
             "choose_profile": "Choose this building profile in the settings.",
             "start_pre_heating_one": "Start heating about 1 hour ahead to get 2 °C warmer.",
+            "start_pre_heating_full_power": "Start heating at full power about {hours} hours ahead to get 2 °C warmer.",
+            "start_pre_heating_full_power_one": "Start heating at full power about 1 hour ahead to get 2 °C warmer.",
         },
     },
     "de": {
@@ -118,8 +125,8 @@ _TEXTS: dict[str, dict[str, Any]] = {
             "extremely_slow_response": "Extrem langsam (~32 Std. für 2°C)",
         },
         "pre_heat_other": "~{hours} Std. für 2°C",
-        "pre_heat_now": " · bei {outdoor}°C außen jetzt ~{hours} Std.",
-        "pre_heat_now_long": " · bei {outdoor}°C außen jetzt 2 Tage oder länger",
+        "pre_heat_now": "Etwa {hours} Std. für 2°C, bei {outdoor}°C außen und voller Leistung",
+        "pre_heat_now_long": "2 Tage oder länger für 2°C, bei {outdoor}°C außen und voller Leistung",
         "buffer": {
             "small": "Kleiner Puffer",
             "medium": "Mittl. Puffer",
@@ -147,6 +154,10 @@ _TEXTS: dict[str, dict[str, Any]] = {
             "storage_after_prices": "Heizen Sie dann in günstigen Stunden zusätzlich.",
             "choose_profile": "Wählen Sie dieses Gebäudeprofil in den Einstellungen.",
             "start_pre_heating_one": "Beginnen Sie etwa 1 Stunde vorher mit dem Heizen, um 2 °C wärmer zu werden.",
+            "start_pre_heating_full_power": ("Beginnen Sie etwa {hours} Stunden vorher, mit voller Leistung zu heizen, "
+                                             "um 2 °C wärmer zu werden."),
+            "start_pre_heating_full_power_one": ("Beginnen Sie etwa 1 Stunde vorher, mit voller Leistung zu heizen, um 2 °C "
+                                                 "wärmer zu werden."),
         },
     },
     "fr": {
@@ -165,8 +176,8 @@ _TEXTS: dict[str, dict[str, Any]] = {
             "extremely_slow_response": "Extrêmement lent (~32 h pour 2°C)",
         },
         "pre_heat_other": "~{hours} h pour 2°C",
-        "pre_heat_now": " · à {outdoor}°C dehors, ~{hours} h actuellement",
-        "pre_heat_now_long": " · à {outdoor}°C dehors, 2 jours ou plus actuellement",
+        "pre_heat_now": "Environ {hours} h pour 2°C, à {outdoor}°C dehors et à pleine puissance",
+        "pre_heat_now_long": "2 jours ou plus pour 2°C, à {outdoor}°C dehors et à pleine puissance",
         "buffer": {
             "small": "Petit tampon",
             "medium": "Tampon moyen",
@@ -194,6 +205,10 @@ _TEXTS: dict[str, dict[str, Any]] = {
             "storage_after_prices": "Chauffez alors davantage pendant les heures bon marché.",
             "choose_profile": "Choisissez ce profil de bâtiment dans les paramètres.",
             "start_pre_heating_one": "Commencez à chauffer environ 1 heure à l'avance pour gagner 2 °C.",
+            "start_pre_heating_full_power": ("Commencez à chauffer à pleine puissance environ {hours} heures à l'avance "
+                                             "pour gagner 2 °C."),
+            "start_pre_heating_full_power_one": ("Commencez à chauffer à pleine puissance environ 1 heure à l'avance pour "
+                                                 "gagner 2 °C."),
         },
     },
 }
@@ -204,7 +219,13 @@ def get_building_insight_texts(language: str) -> dict[str, Any]:
     return _TEXTS.get(language, _TEXTS["en"])
 
 
-def start_pre_heating_advice(texts: dict[str, Any], hours: float) -> str:
-    """Aanbeveling om vooraf te gaan verwarmen; één uur staat in het enkelvoud."""
-    advice = texts["advice"]
-    return (advice["start_pre_heating_one"] if hours == 1 else advice["start_pre_heating"]).format(hours=hours)
+def pre_heat_now_text(texts: dict[str, Any], outdoor: float, hours: float) -> str:
+    """De berekende tijd voor 2 °C; Engels heeft voor 1 uur een eigen vorm."""
+    text = texts.get("pre_heat_now_one") if hours == 1 else None
+    return (text or texts["pre_heat_now"]).format(outdoor=outdoor, hours=hours)
+
+
+def start_pre_heating_advice(texts: dict[str, Any], hours: float, full_power: bool = False) -> str:
+    """Aanbeveling om vooraf te gaan verwarmen; één uur staat in het enkelvoud. Een berekende tijd geldt bij vol vermogen."""
+    key = f"start_pre_heating{'_full_power' if full_power else ''}{'_one' if hours == 1 else ''}"
+    return texts["advice"][key].format(hours=hours)

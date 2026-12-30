@@ -135,14 +135,24 @@ def history_scenarios() -> list[dict]:
     model_ops: list = []
     power_ops: list = []
     rnd = Lcg(13)
+    week = Lcg(17)
+    week_ops: list = []
+    # Tien dagen: de mediaan loopt over zeven dagen, met en zonder g (oude bewaarde uren kennen g niet)
+    for k in range(12 * 240):
+        ts = T0 + k * 5 * MIN
+        model = {"C": 12 + 3 * week.next(), "UA": 0.12 + week.next() / 10, "pInt": week.next()}
+        week_ops.append(["addSample", ts, {**model, "g": 0.4 + week.next()} if k >= 300 else model])
+        if k % 144 == 0:
+            week_ops += [["getMedian", ts], ["getMean", ts]]
+    week_ops += [["getState"], ["getHourCount"]]
     for k in range(12 * 40):
         ts = T0 + k * 5 * MIN + (3 * HOUR if k > 12 * 30 else 0)
         model_ops.append(["addSample", ts, {"C": 12 + rnd.next(), "UA": 0.2 + rnd.next() / 10, "pInt": rnd.next()}])
         power_ops.append(["addSample", ts, 4 * rnd.next()])
         if k % 60 == 0:
-            model_ops.append(["getMean", ts])
+            model_ops += [["getMedian", ts], ["getMean", ts]]
             power_ops.append(["getMaxHourlyMeanKw", ts])
-    model_ops += [["getState"], ["getMean", T0 + 44 * HOUR], ["addSample", T0, {"C": -1, "UA": 1, "pInt": 0}],
+    model_ops += [["getState"], ["getMedian", T0 + 44 * HOUR], ["getMean", T0 + 44 * HOUR], ["addSample", T0, {"C": -1, "UA": 1, "pInt": 0}],
                   ["restoreState", {"hours": [{"hour": 5, "C": 10, "UA": 0.2, "pInt": 0.1}, {"hour": 3, "C": 0}],
                                     "current": {"hour": 6, "C": 20, "UA": 0.4, "pInt": 0.2, "count": 2}}],
                   ["getState"], ["clear"], ["getHourCount"]]
@@ -150,6 +160,7 @@ def history_scenarios() -> list[dict]:
                                                   "current": None}], ["getState"]]
     return [
         {"name": "model_history", "class": "ModelHistory", "ops": model_ops},
+        {"name": "model_history_week", "class": "ModelHistory", "ops": week_ops},
         {"name": "heating_power_history", "class": "HeatingPowerHistory", "ops": power_ops},
         {"name": "thermal_power", "functions": [["HeatingPowerHistory.thermalPowerKw", w, cop]
                                                 for w, cop in ((1000, 3.5), (2000, 12), (8000, 4), (0, 3), (500, None),
@@ -294,27 +305,79 @@ def decision_scenarios() -> list[dict]:
 def cop_optimizer_scenarios() -> list[dict]:
     rnd = Lcg(29)
     ops: list = []
-    for k in range(260):
-        outdoor = -8 + 20 * rnd.next()
-        supply = 28 + 20 * rnd.next()
-        cop = max(1.2, 4 + 0.08 * (outdoor - 7) - 0.05 * (supply - 35) + (rnd.next() - 0.5) * 0.4)
-        ops.append(["addMeasurement", {"timestamp": T0 + k * 5 * MIN, "outdoorTemp": round(outdoor, 1),
-                                       "supplyTemp": round(supply, 1), "cop": round(cop, 2), "compressorFreq": 50}])
-        if k % 40 == 0:
+    ts = T0
+    # Runs met een koude start (hoge COP op lauw water), tapwater, een gat, een korte run en een lange run
+    for run in range(230):
+        outdoor, setpoint = -8 + 6 * (run % 4) + rnd.next(), 30 + 4 * (run % 3) + rnd.next()
+        minutes = {7: 10, 50: 900}.get(run, 30 + 5 * int(10 * rnd.next()))
+        ops.append(["compressorStopped", ts])
+        for k in range(minutes // 5 + 1):
+            ts += 25 * MIN if run == 20 and k == 3 else 5 * MIN
+            cop = 4 + 0.08 * (outdoor - 7) - 0.05 * (setpoint - 35) + max(0, 3 - k) + (rnd.next() - 0.5) * 0.4
+            ops.append(["addMeasurement", {
+                "timestamp": ts, "outdoorTemp": round(outdoor, 1), "setpoint": round(setpoint, 1),
+                "supplyTemp": None if run % 10 == 3 else round(setpoint + (18 if run % 9 == 4 else 2 * rnd.next()), 1),
+                "cop": round(cop, 2), "electricPower": None if run % 11 == 5 else round(900 + 600 * rnd.next())}])
+        ts += 5 * MIN
+        ops.append(["compressorStopped", ts])
+        ts += 40 * MIN
+        if run % 40 == 0:
             ops.append(["getDiagnostics"])
-    for cur, daily, out, sup in ((2.0, 2.2, 1, 45), (2.0, 2.2, 31, 45), (2.6, 2.6, 3, 47), (3.0, 3.2, -4, 30),
-                                 (3.3, 3.4, 9, 44), (3.3, 3.6, 9, 44), (4.2, 4, 5, 35), (2.4, 3, 7, 33.1)):
-        ops.append(["calculateAction", cur, daily, out, sup])
-    ops += [["getEstimatedCopAtTemp", t] for t in (-20, -7.3, 0, 0.9, 5, 11.2, 30)]
-    ops += [["updateStrategy", "aggressive"], ["calculateAction", 2.0, 2.2, 1, 45], ["updateStrategy", "conservative"],
-            ["calculateAction", 2.0, 2.2, 1, 45], ["updateMinAcceptableCOP", 3], ["updateTargetCOP", 4.5],
-            ["updateMinSupplyTemp", 22], ["updateMaxSupplyTemp", 52.5], ["getDiagnostics"],
-            ["calculateAction", 3.5, 3.5, 2, 40], ["getState"],
-            ["restoreState", {"history": [], "optimalSettings": [[4, 36], [0, 0]]}], ["calculateAction", 2, 2, 0, 30],
+    ops += [["addMeasurement", {"timestamp": ts, "outdoorTemp": 5, "setpoint": 35, "cop": 0}],
+            ["addMeasurement", {"timestamp": ts, "outdoorTemp": None, "setpoint": 35, "cop": 4}]]
+    learned = [[k, o, sp, c] for k, (o, sp, c) in enumerate(
+        [(o, sp, c) for o, sp, c in ((-4, 36, 3.1), (0, 34, 3.6), (6, 31, 4.4)) for _ in range(5)]
+        + [(o, sp, c) for o, sp, c in ((-4, 42, 2.6), (0, 40, 2.9), (6, 38, 3.2)) for _ in range(5)])]
+
+    def state(*last: float) -> dict:
+        """Geleerde runs, met als laatste een run met deze buitentemperatuur, ingestelde temperatuur en COP."""
+        runs = [*learned, [len(learned), *last]]
+        return {"history": [{"timestamp": ts - (len(runs) - 1 - k) * 90 * MIN, "outdoorTemp": o, "setpoint": sp, "cop": c,
+                             "minutes": 40} for k, o, sp, c in runs]}
+
+    questions = [["calculateAction", daily, out, sup, ts + age * HOUR]
+                 for daily, out, sup, age in ((2.2, 1, 45, 0), (0, 1, 45, 23.9), (3.6, 1, 45, 1), (2.2, 1, 45, 24.1),
+                                              (2.2, -4, 38.5, 1), (2.2, -4, 39, 1), (2.2, 0, 33.7, 1), (2.2, 9, 44, 1),
+                                              (2.2, 31, 45, 1), (2.2, 2.9, 41.3, 1), (2.2, 1, 26, 1), (2.2, 1, 24, 1))]
+    ops += questions
+    for last in ((1, 45, 2.0), (1, 45, 2.6), (1, 43.3, 3.0), (-4, 39, 3.3), (3, 41, 3.45), (1, 45, 4.2), (1, 26, 2.1)):
+        ops += [["restoreState", state(*last)], ["updateStrategy", "aggressive"], *questions,
+                ["updateStrategy", "conservative"], *questions, ["updateStrategy", "balanced"], *questions]
+    ops += [["updateMinAcceptableCOP", 3], ["updateTargetCOP", 4.5], ["updateMinSupplyTemp", 22],
+            ["updateMaxSupplyTemp", 52.5], ["getDiagnostics"], *questions, ["getState"],
+            ["restoreState", {"history": [{"timestamp": 1, "outdoorTemp": 4, "supplyTemp": 36, "cop": 4}],
+                              "optimalSettings": [[4, 36], [0, 0]]}], ["calculateAction", 2, 0, 30, ts], ["getState"],
             ["getEstimatedCopAtTemp", 3], ["destroy"], ["getState"]]
     return [{"name": "cop_optimizer", "class": "COPOptimizer",
              "config": {"minAcceptableCOP": 2.5, "targetCOP": 3.5, "strategy": "balanced", "minSupplyTemp": 25,
-                        "maxSupplyTemp": 55, "historySize": 200}, "ops": ops}]
+                        "maxSupplyTemp": 55, "historySize": 150}, "ops": ops}]
+
+
+def day_advantage_scenarios() -> list[dict]:
+    """Voordeel per kWh in het goedkoopste blok: gewone dagen, beide klokwissels en dagen met ontbrekende uren."""
+    rnd = Lcg(41)
+    functions = []
+    for start, hours in ((T0, 24), (1774738800000, 23), (1792879200000, 25)):
+        for missing in (0, 5, 8):
+            prices = [{"timestamp": start - 12 * HOUR + k * HOUR, "price": round(0.3 * rnd.next() - 0.05, 4)}
+                      for k in range(60) if not missing or k % missing]
+            for block in (1, 4, 8, 0, 2.5):
+                for zone in ("Europe/Amsterdam", "UTC"):
+                    functions.append(["calculateDayAdvantage", prices, block, start + (hours - 2) * HOUR, zone])
+    functions.append(["calculateDayAdvantage", [], 4, T0, "UTC"])
+    return [{"name": "price_day_advantage", "functions": functions}]
+
+
+def clear_sky_scenarios() -> list[dict]:
+    functions = []
+    for day in range(0, 365, 26):
+        for hour in range(0, 24, 2):
+            date = {"date": T0 + (day * 24 + hour) * HOUR + 17 * MIN}
+            for lat, lon in ((52.37, 4.9), (43.6, 1.4), (69.6, 18.9), (None, None)):
+                for surface in ("horizontal", "tilted"):
+                    functions.append(["limitToClearSky", 5000, surface, date, lat, lon])
+    functions.append(["limitToClearSky", 40, "horizontal", {"date": T0 + 12 * HOUR}, 52, 5])
+    return [{"name": "clear_sky", "functions": functions}]
 
 
 def price_scenarios() -> list[dict]:
@@ -328,7 +391,7 @@ def price_scenarios() -> list[dict]:
     ops += [["setFinancialComponents", {"storageFee": 0.02, "energyTax": 0.11, "vatPercentage": 21}]]
     for h in range(0, 26, 1):
         ops += [["@now", base + h * HOUR], ["calculateAction", 20.5, 21], ["getActiveThresholds"],
-                ["getEffectivePrice"], ["isLocalMinimum", 3], ["isLocalMaximum", 3]]
+                ["getDayAdvantage", 3, base + h * HOUR, "UTC"], ["getEffectivePrice"], ["isLocalMinimum", 3], ["isLocalMaximum", 3]]
         if h == 8:
             ops += [["setThresholdMode", "auto"], ["getThresholdMode"]]
         if h == 12:
@@ -337,7 +400,8 @@ def price_scenarios() -> list[dict]:
             ops += [["setThermalCapacity", 0], ["setPriceMode", "market_plus"], ["setMaxPreHeatOffset", 1.2]]
     ops += [["@now", base], ["findCheapestBlock", 3], ["findMostExpensiveBlock", 4], ["findCheapestBlock", 0],
             ["findCheapestBlock", 40], ["getPriceStatistics"], ["getPriceStatistics", 6], ["calculatePriceTrend", 8],
-            ["calculatePriceTrend", 1], ["getDeviationFromAverage", base], ["getDeviationFromAverage", base, 100],
+            ["calculatePriceTrend", 1], ["getDayAdvantage", 4, base, "Europe/Amsterdam"],
+            ["getDayAdvantage", 1, base + 26 * HOUR, "UTC"], ["getDeviationFromAverage", base], ["getDeviationFromAverage", base, 100],
             ["calculateCurrentCost", 1500], ["accumulateCost", 0.25], ["accumulateCost", -1],
             ["getAccumulatedDailyCost"], ["calculateDailyCost", 12, "Europe/Amsterdam"], ["resetDailyCost"],
             ["calculateDailyCost", 12, "Europe/Amsterdam"], ["accumulateHourlyCost", 10], ["accumulateHourlyCost", 10.4],
@@ -405,7 +469,7 @@ def weather_scenarios() -> list[dict]:
 def main() -> None:
     scenarios = (learner_scenarios() + emitter_scenarios() + history_scenarios() + controller_scenarios()
                  + function_scenarios() + defrost_scenarios() + decision_scenarios() + cop_optimizer_scenarios()
-                 + price_scenarios() + weather_scenarios())
+                 + price_scenarios() + weather_scenarios() + day_advantage_scenarios() + clear_sky_scenarios())
     (ROOT / "tests" / "golden" / "adaptive_input.json").write_text(json.dumps({"scenarios": scenarios}) + "\n")
     print(f"{len(scenarios)} scenario's")
 

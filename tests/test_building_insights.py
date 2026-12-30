@@ -50,8 +50,7 @@ def insights_device(settings: dict | None = None, lang: str = "en", values: dict
 def create_service(device: TestDevice, model: dict | None = None, *, diagnostics: dict | None = None,
                    conditions: Any = ..., dynamic_pricing: bool = True, indoor: float | None = None
                    ) -> BuildingInsightsService:
-    building_model = SimpleNamespace(get_learner=lambda: SimpleNamespace(get_model=lambda: model),
-                                     get_pre_heat_model=lambda: model)
+    building_model = SimpleNamespace(get_display_model=lambda: model, get_pre_heat_model=lambda: model)
     if diagnostics is not None:
         async def get_diagnostic_status() -> dict:
             return diagnostics
@@ -165,7 +164,7 @@ def test_g14_the_pre_heat_insight_names_the_time_at_the_current_weather():
 
     service, _ = preheat_service(CONDITIONS)
     insight = service._detect_pre_heating_insights({"confidence": 80})
-    assert re.fullmatch(r"Very slow \(~24 hours for 2°C\) · at 5°C outside now ~\d+ hours", insight["insight"])
+    assert re.fullmatch(r"About \d+ hours for 2°C, at 5°C outside and full power", insight["insight"])
     without_history, _ = preheat_service(None)
     assert (without_history._detect_pre_heating_insights({"confidence": 80})["insight"]
             == "Very slow (~24 hours for 2°C)")
@@ -399,11 +398,11 @@ OUTCOMES = {
         "Zeer langzaam (~24 uur voor 2°C)", "Begin ongeveer 24 uur van tevoren met verwarmen voor 2 °C warmer."),
     "voorverwarmen, dit weer": (
         "pre_heating", {"C": 15, "UA": 0.3}, {"conditions": WEATHER},
-        "Zeer langzaam (~24 uur voor 2°C) · bij 10°C buiten nu ~7 uur",
-        "Begin ongeveer 7 uur van tevoren met verwarmen voor 2 °C warmer."),
+        "Ongeveer 7 uur voor 2°C, bij 10°C buiten en vol vermogen",
+        "Begin ongeveer 7 uur van tevoren met verwarmen op vol vermogen voor 2 °C warmer."),
     "voorverwarmen, niet binnen 48 uur": (
         "pre_heating", {"C": 15, "UA": 0.3}, {"conditions": {**WEATHER, "outdoorTemp": -10, "maxHeatingPowerKw": 3}},
-        "Zeer langzaam (~24 uur voor 2°C) · bij -10°C buiten nu 2 dagen of langer",
+        "2 dagen of langer voor 2°C, bij -10°C buiten en vol vermogen",
         "Begin ruim op tijd met verwarmen: 2 °C warmer duurt bij dit weer 2 dagen of langer."),
     "opslag klein en lek": ("thermal_storage", {"C": 5, "UA": 0.8}, {},
                             "🔴 Kleine buffer • Veel verlies", "Warmte vooraf opslaan heeft weinig zin."),

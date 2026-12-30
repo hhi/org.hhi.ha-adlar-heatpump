@@ -710,6 +710,23 @@ bestanden in `build/hoofdrepo` en vervalt als `HOOFDREPO_VERSIE` op v3.19.0 of n
 - Tuya: een korte onderbreking van de verbinding kost geen geleverde warmte meer; de volgende meting vult hooguit een
   minuut aan.
 
+## Berekende waarden (2026-12-29)
+
+`tools/berekende-waarden.patch` zet dezelfde wijzigingen als in de hoofdrepo in `build/hoofdrepo` en vervalt als
+`HOOFDREPO_VERSIE` op een versie staat die haar bevat. De uitleg staat daar in ADR-072.
+
+- COP-optimizer: leert van hele compressorruns, op de ingestelde temperatuur, en beoordeelt de laatste hele run. Hij
+  adviseert hooguit één stap lager per run en nooit een hogere temperatuur.
+- "Voordeel per kWh in het goedkoopste blok" vervangt het besparingspotentieel: de gemiddelde prijs van vandaag min die
+  van het goedkoopste blok, in €/kWh. De sensor blijft 0 zolang minder dan driekwart van de uren bekend is.
+- Gebouwmodel: toont de mediaan over 7 dagen; leren en regelen gebruiken de leerder zelf en de voorverwarmtijd het
+  gemiddelde van een dag.
+- Zonnestraling: begrensd tot wat bij heldere hemel kan.
+- Voorverwarminzicht: alleen de berekende tijd, bij vol vermogen. Prestatierapport: geen actuele COP bij stilstand.
+- De uurkosten heten "Energiekosten dit uur", in € in plaats van €/h. Home Assistant meldt de andere eenheid van beide
+  sensoren eenmalig bij de statistieken (Ontwikkelaarstools); tot de gebruiker daar kiest, komt er geen
+  langetermijnstatistiek bij.
+
 ## Modbus-verzoeken zonder antwoord (2026-12-29)
 
 `lib/modbus/protocol/timeout_watch.py` bestaat alleen hier; de Modbus-bibliotheek van de hoofdrepo logt dit niet.

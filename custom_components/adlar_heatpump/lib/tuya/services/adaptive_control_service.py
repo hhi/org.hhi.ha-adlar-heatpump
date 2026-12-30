@@ -183,7 +183,7 @@ class AdaptiveControlService:
         self._cop_optimizer = COPOptimizer({
             **resolve_cop_optimizer_settings(device.get_setting),
             "minSupplyTemp": self._get_min_setpoint(), "maxSupplyTemp": min(55, self._get_max_setpoint()),
-            "historySize": 1000, "logger": self._logger, "onDiagnosticsUpdate": on_cop_diagnostics,
+            "historySize": 500, "logger": self._logger, "onDiagnosticsUpdate": on_cop_diagnostics,
         })
         self._decision_maker = WeightedDecisionMaker(dict(_DEFAULT_PRIORITIES))
         self._wind_correction = WindCorrectionService({"device": device, "logger": self._logger})
@@ -713,28 +713,24 @@ class AdaptiveControlService:
                     current_cop = js_or(device.get_capability_value("adlar_cop"), 0)
                     daily_cop = js_or(device.get_capability_value("adlar_cop_daily"), 0)
                     outdoor = await self._get_effective_outdoor_temp()
-                    # COP 0 = geen geldige meting; een onbekende dag-COP valt terug op de huidige
+                    # Stilstand sluit de run af waarvan de optimizer leert
+                    frequency = device.get_capability_value("measure_frequency.compressor_strength")
+                    if frequency == 0 and self._cop_optimizer.compressor_stopped(node_compat.now_ms()):
+                        await self._save_learned_state("cop_optimizer_state")
                     if outdoor is None:
                         self._logger("AdaptiveControlService: No outdoor temperature available — skipping COP "
                                      "optimizer this cycle")
-                    elif current_cop > 0:
-                        cop_action = self._cop_optimizer.calculate_action(
-                            current_cop, daily_cop if daily_cop > 0 else current_cop, outdoor, current_setpoint)
                     else:
-                        self._logger("AdaptiveControlService: No valid COP measurement — skipping COP optimizer "
-                                     "this cycle")
-                    # Leren op de gemeten aanvoertemperatuur; het setpoint alleen als die er niet is
-                    frequency = js_or(device.get_capability_value("measure_frequency.compressor_strength"), 0)
-                    if outdoor is not None and current_cop > 0 and frequency > 0:
-                        supply = device.get_capability_value("measure_temperature.temp_bottom")
-                        if supply is None:
-                            self._logger("AdaptiveControlService: No outlet temperature — COP measurement uses "
-                                         "setpoint as supply temp (fallback)")
-                        self._cop_optimizer.add_measurement({
-                            "timestamp": node_compat.now_ms(), "outdoorTemp": outdoor,
-                            "supplyTemp": supply if supply is not None else current_setpoint,
-                            "cop": current_cop, "compressorFreq": frequency})
-                        await self._save_learned_state("cop_optimizer_state")
+                        # Beoordeeld op de laatste hele run, niet op de COP van dit moment
+                        cop_action = self._cop_optimizer.calculate_action(
+                            daily_cop, outdoor, current_setpoint, node_compat.now_ms())
+                    # Leren op de ingestelde temperatuur: die verandert het advies
+                    if outdoor is not None and current_cop > 0 and frequency is not None and frequency > 0:
+                        if self._cop_optimizer.add_measurement({
+                                "timestamp": node_compat.now_ms(), "outdoorTemp": outdoor, "setpoint": current_setpoint,
+                                "supplyTemp": device.get_capability_value("measure_temperature.temp_bottom"),
+                                "cop": current_cop, "electricPower": device.get_capability_value("measure_power")}):
+                            await self._save_learned_state("cop_optimizer_state")
                 except Exception as err:  # noqa: BLE001
                     device.error("COP optimizer failed:", err)
             elif cop_enabled and not cop_calculation:
@@ -1458,7 +1454,7 @@ class AdaptiveControlService:
     async def _get_building_model_diagnostics(self) -> dict | None:
         try:
             status = await self._building_model.get_diagnostic_status()
-            model = self._building_model.get_learner().get_model()
+            model = self._building_model.get_display_model()
             return {"enabled": status["enabled"], "tau": js_to_fixed(status["tau"], 1),
                     "confidence": js_to_fixed(status["confidence"], 1), "sampleCount": status["sampleCount"],
                     "thermalMass": js_to_fixed(model["C"], 2) if model else 0,
@@ -1468,7 +1464,7 @@ class AdaptiveControlService:
             return None
 
     def _calculate_cop_confidence(self) -> float:
-        """Zekerheid van het COP-leren: hoog (30+ metingen) telt 1, middel (10–29) 0,5, laag 0; het gemiddelde."""
+        """Zekerheid van het COP-leren: hoog (20+ runs) telt 1, middel (10–19) 0,5, laag 0; het gemiddelde."""
         details = self._cop_optimizer.get_diagnostics()
         if details["bucketsLearned"] == 0:
             return 0.0
@@ -1582,8 +1578,10 @@ class AdaptiveControlService:
                 else:
                     device.set_capability_value("adlar_cheapest_block_start", "N/A")
             if device.has_capability("adlar_price_savings_potential"):
-                device.set_capability_value("adlar_price_savings_potential",
-                                            js_round(self._calculate_daily_savings_potential() * 100) / 100)
+                # Voordeel per kWh in het goedkoopste blok van vandaag; 0 zolang er te weinig prijzen bekend zijn
+                advantage = optimizer.get_day_advantage(
+                    js_or(device.get_setting("adaptive_price_block_hours"), 4), now, resolve_homey_timezone(device.homey))
+                device.set_capability_value("adlar_price_savings_potential", js_round((advantage or 0) * 1000) / 1000)
             next_text = _fixed(effective_next, 4) if effective_next > 0 else "N/A"
             self._logger(f"Energy prices updated: Current €{_fixed(effective_now, 4)}/kWh ({current['category']}), "
                          f"Next €{next_text}/kWh, Mode: {optimizer.get_price_mode()}")
@@ -1610,31 +1608,6 @@ class AdaptiveControlService:
             self._last_price_category = current["category"]
         except Exception as err:  # noqa: BLE001
             self._logger("Failed to check price threshold:", err)
-
-    def _calculate_daily_savings_potential(self) -> float:
-        """Voorzichtige schatting: 20 % van het verbruik is verschuifbaar en kost dan 30 % minder (€/dag)."""
-        try:
-            stats = self._energy_optimizer.get_price_statistics()
-            if not stats or stats["sampleSize"] < 6:
-                self._logger("EnergyPriceOptimizer: Insufficient price data for savings calculation")
-                return 0
-            daily = js_or(self._device.get_capability_value("adlar_external_energy_daily"), 0)
-            if daily == 0:
-                return 0
-            always_on = daily * stats["avg"]
-            shiftable = daily * 0.20
-            optimized = ((daily - shiftable) * stats["avg"]) + (shiftable * stats["avg"] * (1 - 0.30))
-            savings = always_on - optimized
-            if savings < 0 or savings > always_on * 0.50:
-                self._logger("EnergyPriceOptimizer: Sanity check failed", {
-                    "savings": f"€{_fixed(savings, 2)}", "alwaysOnCost": f"€{_fixed(always_on, 2)}"})
-                return 0
-            self._logger(f"EnergyPriceOptimizer: Daily savings potential: €{_fixed(savings, 2)} "
-                         f"({_fixed(daily, 1)} kWh × 20% shifted × 30% cheaper)")
-            return savings
-        except Exception as err:  # noqa: BLE001
-            self._device.error("EnergyPriceOptimizer: Error calculating savings potential:", err)
-            return 0
 
     async def _detect_price_blocks(self) -> None:
         """Begin van het goedkoopste blok, waarschuwing vóór het duurste blok en een andere prijstrend."""

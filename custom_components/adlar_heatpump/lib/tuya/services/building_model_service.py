@@ -12,7 +12,7 @@ from __future__ import annotations
 import math
 from collections.abc import Callable
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, Literal
 
 from ...shared import node_compat
 from ...shared.adaptive.building_model_blocking import is_transient_blocking_key, should_show_blocked
@@ -23,6 +23,7 @@ from ...shared.adaptive.model_history import ModelHistory
 from ...shared.js_compat import (
     js_is_number, js_json_stringify, js_or, js_round, js_str, js_to_fixed, js_to_fixed_str,
 )
+from ...shared.utils.clear_sky import limit_to_clear_sky
 from ...shared.utils.time_format import get_solar_hour, get_zoned_hour, resolve_homey_timezone
 from ..constants_data import DEVICE_CONSTANTS
 
@@ -266,7 +267,7 @@ class BuildingModelService:
                 self._blocking_streak += 1
 
     async def _update_model_capabilities(self) -> None:
-        model = self._learner.get_model()
+        model = self.get_display_model()
         state = self._learner.get_state()
         homey = self._device.homey
         confidence = _fixed(model["confidence"], 1)
@@ -391,6 +392,7 @@ class BuildingModelService:
                              f"{' — soft reset' if own_reset else ''}")
                 if own_reset:
                     await self._clear_milestone()
+                    await self._clear_model_history()
                 await self._persist_state()
                 await self._update_model_capabilities()
 
@@ -406,6 +408,7 @@ class BuildingModelService:
                   else "model from before 3.7.0 pinned at the bounds")
         self._logger(f"BuildingModelService: {reason} — soft reset to profile '{profile}'")
         await self._clear_milestone()
+        await self._clear_model_history()
         await self._persist_state()
         await self._update_model_capabilities()
 
@@ -423,6 +426,25 @@ class BuildingModelService:
             await self._device.set_store_value(self.MODEL_HISTORY_STORE_KEY, self._model_history.get_state())
         except Exception as err:  # noqa: BLE001
             self._logger("BuildingModelService: ⚠️ Failed to persist model history:", err)
+
+    async def _clear_model_history(self) -> None:
+        """Na een reset beschrijven de oude uren een ander model."""
+        self._model_history.clear()
+        await self._persist_model_history()
+
+    def get_display_model(self) -> dict:
+        """Het model dat de app toont: de mediaan over de afgelopen week.
+
+        De momentane waarden van de leerder schommelen te sterk om te tonen. Zolang er minder dan een dag bekend is, het
+        momentane model. Leren en regelen gebruiken de leerder zelf.
+        """
+        model = self._learner.get_model()
+        median = self._model_history.get_median(node_compat.now_ms())
+        if not median:
+            return model
+        g = median.get("g")
+        return {**model, "C": median["C"], "UA": median["UA"], "g": model["g"] if g is None else g,
+                "pInt": median["pInt"], "tau": median["C"] / median["UA"]}
 
     def get_pre_heat_model(self) -> dict:
         """Het model voor de voorverwarmschatting: het daggemiddelde, of het actuele model zolang de dag niet vol is."""
@@ -517,6 +539,17 @@ class BuildingModelService:
     def set_weather_forecast_service(self, service: Any) -> None:
         self._weather_forecast = service
 
+    def _limit_to_clear_sky(self, radiation: float, surface: Literal["horizontal", "tilted"]) -> float:
+        """Straling begrenzen tot wat nu bij heldere hemel kan; een Flow kan een verkeerde of oude waarde leveren."""
+        now = datetime.fromtimestamp(node_compat.now_ms() / 1000, tz=UTC)
+        limited = limit_to_clear_sky(radiation, surface, now,
+                                     self._device.get_setting("forecast_location_lat"),
+                                     self._device.get_setting("forecast_location_lon"))
+        if limited < radiation:
+            self._logger("Solar radiation above the clear sky maximum — limited",
+                         {"received": _fixed(radiation, 0), "limitedTo": _fixed(limited, 0)})
+        return limited
+
     def get_solar_radiation_with_priority(self) -> dict:
         """Zonnestraling: zonnepanelen (actie, 1 uur) > straling (actie, 1 uur) > Open-Meteo > schatting."""
         ttl = 1 * 60 * 60 * 1000
@@ -528,7 +561,7 @@ class BuildingModelService:
             wp = js_or(device.get_setting("solar_panel_wp"), 0)
             eff = js_or(device.get_setting("solar_panel_efficiency"), 0.85)
             if power is not None and power > 0 and wp > 0:
-                radiation = min((power / (wp / 1000)) / eff, 1200)
+                radiation = self._limit_to_clear_sky((power / (wp / 1000)) / eff, "tilted")
                 self._logger("Solar radiation from panels", {"power": power, "wp": wp, "efficiency": eff,
                                                              "radiation": _fixed(radiation, 0)})
                 return {"radiation": radiation, "source": "solar_panels"}
@@ -537,12 +570,12 @@ class BuildingModelService:
             radiation = device.get_capability_value("adlar_external_solar_radiation")
             if radiation is not None and radiation >= 0:
                 self._logger("Solar radiation from flow card / KNMI", {"radiation": radiation})
-                return {"radiation": radiation, "source": "knmi_radiation"}
+                return {"radiation": self._limit_to_clear_sky(radiation, "horizontal"), "source": "knmi_radiation"}
         if self._weather_forecast:
             radiation = self._weather_forecast.get_current_solar_radiation()
             if radiation is not None and radiation >= 0:
                 self._logger("Solar radiation from Open Meteo", {"radiation": _fixed(radiation, 0)})
-                return {"radiation": radiation, "source": "open_meteo"}
+                return {"radiation": self._limit_to_clear_sky(radiation, "horizontal"), "source": "open_meteo"}
         # Gemiddelde zonnetijd uit de lengtegraad (zonnemiddag ≈ 12:00)
         lon = device.get_setting("forecast_location_lon")
         lon = 4.90 if lon is None else lon
@@ -567,7 +600,7 @@ class BuildingModelService:
         except Exception:  # noqa: BLE001 - service niet beschikbaar
             pass
         outdoor = self._device.get_outdoor_temperature_with_fallback()
-        model = self._learner.get_model()
+        model = self.get_display_model()
         state = self._learner.get_state()
         reason, key = self._last_blocking_reason, self._last_blocking_reason_key
         if not enabled:
@@ -594,7 +627,7 @@ class BuildingModelService:
     async def get_diagnostics(self) -> dict:
         status = await self.get_diagnostic_status()
         state = self._learner.get_state()
-        model = self._learner.get_model()
+        model = self.get_display_model()
         min_confidence = self._device.get_setting("insights_min_confidence")
         min_confidence = 70 if min_confidence is None else min_confidence
         if not status["enabled"]:
@@ -719,7 +752,7 @@ class BuildingModelService:
         log(f"   θ[2] (g/C):    {_fixed(theta[2], 6)}")
         log(f"   θ[3] (P_int/C): {_fixed(theta[3], 6)}")
         log("")
-        log("🏠 Learned Building Parameters:")
+        log("🏠 Learned Building Parameters (momentary):")
         c_status = "✅" if 0 < model["C"] < 100 else "⚠️ UNREALISTIC"
         ua_status = "✅" if 0 < model["UA"] < 2 else "⚠️ UNREALISTIC"
         tau_status = ("✅" if 0 < model["tau"] < 500 else "❌ NEGATIVE (IMPOSSIBLE!)" if model["tau"] < 0
@@ -762,8 +795,7 @@ class BuildingModelService:
             log(f"   Samples:    {old_state['sampleCount']}")
             self._learner.soft_reset(new_profile)
             await self._clear_milestone()
-            self._model_history.clear()
-            await self._persist_model_history()
+            await self._clear_model_history()
             model, state = self._learner.get_model(), self._learner.get_state()
             log("📊 After soft reset:")
             log(f"   Profile:    {new_profile}")
@@ -816,8 +848,7 @@ class BuildingModelService:
                 "emitterDelayMinutes": self._emitter_delay.get_delay_minutes(), "logger": self._logger,
             })
             await self._clear_milestone()
-            self._model_history.clear()
-            await self._persist_model_history()
+            await self._clear_model_history()
             new = self._learner.get_model()
             log("📊 New Default Values (from building profile):")
             log(f"   Building Profile:       {profile}")
