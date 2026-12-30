@@ -54,7 +54,8 @@ def create_service(device: TestDevice, adjustments: list[float] | None = None, i
 
     service._building_model = Stub(
         get_diagnostic_status=status,
-        get_stable_model=lambda: {"C": 15, "UA": 0.3, "g": 0.5, "pInt": 0.3, "tau": 50, "confidence": 0},
+        get_learner=lambda: Stub(get_model=lambda: {"C": 15, "UA": 0.3, "g": 0.5, "pInt": 0.3, "tau": 50,
+                                                    "confidence": 0}),
         calculate_thermal_adjustment=lambda *_a, **_k: {"adjustment": 0, "reason": "test thermal",
                                                         "priority": "low"},
         apply_learning_settings=_noop)
@@ -300,7 +301,7 @@ async def test_choosing_a_positional_preset_prefills_the_app_curve_until_the_use
     assert device.get_store_value("adaptive_curve_user_set") is True
 
 
-async def test_without_a_valid_cop_measurement_the_cop_optimizer_gives_no_advice():
+async def test_the_cop_optimizer_gets_the_cop_of_the_day_not_the_cop_of_the_moment():
     device = create_device(cop_optimizer_enabled=True)
     service = create_service(device, [0, 0, 0])
 
@@ -314,11 +315,10 @@ async def test_without_a_valid_cop_measurement_the_cop_optimizer_gives_no_advice
         calls.append(args)
 
     service._cop_optimizer.calculate_action = calculate
+    await service.execute_control_cycle()  # nog niets berekend
+    set_value(device, "adlar_cop", 1.5)  # net gestart
+    set_value(device, "adlar_cop_daily", 3.4)
     await service.execute_control_cycle()
-    set_value(device, "adlar_cop", 0)
+    set_value(device, "adlar_cop", 0)  # compressor uit
     await service.execute_control_cycle()
-    assert calls == []
-    set_value(device, "adlar_cop", 3.1)
-    await service.execute_control_cycle()
-    assert len(calls) == 1
-    assert list(calls[0][:2]) == [3.1, 3.1]
+    assert [args[:2] for args in calls] == [(0, 5), (3.4, 5), (3.4, 5)]

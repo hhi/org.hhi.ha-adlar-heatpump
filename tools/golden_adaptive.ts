@@ -17,7 +17,7 @@ import * as Preheat from '../build/hoofdrepo/lib/shared/utils/preheat-calculator
 import * as IndoorTarget from '../build/hoofdrepo/lib/shared/utils/indoor-target.ts';
 import * as ExternalAge from '../build/hoofdrepo/lib/shared/utils/external-value-age.ts';
 import * as ClearSky from '../build/hoofdrepo/lib/shared/utils/clear-sky.ts';
-import * as Energy24 from '../build/hoofdrepo/lib/shared/energy-last-24h.ts';
+import * as DayAdvantage from '../build/hoofdrepo/lib/shared/adaptive/price-day-advantage.ts';
 import * as TimeFormat from '../build/hoofdrepo/lib/shared/utils/time-format.ts';
 import * as HeatingCtl from '../build/hoofdrepo/lib/modbus/adaptive/heating-controller.ts';
 import * as Decision from '../build/hoofdrepo/lib/modbus/adaptive/weighted-decision-maker.ts';
@@ -43,7 +43,7 @@ class FakeDate extends RealDate {
 
 const modules: any[] = [Learner, Emitter, ModelHistory, PowerHistory, Positional, Staleness, OptimizerSettings,
   PiSettings, Blocking, Defrost, Preheat, IndoorTarget, ExternalAge, TimeFormat, HeatingCtl, Decision, CopOpt,
-  PriceOpt, Weather, ClearSky, Energy24];
+  PriceOpt, Weather, ClearSky, DayAdvantage];
 const registry: Record<string, any> = Object.assign({}, ...modules);
 
 function resolve(name: string): (...args: any[]) => any {

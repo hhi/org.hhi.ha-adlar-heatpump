@@ -1,8 +1,8 @@
 """Port van lib/shared/adaptive/model-history.ts: geleerd gebouwmodel (C, UA, g, P_int) per klokuur over een week.
 
 De geleerde waarden volgen een dagpatroon en schommelen dagenlang als iets onbekends het huis opwarmt of afkoelt. De
-mediaan over de week blijft dicht bij de echte waarde; die toont en gebruikt de app. De leerder zelf rekent door met zijn
-eigen momentane waarden.
+mediaan over de week blijft dicht bij de echte waarde; die toont de app. De voorverwarmtijd rekent met het gemiddelde van
+een dag. De leerder en de regeling rekenen door met de momentane waarden.
 """
 from __future__ import annotations
 
@@ -22,21 +22,21 @@ def _is_valid_model(m: Any) -> bool:
     return _fin(c) and c > 0 and _fin(ua) and ua > 0 and _fin(p_int)
 
 
-def _quantile(ordered: list[float], fraction: float) -> float:
-    """Waarde op de gegeven fractie (0–1) van een gesorteerde lijst, tussen twee waarden in evenredig."""
-    position = (len(ordered) - 1) * fraction
-    below = math.floor(position)
-    above = min(below + 1, len(ordered) - 1)
-    return ordered[below] + (ordered[above] - ordered[below]) * (position - below)
+def _median(values: list[float]) -> float:
+    ordered = sorted(values)
+    middle = len(ordered) // 2
+    return ordered[middle] if len(ordered) % 2 else (ordered[middle - 1] + ordered[middle]) / 2
 
 
 class ModelHistory:
     MAX_HOURS = 7 * 24
-    """Eén week aan uren."""
+    """Eén week aan uren, voor de mediaan."""
+    DAY_HOURS = 24
+    """Eén dag aan uren, voor het gemiddelde."""
     MIN_SAMPLES_PER_HOUR = 6
     """Een uur telt met minstens de helft van zijn twaalf monsters van 5 minuten."""
     MIN_HOURS = 18
-    """Met minder uren leunt de mediaan op één deel van de dag; de aanroeper houdt het momentane model."""
+    """Met minder uren leunt de uitkomst op één deel van de dag; de aanroeper houdt het momentane model."""
 
     def __init__(self) -> None:
         self._hours: list[dict] = []
@@ -61,30 +61,35 @@ class ModelHistory:
         self._prune(hour)
         return completed
 
-    def get_median(self, now_ms: float) -> dict | None:
-        """Mediaan per parameter over de afgesloten uren van de afgelopen week, of None met minder dan MIN_HOURS uren.
-
-        `uncertainty` is de onzekerheid van UA als fractie: de spreiding ten opzichte van het aantal dagen.
-        """
-        now_hour = math.floor(now_ms / _MS_PER_HOUR)
-        recent = [h for h in self._hours if now_hour - ModelHistory.MAX_HOURS <= h["hour"] <= now_hour]
-        if len(recent) < ModelHistory.MIN_HOURS:
+    def get_mean(self, now_ms: float) -> dict | None:
+        """Gemiddeld model over de afgesloten uren van de afgelopen dag, of None met minder dan MIN_HOURS uren."""
+        recent = self._recent(now_ms, ModelHistory.DAY_HOURS)
+        if not recent:
             return None
 
-        def ordered(key: str) -> list[float]:
-            return sorted(h[key] for h in recent if h.get(key) is not None)
+        def mean(key: str) -> float:
+            total = 0
+            for h in recent:
+                total += h[key]
+            return total / len(recent)
 
-        heat_loss = ordered("UA")
-        ua = _quantile(heat_loss, 0.5)
-        # Uren van dezelfde dag lijken op elkaar: het aantal dagen telt, niet het aantal uren
-        days = len(recent) / 24
-        spread = (_quantile(heat_loss, 0.9) - _quantile(heat_loss, 0.1)) / 2 / ua
-        solar_gain = ordered("g")
-        median = {"C": _quantile(ordered("C"), 0.5), "UA": ua, "pInt": _quantile(ordered("pInt"), 0.5)}
+        return {"C": mean("C"), "UA": mean("UA"), "pInt": mean("pInt")}
+
+    def get_median(self, now_ms: float) -> dict | None:
+        """Mediaan per parameter over de afgesloten uren van de afgelopen week, of None met minder dan MIN_HOURS uren."""
+        recent = self._recent(now_ms, ModelHistory.MAX_HOURS)
+        if not recent:
+            return None
+        median = {key: _median([h[key] for h in recent]) for key in ("C", "UA", "pInt")}
+        solar_gain = [h["g"] for h in recent if h.get("g") is not None]
         if len(solar_gain) >= ModelHistory.MIN_HOURS:
-            median["g"] = _quantile(solar_gain, 0.5)
-        median["uncertainty"] = min(1, spread / math.sqrt(max(1, days)))
+            median["g"] = _median(solar_gain)
         return median
+
+    def _recent(self, now_ms: float, hours: int) -> list[dict] | None:
+        now_hour = math.floor(now_ms / _MS_PER_HOUR)
+        recent = [h for h in self._hours if now_hour - hours <= h["hour"] <= now_hour]
+        return recent if len(recent) >= ModelHistory.MIN_HOURS else None
 
     def get_hour_count(self) -> int:
         return len(self._hours)

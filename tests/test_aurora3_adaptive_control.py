@@ -26,7 +26,7 @@ SHARED_CASES = (
     "test_the_app_heating_curve_as_basis",
     "test_price_shifts_the_room_target_the_basis_follows_and_the_thermal_component_stays_out",
     "test_classic_keeps_the_optimizers_on_the_recommendation_and_the_thermal_component",
-    "test_without_a_valid_cop_measurement_the_cop_optimizer_gives_no_advice",
+    "test_the_cop_optimizer_gets_the_cop_of_the_day_not_the_cop_of_the_moment",
 )
 
 

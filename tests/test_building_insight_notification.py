@@ -47,7 +47,8 @@ async def test_the_notification_shows_every_text_once(hass: HomeAssistant, adlar
 
     monkeypatch.setattr(insights, "_enabled", True)
     monkeypatch.setattr(insights._building_model, "get_diagnostic_status", diagnostics)
-    monkeypatch.setattr(insights._building_model, "get_stable_model", lambda: MODEL)
+    monkeypatch.setattr(insights._building_model, "get_display_model", lambda: MODEL)
+    monkeypatch.setattr(insights._building_model, "get_pre_heat_model", lambda: MODEL)
     await insights.evaluate_insights()
     await hass.async_block_till_done()
 

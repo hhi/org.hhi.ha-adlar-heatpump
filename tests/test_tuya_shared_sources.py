@@ -21,7 +21,7 @@ EQUAL = ("adaptive/cop-optimizer.ts", "services/building-insights-service.ts", "
 KNOWN = {
     "adaptive/heating-controller.ts": ("6e1cced16d25f4c7", "0387e93fa11701bd"),
     "adaptive/weighted-decision-maker.ts": ("187b652ec1e60f9c", "b201455bea6c1fae"),
-    "adaptive/energy-price-optimizer.ts": ("091092383f95108f", "4fc45de3f72ee9ba"),
+    "adaptive/energy-price-optimizer.ts": ("b4f2031d8fb519e5", "032bb65c4cb9264a"),
     "services/scop-calculator.ts": ("d9a6c614c8e7350b", "b5deadcb4dc33a97"),
 }
 

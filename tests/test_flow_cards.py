@@ -432,7 +432,8 @@ class Insights:
 
 def preheat_coordinator(conditions: Any = ..., indoor: float | None = 19) -> Any:
     model_service = SimpleNamespace(
-        get_stable_model=lambda: {"C": 15, "UA": 1, "pInt": 0.3, "confidence": 80})
+        get_learner=lambda: SimpleNamespace(get_model=lambda: {"C": 15, "UA": 1, "confidence": 80}),
+        get_pre_heat_model=lambda: {"C": 15, "UA": 1, "pInt": 0.3})
     if conditions is not ...:
         model_service.get_pre_heat_conditions = lambda: conditions
     adaptive = SimpleNamespace(get_building_model_service=lambda: model_service,

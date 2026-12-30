@@ -41,10 +41,8 @@ from ...shared.adaptive.positional_pi_controller import (
     round_recommendation,
 )
 from ...shared.adaptive.setpoint_range import resolve_effective_range, resolve_max_setpoint
-from ...shared.energy_last_24h import EnergyLast24h
 from ...shared.js_compat import (
     JS_UNDEFINED,
-    js_is_finite_number,
     js_json_stringify,
     js_or,
     js_round,
@@ -192,7 +190,6 @@ class AdaptiveControlService:
             "minSupplyTemp": self._get_min_setpoint(), "maxSupplyTemp": min(55, self._get_max_setpoint()),
             "historySize": 500, "logger": self._logger, "onDiagnosticsUpdate": on_cop_diagnostics,
         })
-        self._energy_last_24h = EnergyLast24h()  # verbruik van de afgelopen dag, voor het besparingspotentieel
         self._decision_maker = WeightedDecisionMaker(dict(_DEFAULT_PRIORITIES))
         self._wind_correction = WindCorrectionService({"device": device, "logger": self._logger})
         self._defrost_learner = DefrostLearner({"logger": self._logger})
@@ -235,7 +232,7 @@ class AdaptiveControlService:
     def get_process_schema_readings(self) -> dict:
         return {
             "forecast6h": self._weather_forecast.get_temp_at(6) if self._weather_forecast.has_fresh_forecast() else None,
-            "modelConfidence": (self._building_model.get_stable_model()["confidence"]
+            "modelConfidence": (self._building_model.get_learner().get_model()["confidence"]
                                 if self._device.get_setting("building_model_enabled") else None),
         }
 
@@ -279,7 +276,6 @@ class AdaptiveControlService:
             # Prijsinstellingen vóór het herstel van de optimalisator (de prijsmodus telt bij het verwerken)
             await self._load_price_settings()
 
-            self._energy_last_24h.restore_state(device.get_store_value("energy_last_24h"))
             energy_state = device.get_store_value("energy_optimizer_state")
             if energy_state:
                 self._energy_optimizer.restore_state(energy_state)
@@ -778,13 +774,9 @@ class AdaptiveControlService:
                         self._logger("AdaptiveControlService: No outdoor temperature available — skipping COP "
                                      "optimizer this cycle")
                     else:
-                        # COP 0 = geen geldige meting; een onbekende dag-COP valt terug op de huidige
-                        if current_cop > 0:
-                            cop_action = self._cop_optimizer.calculate_action(
-                                current_cop, daily_cop if daily_cop > 0 else current_cop, outdoor, current_setpoint)
-                        else:
-                            self._logger("AdaptiveControlService: No valid COP measurement — skipping COP optimizer "
-                                         "this cycle")
+                        # Beoordeeld op de laatste hele run, niet op de COP van dit moment
+                        cop_action = self._cop_optimizer.calculate_action(
+                            daily_cop, outdoor, current_setpoint, node_compat.now_ms())
                         # Leren op de ingestelde temperatuur: die verandert het advies
                         if current_cop > 0 and frequency is not None and frequency > 0:
                             if self._cop_optimizer.add_measurement({
@@ -809,7 +801,7 @@ class AdaptiveControlService:
                              f"Building={_fixed(metrics['buildingModelConfidence'] * 100, 0)}%, "
                              f"Price={'Yes' if metrics['priceDataAvailable'] else 'No'}")
                 # De geleerde waarden pas vanaf 50 % zekerheid, daaronder die van het profiel
-                learned = self._building_model.get_stable_model()
+                learned = self._building_model.get_learner().get_model()
                 profile_key = js_or(device.get_setting("building_profile"), "average")
                 model = learned if building["confidence"] >= 50 else BUILDING_PROFILES.get(
                     profile_key, BUILDING_PROFILES["average"])
@@ -1520,7 +1512,7 @@ class AdaptiveControlService:
     async def _get_building_model_diagnostics(self) -> dict | None:
         try:
             status = await self._building_model.get_diagnostic_status()
-            model = self._building_model.get_stable_model()
+            model = self._building_model.get_display_model()
             return {"enabled": status["enabled"], "tau": js_to_fixed(status["tau"], 1),
                     "confidence": js_to_fixed(status["confidence"], 1), "sampleCount": status["sampleCount"],
                     "thermalMass": js_to_fixed(model["C"], 2) if model else 0,
@@ -1643,8 +1635,10 @@ class AdaptiveControlService:
                 else:
                     device.set_capability_value("adlar_cheapest_block_start", "N/A")
             if device.has_capability("adlar_price_savings_potential"):
-                device.set_capability_value("adlar_price_savings_potential",
-                                            js_round(await self._calculate_daily_savings_potential() * 100) / 100)
+                # Voordeel per kWh in het goedkoopste blok van vandaag; 0 zolang er te weinig prijzen bekend zijn
+                advantage = optimizer.get_day_advantage(
+                    js_or(device.get_setting("adaptive_price_block_hours"), 4), now, resolve_homey_timezone(device.homey))
+                device.set_capability_value("adlar_price_savings_potential", js_round((advantage or 0) * 1000) / 1000)
             next_text = _fixed(effective_next, 4) if effective_next > 0 else "N/A"
             self._logger(f"Energy prices updated: Current €{_fixed(effective_now, 4)}/kWh ({current['category']}), "
                          f"Next €{next_text}/kWh, Mode: {optimizer.get_price_mode()}")
@@ -1671,41 +1665,6 @@ class AdaptiveControlService:
             self._last_price_category = current["category"]
         except Exception as err:  # noqa: BLE001
             self._logger("Failed to check price threshold:", err)
-
-    async def _calculate_daily_savings_potential(self) -> float:
-        """Besparing per dag als een vijfde van de stroom in het goedkoopste blok valt in plaats van verspreid.
-
-        20 % van het verbruik van de afgelopen 24 uur × (gemiddelde prijs − prijs van het goedkoopste blok).
-        """
-        try:
-            kwh = await self._get_energy_last_24h()
-            stats = self._energy_optimizer.get_price_statistics()
-            if not stats or stats["sampleSize"] < 6:
-                self._logger("EnergyPriceOptimizer: Insufficient price data for savings calculation")
-                return 0
-            cheapest = self._energy_optimizer.find_cheapest_block(
-                js_or(self._device.get_setting("adaptive_price_block_hours"), 4))
-            if not cheapest:
-                return 0
-            savings = max(0, kwh * 0.20 * (stats["avg"] - cheapest["avgPrice"]))
-            self._logger(f"EnergyPriceOptimizer: Daily savings potential: €{_fixed(savings, 2)} ({_fixed(kwh, 1)} kWh "
-                         f"× 20% × (€{_fixed(stats['avg'], 3)} − €{_fixed(cheapest['avgPrice'], 3)}))")
-            return savings
-        except Exception as err:  # noqa: BLE001
-            self._device.error("EnergyPriceOptimizer: Error calculating savings potential:", err)
-            return 0
-
-    async def _get_energy_last_24h(self) -> float:
-        """Stroom van de afgelopen 24 uur (kWh); de teller van vandaag alleen zolang er minder dan zes uur bekend is."""
-        now = node_compat.now_ms()
-        total = self._device.get_capability_value("adlar_external_energy_total")
-        if js_is_finite_number(total):
-            if self._energy_last_24h.add(now, total):
-                await self._device.set_store_value("energy_last_24h", self._energy_last_24h.get_state())
-            kwh = self._energy_last_24h.get_kwh(now, total)
-            if kwh is not None:
-                return kwh
-        return js_or(self._device.get_capability_value("adlar_external_energy_daily"), 0)
 
     async def _detect_price_blocks(self) -> None:
         """Begin van het goedkoopste blok, waarschuwing vóór het duurste blok en een andere prijstrend."""

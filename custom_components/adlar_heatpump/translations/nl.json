@@ -334,7 +334,7 @@
           "cop_strategy": "Optimalisatie Strategie"
         },
         "data_description": {
-          "cop_optimizer_enabled": "Optimaliseer aanvoertemperatuur voor maximale efficiëntie op basis van historische COP data. Leert optimale instellingen voor elke buitentemperatuur. Geschatte besparing: €200–300/jaar. ⚠️ Vereist: COP Berekening moet ingeschakeld zijn.",
+          "cop_optimizer_enabled": "Optimaliseer aanvoertemperatuur voor maximale efficiëntie op basis van historische COP data. Leert optimale instellingen voor elke buitentemperatuur. ⚠️ Vereist: COP Berekening moet ingeschakeld zijn.",
           "cop_min_acceptable": "Start optimalisatie wanneer COP onder deze waarde komt. Standaard: 2.5",
           "cop_target": "Doel efficiëntie om naar te streven. Systeem probeert COP naar deze waarde te verbeteren. Standaard: 3.5",
           "cop_strategy": "Hoe agressief te optimaliseren. Conservatief = langzame veilige aanpassingen, Gebalanceerd = matig (aanbevolen), Agressief = snelle experimentele aanpassingen."
@@ -602,7 +602,7 @@
           "cop_strategy": "Optimalisatie Strategie"
         },
         "data_description": {
-          "cop_optimizer_enabled": "Optimaliseer aanvoertemperatuur voor maximale efficiëntie op basis van historische COP data. Leert optimale instellingen voor elke buitentemperatuur. Geschatte besparing: €200-300/jaar. ⚠️ Vereist: COP Berekening moet ingeschakeld zijn.",
+          "cop_optimizer_enabled": "Optimaliseer aanvoertemperatuur voor maximale efficiëntie op basis van historische COP data. Leert optimale instellingen voor elke buitentemperatuur. ⚠️ Vereist: COP Berekening moet ingeschakeld zijn.",
           "cop_min_acceptable": "Start optimalisatie wanneer COP onder deze waarde komt. Standaard: 2.5",
           "cop_target": "Doel efficiëntie om naar te streven. Systeem probeert COP naar deze waarde te verbeteren. Standaard: 3.5",
           "cop_strategy": "Hoe agressief te optimaliseren. Conservatief = langzame veilige aanpassingen, Gebalanceerd = matig (aanbevolen), Agressief = snelle experimentele aanpassingen."
@@ -875,7 +875,7 @@
           "cop_strategy": "Optimalisatie Strategie"
         },
         "data_description": {
-          "cop_optimizer_enabled": "Optimaliseer aanvoertemperatuur voor maximale efficiëntie op basis van historische COP data. Leert optimale instellingen voor elke buitentemperatuur. Geschatte besparing: €200–300/jaar. ⚠️ Vereist: COP Berekening moet ingeschakeld zijn.",
+          "cop_optimizer_enabled": "Optimaliseer aanvoertemperatuur voor maximale efficiëntie op basis van historische COP data. Leert optimale instellingen voor elke buitentemperatuur. ⚠️ Vereist: COP Berekening moet ingeschakeld zijn.",
           "cop_min_acceptable": "Start optimalisatie wanneer COP onder deze waarde komt. Standaard: 2.5",
           "cop_target": "Doel efficiëntie om naar te streven. Systeem probeert COP naar deze waarde te verbeteren. Standaard: 3.5",
           "cop_strategy": "Hoe agressief te optimaliseren. Conservatief = langzame veilige aanpassingen, Gebalanceerd = matig (aanbevolen), Agressief = snelle experimentele aanpassingen."
@@ -1283,7 +1283,7 @@
         "name": "Goedkoopste Blok Begint"
       },
       "adlar_price_savings_potential": {
-        "name": "Dagelijks Besparingspotentieel"
+        "name": "Voordeel per kWh in het goedkoopste blok"
       },
       "adlar_energy_cost_daily": {
         "name": "Dagelijkse Energiekosten"

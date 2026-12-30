@@ -36,6 +36,101 @@ diff --color -ruN a/.homeycompose/capabilities/adlar_energy_cost_hourly.json b/.
    },
    "decimals": 4,
    "getable": true,
+diff --color -ruN a/.homeycompose/capabilities/adlar_price_savings_potential.json b/.homeycompose/capabilities/adlar_price_savings_potential.json
+--- a/.homeycompose/capabilities/adlar_price_savings_potential.json
++++ b/.homeycompose/capabilities/adlar_price_savings_potential.json
+@@ -2,24 +2,24 @@
+   "id": "adlar_price_savings_potential",
+   "type": "number",
+   "title": {
+-    "en": "Daily Savings Potential",
+-    "nl": "Dagelijks Besparingspotentieel",
+-    "de": "Tägliches Einsparpotenzial",
+-    "fr": "Potentiel d'Économies Quotidiennes"
++    "en": "Advantage per kWh in the Cheapest Block",
++    "nl": "Voordeel per kWh in het goedkoopste blok",
++    "de": "Vorteil pro kWh im günstigsten Block",
++    "fr": "Avantage par kWh dans le bloc le moins cher"
+   },
+   "units": {
+-    "en": "€",
+-    "nl": "€",
+-    "de": "€",
+-    "fr": "€"
++    "en": "€/kWh",
++    "nl": "€/kWh",
++    "de": "€/kWh",
++    "fr": "€/kWh"
+   },
+   "desc": {
+-    "en": "Estimated daily savings using price optimization vs always-on heating.",
+-    "nl": "Geschatte dagelijkse besparing met prijsoptimalisatie vs altijd aan verwarming.",
+-    "de": "Geschätzte tägliche Einsparungen durch Preisoptimierung vs. Dauerheizung.",
+-    "fr": "Économies quotidiennes estimées avec optimisation des prix vs chauffage continu."
++    "en": "How much cheaper 1 kWh is in the cheapest block of today than on average today",
++    "nl": "Hoeveel goedkoper 1 kWh is in het goedkoopste blok van vandaag dan gemiddeld vandaag",
++    "de": "Wie viel günstiger 1 kWh im günstigsten Block von heute ist als im heutigen Durchschnitt",
++    "fr": "De combien 1 kWh est moins cher dans le bloc le moins cher d'aujourd'hui que la moyenne du jour"
+   },
+-  "decimals": 2,
++  "decimals": 3,
+   "getable": true,
+   "setable": false,
+   "uiComponent": "sensor",
+diff --color -ruN a/drivers/intelligent-heat-pump/driver.settings.compose.json b/drivers/intelligent-heat-pump/driver.settings.compose.json
+--- a/drivers/intelligent-heat-pump/driver.settings.compose.json
++++ b/drivers/intelligent-heat-pump/driver.settings.compose.json
+@@ -2177,10 +2177,10 @@
+           "fr": "Activer l'optimisation COP"
+         },
+         "hint": {
+-          "en": "Optimize supply temperature for maximum efficiency based on historical COP data. Learns optimal settings for each outdoor temperature. Estimated savings: €200-300/year. ⚠️ Requires: COP Calculation must be enabled.",
+-          "nl": "Optimaliseer aanvoertemperatuur voor maximale efficiëntie op basis van historische COP data. Leert optimale instellingen voor elke buitentemperatuur. Geschatte besparing: €200-300/jaar. ⚠️ Vereist: COP Berekening moet ingeschakeld zijn.",
+-          "de": "Optimieren Sie die Vorlauftemperatur für maximale Effizienz basierend auf historischen COP-Daten. Lernt optimale Einstellungen für jede Außentemperatur. Geschätzte Einsparungen: €200-300/Jahr. ⚠️ Voraussetzung: COP-Berechnung muss aktiviert sein.",
+-          "fr": "Optimisez la température d'alimentation pour une efficacité maximale basée sur les données COP historiques. Apprend les paramètres optimaux pour chaque température extérieure. Économies estimées: €200-300/an. ⚠️ Prérequis: Le calcul COP doit être activé."
++          "en": "Optimize supply temperature for maximum efficiency based on historical COP data. Learns optimal settings for each outdoor temperature. ⚠️ Requires: COP Calculation must be enabled.",
++          "nl": "Optimaliseer aanvoertemperatuur voor maximale efficiëntie op basis van historische COP data. Leert optimale instellingen voor elke buitentemperatuur. ⚠️ Vereist: COP Berekening moet ingeschakeld zijn.",
++          "de": "Optimieren Sie die Vorlauftemperatur für maximale Effizienz basierend auf historischen COP-Daten. Lernt optimale Einstellungen für jede Außentemperatur. ⚠️ Voraussetzung: COP-Berechnung muss aktiviert sein.",
++          "fr": "Optimisez la température d'alimentation pour une efficacité maximale basée sur les données COP historiques. Apprend les paramètres optimaux pour chaque température extérieure. ⚠️ Prérequis: Le calcul COP doit être activé."
+         },
+         "value": false
+       },
+diff --color -ruN a/drivers/intelligent-heatpump-aurora3/driver.settings.compose.json b/drivers/intelligent-heatpump-aurora3/driver.settings.compose.json
+--- a/drivers/intelligent-heatpump-aurora3/driver.settings.compose.json
++++ b/drivers/intelligent-heatpump-aurora3/driver.settings.compose.json
+@@ -1640,10 +1640,10 @@
+           "fr": "Activer l'optimisation COP"
+         },
+         "hint": {
+-          "en": "Optimize supply temperature for maximum efficiency based on historical COP data. Learns optimal settings for each outdoor temperature. Estimated savings: €200–300/year. ⚠️ Requires: COP Calculation must be enabled.",
+-          "nl": "Optimaliseer aanvoertemperatuur voor maximale efficiëntie op basis van historische COP data. Leert optimale instellingen voor elke buitentemperatuur. Geschatte besparing: €200–300/jaar. ⚠️ Vereist: COP Berekening moet ingeschakeld zijn.",
+-          "de": "Optimieren Sie die Vorlauftemperatur für maximale Effizienz basierend auf historischen COP-Daten. Lernt optimale Einstellungen für jede Außentemperatur. Geschätzte Einsparungen: €200–300/Jahr. ⚠️ Voraussetzung: COP-Berechnung muss aktiviert sein.",
+-          "fr": "Optimisez la température d'alimentation pour une efficacité maximale basée sur les données COP historiques. Apprend les paramètres optimaux pour chaque température extérieure. Économies estimées: €200–300/an. ⚠️ Prérequis: Le calcul COP doit être activé."
++          "en": "Optimize supply temperature for maximum efficiency based on historical COP data. Learns optimal settings for each outdoor temperature. ⚠️ Requires: COP Calculation must be enabled.",
++          "nl": "Optimaliseer aanvoertemperatuur voor maximale efficiëntie op basis van historische COP data. Leert optimale instellingen voor elke buitentemperatuur. ⚠️ Vereist: COP Berekening moet ingeschakeld zijn.",
++          "de": "Optimieren Sie die Vorlauftemperatur für maximale Effizienz basierend auf historischen COP-Daten. Lernt optimale Einstellungen für jede Außentemperatur. ⚠️ Voraussetzung: COP-Berechnung muss aktiviert sein.",
++          "fr": "Optimisez la température d'alimentation pour une efficacité maximale basée sur les données COP historiques. Apprend les paramètres optimaux pour chaque température extérieure. ⚠️ Prérequis: Le calcul COP doit être activé."
+         },
+         "value": false
+       },
+diff --color -ruN a/drivers/intelligent-heatpump-modbus/driver.settings.compose.json b/drivers/intelligent-heatpump-modbus/driver.settings.compose.json
+--- a/drivers/intelligent-heatpump-modbus/driver.settings.compose.json
++++ b/drivers/intelligent-heatpump-modbus/driver.settings.compose.json
+@@ -1702,10 +1702,10 @@
+           "fr": "Activer l'optimisation COP"
+         },
+         "hint": {
+-          "en": "Optimize supply temperature for maximum efficiency based on historical COP data. Learns optimal settings for each outdoor temperature. Estimated savings: €200–300/year. ⚠️ Requires: COP Calculation must be enabled.",
+-          "nl": "Optimaliseer aanvoertemperatuur voor maximale efficiëntie op basis van historische COP data. Leert optimale instellingen voor elke buitentemperatuur. Geschatte besparing: €200–300/jaar. ⚠️ Vereist: COP Berekening moet ingeschakeld zijn.",
+-          "de": "Optimieren Sie die Vorlauftemperatur für maximale Effizienz basierend auf historischen COP-Daten. Lernt optimale Einstellungen für jede Außentemperatur. Geschätzte Einsparungen: €200–300/Jahr. ⚠️ Voraussetzung: COP-Berechnung muss aktiviert sein.",
+-          "fr": "Optimisez la température d'alimentation pour une efficacité maximale basée sur les données COP historiques. Apprend les paramètres optimaux pour chaque température extérieure. Économies estimées: €200–300/an. ⚠️ Prérequis: Le calcul COP doit être activé."
++          "en": "Optimize supply temperature for maximum efficiency based on historical COP data. Learns optimal settings for each outdoor temperature. ⚠️ Requires: COP Calculation must be enabled.",
++          "nl": "Optimaliseer aanvoertemperatuur voor maximale efficiëntie op basis van historische COP data. Leert optimale instellingen voor elke buitentemperatuur. ⚠️ Vereist: COP Berekening moet ingeschakeld zijn.",
++          "de": "Optimieren Sie die Vorlauftemperatur für maximale Effizienz basierend auf historischen COP-Daten. Lernt optimale Einstellungen für jede Außentemperatur. ⚠️ Voraussetzung: COP-Berechnung muss aktiviert sein.",
++          "fr": "Optimisez la température d'alimentation pour une efficacité maximale basée sur les données COP historiques. Apprend les paramètres optimaux pour chaque température extérieure. ⚠️ Prérequis: Le calcul COP doit être activé."
+         },
+         "value": false
+       },
 diff --color -ruN a/lib/modbus/adaptive/cop-optimizer.ts b/lib/modbus/adaptive/cop-optimizer.ts
 --- a/lib/modbus/adaptive/cop-optimizer.ts
 +++ b/lib/modbus/adaptive/cop-optimizer.ts
@@ -52,7 +147,7 @@ diff --color -ruN a/lib/modbus/adaptive/cop-optimizer.ts b/lib/modbus/adaptive/c
 + * - Find the set temperature with the best COP for each outdoor temperature
 + * - Recommend a lower set temperature when that was more efficient, never a higher one
   *
-+ * v3.19.2: whole runs instead of single measurements. The COP is low during the first minutes of a
++ * v3.19.3: whole runs instead of single measurements. The COP is low during the first minutes of a
 + * run, when the water is still cool, so single measurements made a high temperature look efficient.
 + * The runs are grouped by the set temperature, because that is what the advice changes; the measured
 + * supply temperature rises several degrees above it.
@@ -107,7 +202,7 @@ diff --color -ruN a/lib/modbus/adaptive/cop-optimizer.ts b/lib/modbus/adaptive/c
    logger?: (msg: string, ...args: unknown[]) => void;
    onDiagnosticsUpdate?: (diagnosticsJson: string) => Promise<void>; // v2.6.1: callback for diagnostics capability
  }
-@@ -57,7 +87,23 @@
+@@ -57,7 +87,27 @@
   */
  export class COPOptimizer {
    private config: COPOptimizerConfig;
@@ -124,6 +219,10 @@ diff --color -ruN a/lib/modbus/adaptive/cop-optimizer.ts b/lib/modbus/adaptive/c
 +  static readonly MIN_RUNS = 5;
 +  static readonly MEDIUM_CONFIDENCE_RUNS = 10;
 +  static readonly HIGH_CONFIDENCE_RUNS = 20;
++  /** An older run says nothing about today */
++  static readonly MAX_ADVICE_AGE_HOURS = 24;
++  /** With a larger difference in outdoor temperature (°C) the last run is not comparable */
++  static readonly SAME_WEATHER = 2;
 +
 +  private history: COPRun[] = [];
 +  private openRun: OpenRun | null = null;
@@ -132,7 +231,7 @@ diff --color -ruN a/lib/modbus/adaptive/cop-optimizer.ts b/lib/modbus/adaptive/c
    private logger: (msg: string, ...args: unknown[]) => void;
  
    // Optimal settings lookup: outdoor temp → optimal supply temp
-@@ -69,30 +115,107 @@
+@@ -69,30 +119,107 @@
    }
  
    /**
@@ -256,7 +355,7 @@ diff --color -ruN a/lib/modbus/adaptive/cop-optimizer.ts b/lib/modbus/adaptive/c
    }
  
    /**
-@@ -124,53 +247,42 @@
+@@ -124,146 +251,109 @@
    }
  
    /**
@@ -334,40 +433,175 @@ diff --color -ruN a/lib/modbus/adaptive/cop-optimizer.ts b/lib/modbus/adaptive/c
 +  }
 +
    /**
-    * Calculate recommended action based on current COP performance
+-   * Calculate recommended action based on current COP performance
++   * Advice from the COP of the last complete run: a lower set temperature, or nothing.
++   *
++   * The COP of a single moment is low at the start and the end of every run, so it says nothing about the
++   * set temperature. The advice has a fixed goal, at most one step below the set temperature of that run:
++   * it is reached once and does not grow with every control cycle until the next run is known.
++   *
++   * @returns null without a recent run
     */
-@@ -185,12 +297,12 @@
-       // COP too low - try to improve
-       const optimalSupply = this.getOptimalSupplyTemp(outdoorTemp);
+   public calculateAction(
+-    currentCOP: number,
+     dailyCOP: number,
+     outdoorTemp: number,
+-    currentSupplyTemp: number,
+-  ): COPAction {
+-    // Check if COP is below minimum acceptable
+-    if (currentCOP < this.config.minAcceptableCOP) {
+-      // COP too low - try to improve
+-      const optimalSupply = this.getOptimalSupplyTemp(outdoorTemp);
++    currentSetpoint: number,
++    now: number,
++  ): COPAction | null {
++    const run = this.history[this.history.length - 1];
++    if (!run || now - run.timestamp > COPOptimizer.MAX_ADVICE_AGE_HOURS * 3600000) return null;
  
 -      if (optimalSupply && Math.abs(currentSupplyTemp - optimalSupply) > 2) {
 -        // Historical data suggests different supply temp is better
-+      if (optimalSupply && currentSupplyTemp - optimalSupply > 2) {
-+        // Earlier runs with a lower temperature were more efficient
-         const adjustment = this.calculateAdjustment(currentSupplyTemp, optimalSupply, this.config.strategy);
+-        const adjustment = this.calculateAdjustment(currentSupplyTemp, optimalSupply, this.config.strategy);
++    const { minAcceptableCOP, targetCOP, strategy } = this.config;
++    const cop = run.cop.toFixed(1);
++    const maintain = (reason: string): COPAction => ({
++      action: 'maintain', magnitude: 0, priority: 'low', reason, currentCOP: run.cop, targetCOP,
++    });
  
-         return {
+-        return {
 -          action: adjustment > 0 ? 'increase' : 'decrease',
-+          action: 'decrease',
-           magnitude: Math.abs(adjustment),
-           priority: 'high',
-           reason:
-@@ -240,11 +352,12 @@
-       };
-       const threshold = thresholdMap[subPriority];
+-          magnitude: Math.abs(adjustment),
+-          priority: 'high',
+-          reason:
+-            `COP ${currentCOP.toFixed(1)} below minimum ${this.config.minAcceptableCOP}. `
+-            + `Historical optimal at ${outdoorTemp}°C is ${optimalSupply}°C supply`,
+-          currentCOP,
+-          targetCOP: this.config.targetCOP,
+-        };
+-      }
+-
+-      // No historical data, use heuristic: lower supply = higher COP
+-      const adjustment = this.config.strategy === 'aggressive' ? -3 : -2;
+-
+-      return {
+-        action: 'decrease',
+-        magnitude: Math.abs(adjustment),
+-        priority: 'high',
+-        reason: `COP ${currentCOP.toFixed(1)} below minimum. Reducing supply temp to improve efficiency`,
+-        currentCOP,
+-        targetCOP: this.config.targetCOP,
+-      };
++    const daily = dailyCOP > 0 ? dailyCOP : run.cop;
++    const belowMinimum = run.cop < minAcceptableCOP;
++    if (!belowMinimum && (run.cop >= targetCOP || daily >= targetCOP)) {
++      return maintain(`COP ${cop} of the last run is acceptable (target: ${targetCOP})`);
+     }
  
+-    // COP acceptable but check if we can do better
+-    if (currentCOP < this.config.targetCOP && dailyCOP < this.config.targetCOP) {
+-      // Calculate normalized position within medium zone (0 = at minimum, 1 = at target)
+-      const range = this.config.targetCOP - this.config.minAcceptableCOP;
+-      const position = (currentCOP - this.config.minAcceptableCOP) / range;
+-
+-      // Determine sub-priority: closer to minimum = higher priority
+-      let subPriority: 'medium-high' | 'medium' | 'medium-low';
++    // The closer to the minimum, the higher the priority and the smaller the difference that counts
++    let priority: COPAction['priority'] = 'high';
++    let threshold = 2;
++    if (!belowMinimum) {
++      const position = (run.cop - minAcceptableCOP) / (targetCOP - minAcceptableCOP);
+       if (position < 0.33) {
+-        subPriority = 'medium-high';
++        priority = 'medium-high';
+       } else if (position < 0.67) {
+-        subPriority = 'medium';
++        priority = 'medium';
++        threshold = 2.5;
+       } else {
+-        subPriority = 'medium-low';
++        priority = 'medium-low';
++        threshold = 3;
+       }
++    }
+ 
+-      const optimalSupply = this.getOptimalSupplyTemp(outdoorTemp);
+-
+-      // Lower threshold for higher sub-priority (medium-high: 2°C, medium: 2.5°C, medium-low: 3°C)
+-      const thresholdMap: Record<'medium-high' | 'medium' | 'medium-low', number> = {
+-        'medium-high': 2,
+-        medium: 2.5,
+-        'medium-low': 3,
+-      };
+-      const threshold = thresholdMap[subPriority];
+-
 -      if (optimalSupply && Math.abs(currentSupplyTemp - optimalSupply) > threshold) {
-+      // v3.19.2: only downwards; a higher temperature costs efficiency and is up to the room control
-+      if (optimalSupply && currentSupplyTemp - optimalSupply > threshold) {
-         const adjustment = this.calculateAdjustment(currentSupplyTemp, optimalSupply, this.config.strategy);
- 
-         return {
+-        const adjustment = this.calculateAdjustment(currentSupplyTemp, optimalSupply, this.config.strategy);
+-
+-        return {
 -          action: adjustment > 0 ? 'increase' : 'decrease',
-+          action: 'decrease',
-           magnitude: Math.abs(adjustment),
-           priority: subPriority,
-           reason:
-@@ -294,9 +407,9 @@
+-          magnitude: Math.abs(adjustment),
+-          priority: subPriority,
+-          reason:
+-            `COP ${currentCOP.toFixed(1)} below target ${this.config.targetCOP} (priority: ${subPriority}). `
+-            + 'Optimizing toward historical best',
+-          currentCOP,
+-          targetCOP: this.config.targetCOP,
+-        };
+-      }
++    let step = COPOptimizer.getStep(strategy);
++    const optimal = this.getOptimalSupplyTemp(outdoorTemp);
++    let goal: number;
++    let reason: string;
++    if (optimal !== null && currentSetpoint - optimal > threshold) {
++      goal = Math.max(optimal, run.setpoint - step);
++      reason = `COP ${cop} of the last run below ${belowMinimum ? `minimum ${minAcceptableCOP}` : `target ${targetCOP}`}. `
++        + `Runs at ${optimal}°C were more efficient at ${outdoorTemp}°C outside`;
++    } else if (belowMinimum && Math.abs(outdoorTemp - run.outdoorTemp) <= COPOptimizer.SAME_WEATHER) {
++      // Nothing better known: cooler water costs less electricity
++      step = Math.max(2, step);
++      goal = run.setpoint - step;
++      reason = `COP ${cop} of the last run below minimum ${minAcceptableCOP}. Reducing supply temp to improve efficiency`;
++    } else {
++      return maintain(`COP ${cop} of the last run, no more efficient temperature known`);
+     }
+ 
+-    // COP is good - maintain
++    const magnitude = Math.min(step, currentSetpoint - Math.max(goal, this.config.minSupplyTemp));
++    if (magnitude <= 0) return maintain(`COP ${cop} of the last run, temperature already lowered`);
+     return {
+-      action: 'maintain',
+-      magnitude: 0,
+-      priority: 'low',
+-      reason: `COP ${currentCOP.toFixed(1)} is acceptable (target: ${this.config.targetCOP})`,
+-      currentCOP,
+-      targetCOP: this.config.targetCOP,
++      action: 'decrease', magnitude, priority, reason, currentCOP: run.cop, targetCOP,
+     };
+   }
+ 
+@@ -275,28 +365,16 @@
+     return this.optimalSettings.get(bucket) || null;
+   }
+ 
+-  /**
+-   * Calculate adjustment magnitude based on strategy
+-   */
+-  private calculateAdjustment(current: number, optimal: number, strategy: string): number {
+-    const diff = optimal - current;
+-
+-    switch (strategy) {
+-      case 'conservative':
+-        return Math.sign(diff) * Math.min(Math.abs(diff), 1);
+-      case 'balanced':
+-        return Math.sign(diff) * Math.min(Math.abs(diff), 2);
+-      case 'aggressive':
+-        return Math.sign(diff) * Math.min(Math.abs(diff), 3);
+-      default:
+-        return Math.sign(diff) * Math.min(Math.abs(diff), 2);
+-    }
++  /** Largest step per run (°C) */
++  private static getStep(strategy: COPOptimizerConfig['strategy']): number {
++    if (strategy === 'conservative') return 1;
++    return strategy === 'aggressive' ? 3 : 2;
    }
  
    /**
@@ -379,7 +613,7 @@ diff --color -ruN a/lib/modbus/adaptive/cop-optimizer.ts b/lib/modbus/adaptive/c
      return this.history;
    }
  
-@@ -311,7 +424,7 @@
+@@ -311,7 +389,7 @@
     * Estimate COP at a given outdoor temperature using learned data.
     *
     * Three-layer lookup strategy:
@@ -388,7 +622,7 @@ diff --color -ruN a/lib/modbus/adaptive/cop-optimizer.ts b/lib/modbus/adaptive/c
     * 2. Linear interpolation between two nearest known buckets
     * 3. Linear extrapolation from the two nearest edge buckets
     *
-@@ -373,26 +486,12 @@
+@@ -373,26 +451,12 @@
    }
  
    /**
@@ -418,12 +652,12 @@ diff --color -ruN a/lib/modbus/adaptive/cop-optimizer.ts b/lib/modbus/adaptive/c
      return result;
    }
  
-@@ -407,12 +506,20 @@
+@@ -407,12 +471,20 @@
    }
  
    /**
 -   * Restore state from persistence
-+   * Restore state from persistence. Single measurements from before 3.19.2 are dropped: they cannot be
++   * Restore state from persistence. Single measurements from before 3.19.3 are dropped: they cannot be
 +   * combined into runs, and what was learned from them is wrong.
     */
 -  public restoreState(state: { history: COPDataPoint[]; optimalSettings: [number, number][] }): void {
@@ -444,7 +678,7 @@ diff --color -ruN a/lib/modbus/adaptive/cop-optimizer.ts b/lib/modbus/adaptive/c
    }
  
    /**
-@@ -454,9 +561,9 @@
+@@ -454,9 +526,9 @@
          const sampleCount = bucketSamples.get(outdoorTemp) || 0;
          let confidence: 'low' | 'medium' | 'high';
  
@@ -456,7 +690,7 @@ diff --color -ruN a/lib/modbus/adaptive/cop-optimizer.ts b/lib/modbus/adaptive/c
            confidence = 'medium';
          } else {
            confidence = 'high';
-@@ -500,23 +607,23 @@
+@@ -500,23 +572,23 @@
      this.logger('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
      this.logger('');
      this.logger('📊 Data Collection Status:');
@@ -486,7 +720,7 @@ diff --color -ruN a/lib/modbus/adaptive/cop-optimizer.ts b/lib/modbus/adaptive/c
      }
  
      this.logger('');
-@@ -537,7 +644,7 @@
+@@ -537,7 +609,7 @@
  
          this.logger(
            `  • ${bucket.outdoorTemp}°C outdoor → ${bucket.optimalSupplyTemp}°C supply `
@@ -495,7 +729,7 @@ diff --color -ruN a/lib/modbus/adaptive/cop-optimizer.ts b/lib/modbus/adaptive/c
          );
        });
      }
-@@ -549,7 +656,7 @@
+@@ -549,7 +621,7 @@
      this.logger(`  • Strategy: ${diag.configuration.strategy}`);
      this.logger(`  • Temperature range: ${diag.configuration.tempRange}`);
      this.logger('');
@@ -504,7 +738,7 @@ diff --color -ruN a/lib/modbus/adaptive/cop-optimizer.ts b/lib/modbus/adaptive/c
      this.logger('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
    }
  
-@@ -589,8 +696,9 @@
+@@ -589,8 +661,9 @@
      const settingsSize = this.optimalSettings.size;
  
      this.history = [];
@@ -515,53 +749,161 @@ diff --color -ruN a/lib/modbus/adaptive/cop-optimizer.ts b/lib/modbus/adaptive/c
 +    this.logger(`COPOptimizer: Destroyed - released ${historySize} runs, ${settingsSize} optimal settings`);
    }
  }
+diff --color -ruN a/lib/modbus/adaptive/energy-price-optimizer.ts b/lib/modbus/adaptive/energy-price-optimizer.ts
+--- a/lib/modbus/adaptive/energy-price-optimizer.ts
++++ b/lib/modbus/adaptive/energy-price-optimizer.ts
+@@ -28,6 +28,7 @@
+  */
+ 
+ import { startOfLocalDay } from '../../shared/utils/time-format';
++import { calculateDayAdvantage } from '../../shared/adaptive/price-day-advantage';
+ 
+ export enum PriceCategory {
+   VERY_LOW = 'very_low',
+@@ -142,12 +143,14 @@
+ 
+   // v3.11.0: automatic thresholds — window (hours each side), minimum prices, minimum spread (€/kWh, raw)
+   public static readonly AUTO_THRESHOLDS = { WINDOW_HOURS: 12, MIN_SAMPLES: 12, MIN_SPREAD: 0.03 };
++  /** Hours kept after they have ended: a whole day, also when the clock goes back */
++  private static readonly RECENT_HOURS = 25;
+ 
+   private config: EnergyOptimizerConfig;
+   private priceData: PriceData[] = [];
+   private lastFetch: number = 0;
+ 
+-  // v3.11.0: threshold mode and the prices of hours that have ended (max WINDOW_HOURS back)
++  // v3.11.0: threshold mode and the prices of hours that have ended (max RECENT_HOURS back)
+   private thresholdMode: PriceThresholdMode = 'fixed';
+   private recentPrices: PriceData[] = [];
+   private lastThresholdSource: ThresholdSource | null = null;
+@@ -551,6 +554,17 @@
+   }
+ 
+   /**
++   * v3.19.3: how much cheaper one kWh is today in the cheapest block than on average (€/kWh, effective
++   * prices), or null while too few prices of today are known. Unlike findCheapestBlock() this covers
++   * the hours of today that have passed and not those of tomorrow.
++   */
++  public getDayAdvantage(blockHours: number, timestamp: number, timeZone: string): number | null {
++    const prices = [...this.recentPrices, ...this.priceData]
++      .map((p) => ({ timestamp: p.timestamp, price: this.calculateEffectivePrice(p.price) }));
++    return calculateDayAdvantage(prices, blockHours, timestamp, timeZone);
++  }
++
++  /**
+    * Find most expensive consecutive N-hour block in available price data
+    * Inverse of findCheapestBlock()
+    *
+@@ -1145,7 +1159,7 @@
+     // Sort by timestamp (ascending)
+     newPriceData.sort((a, b) => a.timestamp - b.timestamp);
+ 
+-    // v3.11.0: keep the hours that have ended (max WINDOW_HOURS back) for the automatic thresholds
++    // Keep the hours that have ended, for the automatic thresholds and the advantage of today
+     this.keepRecentPrices(currentHourStart.getTime());
+ 
+     // Replace existing price data
+@@ -1165,10 +1179,10 @@
+ 
+   /**
+    * v3.11.0: Move ended hours of the current price data into the buffer and drop
+-   * buffer entries older than WINDOW_HOURS before the current hour.
++   * buffer entries older than RECENT_HOURS before the current hour.
+    */
+   private keepRecentPrices(currentHourStart: number): void {
+-    const oldest = currentHourStart - EnergyPriceOptimizer.AUTO_THRESHOLDS.WINDOW_HOURS * 3600000;
++    const oldest = currentHourStart - EnergyPriceOptimizer.RECENT_HOURS * 3600000;
+     const byHour = new Map<number, PriceData>();
+     for (const p of [...this.recentPrices, ...this.priceData]) {
+       if (p.timestamp >= oldest && p.timestamp < currentHourStart) byHour.set(p.timestamp, p);
 diff --color -ruN a/lib/shared/adaptive/building-insight-texts.ts b/lib/shared/adaptive/building-insight-texts.ts
 --- a/lib/shared/adaptive/building-insight-texts.ts
 +++ b/lib/shared/adaptive/building-insight-texts.ts
-@@ -52,8 +52,8 @@
+@@ -26,6 +26,8 @@
+     nothingToDo: string;
+     checkInsulation: string;
+     startPreHeating: (hours: number) => string;
++    /** With a calculated time, which holds at the highest measured heating power */
++    startPreHeatingFullPower: (hours: number) => string;
+     startPreHeatingEarly: string;
+     storageUseless: string;
+     storageLimited: string;
+@@ -52,8 +54,8 @@
        extremely_slow_response: 'Extreem langzaam (~32 uur voor 2°C)',
      },
      preHeatOther: (hours) => `~${hours} uur voor 2°C`,
 -    preHeatNow: (outdoor, hours) => ` · bij ${outdoor}°C buiten nu ~${hours} uur`,
 -    preHeatNowLong: (outdoor) => ` · bij ${outdoor}°C buiten nu 2 dagen of langer`,
-+    preHeatNow: (outdoor, hours) => `Ongeveer ${hours} uur voor 2°C (bij ${outdoor}°C buiten)`,
-+    preHeatNowLong: (outdoor) => `2 dagen of langer voor 2°C (bij ${outdoor}°C buiten)`,
++    preHeatNow: (outdoor, hours) => `Ongeveer ${hours} uur voor 2°C, bij ${outdoor}°C buiten en vol vermogen`,
++    preHeatNowLong: (outdoor) => `2 dagen of langer voor 2°C, bij ${outdoor}°C buiten en vol vermogen`,
      buffer: { small: 'Kleine buffer', medium: 'Gem. buffer', large: 'Grote buffer' },
      loss: { high: 'Veel verlies', medium: 'Gem. verlies', low: 'Weinig verlies' },
      addDynamicPricing: ' • Voeg dynamische prijzen toe',
-@@ -89,8 +89,8 @@
+@@ -65,6 +67,7 @@
+       nothingToDo: 'Je hoeft niets te doen.',
+       checkInsulation: 'Laat de isolatie van dak, muren en ramen controleren.',
+       startPreHeating: (hours) => `Begin ongeveer ${hours} uur van tevoren met verwarmen voor 2 °C warmer.`,
++      startPreHeatingFullPower: (hours) => `Begin ongeveer ${hours} uur van tevoren met verwarmen op vol vermogen voor 2 °C warmer.`,
+       startPreHeatingEarly: 'Begin ruim op tijd met verwarmen: 2 °C warmer duurt bij dit weer 2 dagen of langer.',
+       storageUseless: 'Warmte vooraf opslaan heeft weinig zin.',
+       storageLimited: 'Warmte vooraf opslaan levert weinig op.',
+@@ -89,8 +92,8 @@
        extremely_slow_response: 'Extremely slow (~32 hours for 2°C)',
      },
      preHeatOther: (hours) => `~${hours} hours for 2°C`,
 -    preHeatNow: (outdoor, hours) => ` · at ${outdoor}°C outside now ~${hours} hours`,
 -    preHeatNowLong: (outdoor) => ` · at ${outdoor}°C outside now 2 days or more`,
-+    preHeatNow: (outdoor, hours) => `About ${hours} ${hours === 1 ? 'hour' : 'hours'} for 2°C (at ${outdoor}°C outside)`,
-+    preHeatNowLong: (outdoor) => `2 days or more for 2°C (at ${outdoor}°C outside)`,
++    preHeatNow: (outdoor, hours) => `About ${hours} ${hours === 1 ? 'hour' : 'hours'} for 2°C, at ${outdoor}°C outside and full power`,
++    preHeatNowLong: (outdoor) => `2 days or more for 2°C, at ${outdoor}°C outside and full power`,
      buffer: { small: 'Small buffer', medium: 'Med. buffer', large: 'Large buffer' },
      loss: { high: 'High loss', medium: 'Med. loss', low: 'Low loss' },
      addDynamicPricing: ' • Add dynamic pricing',
-@@ -126,8 +126,8 @@
+@@ -102,6 +105,7 @@
+       nothingToDo: 'You do not need to do anything.',
+       checkInsulation: 'Have the insulation of the roof, walls and windows checked.',
+       startPreHeating: (hours) => `Start heating about ${hours} ${hours === 1 ? 'hour' : 'hours'} ahead to get 2 °C warmer.`,
++      startPreHeatingFullPower: (hours) => `Start heating at full power about ${hours} ${hours === 1 ? 'hour' : 'hours'} ahead to get 2 °C warmer.`,
+       startPreHeatingEarly: 'Start heating well ahead: getting 2 °C warmer takes 2 days or more in this weather.',
+       storageUseless: 'Storing heat in advance is of little use.',
+       storageLimited: 'Storing heat in advance gains little.',
+@@ -126,8 +130,8 @@
        extremely_slow_response: 'Extrem langsam (~32 Std. für 2°C)',
      },
      preHeatOther: (hours) => `~${hours} Std. für 2°C`,
 -    preHeatNow: (outdoor, hours) => ` · bei ${outdoor}°C außen jetzt ~${hours} Std.`,
 -    preHeatNowLong: (outdoor) => ` · bei ${outdoor}°C außen jetzt 2 Tage oder länger`,
-+    preHeatNow: (outdoor, hours) => `Etwa ${hours} Std. für 2°C (bei ${outdoor}°C außen)`,
-+    preHeatNowLong: (outdoor) => `2 Tage oder länger für 2°C (bei ${outdoor}°C außen)`,
++    preHeatNow: (outdoor, hours) => `Etwa ${hours} Std. für 2°C, bei ${outdoor}°C außen und voller Leistung`,
++    preHeatNowLong: (outdoor) => `2 Tage oder länger für 2°C, bei ${outdoor}°C außen und voller Leistung`,
      buffer: { small: 'Kleiner Puffer', medium: 'Mittl. Puffer', large: 'Großer Puffer' },
      loss: { high: 'Hoher Verlust', medium: 'Mittl. Verlust', low: 'Geringer Verlust' },
      addDynamicPricing: ' • Dynamische Preise hinzufügen',
-@@ -163,8 +163,8 @@
+@@ -139,6 +143,7 @@
+       nothingToDo: 'Sie müssen nichts tun.',
+       checkInsulation: 'Lassen Sie die Dämmung von Dach, Wänden und Fenstern prüfen.',
+       startPreHeating: (hours) => `Beginnen Sie etwa ${hours} ${hours === 1 ? 'Stunde' : 'Stunden'} vorher mit dem Heizen, um 2 °C wärmer zu werden.`,
++      startPreHeatingFullPower: (hours) => `Beginnen Sie etwa ${hours} ${hours === 1 ? 'Stunde' : 'Stunden'} vorher, mit voller Leistung zu heizen, um 2 °C wärmer zu werden.`,
+       startPreHeatingEarly: 'Beginnen Sie frühzeitig mit dem Heizen: 2 °C wärmer dauert bei diesem Wetter 2 Tage oder länger.',
+       storageUseless: 'Wärme im Voraus zu speichern ist kaum sinnvoll.',
+       storageLimited: 'Wärme im Voraus zu speichern bringt wenig.',
+@@ -163,8 +168,8 @@
        extremely_slow_response: 'Extrêmement lent (~32 h pour 2°C)',
      },
      preHeatOther: (hours) => `~${hours} h pour 2°C`,
 -    preHeatNow: (outdoor, hours) => ` · à ${outdoor}°C dehors, ~${hours} h actuellement`,
 -    preHeatNowLong: (outdoor) => ` · à ${outdoor}°C dehors, 2 jours ou plus actuellement`,
-+    preHeatNow: (outdoor, hours) => `Environ ${hours} h pour 2°C (à ${outdoor}°C dehors)`,
-+    preHeatNowLong: (outdoor) => `2 jours ou plus pour 2°C (à ${outdoor}°C dehors)`,
++    preHeatNow: (outdoor, hours) => `Environ ${hours} h pour 2°C, à ${outdoor}°C dehors et à pleine puissance`,
++    preHeatNowLong: (outdoor) => `2 jours ou plus pour 2°C, à ${outdoor}°C dehors et à pleine puissance`,
      buffer: { small: 'Petit tampon', medium: 'Tampon moyen', large: 'Grand tampon' },
      loss: { high: 'Pertes élevées', medium: 'Pertes moyennes', low: 'Pertes faibles' },
      addDynamicPricing: ' • Ajoutez des prix dynamiques',
+@@ -176,6 +181,7 @@
+       nothingToDo: 'Vous n\'avez rien à faire.',
+       checkInsulation: 'Faites contrôler l\'isolation du toit, des murs et des fenêtres.',
+       startPreHeating: (hours) => `Commencez à chauffer environ ${hours} ${hours === 1 ? 'heure' : 'heures'} à l'avance pour gagner 2 °C.`,
++      startPreHeatingFullPower: (hours) => `Commencez à chauffer à pleine puissance environ ${hours} ${hours === 1 ? 'heure' : 'heures'} à l'avance pour gagner 2 °C.`,
+       startPreHeatingEarly: 'Commencez à chauffer bien à l\'avance : gagner 2 °C prend 2 jours ou plus par ce temps.',
+       storageUseless: 'Stocker de la chaleur à l\'avance n\'est guère utile.',
+       storageLimited: 'Stocker de la chaleur à l\'avance rapporte peu.',
 diff --color -ruN a/lib/shared/adaptive/model-history.ts b/lib/shared/adaptive/model-history.ts
 --- a/lib/shared/adaptive/model-history.ts
 +++ b/lib/shared/adaptive/model-history.ts
@@ -576,8 +918,8 @@ diff --color -ruN a/lib/shared/adaptive/model-history.ts b/lib/shared/adaptive/m
 + * Keeps the mean of the learned building model (C, UA, g, P_int) per clock hour for the past week.
 + * The learned values follow a daily pattern, and they sway for days when something unknown heats or
 + * cools the house: the heat loss of the same house can differ by a factor of three within a week.
-+ * The median over the week stays close to the real value, and is what the app shows and uses.
-+ * The learner itself continues with its own momentary values.
++ * The median over the week stays close to the real value, and is what the app shows. The pre-heat
++ * estimate uses the mean over a day; the learner and the heating control use the momentary values.
   *
 - * C, UA and P_int are averaged together: the estimate uses all three, and a mean time constant
 - * next to a momentary UA describes a building that does not exist.
@@ -589,24 +931,12 @@ diff --color -ruN a/lib/shared/adaptive/model-history.ts b/lib/shared/adaptive/m
    UA: number;
    /** Internal heat gains (kW) */
    pInt: number;
-+  /** Solar gain factor; missing in hours that were stored before 3.19.2 */
++  /** Solar gain factor; missing in hours that were stored before 3.19.3 */
 +  g?: number;
  }
  
  export interface HourlyModelEntry extends ModelParameters {
-@@ -31,6 +31,11 @@
-   current: (ModelParameters & { hour: number; count: number }) | null;
- }
- 
-+export interface MedianModel extends ModelParameters {
-+  /** Uncertainty of UA as a fraction: how much the values differ, relative to the number of days */
-+  uncertainty: number;
-+}
-+
- const MS_PER_HOUR = 3600 * 1000;
- 
- function isValidModel(m: unknown): m is ModelParameters {
-@@ -39,12 +44,24 @@
+@@ -39,12 +39,24 @@
    return Number.isFinite(C) && C > 0 && Number.isFinite(UA) && UA > 0 && Number.isFinite(pInt);
  }
  
@@ -614,27 +944,27 @@ diff --color -ruN a/lib/shared/adaptive/model-history.ts b/lib/shared/adaptive/m
 +  return Number(value.toFixed(decimals));
 +}
 +
-+/** Value at the given fraction (0–1) of a sorted list, interpolated between two entries */
-+function quantile(sorted: number[], fraction: number): number {
-+  const position = (sorted.length - 1) * fraction;
-+  const below = Math.floor(position);
-+  const above = Math.min(below + 1, sorted.length - 1);
-+  return sorted[below] + (sorted[above] - sorted[below]) * (position - below);
++function median(values: number[]): number {
++  const sorted = [...values].sort((a, b) => a - b);
++  const middle = Math.floor(sorted.length / 2);
++  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 +}
 +
  export class ModelHistory {
 -  /** One day of hours */
 -  static readonly MAX_HOURS = 24;
-+  /** One week of hours */
++  /** One week of hours, for the median */
 +  static readonly MAX_HOURS = 7 * 24;
++  /** One day of hours, for the mean */
++  static readonly DAY_HOURS = 24;
    /** An hour counts with at least half of its twelve 5-minute samples */
    static readonly MIN_SAMPLES_PER_HOUR = 6;
 -  /** With fewer hours the mean leans on one part of the day; the caller keeps the momentary model */
-+  /** With fewer hours the median leans on one part of the day; the caller keeps the momentary model */
++  /** With fewer hours the outcome leans on one part of the day; the caller keeps the momentary model */
    static readonly MIN_HOURS = 18;
  
    private hours: HourlyModelEntry[] = [];
-@@ -64,12 +81,14 @@
+@@ -64,12 +76,14 @@
      }
      if (!this.current) {
        this.current = {
@@ -650,43 +980,45 @@ diff --color -ruN a/lib/shared/adaptive/model-history.ts b/lib/shared/adaptive/m
      this.current.count++;
  
      this.prune(hour);
-@@ -77,14 +96,31 @@
+@@ -80,13 +94,34 @@
+    * Mean model over the completed hours of the past day, or null with fewer than MIN_HOURS hours.
+    */
+   getMean(nowMs: number): ModelParameters | null {
+-    const nowHour = Math.floor(nowMs / MS_PER_HOUR);
+-    const recent = this.hours.filter((h) => h.hour >= nowHour - ModelHistory.MAX_HOURS && h.hour <= nowHour);
+-    if (recent.length < ModelHistory.MIN_HOURS) return null;
++    const recent = this.getRecent(nowMs, ModelHistory.DAY_HOURS);
++    if (!recent) return null;
+     const mean = (pick: (h: HourlyModelEntry) => number) => recent.reduce((sum, h) => sum + pick(h), 0) / recent.length;
+     return { C: mean((h) => h.C), UA: mean((h) => h.UA), pInt: mean((h) => h.pInt) };
    }
  
-   /**
--   * Mean model over the completed hours of the past day, or null with fewer than MIN_HOURS hours.
++  /**
 +   * Median model over the completed hours of the past week, or null with fewer than MIN_HOURS hours.
 +   * The median of each parameter separately: one disturbed day hardly moves it.
-    */
--  getMean(nowMs: number): ModelParameters | null {
-+  getMedian(nowMs: number): MedianModel | null {
-     const nowHour = Math.floor(nowMs / MS_PER_HOUR);
-     const recent = this.hours.filter((h) => h.hour >= nowHour - ModelHistory.MAX_HOURS && h.hour <= nowHour);
-     if (recent.length < ModelHistory.MIN_HOURS) return null;
--    const mean = (pick: (h: HourlyModelEntry) => number) => recent.reduce((sum, h) => sum + pick(h), 0) / recent.length;
--    return { C: mean((h) => h.C), UA: mean((h) => h.UA), pInt: mean((h) => h.pInt) };
-+    const sorted = (pick: (h: HourlyModelEntry) => number | undefined) => recent
-+      .map(pick)
-+      .filter((v): v is number => typeof v === 'number')
-+      .sort((a, b) => a - b);
-+
-+    const heatLoss = sorted((h) => h.UA);
-+    const UA = quantile(heatLoss, 0.5);
-+    // Hours of the same day resemble each other, so the number of days counts and not the number of hours
-+    const days = recent.length / 24;
-+    const spread = (quantile(heatLoss, 0.9) - quantile(heatLoss, 0.1)) / 2 / UA;
-+    const solarGain = sorted((h) => h.g);
++   */
++  getMedian(nowMs: number): ModelParameters | null {
++    const recent = this.getRecent(nowMs, ModelHistory.MAX_HOURS);
++    if (!recent) return null;
++    const solarGain = recent.map((h) => h.g).filter((g): g is number => typeof g === 'number');
 +    return {
-+      C: quantile(sorted((h) => h.C), 0.5),
-+      UA,
-+      pInt: quantile(sorted((h) => h.pInt), 0.5),
-+      ...(solarGain.length >= ModelHistory.MIN_HOURS ? { g: quantile(solarGain, 0.5) } : {}),
-+      uncertainty: Math.min(1, spread / Math.sqrt(Math.max(1, days))),
++      C: median(recent.map((h) => h.C)),
++      UA: median(recent.map((h) => h.UA)),
++      pInt: median(recent.map((h) => h.pInt)),
++      ...(solarGain.length >= ModelHistory.MIN_HOURS ? { g: median(solarGain) } : {}),
 +    };
-   }
- 
++  }
++
++  private getRecent(nowMs: number, hours: number): HourlyModelEntry[] | null {
++    const nowHour = Math.floor(nowMs / MS_PER_HOUR);
++    const recent = this.hours.filter((h) => h.hour >= nowHour - hours && h.hour <= nowHour);
++    return recent.length < ModelHistory.MIN_HOURS ? null : recent;
++  }
++
    getHourCount(): number {
-@@ -114,7 +150,7 @@
+     return this.hours.length;
+   }
+@@ -114,7 +149,7 @@
        ? state.hours
          .filter((h): h is HourlyModelEntry => isValidModel(h) && Number.isFinite((h as HourlyModelEntry).hour))
          .map((h) => ({
@@ -695,7 +1027,7 @@ diff --color -ruN a/lib/shared/adaptive/model-history.ts b/lib/shared/adaptive/m
          }))
        : [];
      this.hours.sort((a, b) => a.hour - b.hour);
-@@ -123,7 +159,7 @@
+@@ -123,7 +158,7 @@
      this.current = c && Number.isFinite(c.hour) && Number.isFinite(c.count) && c.count > 0
        && isValidModel({ C: c.C / c.count, UA: c.UA / c.count, pInt: c.pInt / c.count })
        ? {
@@ -704,7 +1036,7 @@ diff --color -ruN a/lib/shared/adaptive/model-history.ts b/lib/shared/adaptive/m
        }
        : null;
      return this.hours.length > 0 || this.current !== null;
-@@ -133,8 +169,13 @@
+@@ -133,8 +168,13 @@
      const c = this.current;
      this.current = null;
      if (!c || c.count < ModelHistory.MIN_SAMPLES_PER_HOUR) return false;
@@ -719,90 +1051,67 @@ diff --color -ruN a/lib/shared/adaptive/model-history.ts b/lib/shared/adaptive/m
      });
      return true;
    }
-diff --color -ruN a/lib/shared/energy-last-24h.ts b/lib/shared/energy-last-24h.ts
---- a/lib/shared/energy-last-24h.ts
-+++ b/lib/shared/energy-last-24h.ts
-@@ -0,0 +1,81 @@
+diff --color -ruN a/lib/shared/adaptive/price-day-advantage.ts b/lib/shared/adaptive/price-day-advantage.ts
+--- a/lib/shared/adaptive/price-day-advantage.ts
++++ b/lib/shared/adaptive/price-day-advantage.ts
+@@ -0,0 +1,58 @@
++/* eslint-disable import/extensions, import/no-unresolved, node/no-missing-import */
 +/**
-+ * Electricity used during the past 24 hours, from the readings of a running meter.
++ * How much cheaper one kWh is today in the cheapest block than on average.
 + *
-+ * The counter of today starts at zero every midnight, so an amount "per day" that is based on it
-+ * grows during the day. The past 24 hours always cover a whole day.
++ * Only prices are compared: how much electricity the heat pump will use is not known in advance.
 + *
-+ * @module lib/shared/energy-last-24h
++ * @module lib/shared/adaptive/price-day-advantage
 + */
++
++import { nextLocalMidnight, startOfLocalDay } from '../utils/time-format';
 +
 +const MS_PER_HOUR = 3600 * 1000;
 +
-+export interface MeterReading {
-+  at: number;
-+  kwh: number;
++/** Share of the hours of today that must be known; with fewer the average says too little about the day */
++export const MIN_KNOWN_SHARE = 0.75;
++
++export interface HourPrice {
++  /** Start of the hour (ms) */
++  timestamp: number;
++  /** €/kWh */
++  price: number;
 +}
 +
-+export class EnergyLast24h {
-+  static readonly WINDOW_HOURS = 24;
-+  /** Below this the known part of the day says too little about the whole day */
-+  static readonly MIN_HOURS = 6;
++/**
++ * Average price of today minus the average price of the cheapest block of consecutive hours today (€/kWh),
++ * or null while too few prices are known. Hours that have passed count, so the amount is the same all day.
++ */
++export function calculateDayAdvantage(
++  prices: HourPrice[],
++  blockHours: number,
++  now: number,
++  timeZone: string,
++): number | null {
++  if (!Number.isInteger(blockHours) || blockHours < 1) return null;
++  const dayStart = startOfLocalDay(new Date(now), timeZone).getTime();
++  const dayEnd = nextLocalMidnight(new Date(now), timeZone).getTime();
 +
-+  private readings: MeterReading[] = [];
++  const byHour = new Map<number, number>();
++  prices.forEach((p) => {
++    if (p.timestamp >= dayStart && p.timestamp < dayEnd && Number.isFinite(p.price)) byHour.set(p.timestamp, p.price);
++  });
++  if (byHour.size < ((dayEnd - dayStart) / MS_PER_HOUR) * MIN_KNOWN_SHARE) return null;
 +
-+  /** Add a meter reading; one per hour is kept. Returns true when it was kept, so the caller can store the state. */
-+  add(at: number, kwh: number): boolean {
-+    if (!Number.isFinite(at) || !Number.isFinite(kwh)) return false;
-+    const last = this.readings[this.readings.length - 1];
-+    // A lower reading (meter reset) or a clock that went back: the old readings no longer fit
-+    if (last && (kwh < last.kwh || at < last.at)) this.readings = [];
-+    else if (last && at - last.at < MS_PER_HOUR) return false;
-+
-+    this.readings.push({ at, kwh });
-+    // Keep one reading from before the window, to know the meter at its start
-+    const windowStart = at - EnergyLast24h.WINDOW_HOURS * MS_PER_HOUR;
-+    while (this.readings.length > 1 && this.readings[1].at <= windowStart) this.readings.shift();
-+    return true;
-+  }
-+
-+  /**
-+   * Use during the 24 hours before now. With 6 to 24 hours of readings the known part is scaled to a
-+   * whole day; with less the result is null.
-+   */
-+  getKwh(now: number, kwhNow: number): number | null {
-+    const readings = this.readings.filter((r) => r.at < now && r.kwh <= kwhNow);
-+    if (readings.length === 0 || readings.length < this.readings.filter((r) => r.at < now).length) return null;
-+
-+    const windowStart = now - EnergyLast24h.WINDOW_HOURS * MS_PER_HOUR;
-+    const first = readings[0];
-+    if (first.at > windowStart) {
-+      const hours = (now - first.at) / MS_PER_HOUR;
-+      if (hours < EnergyLast24h.MIN_HOURS) return null;
-+      return ((kwhNow - first.kwh) * EnergyLast24h.WINDOW_HOURS) / hours;
++  let cheapest = Infinity;
++  byHour.forEach((_, start) => {
++    let sum = 0;
++    for (let i = 0; i < blockHours; i++) {
++      const price = byHour.get(start + i * MS_PER_HOUR);
++      if (price === undefined) return; // The block runs past midnight or over a gap
++      sum += price;
 +    }
++    cheapest = Math.min(cheapest, sum / blockHours);
++  });
++  if (!Number.isFinite(cheapest)) return null;
 +
-+    let before = first;
-+    let after: MeterReading = { at: now, kwh: kwhNow };
-+    for (const reading of readings) {
-+      if (reading.at <= windowStart) {
-+        before = reading;
-+      } else {
-+        after = reading;
-+        break;
-+      }
-+    }
-+    const atStart = before.kwh + (after.kwh - before.kwh) * ((windowStart - before.at) / (after.at - before.at));
-+    return kwhNow - atStart;
-+  }
-+
-+  getState(): MeterReading[] {
-+    return this.readings.map((r) => ({ ...r }));
-+  }
-+
-+  restoreState(raw: unknown): void {
-+    this.readings = [];
-+    if (!Array.isArray(raw)) return;
-+    this.readings = raw
-+      .filter((r): r is MeterReading => !!r && Number.isFinite(r.at) && Number.isFinite(r.kwh))
-+      .map((r) => ({ at: r.at, kwh: r.kwh }))
-+      .sort((a, b) => a.at - b.at);
-+  }
++  const average = Array.from(byHour.values()).reduce((sum, price) => sum + price, 0) / byHour.size;
++  return Math.max(0, average - cheapest);
 +}
 diff --color -ruN a/lib/shared/utils/clear-sky.ts b/lib/shared/utils/clear-sky.ts
 --- a/lib/shared/utils/clear-sky.ts
@@ -900,7 +1209,7 @@ diff --color -ruN a/lib/tuya/adaptive/cop-optimizer.ts b/lib/tuya/adaptive/cop-o
 + * - Find the set temperature with the best COP for each outdoor temperature
 + * - Recommend a lower set temperature when that was more efficient, never a higher one
   *
-+ * v3.19.2: whole runs instead of single measurements. The COP is low during the first minutes of a
++ * v3.19.3: whole runs instead of single measurements. The COP is low during the first minutes of a
 + * run, when the water is still cool, so single measurements made a high temperature look efficient.
 + * The runs are grouped by the set temperature, because that is what the advice changes; the measured
 + * supply temperature rises several degrees above it.
@@ -955,7 +1264,7 @@ diff --color -ruN a/lib/tuya/adaptive/cop-optimizer.ts b/lib/tuya/adaptive/cop-o
    logger?: (msg: string, ...args: unknown[]) => void;
    onDiagnosticsUpdate?: (diagnosticsJson: string) => Promise<void>; // v2.6.1: callback for diagnostics capability
  }
-@@ -57,7 +87,23 @@
+@@ -57,7 +87,27 @@
   */
  export class COPOptimizer {
    private config: COPOptimizerConfig;
@@ -972,6 +1281,10 @@ diff --color -ruN a/lib/tuya/adaptive/cop-optimizer.ts b/lib/tuya/adaptive/cop-o
 +  static readonly MIN_RUNS = 5;
 +  static readonly MEDIUM_CONFIDENCE_RUNS = 10;
 +  static readonly HIGH_CONFIDENCE_RUNS = 20;
++  /** An older run says nothing about today */
++  static readonly MAX_ADVICE_AGE_HOURS = 24;
++  /** With a larger difference in outdoor temperature (°C) the last run is not comparable */
++  static readonly SAME_WEATHER = 2;
 +
 +  private history: COPRun[] = [];
 +  private openRun: OpenRun | null = null;
@@ -980,7 +1293,7 @@ diff --color -ruN a/lib/tuya/adaptive/cop-optimizer.ts b/lib/tuya/adaptive/cop-o
    private logger: (msg: string, ...args: unknown[]) => void;
  
    // Optimal settings lookup: outdoor temp → optimal supply temp
-@@ -69,30 +115,107 @@
+@@ -69,30 +119,107 @@
    }
  
    /**
@@ -1104,7 +1417,7 @@ diff --color -ruN a/lib/tuya/adaptive/cop-optimizer.ts b/lib/tuya/adaptive/cop-o
    }
  
    /**
-@@ -124,53 +247,42 @@
+@@ -124,146 +251,109 @@
    }
  
    /**
@@ -1182,40 +1495,175 @@ diff --color -ruN a/lib/tuya/adaptive/cop-optimizer.ts b/lib/tuya/adaptive/cop-o
 +  }
 +
    /**
-    * Calculate recommended action based on current COP performance
+-   * Calculate recommended action based on current COP performance
++   * Advice from the COP of the last complete run: a lower set temperature, or nothing.
++   *
++   * The COP of a single moment is low at the start and the end of every run, so it says nothing about the
++   * set temperature. The advice has a fixed goal, at most one step below the set temperature of that run:
++   * it is reached once and does not grow with every control cycle until the next run is known.
++   *
++   * @returns null without a recent run
     */
-@@ -185,12 +297,12 @@
-       // COP too low - try to improve
-       const optimalSupply = this.getOptimalSupplyTemp(outdoorTemp);
+   public calculateAction(
+-    currentCOP: number,
+     dailyCOP: number,
+     outdoorTemp: number,
+-    currentSupplyTemp: number,
+-  ): COPAction {
+-    // Check if COP is below minimum acceptable
+-    if (currentCOP < this.config.minAcceptableCOP) {
+-      // COP too low - try to improve
+-      const optimalSupply = this.getOptimalSupplyTemp(outdoorTemp);
++    currentSetpoint: number,
++    now: number,
++  ): COPAction | null {
++    const run = this.history[this.history.length - 1];
++    if (!run || now - run.timestamp > COPOptimizer.MAX_ADVICE_AGE_HOURS * 3600000) return null;
  
 -      if (optimalSupply && Math.abs(currentSupplyTemp - optimalSupply) > 2) {
 -        // Historical data suggests different supply temp is better
-+      if (optimalSupply && currentSupplyTemp - optimalSupply > 2) {
-+        // Earlier runs with a lower temperature were more efficient
-         const adjustment = this.calculateAdjustment(currentSupplyTemp, optimalSupply, this.config.strategy);
+-        const adjustment = this.calculateAdjustment(currentSupplyTemp, optimalSupply, this.config.strategy);
++    const { minAcceptableCOP, targetCOP, strategy } = this.config;
++    const cop = run.cop.toFixed(1);
++    const maintain = (reason: string): COPAction => ({
++      action: 'maintain', magnitude: 0, priority: 'low', reason, currentCOP: run.cop, targetCOP,
++    });
  
-         return {
+-        return {
 -          action: adjustment > 0 ? 'increase' : 'decrease',
-+          action: 'decrease',
-           magnitude: Math.abs(adjustment),
-           priority: 'high',
-           reason:
-@@ -240,11 +352,12 @@
-       };
-       const threshold = thresholdMap[subPriority];
+-          magnitude: Math.abs(adjustment),
+-          priority: 'high',
+-          reason:
+-            `COP ${currentCOP.toFixed(1)} below minimum ${this.config.minAcceptableCOP}. `
+-            + `Historical optimal at ${outdoorTemp}°C is ${optimalSupply}°C supply`,
+-          currentCOP,
+-          targetCOP: this.config.targetCOP,
+-        };
+-      }
+-
+-      // No historical data, use heuristic: lower supply = higher COP
+-      const adjustment = this.config.strategy === 'aggressive' ? -3 : -2;
+-
+-      return {
+-        action: 'decrease',
+-        magnitude: Math.abs(adjustment),
+-        priority: 'high',
+-        reason: `COP ${currentCOP.toFixed(1)} below minimum. Reducing supply temp to improve efficiency`,
+-        currentCOP,
+-        targetCOP: this.config.targetCOP,
+-      };
++    const daily = dailyCOP > 0 ? dailyCOP : run.cop;
++    const belowMinimum = run.cop < minAcceptableCOP;
++    if (!belowMinimum && (run.cop >= targetCOP || daily >= targetCOP)) {
++      return maintain(`COP ${cop} of the last run is acceptable (target: ${targetCOP})`);
+     }
  
+-    // COP acceptable but check if we can do better
+-    if (currentCOP < this.config.targetCOP && dailyCOP < this.config.targetCOP) {
+-      // Calculate normalized position within medium zone (0 = at minimum, 1 = at target)
+-      const range = this.config.targetCOP - this.config.minAcceptableCOP;
+-      const position = (currentCOP - this.config.minAcceptableCOP) / range;
+-
+-      // Determine sub-priority: closer to minimum = higher priority
+-      let subPriority: 'medium-high' | 'medium' | 'medium-low';
++    // The closer to the minimum, the higher the priority and the smaller the difference that counts
++    let priority: COPAction['priority'] = 'high';
++    let threshold = 2;
++    if (!belowMinimum) {
++      const position = (run.cop - minAcceptableCOP) / (targetCOP - minAcceptableCOP);
+       if (position < 0.33) {
+-        subPriority = 'medium-high';
++        priority = 'medium-high';
+       } else if (position < 0.67) {
+-        subPriority = 'medium';
++        priority = 'medium';
++        threshold = 2.5;
+       } else {
+-        subPriority = 'medium-low';
++        priority = 'medium-low';
++        threshold = 3;
+       }
++    }
+ 
+-      const optimalSupply = this.getOptimalSupplyTemp(outdoorTemp);
+-
+-      // Lower threshold for higher sub-priority (medium-high: 2°C, medium: 2.5°C, medium-low: 3°C)
+-      const thresholdMap: Record<'medium-high' | 'medium' | 'medium-low', number> = {
+-        'medium-high': 2,
+-        medium: 2.5,
+-        'medium-low': 3,
+-      };
+-      const threshold = thresholdMap[subPriority];
+-
 -      if (optimalSupply && Math.abs(currentSupplyTemp - optimalSupply) > threshold) {
-+      // v3.19.2: only downwards; a higher temperature costs efficiency and is up to the room control
-+      if (optimalSupply && currentSupplyTemp - optimalSupply > threshold) {
-         const adjustment = this.calculateAdjustment(currentSupplyTemp, optimalSupply, this.config.strategy);
- 
-         return {
+-        const adjustment = this.calculateAdjustment(currentSupplyTemp, optimalSupply, this.config.strategy);
+-
+-        return {
 -          action: adjustment > 0 ? 'increase' : 'decrease',
-+          action: 'decrease',
-           magnitude: Math.abs(adjustment),
-           priority: subPriority,
-           reason:
-@@ -294,9 +407,9 @@
+-          magnitude: Math.abs(adjustment),
+-          priority: subPriority,
+-          reason:
+-            `COP ${currentCOP.toFixed(1)} below target ${this.config.targetCOP} (priority: ${subPriority}). `
+-            + 'Optimizing toward historical best',
+-          currentCOP,
+-          targetCOP: this.config.targetCOP,
+-        };
+-      }
++    let step = COPOptimizer.getStep(strategy);
++    const optimal = this.getOptimalSupplyTemp(outdoorTemp);
++    let goal: number;
++    let reason: string;
++    if (optimal !== null && currentSetpoint - optimal > threshold) {
++      goal = Math.max(optimal, run.setpoint - step);
++      reason = `COP ${cop} of the last run below ${belowMinimum ? `minimum ${minAcceptableCOP}` : `target ${targetCOP}`}. `
++        + `Runs at ${optimal}°C were more efficient at ${outdoorTemp}°C outside`;
++    } else if (belowMinimum && Math.abs(outdoorTemp - run.outdoorTemp) <= COPOptimizer.SAME_WEATHER) {
++      // Nothing better known: cooler water costs less electricity
++      step = Math.max(2, step);
++      goal = run.setpoint - step;
++      reason = `COP ${cop} of the last run below minimum ${minAcceptableCOP}. Reducing supply temp to improve efficiency`;
++    } else {
++      return maintain(`COP ${cop} of the last run, no more efficient temperature known`);
+     }
+ 
+-    // COP is good - maintain
++    const magnitude = Math.min(step, currentSetpoint - Math.max(goal, this.config.minSupplyTemp));
++    if (magnitude <= 0) return maintain(`COP ${cop} of the last run, temperature already lowered`);
+     return {
+-      action: 'maintain',
+-      magnitude: 0,
+-      priority: 'low',
+-      reason: `COP ${currentCOP.toFixed(1)} is acceptable (target: ${this.config.targetCOP})`,
+-      currentCOP,
+-      targetCOP: this.config.targetCOP,
++      action: 'decrease', magnitude, priority, reason, currentCOP: run.cop, targetCOP,
+     };
+   }
+ 
+@@ -275,28 +365,16 @@
+     return this.optimalSettings.get(bucket) || null;
+   }
+ 
+-  /**
+-   * Calculate adjustment magnitude based on strategy
+-   */
+-  private calculateAdjustment(current: number, optimal: number, strategy: string): number {
+-    const diff = optimal - current;
+-
+-    switch (strategy) {
+-      case 'conservative':
+-        return Math.sign(diff) * Math.min(Math.abs(diff), 1);
+-      case 'balanced':
+-        return Math.sign(diff) * Math.min(Math.abs(diff), 2);
+-      case 'aggressive':
+-        return Math.sign(diff) * Math.min(Math.abs(diff), 3);
+-      default:
+-        return Math.sign(diff) * Math.min(Math.abs(diff), 2);
+-    }
++  /** Largest step per run (°C) */
++  private static getStep(strategy: COPOptimizerConfig['strategy']): number {
++    if (strategy === 'conservative') return 1;
++    return strategy === 'aggressive' ? 3 : 2;
    }
  
    /**
@@ -1227,7 +1675,7 @@ diff --color -ruN a/lib/tuya/adaptive/cop-optimizer.ts b/lib/tuya/adaptive/cop-o
      return this.history;
    }
  
-@@ -311,7 +424,7 @@
+@@ -311,7 +389,7 @@
     * Estimate COP at a given outdoor temperature using learned data.
     *
     * Three-layer lookup strategy:
@@ -1236,7 +1684,7 @@ diff --color -ruN a/lib/tuya/adaptive/cop-optimizer.ts b/lib/tuya/adaptive/cop-o
     * 2. Linear interpolation between two nearest known buckets
     * 3. Linear extrapolation from the two nearest edge buckets
     *
-@@ -373,26 +486,12 @@
+@@ -373,26 +451,12 @@
    }
  
    /**
@@ -1266,12 +1714,12 @@ diff --color -ruN a/lib/tuya/adaptive/cop-optimizer.ts b/lib/tuya/adaptive/cop-o
      return result;
    }
  
-@@ -407,12 +506,20 @@
+@@ -407,12 +471,20 @@
    }
  
    /**
 -   * Restore state from persistence
-+   * Restore state from persistence. Single measurements from before 3.19.2 are dropped: they cannot be
++   * Restore state from persistence. Single measurements from before 3.19.3 are dropped: they cannot be
 +   * combined into runs, and what was learned from them is wrong.
     */
 -  public restoreState(state: { history: COPDataPoint[]; optimalSettings: [number, number][] }): void {
@@ -1292,7 +1740,7 @@ diff --color -ruN a/lib/tuya/adaptive/cop-optimizer.ts b/lib/tuya/adaptive/cop-o
    }
  
    /**
-@@ -454,9 +561,9 @@
+@@ -454,9 +526,9 @@
          const sampleCount = bucketSamples.get(outdoorTemp) || 0;
          let confidence: 'low' | 'medium' | 'high';
  
@@ -1304,7 +1752,7 @@ diff --color -ruN a/lib/tuya/adaptive/cop-optimizer.ts b/lib/tuya/adaptive/cop-o
            confidence = 'medium';
          } else {
            confidence = 'high';
-@@ -500,23 +607,23 @@
+@@ -500,23 +572,23 @@
      this.logger('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
      this.logger('');
      this.logger('📊 Data Collection Status:');
@@ -1334,7 +1782,7 @@ diff --color -ruN a/lib/tuya/adaptive/cop-optimizer.ts b/lib/tuya/adaptive/cop-o
      }
  
      this.logger('');
-@@ -537,7 +644,7 @@
+@@ -537,7 +609,7 @@
  
          this.logger(
            `  • ${bucket.outdoorTemp}°C outdoor → ${bucket.optimalSupplyTemp}°C supply `
@@ -1343,7 +1791,7 @@ diff --color -ruN a/lib/tuya/adaptive/cop-optimizer.ts b/lib/tuya/adaptive/cop-o
          );
        });
      }
-@@ -549,7 +656,7 @@
+@@ -549,7 +621,7 @@
      this.logger(`  • Strategy: ${diag.configuration.strategy}`);
      this.logger(`  • Temperature range: ${diag.configuration.tempRange}`);
      this.logger('');
@@ -1352,7 +1800,7 @@ diff --color -ruN a/lib/tuya/adaptive/cop-optimizer.ts b/lib/tuya/adaptive/cop-o
      this.logger('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
    }
  
-@@ -589,8 +696,9 @@
+@@ -589,8 +661,9 @@
      const settingsSize = this.optimalSettings.size;
  
      this.history = [];
@@ -1363,3 +1811,70 @@ diff --color -ruN a/lib/tuya/adaptive/cop-optimizer.ts b/lib/tuya/adaptive/cop-o
 +    this.logger(`COPOptimizer: Destroyed - released ${historySize} runs, ${settingsSize} optimal settings`);
    }
  }
+diff --color -ruN a/lib/tuya/adaptive/energy-price-optimizer.ts b/lib/tuya/adaptive/energy-price-optimizer.ts
+--- a/lib/tuya/adaptive/energy-price-optimizer.ts
++++ b/lib/tuya/adaptive/energy-price-optimizer.ts
+@@ -28,6 +28,7 @@
+  */
+ 
+ import { startOfLocalDay } from '../../shared/utils/time-format';
++import { calculateDayAdvantage } from '../../shared/adaptive/price-day-advantage';
+ 
+ export enum PriceCategory {
+   VERY_LOW = 'very_low',
+@@ -142,12 +143,14 @@
+ 
+   // v3.11.0: automatic thresholds — window (hours each side), minimum prices, minimum spread (€/kWh, raw)
+   public static readonly AUTO_THRESHOLDS = { WINDOW_HOURS: 12, MIN_SAMPLES: 12, MIN_SPREAD: 0.03 };
++  /** Hours kept after they have ended: a whole day, also when the clock goes back */
++  private static readonly RECENT_HOURS = 25;
+ 
+   private config: EnergyOptimizerConfig;
+   private priceData: PriceData[] = [];
+   private lastFetch: number = 0;
+ 
+-  // v3.11.0: threshold mode and the prices of hours that have ended (max WINDOW_HOURS back)
++  // v3.11.0: threshold mode and the prices of hours that have ended (max RECENT_HOURS back)
+   private thresholdMode: PriceThresholdMode = 'fixed';
+   private recentPrices: PriceData[] = [];
+   private lastThresholdSource: ThresholdSource | null = null;
+@@ -551,6 +554,17 @@
+   }
+ 
+   /**
++   * v3.19.3: how much cheaper one kWh is today in the cheapest block than on average (€/kWh, effective
++   * prices), or null while too few prices of today are known. Unlike findCheapestBlock() this covers
++   * the hours of today that have passed and not those of tomorrow.
++   */
++  public getDayAdvantage(blockHours: number, timestamp: number, timeZone: string): number | null {
++    const prices = [...this.recentPrices, ...this.priceData]
++      .map((p) => ({ timestamp: p.timestamp, price: this.calculateEffectivePrice(p.price) }));
++    return calculateDayAdvantage(prices, blockHours, timestamp, timeZone);
++  }
++
++  /**
+    * Find most expensive consecutive N-hour block in available price data
+    * Inverse of findCheapestBlock()
+    *
+@@ -1147,7 +1161,7 @@
+     // Sort by timestamp (ascending)
+     newPriceData.sort((a, b) => a.timestamp - b.timestamp);
+ 
+-    // v3.11.0: keep the hours that have ended (max WINDOW_HOURS back) for the automatic thresholds
++    // Keep the hours that have ended, for the automatic thresholds and the advantage of today
+     this.keepRecentPrices(currentHourStart.getTime());
+ 
+     // Replace existing price data
+@@ -1167,10 +1181,10 @@
+ 
+   /**
+    * v3.11.0: Move ended hours of the current price data into the buffer and drop
+-   * buffer entries older than WINDOW_HOURS before the current hour.
++   * buffer entries older than RECENT_HOURS before the current hour.
+    */
+   private keepRecentPrices(currentHourStart: number): void {
+-    const oldest = currentHourStart - EnergyPriceOptimizer.AUTO_THRESHOLDS.WINDOW_HOURS * 3600000;
++    const oldest = currentHourStart - EnergyPriceOptimizer.RECENT_HOURS * 3600000;
+     const byHour = new Map<number, PriceData>();
+     for (const p of [...this.recentPrices, ...this.priceData]) {
+       if (p.timestamp >= oldest && p.timestamp < currentHourStart) byHour.set(p.timestamp, p);

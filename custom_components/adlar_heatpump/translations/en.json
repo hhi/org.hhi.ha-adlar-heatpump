@@ -334,7 +334,7 @@
           "cop_strategy": "Optimization Strategy"
         },
         "data_description": {
-          "cop_optimizer_enabled": "Optimize supply temperature for maximum efficiency based on historical COP data. Learns optimal settings for each outdoor temperature. Estimated savings: €200–300/year. ⚠️ Requires: COP Calculation must be enabled.",
+          "cop_optimizer_enabled": "Optimize supply temperature for maximum efficiency based on historical COP data. Learns optimal settings for each outdoor temperature. ⚠️ Requires: COP Calculation must be enabled.",
           "cop_min_acceptable": "Trigger optimization when COP drops below this value. Default: 2.5",
           "cop_target": "Target efficiency to aim for. System will try to improve COP toward this value. Default: 3.5",
           "cop_strategy": "How aggressively to optimize. Conservative = slow safe adjustments, Balanced = moderate (recommended), Aggressive = fast experimental adjustments."
@@ -602,7 +602,7 @@
           "cop_strategy": "Optimization Strategy"
         },
         "data_description": {
-          "cop_optimizer_enabled": "Optimize supply temperature for maximum efficiency based on historical COP data. Learns optimal settings for each outdoor temperature. Estimated savings: €200-300/year. ⚠️ Requires: COP Calculation must be enabled.",
+          "cop_optimizer_enabled": "Optimize supply temperature for maximum efficiency based on historical COP data. Learns optimal settings for each outdoor temperature. ⚠️ Requires: COP Calculation must be enabled.",
           "cop_min_acceptable": "Trigger optimization when COP drops below this value. Default: 2.5",
           "cop_target": "Target efficiency to aim for. System will try to improve COP toward this value. Default: 3.5",
           "cop_strategy": "How aggressively to optimize. Conservative = slow safe adjustments, Balanced = moderate (recommended), Aggressive = fast experimental adjustments."
@@ -875,7 +875,7 @@
           "cop_strategy": "Optimization Strategy"
         },
         "data_description": {
-          "cop_optimizer_enabled": "Optimize supply temperature for maximum efficiency based on historical COP data. Learns optimal settings for each outdoor temperature. Estimated savings: €200–300/year. ⚠️ Requires: COP Calculation must be enabled.",
+          "cop_optimizer_enabled": "Optimize supply temperature for maximum efficiency based on historical COP data. Learns optimal settings for each outdoor temperature. ⚠️ Requires: COP Calculation must be enabled.",
           "cop_min_acceptable": "Trigger optimization when COP drops below this value. Default: 2.5",
           "cop_target": "Target efficiency to aim for. System will try to improve COP toward this value. Default: 3.5",
           "cop_strategy": "How aggressively to optimize. Conservative = slow safe adjustments, Balanced = moderate (recommended), Aggressive = fast experimental adjustments."
@@ -1283,7 +1283,7 @@
         "name": "Cheapest Block Starts"
       },
       "adlar_price_savings_potential": {
-        "name": "Daily Savings Potential"
+        "name": "Advantage per kWh in the Cheapest Block"
       },
       "adlar_energy_cost_daily": {
         "name": "Daily Energy Cost"

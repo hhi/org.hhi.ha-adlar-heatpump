@@ -1,5 +1,5 @@
-"""Berekende waarden tegen een uitkomst die los is nagerekend (versie 3.19.2 van de hoofdrepo): waarvan de COP-optimizer
-leert, het besparingspotentieel, de grens aan zonnestraling en de COP in het prestatierapport."""
+"""Berekende waarden tegen een uitkomst die los is nagerekend (versie 3.19.3 van de hoofdrepo): waarvan de COP-optimizer
+leert en wat hij adviseert, het voordeel in het goedkoopste blok, de grens aan zonnestraling en de COP in het prestatierapport."""
 from __future__ import annotations
 
 import json
@@ -17,7 +17,7 @@ from custom_components.adlar_heatpump.lib.modbus.services.adaptive_control_servi
 from custom_components.adlar_heatpump.lib.modbus.services.building_model_service import BuildingModelService as ModbusBuilding
 from custom_components.adlar_heatpump.lib.modbus.services.performance_report_service import PerformanceReportService as ModbusReport
 from custom_components.adlar_heatpump.lib.shared import node_compat
-from custom_components.adlar_heatpump.lib.shared.energy_last_24h import EnergyLast24h
+from custom_components.adlar_heatpump.lib.shared.adaptive.price_day_advantage import calculate_day_advantage
 from custom_components.adlar_heatpump.lib.shared.utils.clear_sky import limit_to_clear_sky, max_horizontal_radiation, max_tilted_radiation
 from custom_components.adlar_heatpump.lib.tuya.services.adaptive_control_service import AdaptiveControlService as TuyaControl
 from custom_components.adlar_heatpump.lib.tuya.services.building_model_service import BuildingModelService as TuyaBuilding
@@ -57,9 +57,18 @@ def real_cop(supply: float, outdoor: float) -> float:
     return 0.45 * (supply + 273.15) / (supply - outdoor + 5)
 
 
-def make_optimizer() -> COPOptimizer:
+def make_optimizer(**config) -> COPOptimizer:
     return COPOptimizer({"minAcceptableCOP": 2.5, "targetCOP": 5, "strategy": "balanced", "minSupplyTemp": 25,
-                         "maxSupplyTemp": 55, "historySize": 500})
+                         "maxSupplyTemp": 55, "historySize": 500, **config})
+
+
+def with_runs(runs: list[tuple], **config) -> COPOptimizer:
+    """Een optimizer die alleen deze runs van 40 minuten kent (ingesteld, COP, eventueel buiten); de laatste eindigde op START."""
+    optimizer = make_optimizer(**config)
+    optimizer.restore_state({"history": [
+        {"timestamp": START - (len(runs) - 1 - i) * 90 * MINUTE, "outdoorTemp": outdoor[0] if outdoor else 6,
+         "setpoint": setpoint, "cop": cop, "minutes": 40} for i, (setpoint, cop, *outdoor) in enumerate(runs)]})
+    return optimizer
 
 
 def add_run(optimizer: COPOptimizer, start: float, points: list[dict]) -> float:
@@ -104,26 +113,69 @@ def test_the_really_most_efficient_temperature_wins_also_with_a_rising_supply_an
                                "electricPower": 1100 + 10 * supply})
             time = add_run(optimizer, time, points) + HOUR
         assert optimizer.get_optimal_settings()[6] == 40, seed
-        action = optimizer.calculate_action(3.2, 3.2, 6, 48)
+        # De laatste run stond op 48 °C: één stap lager, richting 40 °C
+        action = optimizer.calculate_action(3.2, 6, 48, time)
         assert (action["action"], action["magnitude"]) == ("decrease", 2)
 
 
 def test_one_exceptional_temperature_decides_nothing_and_a_higher_one_is_never_advised():
-    def runs(optimizer: COPOptimizer, count: int, setpoint: float, cop: float, time: float) -> float:
-        for _ in range(count):
-            time = add_run(optimizer, time, [{"setpoint": setpoint, "cop": cop, "electricPower": 1000}] * 6) + HOUR
-        return time
-
-    optimizer = make_optimizer()
-    runs(optimizer, 4, 54, 6, runs(optimizer, 20, 40, 3.9, START))
-    assert optimizer.get_optimal_settings()[6] == 40
-
-    high = make_optimizer()
-    runs(high, 10, 50, 4.5, START)
-    assert high.get_optimal_settings()[6] == 50
+    assert with_runs([(40, 3.9)] * 20 + [(54, 6)] * 4).get_optimal_settings()[6] == 40
     for cop in (1.5, 2.4, 2.6, 3, 4, 4.9, 6):
+        high = with_runs([(50, 6)] * 10 + [(40, cop)])
+        assert high.get_optimal_settings()[6] == 50
         for setpoint in (30, 40, 47, 50):
-            assert high.calculate_action(cop, cop, 6, setpoint)["action"] != "increase", (cop, setpoint)
+            assert high.calculate_action(cop, 6, setpoint, START)["action"] != "increase", (cop, setpoint)
+
+
+def test_a_real_run_with_a_cop_between_2_4_and_4_1_gives_no_advice_below_the_minimum():
+    # Gemeten op 29 december 2026: (ingesteld, aanvoer, W, COP van dat moment). De lage COP hoort bij het begin en het einde.
+    measured = [(43, 38.9, 449, 2.62), (43.1, 42.7, 1126, 3.15), (44, 46, 1714, 3.46), (44, 47.5, 1630, 4.06),
+                (44, 49.6, 1824, 3.57), (44, 51, 1541, 3.52), (44, 48.5, 772, 2.88), (44, 47.3, 398, 2.38)]
+    optimizer, time = make_optimizer(targetCOP=3.5), START
+    for run in range(8):
+        optimizer.compressor_stopped(time)
+        for setpoint, supply, power, cop in measured:
+            time += 5 * MINUTE
+            optimizer.add_measurement({"timestamp": time, "outdoorTemp": 7, "setpoint": setpoint, "supplyTemp": supply,
+                                       "electricPower": power, "cop": cop})
+            action = optimizer.calculate_action(3.3, 7, setpoint, time)
+            assert action is None if run == 0 else action["action"] == "maintain", (run, cop)
+        time += 5 * MINUTE
+        optimizer.compressor_stopped(time)
+    heat, electricity = sum(p * c for _, _, p, c in measured), sum(p for _, _, p, _ in measured)
+    assert optimizer.get_history()[0]["cop"] == pytest.approx(heat / electricity, abs=0.0006) and heat / electricity > 3.4
+
+
+def test_a_run_with_a_low_cop_lowers_the_temperature_by_one_step_not_further_every_cycle():
+    optimizer, setpoint = with_runs([(44, 2.2)]), 44
+    for minute in range(0, 120, 5):
+        # De regeling neemt elke cyclus een deel van het advies over
+        setpoint -= min(0.5, optimizer.calculate_action(2.2, 6, setpoint, START + minute * MINUTE)["magnitude"])
+        assert setpoint >= 42
+    assert setpoint == 42
+    # De volgende run op 42 °C is nog steeds slecht: nog één stap
+    action = with_runs([(44, 2.2), (42, 2.3)]).calculate_action(2.2, 6, 42, START)
+    assert (action["action"], action["magnitude"], action["priority"]) == ("decrease", 2, "high")
+
+
+def test_the_strategy_sets_the_step_and_the_learned_temperature_is_the_limit():
+    def advice(strategy: str, setpoint: float = 48) -> dict:
+        return with_runs([(40, 4)] * 5 + [(48, 3)] * 5, strategy=strategy).calculate_action(3, 6, setpoint, START)
+
+    assert [advice(s)["magnitude"] for s in ("conservative", "balanced", "aggressive")] == [1, 2, 3]
+    assert advice("aggressive", 41)["action"] == "maintain"  # dicht genoeg bij 40 °C
+
+
+def test_no_advice_from_an_old_run_from_other_weather_or_after_an_acceptable_run():
+    optimizer = with_runs([(44, 2.2)])
+    assert optimizer.calculate_action(2.2, 6, 44, START + 25 * HOUR) is None
+    assert make_optimizer().calculate_action(2.2, 6, 44, START) is None
+    assert optimizer.calculate_action(2.2, 9, 44, START)["action"] == "maintain"
+    assert optimizer.calculate_action(2.2, 7, 44, START)["action"] == "decrease"
+    assert with_runs([(40, 6)] * 5 + [(48, 5.2)] * 5).calculate_action(4, 6, 48, START)["action"] == "maintain"
+    lower = with_runs([(40, 6)] * 5 + [(48, 4)] * 5)
+    assert lower.calculate_action(5.5, 6, 48, START)["action"] == "maintain"  # de dag haalde het doel
+    assert lower.calculate_action(0, 6, 48, START)["action"] == "decrease"  # de dag-COP is onbekend
 
 
 def test_incomplete_runs_and_hot_water_do_not_count():
@@ -168,62 +220,90 @@ def test_single_measurements_from_an_older_version_and_infinite_values_are_dropp
     assert optimizer.get_history() == []
 
 
-# ── Stroom van de afgelopen 24 uur en het besparingspotentieel ──
+# ── Voordeel per kWh in het goedkoopste blok ──
 
-def meter_at(hour: float) -> float:
-    """'s Nachts (0–6 uur) 0,6 kWh per uur en overdag 0,2 kWh: 7,2 kWh per dag."""
-    day, rest = divmod(hour, 24)
-    return 1000 + day * 7.2 + min(rest, 6) * 0.6 + max(0, rest - 6) * 0.2
-
-
-def test_the_past_24_hours_give_a_whole_day_at_every_moment():
-    energy = EnergyLast24h()
-    for minute in range(0, 4 * 24 * 60 + 1, 5):
-        hour = minute / 60
-        energy.add(MIDNIGHT + hour * HOUR, meter_at(hour))
-        if hour >= 24:
-            assert energy.get_kwh(MIDNIGHT + hour * HOUR, meter_at(hour)) == pytest.approx(7.2, abs=0.05), hour
-    assert len(energy.get_state()) <= 26
-
-    restarted = EnergyLast24h()
-    restarted.restore_state(json.loads(json.dumps(energy.get_state())))
-    assert restarted.get_kwh(MIDNIGHT + 96 * HOUR, meter_at(96)) == pytest.approx(7.2, abs=0.05)
+# All-inprijzen per uur (€/kWh) van twee dagen in december 2026
+DAY_24 = [0.1542, 0.1678, 0.1562, 0.1496, 0.1432, 0.1453, 0.183, 0.2246, 0.2669, 0.2809, 0.2687, 0.256,
+          0.2453, 0.2521, 0.2631, 0.2843, 0.2986, 0.304, 0.2994, 0.2962, 0.2982, 0.2954, 0.2972, 0.2899]
+DAY_28 = [0.1408, 0.1381, 0.1359, 0.1304, 0.1306, 0.1316, 0.1351, 0.1418, 0.1673, 0.1908, 0.1896, 0.1776,
+          0.1729, 0.1712, 0.2066, 0.2324, 0.2763, 0.2923, 0.3166, 0.3156, 0.2929, 0.2819, 0.2549, 0.2206]
+MIDNIGHT_24 = ms("2026-12-23T23:00:00+00:00")
+MIDNIGHT_28 = ms("2026-12-27T23:00:00+00:00")
+AMSTERDAM = "Europe/Amsterdam"
 
 
-def test_a_short_history_is_scaled_and_a_meter_that_starts_again_gives_nothing():
-    energy = EnergyLast24h()
-    for hour in range(13):
-        energy.add(MIDNIGHT + hour * HOUR, 50 + hour * 0.3)
-    assert energy.get_kwh(MIDNIGHT + 12 * HOUR, 53.6) == pytest.approx(7.2)
-    assert energy.get_kwh(MIDNIGHT + 5 * HOUR, 51.5) is None
-    assert energy.get_kwh(MIDNIGHT + 12.5 * HOUR, 0.1) is None
-    assert energy.add(MIDNIGHT + 13 * HOUR, math.inf) is False
+def hourly(start: float, prices: list[float]) -> list[dict]:
+    return [{"timestamp": start + i * HOUR, "price": price} for i, price in enumerate(prices)]
 
 
-@pytest.mark.parametrize(("prices", "expected"), [
-    # Gemiddeld € 0,28, goedkoopste blok € 0,18: 7,2 × 20 % × 0,10
-    ([0.18] * 4 + [0.30] * 20, 0.144),
-    ([0.27] * 24, 0),
+def test_the_advantage_is_the_average_price_of_the_day_minus_the_cheapest_four_hours():
+    # 24 december: gemiddeld 0,2425; 02.00–06.00 uur (0,1562 + 0,1496 + 0,1432 + 0,1453) / 4 = 0,1486
+    assert calculate_day_advantage(hourly(MIDNIGHT_24, DAY_24), 4, MIDNIGHT_24 + 9 * HOUR, AMSTERDAM) == pytest.approx(
+        0.0939, abs=0.0001)
+    # 28 december: gemiddeld 0,2018; 03.00–07.00 uur (0,1304 + 0,1306 + 0,1316 + 0,1351) / 4 = 0,1319
+    assert calculate_day_advantage(hourly(MIDNIGHT_28, DAY_28), 4, MIDNIGHT_28 + 9 * HOUR, AMSTERDAM) == pytest.approx(
+        0.0699, abs=0.0001)
+    # De prijzen van morgen tellen niet mee
+    prices = hourly(MIDNIGHT_24, DAY_24 + [-0.5] * 4 + [0.9] * 20)
+    for minute in range(0, 24 * 60, 5):
+        assert calculate_day_advantage(prices, 4, MIDNIGHT_24 + minute * MINUTE, AMSTERDAM) == pytest.approx(
+            0.0939, abs=0.0001), minute
+    assert calculate_day_advantage(hourly(MIDNIGHT_24, [0.27] * 24), 4, MIDNIGHT_24, AMSTERDAM) == pytest.approx(0)
     # Gemiddeld € 0, blok −€ 0,10
-    ([-0.10] * 4 + [0.02] * 20, 0.144),
-], ids=["dynamisch", "gelijke prijzen", "negatieve prijzen"])
+    assert calculate_day_advantage(hourly(MIDNIGHT_24, [-0.10] * 4 + [0.02] * 20), 4, MIDNIGHT_24,
+                                   AMSTERDAM) == pytest.approx(0.10)
+
+
+def test_no_amount_with_less_than_three_quarters_of_the_day_or_without_a_whole_block():
+    assert calculate_day_advantage([], 4, MIDNIGHT_24, AMSTERDAM) is None
+    for known, expected in ((17, False), (18, True)):
+        prices = hourly(MIDNIGHT_24, DAY_24)[24 - known:]
+        assert (calculate_day_advantage(prices, 4, MIDNIGHT_24 + 8 * HOUR, AMSTERDAM) is not None) is expected, known
+    every_fifth_missing = [p for i, p in enumerate(hourly(MIDNIGHT_24, DAY_24)) if i % 5 != 4]
+    assert calculate_day_advantage(every_fifth_missing, 8, MIDNIGHT_24, AMSTERDAM) is None
+
+
+@pytest.mark.parametrize(("start", "length"), [("2026-03-28T23:00:00+00:00", 23), ("2026-10-24T22:00:00+00:00", 25)])
+def test_the_days_on_which_the_clock_changes_have_23_and_25_hours(start, length):
+    # Het laatste uur is goedkoop; het uur na middernacht telt niet mee
+    prices = hourly(ms(start), [0.3] * (length - 1) + [0.1, -1])
+    assert calculate_day_advantage(prices, 1, ms(start) + 12 * HOUR, AMSTERDAM) == pytest.approx(
+        (0.3 * (length - 1) + 0.1) / length - 0.1)
+
+
 @pytest.mark.parametrize("control", [TuyaControl, ModbusControl, Aurora3Control], ids=NAMES)
-async def test_the_savings_potential_is_the_same_all_day_and_uses_the_real_prices(control, prices, expected, monkeypatch):
-    clock = {"now": MIDNIGHT}
+async def test_the_sensor_keeps_the_amount_all_day_also_after_new_prices_and_a_restart(control, monkeypatch):
+    clock = {"now": MIDNIGHT_24}
     monkeypatch.setattr(node_compat, "now_ms", lambda: clock["now"])
-    device = TestDevice({"adaptive_price_block_hours": 4}, with_defaults=False,
-                        capabilities=["adlar_external_energy_total", "adlar_external_energy_daily"])
-    service = control({"device": device, "logger": device.log})
-    service._energy_optimizer._price_data = [
-        {"timestamp": MIDNIGHT + hour * HOUR, "price": price, "category": "normal"} for hour, price in enumerate(prices)]
-    service._energy_optimizer._calculate_effective_price = lambda price: price
-    for hour in range(49):
-        clock["now"] = MIDNIGHT + hour * HOUR
-        device.set_capability_value("adlar_external_energy_total", meter_at(hour))
-        device.set_capability_value("adlar_external_energy_daily", meter_at(hour) - meter_at(hour // 24 * 24))
-        amount = await service._calculate_daily_savings_potential()
-        if hour in (24, 25, 30, 36, 47, 48):
-            assert amount == pytest.approx(expected, abs=0.001), hour
+
+    def start(block_hours: int = 4):
+        device = TestDevice({"adaptive_price_block_hours": block_hours}, with_defaults=False,
+                            capabilities=[f"adlar_{name}" for name in (
+                                "price_savings_potential", "energy_price_current", "energy_price_next",
+                                "energy_price_category", "cheapest_block_start")])
+        return control({"device": device, "logger": device.log}), device
+
+    def receive(service, first_hour: int) -> None:
+        service._energy_optimizer.set_external_prices({str(i): price for i, price in enumerate(DAY_24[first_hour:])})
+
+    service, device = start()
+    for hour in range(24):
+        clock["now"] = MIDNIGHT_24 + hour * HOUR + MINUTE
+        # Om de drie uur komen de prijzen opnieuw binnen, zonder de uren die voorbij zijn
+        if hour % 3 == 0:
+            receive(service, hour)
+        if hour == 14:
+            state = json.loads(json.dumps(service._energy_optimizer.get_state()))
+            service, device = start()
+            service._energy_optimizer.restore_state(state)
+        await service._update_energy_price_capabilities()
+        assert device.get_capability_value("adlar_price_savings_potential") == 0.094, hour
+
+    clock["now"] = MIDNIGHT_24
+    service, device = start(block_hours=1)
+    receive(service, 0)
+    await service._update_energy_price_capabilities()
+    assert device.get_capability_value("adlar_price_savings_potential") == 0.099  # 0,2425 − 0,1432
 
 
 # ── Zonnestraling ──

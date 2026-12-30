@@ -1,7 +1,7 @@
 """Port van lib/modbus/adaptive/cop-optimizer.ts: leert per buitentemperatuur (emmers van 2 °C) bij welke ingestelde
 watertemperatuur de COP het hoogst was en adviseert een lagere instelling als die zuiniger was, nooit een hogere.
 
-Sinds 3.19.2 leert hij van hele compressorruns (warmte gedeeld door stroom) in plaats van losse metingen. In de eerste
+Sinds 3.19.3 leert hij van hele compressorruns (warmte gedeeld door stroom) in plaats van losse metingen. In de eerste
 minuten van een run is het water nog koel en is de COP anders dan verderop, waardoor een hoge temperatuur zuinig leek. De
 runs zijn gegroepeerd naar de ingestelde temperatuur, want die verandert het advies; de gemeten aanvoer loopt er enkele
 graden bovenuit.
@@ -19,10 +19,6 @@ from ...shared.js_compat import (
 
 def _bucket(value: float) -> int:
     return js_round(value / 2) * 2
-
-
-def _sign(x: float) -> float:
-    return 1.0 if x > 0 else (-1.0 if x < 0 else 0.0)
 
 
 def _average_cop(runs: list[dict]) -> float:
@@ -45,6 +41,10 @@ class COPOptimizer:
     """Zoveel runs zijn nodig per buitentemperatuur, en per ingestelde temperatuur, voordat ze tellen."""
     MEDIUM_CONFIDENCE_RUNS = 10
     HIGH_CONFIDENCE_RUNS = 20
+    MAX_ADVICE_AGE_HOURS = 24
+    """Een oudere run zegt niets over vandaag."""
+    SAME_WEATHER = 2
+    """Bij een groter verschil in buitentemperatuur (°C) is de laatste run niet te vergelijken."""
 
     def __init__(self, config: dict[str, Any]) -> None:
         self._config = dict(config)
@@ -161,63 +161,64 @@ class COPOptimizer:
             grouped.setdefault(_bucket(run[key]), []).append(run)
         return {bucket: group for bucket, group in grouped.items() if len(group) >= self.MIN_RUNS}
 
-    def calculate_action(self, current_cop: float, daily_cop: float, outdoor_temp: float,
-                         current_supply_temp: float) -> dict:
+    def calculate_action(self, daily_cop: float, outdoor_temp: float, current_setpoint: float, now: float) -> dict | None:
+        """Advies uit de COP van de laatste hele run: een lagere ingestelde temperatuur of niets; None zonder recente run.
+
+        De COP van één moment is laag aan het begin en het einde van elke run en zegt dus niets over de ingestelde
+        temperatuur. Het doel ligt vast, hooguit één stap onder de ingestelde temperatuur van die run: het advies zakt niet
+        elke regelcyclus verder.
+        """
+        run = self._history[-1] if self._history else None
+        if not run or now - run["timestamp"] > self.MAX_ADVICE_AGE_HOURS * 3600000:
+            return None
         cfg = self._config
-        if current_cop < cfg["minAcceptableCOP"]:
-            optimal = self._get_optimal_supply_temp(outdoor_temp)
-            if optimal and current_supply_temp - optimal > 2:
-                adjustment = self._calculate_adjustment(current_supply_temp, optimal, cfg["strategy"])
-                return {
-                    "action": "decrease", "magnitude": abs(adjustment),
-                    "priority": "high",
-                    "reason": (f"COP {js_to_fixed_str(current_cop, 1)} below minimum {js_str(cfg['minAcceptableCOP'])}. "
-                               f"Historical optimal at {js_str(outdoor_temp)}°C is {js_str(optimal)}°C supply"),
-                    "currentCOP": current_cop, "targetCOP": cfg["targetCOP"],
-                }
-            adjustment = -3 if cfg["strategy"] == "aggressive" else -2
-            return {
-                "action": "decrease", "magnitude": abs(adjustment), "priority": "high",
-                "reason": (f"COP {js_to_fixed_str(current_cop, 1)} below minimum. "
-                           "Reducing supply temp to improve efficiency"),
-                "currentCOP": current_cop, "targetCOP": cfg["targetCOP"],
-            }
+        minimum, target = cfg["minAcceptableCOP"], cfg["targetCOP"]
+        cop = js_to_fixed_str(run["cop"], 1)
 
-        if current_cop < cfg["targetCOP"] and daily_cop < cfg["targetCOP"]:
-            position = (current_cop - cfg["minAcceptableCOP"]) / (cfg["targetCOP"] - cfg["minAcceptableCOP"])
+        def maintain(reason: str) -> dict:
+            return {"action": "maintain", "magnitude": 0, "priority": "low", "reason": reason,
+                    "currentCOP": run["cop"], "targetCOP": target}
+
+        daily = daily_cop if daily_cop > 0 else run["cop"]
+        below_minimum = run["cop"] < minimum
+        if not below_minimum and (run["cop"] >= target or daily >= target):
+            return maintain(f"COP {cop} of the last run is acceptable (target: {js_str(target)})")
+
+        # Hoe dichter bij het minimum, hoe hoger de prioriteit en hoe kleiner het verschil dat telt
+        priority, threshold = "high", 2
+        if not below_minimum:
+            position = (run["cop"] - minimum) / (target - minimum)
             if position < 0.33:
-                sub_priority = "medium-high"
+                priority = "medium-high"
             elif position < 0.67:
-                sub_priority = "medium"
+                priority, threshold = "medium", 2.5
             else:
-                sub_priority = "medium-low"
-            optimal = self._get_optimal_supply_temp(outdoor_temp)
-            threshold = {"medium-high": 2, "medium": 2.5, "medium-low": 3}[sub_priority]
-            # Alleen omlaag: een hogere temperatuur kost rendement en is aan de kamerregeling
-            if optimal and current_supply_temp - optimal > threshold:
-                adjustment = self._calculate_adjustment(current_supply_temp, optimal, cfg["strategy"])
-                return {
-                    "action": "decrease", "magnitude": abs(adjustment),
-                    "priority": sub_priority,
-                    "reason": (f"COP {js_to_fixed_str(current_cop, 1)} below target {js_str(cfg['targetCOP'])} "
-                               f"(priority: {sub_priority}). Optimizing toward historical best"),
-                    "currentCOP": current_cop, "targetCOP": cfg["targetCOP"],
-                }
+                priority, threshold = "medium-low", 3
 
-        return {
-            "action": "maintain", "magnitude": 0, "priority": "low",
-            "reason": f"COP {js_to_fixed_str(current_cop, 1)} is acceptable (target: {js_str(cfg['targetCOP'])})",
-            "currentCOP": current_cop, "targetCOP": cfg["targetCOP"],
-        }
+        step = {"conservative": 1, "aggressive": 3}.get(cfg["strategy"], 2)
+        optimal = self._get_optimal_supply_temp(outdoor_temp)
+        if optimal is not None and current_setpoint - optimal > threshold:
+            goal = max(optimal, run["setpoint"] - step)
+            limit = f"minimum {js_str(minimum)}" if below_minimum else f"target {js_str(target)}"
+            reason = (f"COP {cop} of the last run below {limit}. "
+                      f"Runs at {js_str(optimal)}°C were more efficient at {js_str(outdoor_temp)}°C outside")
+        elif below_minimum and abs(outdoor_temp - run["outdoorTemp"]) <= self.SAME_WEATHER:
+            # Niets beters bekend: koeler water kost minder stroom
+            step = max(2, step)
+            goal = run["setpoint"] - step
+            reason = (f"COP {cop} of the last run below minimum {js_str(minimum)}. "
+                      "Reducing supply temp to improve efficiency")
+        else:
+            return maintain(f"COP {cop} of the last run, no more efficient temperature known")
+
+        magnitude = min(step, current_setpoint - max(goal, cfg["minSupplyTemp"]))
+        if magnitude <= 0:
+            return maintain(f"COP {cop} of the last run, temperature already lowered")
+        return {"action": "decrease", "magnitude": magnitude, "priority": priority, "reason": reason,
+                "currentCOP": run["cop"], "targetCOP": target}
 
     def _get_optimal_supply_temp(self, outdoor_temp: float) -> int | None:
         return self._optimal_settings.get(_bucket(outdoor_temp)) or None
-
-    @staticmethod
-    def _calculate_adjustment(current: float, optimal: float, strategy: str) -> float:
-        diff = optimal - current
-        limit = {"conservative": 1, "balanced": 2, "aggressive": 3}.get(strategy, 2)
-        return _sign(diff) * min(abs(diff), limit)
 
     def get_history(self) -> list[dict]:
         return self._history
@@ -259,7 +260,7 @@ class COPOptimizer:
         return {"history": self._history, "optimalSettings": [[k, v] for k, v in self._optimal_settings.items()]}
 
     def restore_state(self, state: dict) -> None:
-        """Losse metingen van vóór 3.19.2 vervallen: daar zijn geen runs van te maken en wat eruit geleerd is klopt niet."""
+        """Losse metingen van vóór 3.19.3 vervallen: daar zijn geen runs van te maken en wat eruit geleerd is klopt niet."""
         raw = state.get("history")
         stored = raw if isinstance(raw, list) else []
         runs = [run for run in stored if isinstance(run, dict) and all(js_is_finite_number(run.get(key)) for key in (

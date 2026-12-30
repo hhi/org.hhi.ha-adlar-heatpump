@@ -121,7 +121,7 @@ class BuildingModelService:
         await self._emitter_delay.restore()
         self._emitter_delay.refresh_start()
         await self._apply_emitter_delay()
-        self._last_confidence = self.get_stable_model()["confidence"]
+        self._last_confidence = self._learner.get_model()["confidence"]
         await self._update_model_capabilities()
         await self._update_diagnostics_capability()
 
@@ -276,7 +276,7 @@ class BuildingModelService:
                 self._blocking_streak += 1
 
     async def _update_model_capabilities(self) -> None:
-        model = self.get_stable_model()
+        model = self.get_display_model()
         state = self._learner.get_state()
         homey = self._device.homey
         confidence = _fixed(model["confidence"], 1)
@@ -375,7 +375,7 @@ class BuildingModelService:
 
     async def _clear_milestone(self) -> None:
         """Na een (zachte) reset meldt de mijlpaal van 70 % zich bij de volgende overschrijding opnieuw."""
-        self._last_confidence = self.get_stable_model()["confidence"]
+        self._last_confidence = self._learner.get_model()["confidence"]
         await self._device.set_store_value(self.MILESTONE_STORE_KEY, False)
 
     async def apply_learning_settings(self, new_settings: dict, changed_keys: list[str]) -> None:
@@ -441,11 +441,11 @@ class BuildingModelService:
         self._model_history.clear()
         await self._persist_model_history()
 
-    def get_stable_model(self) -> dict:
-        """Het model dat de app toont en gebruikt: de mediaan over de afgelopen week.
+    def get_display_model(self) -> dict:
+        """Het model dat de app toont: de mediaan over de afgelopen week.
 
-        De momentane waarden van de leerder schommelen te sterk om advies op te geven. Zolang er minder dan een dag
-        bekend is, het momentane model. De onzekerheid die overblijft, verlaagt de betrouwbaarheid.
+        De momentane waarden van de leerder schommelen te sterk om te tonen. Zolang er minder dan een dag bekend is, het
+        momentane model. Leren en regelen gebruiken de leerder zelf.
         """
         model = self._learner.get_model()
         median = self._model_history.get_median(node_compat.now_ms())
@@ -453,8 +453,15 @@ class BuildingModelService:
             return model
         g = median.get("g")
         return {**model, "C": median["C"], "UA": median["UA"], "g": model["g"] if g is None else g,
-                "pInt": median["pInt"], "tau": median["C"] / median["UA"],
-                "confidence": model["confidence"] * (1 - median["uncertainty"])}
+                "pInt": median["pInt"], "tau": median["C"] / median["UA"]}
+
+    def get_pre_heat_model(self) -> dict:
+        """Het model voor de voorverwarmschatting: het daggemiddelde, of het actuele model zolang de dag niet vol is."""
+        mean = self._model_history.get_mean(node_compat.now_ms())
+        if mean:
+            return mean
+        model = self._learner.get_model()
+        return {"C": model["C"], "UA": model["UA"], "pInt": model["pInt"]}
 
     def get_pre_heat_conditions(self) -> dict | None:
         """Omstandigheden voor de fysische voorverwarmschatting; None zonder een dag vermogen of buitentemperatuur."""
@@ -464,7 +471,7 @@ class BuildingModelService:
         outdoor = self._device.get_outdoor_temperature_with_fallback()
         if outdoor is None:
             return None
-        model = self.get_stable_model()
+        model = self.get_pre_heat_model()
         return {"UA": model["UA"], "pInt": model["pInt"], "outdoorTemp": outdoor, "maxHeatingPowerKw": max_kw}
 
     def get_learner(self) -> BuildingModelLearner:
@@ -475,7 +482,7 @@ class BuildingModelService:
 
         De tijdconstante wordt gecorrigeerd voor zon (g) en interne warmte (P_int naar het uur van de dag).
         """
-        model = self.get_stable_model()
+        model = self._learner.get_model()
         if model["confidence"] < 50:
             return {"adjustment": 0, "reason": f"Thermal: confidence {_fixed(model['confidence'], 0)}% < 50% - disabled",
                     "priority": "low"}
@@ -602,7 +609,7 @@ class BuildingModelService:
         except Exception:  # noqa: BLE001 - service niet beschikbaar
             pass
         outdoor = self._device.get_outdoor_temperature_with_fallback()
-        model = self.get_stable_model()
+        model = self.get_display_model()
         state = self._learner.get_state()
         reason, key = self._last_blocking_reason, self._last_blocking_reason_key
         if not enabled:
@@ -629,7 +636,7 @@ class BuildingModelService:
     async def get_diagnostics(self) -> dict:
         status = await self.get_diagnostic_status()
         state = self._learner.get_state()
-        model = self.get_stable_model()
+        model = self.get_display_model()
         min_confidence = self._device.get_setting("insights_min_confidence")
         min_confidence = 70 if min_confidence is None else min_confidence
         if not status["enabled"]:
