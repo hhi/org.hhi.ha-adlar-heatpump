@@ -47,10 +47,10 @@ from .const import (
 )
 from .driver_registry import DRIVERS, driver_of
 from .homey.device import SettingsError
-from .lib.modbus.protocol.adlar_modbus_registers import P_PARAMETERS, P_PARAMETERS_EXTRA
-from .lib.modbus.protocol.modbus_tcp_service import ModbusErrorCode, classify_error
+from .lib.modbus.protocol.modbus_tcp_service import ModbusErrorCode
 from .lib.modbus.services.register_actions import RegisterActionError, RegisterActions
-from .p_parameters import CONFIRM_STEP, MENU_STEP, P_GROUPS, PParameter, p_parameters
+from .p_parameters import CONFIRM_STEP, MENU_STEP, PParameter
+from .p_reading import P_MAX_SILENT_REGISTERS, P_PARAMETERS_BY_STEP, p_read_error, read_p_parameter_with_retry
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -59,12 +59,6 @@ TUYA_REQUIRED = (CONF_DEVICE_ID, CONF_LOCAL_KEY, CONF_IP_ADDRESS)
 CONF_CONFIRM = "confirm"
 # Wachttijd tussen schrijven en teruglezen, zoals het expertdashboard van de Homey-app
 P_READ_BACK_DELAY_S = 1.5
-# Een drukke warmtepomp slaat soms een verzoek over of geeft het antwoord van een ander verzoek: nog één keer proberen
-P_RETRY_ERRORS: tuple[ModbusErrorCode, ...] = ("timeout", "mismatch")
-# Zoveel registers na elkaar zonder antwoord: de rest van de groep niet meer proberen
-P_MAX_SILENT_REGISTERS = 2
-P_PARAMETERS_BY_STEP = {step: p_parameters(numbers, P_PARAMETERS, P_PARAMETERS_EXTRA)
-                        for step, numbers in P_GROUPS.items()}
 
 
 def _connection_schema(defaults: dict[str, Any]) -> vol.Schema:
@@ -308,11 +302,11 @@ class AdlarHeatpumpOptionsFlow(OptionsFlow):
         for index, parameter in enumerate(parameters, start=1):
             started = perf_counter()
             try:
-                self._p_values[parameter] = await _read_p_parameter_with_retry(actions, parameter, title)
+                self._p_values[parameter] = await read_p_parameter_with_retry(actions, parameter, title)
             except RegisterActionError as err:
                 _LOGGER.warning("%s: %s (holding register %d) not read after %.2f s: %s",
                                 title, parameter.label, parameter.address, perf_counter() - started, err)
-                error = _p_read_error(err)
+                error = p_read_error(err)
                 if error == "disconnect":
                     return False
                 self._p_unread[parameter] = error
@@ -347,7 +341,7 @@ class AdlarHeatpumpOptionsFlow(OptionsFlow):
         await asyncio.sleep(P_READ_BACK_DELAY_S)
         for parameter, value in list(self._p_changes.items()):
             try:
-                read = await _read_p_parameter_with_retry(self._register_actions(), parameter, title)
+                read = await read_p_parameter_with_retry(self._register_actions(), parameter, title)
             except (ConnectionError, RegisterActionError) as err:
                 _LOGGER.warning("%s: %s not read back: %s", title, parameter.label, err)
                 if isinstance(err, ConnectionError) or isinstance(err.__cause__, OSError):
@@ -403,28 +397,6 @@ def _coerce(item: dict, value: Any) -> Any:
     if item["type"] == "number" and value is not None and _is_integer(item):
         return int(value)
     return value
-
-
-async def _read_p_parameter(actions: RegisterActions, parameter: PParameter) -> int:
-    return (await actions.read_register(parameter.address, include_parameter_range=False))["rawValue"]
-
-
-def _p_read_error(err: RegisterActionError) -> ModbusErrorCode:
-    cause = err.__cause__ or err
-    if isinstance(cause, OSError) and not isinstance(cause, TimeoutError):
-        return "disconnect"  # ook "Niet verbonden" en "Connection refused or timeout"
-    return classify_error(cause)
-
-
-async def _read_p_parameter_with_retry(actions: RegisterActions, parameter: PParameter, title: str) -> int:
-    try:
-        return await _read_p_parameter(actions, parameter)
-    except RegisterActionError as err:
-        if _p_read_error(err) not in P_RETRY_ERRORS:
-            raise
-        _LOGGER.info("%s: %s (holding register %d) read again after: %s",
-                     title, parameter.label, parameter.address, err)
-    return await _read_p_parameter(actions, parameter)
 
 
 def _p_selector(parameter: PParameter, current: int) -> NumberSelector:

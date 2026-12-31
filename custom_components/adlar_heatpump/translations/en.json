@@ -931,7 +931,7 @@
         },
         "menu_option_descriptions": {
           "p_pump": "P03, P29, P99, P100, P134, P146, P163, P260, P261",
-          "p_temperature": "P23, P24, P25, P26, P48, P116, P151",
+          "p_temperature": "P23, P24, P25, P26, P48, P110, P111, P116, P151",
           "p_defrost": "P30, P31, P32, P35, P36",
           "p_compressor_fan": "P68, P70, P88, P89, P169",
           "p_limits": "P05, P21, P22, P105, P106"
@@ -972,6 +972,8 @@
           "p25": "P25 – Outlet water compensation",
           "p26": "P26 – H&C Hysteresis return differential value",
           "p48": "P48 – Enable DHW tank temp sensor",
+          "p110": "P110 – Heating set temp upper",
+          "p111": "P111 – Heating set temp lowest",
           "p116": "P116 – Temp control mode",
           "p151": "P151 – Return diff - hot water heat source"
         },
@@ -981,6 +983,8 @@
           "p25": "Correction of sensor T7 (supply). Range -10 to 10 °C, default 0 °C.",
           "p26": "Range 0–10 °C, default 5 °C.",
           "p48": "0 = disabled, 1 = enabled. Range 0–1, default 0.",
+          "p110": "Range 30–80 °C.",
+          "p111": "Range 15–30 °C.",
           "p116": "0 = on T6 (return), 1 = on T7 (supply). Range 0–1, default 0.",
           "p151": "Range 0–40 °C, default 0 °C."
         }
@@ -1950,6 +1954,20 @@
         "config_entry_id": {
           "name": "Heat pump",
           "description": "Only needed with more than one heat pump."
+        }
+      }
+    },
+    "get_p_parameters": {
+      "name": "Get P-parameters",
+      "description": "The installer settings (P-parameters) of Aurora I/II by group, with the last known value. Does not write anything.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Heat pump",
+          "description": "Only needed with more than one heat pump."
+        },
+        "refresh": {
+          "name": "Read again",
+          "description": "Read all values from the heat pump again. Off: only the values already known."
         }
       }
     },

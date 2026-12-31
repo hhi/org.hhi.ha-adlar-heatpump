@@ -113,7 +113,8 @@ Naast de flowkaarten, met uitleg in *Ontwikkelhulpmiddelen → Acties*:
 
 - **Modbus**: `get_registers`, `read_register` (bij Aurora III met `is_input` voor de input registers),
   `write_register`, `get_register_changelog`, `get_register_cache`, `get_modbus_stats`; alleen Aurora I/II:
-  `get_parameter_ranges`, `read_parameter_ranges`, `read_parameter_bank_block`, `set_diy_heating_curve`.
+  `get_parameter_ranges`, `read_parameter_ranges`, `read_parameter_bank_block`, `set_diy_heating_curve`,
+  `get_p_parameters`.
 - **Tuya**: `tuya_get_capabilities`, `tuya_get_datapoints`, `tuya_get_changes`, `tuya_get_events`,
   `tuya_get_heating_curve`, `tuya_send_command`, `tuya_get_command`.
 

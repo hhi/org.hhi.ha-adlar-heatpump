@@ -87,6 +87,13 @@ get_register_cache:
 get_modbus_stats:
   fields:
     config_entry_id: *entry
+get_p_parameters:
+  fields:
+    config_entry_id: *entry
+    refresh:
+      default: false
+      selector:
+        boolean:
 set_diy_heating_curve:
   fields:
     config_entry_id: *entry

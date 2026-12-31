@@ -931,7 +931,7 @@
         },
         "menu_option_descriptions": {
           "p_pump": "P03, P29, P99, P100, P134, P146, P163, P260, P261",
-          "p_temperature": "P23, P24, P25, P26, P48, P116, P151",
+          "p_temperature": "P23, P24, P25, P26, P48, P110, P111, P116, P151",
           "p_defrost": "P30, P31, P32, P35, P36",
           "p_compressor_fan": "P68, P70, P88, P89, P169",
           "p_limits": "P05, P21, P22, P105, P106"
@@ -972,6 +972,8 @@
           "p25": "P25 – Outlet water compensation",
           "p26": "P26 – H&C Hysteresis return differential value",
           "p48": "P48 – Enable DHW tank temp sensor",
+          "p110": "P110 – Heating set temp upper",
+          "p111": "P111 – Heating set temp lowest",
           "p116": "P116 – Temp control mode",
           "p151": "P151 – Return diff - hot water heat source"
         },
@@ -981,6 +983,8 @@
           "p25": "Korrektur von Sensor T7 (Vorlauf). Bereich -10 bis 10 °C, Standard 0 °C.",
           "p26": "Bereich 0–10 °C, Standard 5 °C.",
           "p48": "0 = deaktiviert, 1 = aktiviert. Bereich 0–1, Standard 0.",
+          "p110": "Bereich 30–80 °C.",
+          "p111": "Bereich 15–30 °C.",
           "p116": "0 = nach T6 (Rücklauf), 1 = nach T7 (Vorlauf). Bereich 0–1, Standard 0.",
           "p151": "Bereich 0–40 °C, Standard 0 °C."
         }
@@ -1950,6 +1954,20 @@
         "config_entry_id": {
           "name": "Wärmepumpe",
           "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        }
+      }
+    },
+    "get_p_parameters": {
+      "name": "P-Parameter abrufen",
+      "description": "Die Installateureinstellungen (P-Parameter) von Aurora I/II je Gruppe, mit dem zuletzt bekannten Wert. Schreibt nichts.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wärmepumpe",
+          "description": "Nur bei mehr als einer Wärmepumpe nötig."
+        },
+        "refresh": {
+          "name": "Neu lesen",
+          "description": "Alle Werte erneut aus der Wärmepumpe lesen. Aus: nur die bereits bekannten Werte."
         }
       }
     },

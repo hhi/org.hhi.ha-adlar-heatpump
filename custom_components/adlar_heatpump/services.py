@@ -12,6 +12,8 @@
   berekenen of maken en de tokens van de kaart als antwoord geven. Ze roepen de run listener van de kaart aan; een
   fout daaruit (zoals een setpoint buiten het bereik) wordt een ServiceValidationError.
 
+``get_p_parameters`` is geen route van de hoofdrepo: de P-waarden van Aurora I/II voor de dashboardkaart.
+
 Een actie met dezelfde naam in meer drivers is één actie. Het schema neemt het ruimste bereik; daarna controleert
 de kaart van de driver van het gekozen apparaat (zoals ``set_target_temperature``: Tuya 5–75 °C, Modbus 15–60 °C).
 De registeracties bestaan voor beide Modbus-drivers; bij Aurora III zonder parameterbanken en DIY-stooklijn, en
@@ -33,6 +35,7 @@ from .flows import args_schema
 from .lib.aurora3.services.register_actions import Aurora3RegisterActions
 from .lib.modbus.services.register_actions import RegisterActionError, RegisterActions
 from .lib.tuya.services.dashboard_device import DashboardError
+from .p_reading import p_parameter_overview, refresh_p_parameters
 
 ATTR_CONFIG_ENTRY_ID = "config_entry_id"
 # Vaste tekst in de beschrijving van een actie die geen vertaling is: Home Assistant leest accolades in een vertaling
@@ -95,6 +98,7 @@ SCHEMAS: dict[str, vol.Schema] = {
     "get_register_changelog": vol.Schema({**ENTRY, vol.Optional("mode", default="poll"): vol.In(["poll", "cache"])}),
     "get_register_cache": vol.Schema(ENTRY),
     "get_modbus_stats": vol.Schema(ENTRY),
+    "get_p_parameters": vol.Schema({**ENTRY, vol.Optional("refresh", default=False): cv.boolean}),
     "set_diy_heating_curve": vol.Schema({
         **ENTRY, vol.Required("slope"): vol.Coerce(float), vol.Required("intercept"): vol.Coerce(float),
     }),
@@ -133,7 +137,8 @@ TUYA_ACTIONS = {*TUYA_READERS, "tuya_send_command", "tuya_get_command"}
 
 READ_ONLY = {*TUYA_READERS, "tuya_get_command",
              "get_registers", "read_register", "get_parameter_ranges", "read_parameter_ranges",
-             "read_parameter_bank_block", "get_register_changelog", "get_register_cache", "get_modbus_stats"}
+             "read_parameter_bank_block", "get_register_changelog", "get_register_cache", "get_modbus_stats",
+             "get_p_parameters"}
 
 
 def _entry(hass: HomeAssistant, call: ServiceCall) -> Any:
@@ -270,6 +275,9 @@ async def _run(hass: HomeAssistant, call: ServiceCall) -> ServiceResponse:
                 return {"registers": actions.get_register_cache()}
             case "get_modbus_stats":
                 return actions.get_modbus_stats()
+            case "get_p_parameters":
+                unread = await refresh_p_parameters(actions, _entry(hass, call).title) if data["refresh"] else []
+                return {"groups": p_parameter_overview(actions, language), "unread": unread}
             case "set_diy_heating_curve":
                 return await actions.set_diy_curve(data["slope"], data["intercept"])
     except RegisterActionError as err:
