@@ -14,6 +14,7 @@ from typing import Any
 
 from ...homey.capabilities_data import CAPABILITIES
 from ...homey.device import HomeyDevice, SettingsError
+from ...homey.own_capabilities import OWN_AURORA2_CAPABILITIES
 from ...lib.modbus.protocol.adlar2_modbus_service import DataSnapshot
 from ...lib.modbus.protocol.adlar_enum_mappers import (
     backwater_mode_to_enum_id,
@@ -24,7 +25,7 @@ from ...lib.modbus.protocol.adlar_enum_mappers import (
     user_mode_to_work_mode_id,
     work_mode_id_to_user_mode,
 )
-from ...lib.modbus.protocol.adlar_modbus_registers import describe_fault
+from ...lib.modbus.protocol.adlar_modbus_registers import P_PARAMETERS, describe_fault
 from ...lib.modbus.protocol.write_origin import with_default_write_origin, with_write_origin
 from ...lib.modbus.constants_data import DEVICE_CONSTANTS
 from ...lib.modbus.services.modbus_connection_service import ModbusConnectionConfig
@@ -70,6 +71,7 @@ class AdlarModbusDevice(HomeyDevice):
     cop_service_class: type = ModbusCOPService
     driver_compose_capabilities: list[str] = DRIVER_COMPOSE_CAPABILITIES
     internal_power_capabilities: list[str] = INTERNAL_POWER_CAPABILITIES
+    own_capabilities: tuple[str, ...] = tuple(OWN_AURORA2_CAPABILITIES)
     connection_keys: tuple[str, ...] = CONNECTION_KEYS
     external_data_ttl_ms: int = EXTERNAL_DATA_TTL_MS
 
@@ -198,7 +200,7 @@ class AdlarModbusDevice(HomeyDevice):
                 self.log(f"Removed capability: {cap}")
 
     async def _ensure_capabilities(self) -> None:
-        for capability in self.driver_compose_capabilities:
+        for capability in (*self.driver_compose_capabilities, *self.own_capabilities):
             if not self.has_capability(capability):
                 await self.add_capability(capability)
                 self.log(f"Migration: added missing capability {capability}")
@@ -278,6 +280,12 @@ class AdlarModbusDevice(HomeyDevice):
                 return
             await self.coordinator.set_hot_water_curve(enum_id_to_hot_water_curve(value))
 
+        async def water_control(value: str) -> None:
+            self.log("Set water control (P116):", value)
+            if not self.coordinator:
+                raise ConnectionError("Not connected")
+            await self.coordinator.write_raw(P_PARAMETERS["P116_tempControlMode"]["address"], int(value, 10), False)
+
         # Schrijfacties vanuit een capability-listener zijn 'capability', tenzij een flow ze startte.
         def register(capability: str, listener: Callable[[Any], Awaitable[None]]) -> None:
             async def run(value: Any) -> None:
@@ -295,6 +303,7 @@ class AdlarModbusDevice(HomeyDevice):
         register("adlar_enum_countdown_set", heating_curve)
         register("adlar_enum_work_mode_modbus", work_mode)
         register("adlar_enum_capacity_set_modbus", hot_water_curve)
+        register("adlar_water_control", water_control)
 
     # ── Dashboardroutes als acties (Homey: _registerDashboardCallbacks) ──────────
 
@@ -376,6 +385,10 @@ class AdlarModbusDevice(HomeyDevice):
             set_("adlar_enum_work_mode_modbus", user_mode_to_work_mode_id(snap.control.userMode))
             set_("adlar_enum_capacity_set_modbus", hot_water_curve_to_enum_id(snap.control.hotWaterCurve))
             set_("adlar_state_backwater_modbus", backwater_mode_to_enum_id(snap.control.backwaterMode))
+
+        # P116 zit in de pollgroep slow; medium toont een waarde die elders in de koppeling geschreven is (zelfde cache)
+        if from_("medium", "slow") and snap.control.tempControlMode is not None:
+            set_("adlar_water_control", str(snap.control.tempControlMode))
 
         # Status
         if from_("superfast", "fast"):

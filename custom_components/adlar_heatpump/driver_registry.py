@@ -25,7 +25,7 @@ from .drivers.intelligent_heatpump_aurora3 import settings_data as aurora3_setti
 from .drivers.intelligent_heatpump_aurora3.device import AdlarAurora3Device
 from .drivers.intelligent_heatpump_modbus.device import DRIVER_COMPOSE_CAPABILITIES, AdlarModbusDevice
 from .homey import capabilities_data as modbus_capabilities
-from .homey.own_capabilities import OWN_CAPABILITIES, OWN_MODBUS_CAPABILITIES
+from .homey.own_capabilities import OWN_AURORA2_CAPABILITIES, OWN_CAPABILITIES, OWN_MODBUS_CAPABILITIES
 from .own_flow_cards import OWN_CONDITIONS, OWN_MODBUS_TRIGGERS
 from .own_settings import OWN_SETTING_DEFAULTS, OWN_SETTINGS_GROUPS
 
@@ -57,7 +57,8 @@ DRIVERS: dict[str, Driver] = {
     DRIVER_MODBUS: Driver(
         key=DRIVER_MODBUS, homey_id="intelligent-heatpump-modbus", model="Aurora I/II via Modbus",
         device_class=AdlarModbusDevice,
-        capabilities={**modbus_capabilities.CAPABILITIES, **OWN_CAPABILITIES, **OWN_MODBUS_CAPABILITIES},
+        capabilities={**modbus_capabilities.CAPABILITIES, **OWN_CAPABILITIES, **OWN_MODBUS_CAPABILITIES,
+                      **OWN_AURORA2_CAPABILITIES},
         initial_capabilities=DRIVER_COMPOSE_CAPABILITIES,
         settings_groups=[*modbus_settings.SETTINGS_GROUPS, *OWN_SETTINGS_GROUPS],
         setting_defaults={**modbus_settings.SETTING_DEFAULTS, **OWN_SETTING_DEFAULTS},

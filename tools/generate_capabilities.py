@@ -223,7 +223,8 @@ def main() -> None:
         "",
     ]))
     own_source = runpy.run_path(str(COMPONENT / "homey" / "own_capabilities.py"))
-    own = {**own_source["OWN_CAPABILITIES"], **own_source["OWN_MODBUS_CAPABILITIES"]}
+    own = {**own_source["OWN_CAPABILITIES"], **own_source["OWN_MODBUS_CAPABILITIES"],
+           **own_source["OWN_AURORA2_CAPABILITIES"]}
     if double := own.keys() & (capabilities.keys() | tuya.keys() | aurora3.keys()):
         raise SystemExit(f"Deze eigen capabilities bestaan nu ook in de app: {sorted(double)}")
     write_translations(capabilities, tuya, aurora3, own)

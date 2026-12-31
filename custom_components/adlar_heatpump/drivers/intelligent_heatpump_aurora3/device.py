@@ -56,6 +56,7 @@ class AdlarAurora3Device(AdlarModbusDevice):
     cop_service_class = ModbusCOPService
     driver_compose_capabilities = [cap for cap, entry in CAPABILITIES.items() if not entry["internalPower"]]
     internal_power_capabilities = [cap for cap, entry in CAPABILITIES.items() if entry["internalPower"]]
+    own_capabilities = ()  # P116 bestaat alleen op Aurora I/II
     connection_keys = CONNECTION_KEYS
     external_data_ttl_ms = EXTERNAL_DATA_TTL_MS
 

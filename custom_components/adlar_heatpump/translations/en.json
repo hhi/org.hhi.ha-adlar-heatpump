@@ -1786,6 +1786,13 @@
           "2": "Level 2"
         }
       },
+      "adlar_water_control": {
+        "name": "Water control",
+        "state": {
+          "inlet": "Inlet (T6, return)",
+          "outlet": "Outlet (T7, supply)"
+        }
+      },
       "adaptive_control_mode": {
         "name": "Control mode",
         "state": {

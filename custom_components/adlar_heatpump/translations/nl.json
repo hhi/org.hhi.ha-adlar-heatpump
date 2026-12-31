@@ -1786,6 +1786,13 @@
           "2": "Niveau 2"
         }
       },
+      "adlar_water_control": {
+        "name": "Waterregeling",
+        "state": {
+          "inlet": "Inlaat (T6, retour)",
+          "outlet": "Uitlaat (T7, aanvoer)"
+        }
+      },
       "adaptive_control_mode": {
         "name": "Regelmodus",
         "state": {
