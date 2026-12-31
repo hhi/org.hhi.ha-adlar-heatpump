@@ -17,7 +17,7 @@ CONFIRM_STEP = "p_confirm"
 # Stap in de opties → de nummers van de P-parameters
 P_GROUPS: dict[str, tuple[int, ...]] = {
     "p_pump": (3, 29, 99, 100, 134, 146, 163, 260, 261),
-    "p_temperature": (23, 24, 25, 26, 48, 116, 151),
+    "p_temperature": (23, 24, 25, 26, 48, 110, 111, 116, 151),
     "p_defrost": (30, 31, 32, 35, 36),
     "p_compressor_fan": (68, 70, 88, 89, 169),
     "p_limits": (5, 21, 22, 105, 106),

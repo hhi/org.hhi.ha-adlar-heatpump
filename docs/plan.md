@@ -361,7 +361,7 @@ Voortgang:
   apparaat-ID, local key, IP-adres en protocolversie, zoals het koppelen in Homey, en zet die bij de eerste start
   in de store. De generatoren schrijven per driver: `tools/generate_settings.py` (Tuya: 19 groepen, 80 instellingen,
   met een eigen groep voor de verbinding), `tools/generate_flow_cards.py` (Tuya: 43 triggers, 29 voorwaarden,
-  16 acties) en `tools/generate_capabilities.py` (10 Tuya-capabilities met een eigen `tuya_`-vertaalsleutel).
+  16 acties) en `tools/generate_capabilities.py` (9 Tuya-capabilities met een eigen `tuya_`-vertaalsleutel).
   Gedeelde acties nemen het ruimste bereik (`set_target_temperature` 5–75 °C) en de kaart van de driver
   controleert (Modbus 15–60 °C). De register-acties werken alleen voor Modbus.
 - De flowkaarten die `app.ts` voor Tuya registreert: `drivers/intelligent_heat_pump/app_cards.py` (patroonkaarten,
@@ -717,7 +717,7 @@ bestanden in `build/hoofdrepo` en vervalt als `HOOFDREPO_VERSIE` op v3.19.0 of n
 
 - COP-optimizer: leert van hele compressorruns, op de ingestelde temperatuur, en beoordeelt de laatste hele run. Hij
   adviseert hooguit één stap lager per run en nooit een hogere temperatuur.
-- "Voordeel per kWh in het goedkoopste blok" vervangt het besparingspotentieel: de gemiddelde prijs van vandaag min die
+- "Prijsvoordeel vandaag" vervangt het besparingspotentieel: de gemiddelde prijs van vandaag min die
   van het goedkoopste blok, in €/kWh. De sensor blijft 0 zolang minder dan driekwart van de uren bekend is.
 - Gebouwmodel: toont de mediaan over 7 dagen; leren en regelen gebruiken de leerder zelf en de voorverwarmtijd het
   gemiddelde van een dag.

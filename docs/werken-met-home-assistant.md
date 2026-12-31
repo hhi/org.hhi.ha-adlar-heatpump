@@ -117,7 +117,7 @@ en [configuratiehandleiding](https://github.com/hhi/org.hhi.adlar-heatpump/blob/
 ### P-waarden (installateur)
 
 Bij Aurora I/II via Modbus staan de belangrijkste installateursinstellingen van de warmtepomp zelf in *Configureren →
-P-waarden (installateur)*: 31 P-parameters in vijf groepen, met de namen en bereiken van het expertdashboard van de
+P-waarden (installateur)*: 33 P-parameters in vijf groepen, met de namen en bereiken van het expertdashboard van de
 Homey-app.
 
 > Een verkeerde waarde kan de warmtepomp slecht laten werken, een beveiliging uitschakelen of schade geven. Wijzig alleen
@@ -134,6 +134,10 @@ Homey-app.
 - Na *Verzend* zie je eerst welke waarden veranderen. Pas als je dat bevestigt, schrijft de integratie, en alleen die
   waarden. Daarna leest ze ze terug; wat de warmtepomp niet bevestigt, blijft op het scherm staan.
 - Alleen beheerders van Home Assistant kunnen de pagina openen.
+- Alle P-waarden bij elkaar, alleen om te bekijken, staan op het tabblad *Diagnose* van de
+  [dashboardkaart](https://github.com/hhi/org.hhi.ha-adlar-heatpump-card). De integratie leest ze bij elke verbinding met
+  de warmtepomp. Wijzig je iets op het bedieningspaneel, dan zie je dat na *Vernieuwen*. In een eigen automatisering
+  of script vraag je ze op met de actie `get_p_parameters`.
 - De waarden staan in de warmtepomp, niet in de integratie. Een back-up van Home Assistant bevat ze dus niet.
 
 Andere registers lees en schrijf je met de acties `read_register` en `write_register`.

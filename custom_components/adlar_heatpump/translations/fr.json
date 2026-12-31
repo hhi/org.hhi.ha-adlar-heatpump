@@ -931,7 +931,7 @@
         },
         "menu_option_descriptions": {
           "p_pump": "P03, P29, P99, P100, P134, P146, P163, P260, P261",
-          "p_temperature": "P23, P24, P25, P26, P48, P116, P151",
+          "p_temperature": "P23, P24, P25, P26, P48, P110, P111, P116, P151",
           "p_defrost": "P30, P31, P32, P35, P36",
           "p_compressor_fan": "P68, P70, P88, P89, P169",
           "p_limits": "P05, P21, P22, P105, P106"
@@ -972,6 +972,8 @@
           "p25": "P25 – Outlet water compensation",
           "p26": "P26 – H&C Hysteresis return differential value",
           "p48": "P48 – Enable DHW tank temp sensor",
+          "p110": "P110 – Heating set temp upper",
+          "p111": "P111 – Heating set temp lowest",
           "p116": "P116 – Temp control mode",
           "p151": "P151 – Return diff - hot water heat source"
         },
@@ -981,6 +983,8 @@
           "p25": "Correction du capteur T7 (départ). Plage -10 à 10 °C, par défaut 0 °C.",
           "p26": "Plage 0–10 °C, par défaut 5 °C.",
           "p48": "0 = désactivé, 1 = activé. Plage 0–1, par défaut 0.",
+          "p110": "Plage 30–80 °C.",
+          "p111": "Plage 15–30 °C.",
           "p116": "0 = sur T6 (retour), 1 = sur T7 (départ). Plage 0–1, par défaut 0.",
           "p151": "Plage 0–40 °C, par défaut 0 °C."
         }
@@ -1283,7 +1287,7 @@
         "name": "Bloc le Moins Cher Commence"
       },
       "adlar_price_savings_potential": {
-        "name": "Avantage par kWh dans le bloc le moins cher"
+        "name": "Avantage tarifaire du jour"
       },
       "adlar_energy_cost_daily": {
         "name": "Coût Énergétique Quotidien"
@@ -1794,10 +1798,7 @@
     },
     "switch": {
       "onoff": {
-        "name": "Allumé"
-      },
-      "tuya_onoff": {
-        "name": "Interrupteur"
+        "name": "Pompe à chaleur marche/arrêt"
       },
       "adlar_dhw_enabled": {
         "name": "Fonction eau chaude"
@@ -1950,6 +1951,20 @@
         "config_entry_id": {
           "name": "Pompe à chaleur",
           "description": "Nécessaire seulement avec plusieurs pompes à chaleur."
+        }
+      }
+    },
+    "get_p_parameters": {
+      "name": "Obtenir les paramètres P",
+      "description": "Les réglages installateur (paramètres P) d'Aurora I/II par groupe, avec la dernière valeur connue. N'écrit rien.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Pompe à chaleur",
+          "description": "Nécessaire seulement avec plusieurs pompes à chaleur."
+        },
+        "refresh": {
+          "name": "Relire",
+          "description": "Relire toutes les valeurs dans la pompe à chaleur. Désactivé : uniquement les valeurs déjà connues."
         }
       }
     },

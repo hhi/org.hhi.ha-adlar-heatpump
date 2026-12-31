@@ -931,7 +931,7 @@
         },
         "menu_option_descriptions": {
           "p_pump": "P03, P29, P99, P100, P134, P146, P163, P260, P261",
-          "p_temperature": "P23, P24, P25, P26, P48, P116, P151",
+          "p_temperature": "P23, P24, P25, P26, P48, P110, P111, P116, P151",
           "p_defrost": "P30, P31, P32, P35, P36",
           "p_compressor_fan": "P68, P70, P88, P89, P169",
           "p_limits": "P05, P21, P22, P105, P106"
@@ -972,6 +972,8 @@
           "p25": "P25 – Outlet water compensation",
           "p26": "P26 – H&C Hysteresis return differential value",
           "p48": "P48 – Enable DHW tank temp sensor",
+          "p110": "P110 – Heating set temp upper",
+          "p111": "P111 – Heating set temp lowest",
           "p116": "P116 – Temp control mode",
           "p151": "P151 – Return diff - hot water heat source"
         },
@@ -981,6 +983,8 @@
           "p25": "Correctie van sensor T7 (aanvoer). Bereik -10 tot 10 °C, standaard 0 °C.",
           "p26": "Bereik 0–10 °C, standaard 5 °C.",
           "p48": "0 = uitgeschakeld, 1 = ingeschakeld. Bereik 0–1, standaard 0.",
+          "p110": "Bereik 30–80 °C.",
+          "p111": "Bereik 15–30 °C.",
           "p116": "0 = op T6 (retour), 1 = op T7 (aanvoer). Bereik 0–1, standaard 0.",
           "p151": "Bereik 0–40 °C, standaard 0 °C."
         }
@@ -1283,7 +1287,7 @@
         "name": "Goedkoopste Blok Begint"
       },
       "adlar_price_savings_potential": {
-        "name": "Voordeel per kWh in het goedkoopste blok"
+        "name": "Prijsvoordeel vandaag"
       },
       "adlar_energy_cost_daily": {
         "name": "Dagelijkse Energiekosten"
@@ -1794,10 +1798,7 @@
     },
     "switch": {
       "onoff": {
-        "name": "Aangezet"
-      },
-      "tuya_onoff": {
-        "name": "Schakelaar"
+        "name": "Warmtepomp aan/uit"
       },
       "adlar_dhw_enabled": {
         "name": "Tapwaterfunctie"
@@ -1950,6 +1951,20 @@
         "config_entry_id": {
           "name": "Warmtepomp",
           "description": "Alleen nodig bij meer dan één warmtepomp."
+        }
+      }
+    },
+    "get_p_parameters": {
+      "name": "P-waarden ophalen",
+      "description": "De installateursinstellingen (P-waarden) van Aurora I/II per groep, met de laatst bekende waarde. Schrijft niets.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Warmtepomp",
+          "description": "Alleen nodig bij meer dan één warmtepomp."
+        },
+        "refresh": {
+          "name": "Opnieuw lezen",
+          "description": "Lees alle waarden opnieuw uit de warmtepomp. Uit: alleen de waarden die al bekend zijn."
         }
       }
     },

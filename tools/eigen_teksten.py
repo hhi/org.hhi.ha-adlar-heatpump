@@ -25,6 +25,8 @@ CAPABILITY_TITLES = {
                                     "Energiepreis (diese Stunde)", "Prix de l'énergie (cette heure)"),
     "adlar_energy_price_next": t("Energy Price (next hour)", "Energieprijs (volgend uur)",
                                  "Energiepreis (nächste Stunde)", "Prix de l'énergie (heure suivante)"),
+    # De hoofdschakelaar; Homey noemt hem "Aangezet" en bij Tuya "Schakelaar"
+    "onoff": t("Heat pump on/off", "Warmtepomp aan/uit", "Wärmepumpe ein/aus", "Pompe à chaleur marche/arrêt"),
 }
 
 # De warmtepomp meldt register 0x0074 (sensoraansluiting T10) ook als er geen sensor in een buffervat zit

@@ -7,9 +7,10 @@ from pathlib import Path
 
 import pytest
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.data_entry_flow import EVENT_DATA_ENTRY_FLOW_PROGRESSED, FlowResultType
+from homeassistant.data_entry_flow import EVENT_DATA_ENTRY_FLOW_PROGRESSED, FlowResultType, InvalidData
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 
-from custom_components.adlar_heatpump import config_flow
+from custom_components.adlar_heatpump import config_flow, p_reading
 from custom_components.adlar_heatpump.config_flow import P_PARAMETERS_BY_STEP
 from custom_components.adlar_heatpump.lib.modbus.protocol import modbus_tcp_service
 from custom_components.adlar_heatpump.lib.modbus.protocol.modbus_tcp_service import ModbusResponseMismatchError
@@ -90,7 +91,7 @@ async def submit(hass: HomeAssistant, result, data: dict):
 
 def test_the_parameters_are_those_of_the_register_map():
     numbers = [number for group in P_GROUPS.values() for number in group]
-    assert len(numbers) == len(set(numbers)) == 31
+    assert len(numbers) == len(set(numbers)) == 33
     assert set(P_HINTS) <= set(numbers)
     for step, group in P_GROUPS.items():
         for number, parameter in zip(group, P_PARAMETERS_BY_STEP[step], strict=True):
@@ -137,7 +138,7 @@ async def test_progress_reports_register_counts_without_restarting_reads(hass, e
         progressed.append(event.data["flow_id"])
 
     hass.bus.async_listen(EVENT_DATA_ENTRY_FLOW_PROGRESSED, record_progress)
-    original = config_flow._read_p_parameter
+    original = p_reading.read_p_parameter
 
     async def hold_read(actions, parameter):
         queried.append(parameter.label)
@@ -146,7 +147,7 @@ async def test_progress_reports_register_counts_without_restarting_reads(hass, e
             await held[parameter.label].wait()
         return await original(actions, parameter)
 
-    monkeypatch.setattr(config_flow, "_read_p_parameter", hold_read)
+    monkeypatch.setattr(p_reading, "read_p_parameter", hold_read)
     result = await start_step(hass, entry, "p_defrost")
     assert result["type"] is FlowResultType.SHOW_PROGRESS
     assert result["step_id"] == "p_read"
@@ -187,7 +188,7 @@ async def test_closing_progress_cancels_the_read_task(hass, entry, writes, monke
         finally:
             cancelled.set()
 
-    monkeypatch.setattr(config_flow, "_read_p_parameter", hold_read)
+    monkeypatch.setattr(p_reading, "read_p_parameter", hold_read)
     result = await start_step(hass, entry, "p_defrost")
     try:
         await asyncio.wait_for(started.wait(), 5)
@@ -296,7 +297,7 @@ def failing(monkeypatch):
     """Laat leespogingen mislukken: {P-nummer: fouten voor de eerste pogingen}. Geeft ook de pogingen terug."""
     failures: dict[str, list[Exception]] = {}
     attempts: list[str] = []
-    original = config_flow._read_p_parameter
+    original = p_reading.read_p_parameter
 
     async def read(actions, parameter):
         attempts.append(parameter.label)
@@ -305,7 +306,7 @@ def failing(monkeypatch):
             raise RegisterActionError(500, str(cause)) from cause
         return await original(actions, parameter)
 
-    monkeypatch.setattr(config_flow, "_read_p_parameter", read)
+    monkeypatch.setattr(p_reading, "read_p_parameter", read)
     return failures, attempts
 
 
@@ -430,3 +431,92 @@ async def test_other_drivers_do_not_have_the_page(hass, adlar3: FakeAdlar3, fake
         result = await hass.config_entries.options.async_init(config_entry.entry_id)
         assert "p_parameters" not in result["menu_options"]
         assert "compressor_counters" in result["menu_options"]
+
+
+async def test_heating_limits_are_written_within_their_own_range(hass, entry, adlar, writes):
+    p110, p111 = P_START + 110, P_START + 111
+    adlar.set(p110, 50)
+    adlar.set(p111, 15)
+    result = await open_step(hass, entry, "p_temperature")
+    assert {field: shown(result)[field] for field in ("p110", "p111")} == {"p110": 50, "p111": 15}
+
+    values = shown(result)
+    for outside in ({"p110": 81}, {"p110": 29}, {"p111": 31}, {"p111": 14}):
+        with pytest.raises(InvalidData):
+            await submit(hass, result, {**values, **outside})
+    result = await submit(hass, result, {**values, "p110": 55, "p111": 18})
+    assert result["step_id"] == "p_confirm"
+    assert writes == []
+    result = await submit(hass, result, {"confirm": True})
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert writes == [(p110, 55), (p111, 18)]
+
+
+async def overview(hass: HomeAssistant, entry, **data) -> dict:
+    return await hass.services.async_call(
+        "adlar_heatpump", "get_p_parameters", {"config_entry_id": entry.entry_id, **data},
+        blocking=True, return_response=True)
+
+
+def by_label(result: dict) -> dict:
+    return {parameter["label"]: parameter for group in result["groups"] for parameter in group["parameters"]}
+
+
+async def test_overview_gives_every_value_in_groups_without_reading(hass, entry, adlar, writes, monkeypatch):
+    p32, p110 = P_START + 32, P_START + 110
+    await overview(hass, entry, refresh=True)
+
+    async def no_read(actions, parameter):
+        raise AssertionError("het overzicht mag de warmtepomp niet bevragen")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(p_reading, "read_p_parameter", no_read)
+        adlar.set(p110, 57)
+        hass.config.language = "nl"
+        result = await overview(hass, entry)
+    assert result["unread"] == []
+    assert [group["id"] for group in result["groups"]] == list(P_GROUPS)
+    assert result["groups"][1]["title"] == "Watertemperatuur"
+    values = by_label(result)
+    assert len(values) == 33
+    assert {values[f"P{number}"]["value"] for number in DEFROST} == {0, 45, -5, 10, 12}
+    assert values["P32"]["value"] == -5  # negatief, zoals in de opties
+    assert adlar.get(p32) == 0x10000 - 5
+    assert values["P110"]["value"] != 57
+    assert (values["P110"]["unit"], values["P110"]["min"], values["P110"]["max"]) == ("°C", 30, 80)
+    assert values["P30"]["meaning"].startswith("0 = slim")
+
+    assert by_label(await overview(hass, entry, refresh=True))["P110"]["value"] == 57
+    assert writes == []
+
+
+async def test_overview_names_what_a_refresh_could_not_read(hass, entry, adlar, monkeypatch):
+    del adlar.device.registers[P35]
+    result = await overview(hass, entry, refresh=True)
+    assert result["unread"] == ["P35"]
+    assert by_label(result)["P36"]["value"] == 12
+
+    asked: list[str] = []
+
+    async def silent(actions, parameter):
+        asked.append(parameter.label)
+        raise RegisterActionError(500, "timeout") from TimeoutError("timeout")
+
+    monkeypatch.setattr(p_reading, "read_p_parameter", silent)
+    result = await overview(hass, entry, refresh=True)
+    assert asked == ["P03", "P03", "P29", "P29"]  # na twee registers zonder antwoord stopt het lezen
+    assert len(result["unread"]) == 33
+    assert by_label(result)["P36"]["value"] == 12  # de laatst bekende waarde blijft staan
+
+    async def gone(actions, parameter):
+        raise RegisterActionError(503, "Niet verbonden") from ConnectionError("Niet verbonden")
+
+    monkeypatch.setattr(p_reading, "read_p_parameter", gone)
+    with pytest.raises(HomeAssistantError, match="Niet verbonden"):
+        await overview(hass, entry, refresh=True)
+
+
+async def test_overview_exists_only_for_aurora2(hass, adlar3):
+    config_entry = await test_aurora3_integration.setup_aurora3(hass, adlar3)
+    with pytest.raises(ServiceValidationError, match="bestaat niet bij Aurora III"):
+        await overview(hass, config_entry)
