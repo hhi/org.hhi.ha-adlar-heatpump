@@ -2,7 +2,9 @@
 
 - `OWN_CAPABILITIES`: elke driver krijgt ze (compressor_tracker.py en water_heat.py in lib/shared/services);
 - `OWN_MODBUS_CAPABILITIES`: alleen Aurora I/II via Modbus en Aurora III (oil_return_tracker.py), want Tuya geeft de
-  olieretour niet door.
+  olieretour niet door;
+- `OWN_AURORA2_CAPABILITIES`: alleen Aurora I/II via Modbus. P116 (register 0x0174) bepaalt op welke watertemperatuur de
+  warmtepomp regelt. De id's zijn de registerwaarden.
 
 Zelfde velden als de gegenereerde capabilities_data.py, plus `deviceClass` en `stateClass` van Home Assistant.
 tools/generate_capabilities.py leest dit bestand voor de vertalingen; houd het daarom zonder imports uit de koppeling.
@@ -55,5 +57,23 @@ OWN_MODBUS_CAPABILITIES: dict[str, dict[str, Any]] = {
         "title": {"en": "Oil return", "nl": "Olieretour", "de": "Ölrückführung", "fr": "Retour d’huile"},
         "units": None, "decimals": None, "min": None, "max": None, "step": None, "setable": False,
         "internalPower": False, "dynamic": True, "translationKey": "adlar_state_oil_return",
+    },
+}
+
+OWN_AURORA2_CAPABILITIES: dict[str, dict[str, Any]] = {
+    "adlar_water_control": {
+        "id": "adlar_water_control", "type": "enum",
+        "title": {"en": "Water control", "nl": "Waterregeling", "de": "Wasserregelung", "fr": "Régulation de l’eau"},
+        "units": None, "decimals": None, "min": None, "max": None, "step": None, "setable": True,
+        "internalPower": False, "dynamic": True,
+        "values": [
+            {"id": "0", "option": "inlet", "title": {
+                "en": "Inlet (T6, return)", "nl": "Inlaat (T6, retour)", "de": "Einlass (T6, Rücklauf)",
+                "fr": "Entrée (T6, retour)"}},
+            {"id": "1", "option": "outlet", "title": {
+                "en": "Outlet (T7, supply)", "nl": "Uitlaat (T7, aanvoer)", "de": "Auslass (T7, Vorlauf)",
+                "fr": "Sortie (T7, départ)"}},
+        ],
+        "translationKey": "adlar_water_control",
     },
 }

@@ -54,6 +54,22 @@ Welke capabilities er per driver zijn, staat in de
 en de [instellingencatalogus](https://github.com/hhi/org.hhi.adlar-heatpump/blob/main/docs/setup/guide/SETTINGS_CATALOG.nl.md)
 van de Homey-app.
 
+### Waterregeling: inlaat of uitlaat
+
+Bij Aurora I/II via Modbus kies je met *Waterregeling* op welke watertemperatuur de warmtepomp regelt. Dat is
+installateursinstelling P116.
+
+| Keuze | De doeltemperatuur geldt voor |
+| --- | --- |
+| Inlaat (T6, retour) | het water dat uit de woning terugkomt |
+| Uitlaat (T7, aanvoer) | het water dat naar de woning gaat |
+
+De doeltemperatuur schuift niet mee als je omschakelt. Met een doel van 45 °C op de inlaat en 5 °C verschil tussen
+aanvoer en retour is de aanvoer ongeveer 50 °C; na omschakelen naar uitlaat wordt dat 45 °C. Pas het doel dus zo nodig
+zelf aan, ook in een automatisering (`select.select_option` met `inlet` of `outlet`).
+
+Een wijziging op het bedieningspaneel zie je binnen ongeveer vijf minuten.
+
 ### Compressor en warmte
 
 Deze sensoren heeft de Homey-app niet. De warmtepomp houdt de tellers zelf niet bij; de integratie telt vanaf de eerste

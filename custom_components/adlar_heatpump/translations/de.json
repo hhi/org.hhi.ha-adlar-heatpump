@@ -1786,6 +1786,13 @@
           "2": "Stufe 2"
         }
       },
+      "adlar_water_control": {
+        "name": "Wasserregelung",
+        "state": {
+          "inlet": "Einlass (T6, Rücklauf)",
+          "outlet": "Auslass (T7, Vorlauf)"
+        }
+      },
       "adaptive_control_mode": {
         "name": "Regelmodus",
         "state": {

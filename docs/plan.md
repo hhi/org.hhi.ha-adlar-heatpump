@@ -734,3 +734,9 @@ bestanden in `build/hoofdrepo` en vervalt als `HOOFDREPO_VERSIE` op v3.19.0 of n
 - pymodbus logt bij elk gemist antwoord een fout met de laatste berichten van alle Modbus-verbindingen in Home
   Assistant. Voor eigen verzoeken vervalt die regel, behalve met debug aan. Regels van andere integraties blijven.
 - Na 10 gemiste antwoorden in een kwartier volgt één waarschuwing met de registers die zonder antwoord bleven.
+
+## Waterregeling (2026-12-31)
+
+De keuzelijst *Waterregeling* (`adlar_water_control`, alleen Aurora I/II via Modbus) leest en schrijft P116. Ze staat in
+`OWN_AURORA2_CAPABILITIES`, want de hoofdrepo heeft deze capability niet. Het uitlopen van de adaptieve regeling rekent nog
+altijd met de aanvoer, ook bij regeling op de inlaat; dat is een besluit voor alle platformen samen.
