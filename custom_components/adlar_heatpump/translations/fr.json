@@ -1283,7 +1283,7 @@
         "name": "Bloc le Moins Cher Commence"
       },
       "adlar_price_savings_potential": {
-        "name": "Avantage par kWh dans le bloc le moins cher"
+        "name": "Avantage tarifaire du jour"
       },
       "adlar_energy_cost_daily": {
         "name": "Coût Énergétique Quotidien"

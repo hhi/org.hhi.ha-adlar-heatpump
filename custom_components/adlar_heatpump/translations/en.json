@@ -1283,7 +1283,7 @@
         "name": "Cheapest Block Starts"
       },
       "adlar_price_savings_potential": {
-        "name": "Advantage per kWh in the Cheapest Block"
+        "name": "Price Advantage Today"
       },
       "adlar_energy_cost_daily": {
         "name": "Daily Energy Cost"
