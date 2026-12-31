@@ -1798,10 +1798,7 @@
     },
     "switch": {
       "onoff": {
-        "name": "Aangezet"
-      },
-      "tuya_onoff": {
-        "name": "Schakelaar"
+        "name": "Warmtepomp aan/uit"
       },
       "adlar_dhw_enabled": {
         "name": "Tapwaterfunctie"

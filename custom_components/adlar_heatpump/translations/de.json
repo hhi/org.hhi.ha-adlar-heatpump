@@ -1798,10 +1798,7 @@
     },
     "switch": {
       "onoff": {
-        "name": "Eingeschaltet"
-      },
-      "tuya_onoff": {
-        "name": "Schalter"
+        "name": "Wärmepumpe ein/aus"
       },
       "adlar_dhw_enabled": {
         "name": "Warmwasserfunktion"

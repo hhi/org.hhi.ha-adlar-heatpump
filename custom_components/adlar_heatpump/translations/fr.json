@@ -1798,10 +1798,7 @@
     },
     "switch": {
       "onoff": {
-        "name": "Allumé"
-      },
-      "tuya_onoff": {
-        "name": "Interrupteur"
+        "name": "Pompe à chaleur marche/arrêt"
       },
       "adlar_dhw_enabled": {
         "name": "Fonction eau chaude"

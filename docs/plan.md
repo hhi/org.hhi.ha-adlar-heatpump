@@ -361,7 +361,7 @@ Voortgang:
   apparaat-ID, local key, IP-adres en protocolversie, zoals het koppelen in Homey, en zet die bij de eerste start
   in de store. De generatoren schrijven per driver: `tools/generate_settings.py` (Tuya: 19 groepen, 80 instellingen,
   met een eigen groep voor de verbinding), `tools/generate_flow_cards.py` (Tuya: 43 triggers, 29 voorwaarden,
-  16 acties) en `tools/generate_capabilities.py` (10 Tuya-capabilities met een eigen `tuya_`-vertaalsleutel).
+  16 acties) en `tools/generate_capabilities.py` (9 Tuya-capabilities met een eigen `tuya_`-vertaalsleutel).
   Gedeelde acties nemen het ruimste bereik (`set_target_temperature` 5–75 °C) en de kaart van de driver
   controleert (Modbus 15–60 °C). De register-acties werken alleen voor Modbus.
 - De flowkaarten die `app.ts` voor Tuya registreert: `drivers/intelligent_heat_pump/app_cards.py` (patroonkaarten,

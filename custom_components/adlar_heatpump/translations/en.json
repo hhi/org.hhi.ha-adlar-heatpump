@@ -1798,10 +1798,7 @@
     },
     "switch": {
       "onoff": {
-        "name": "Turned on"
-      },
-      "tuya_onoff": {
-        "name": "Switch"
+        "name": "Heat pump on/off"
       },
       "adlar_dhw_enabled": {
         "name": "Hot water function"
