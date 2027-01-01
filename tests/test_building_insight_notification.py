@@ -56,8 +56,7 @@ async def test_the_notification_shows_every_text_once(hass: HomeAssistant, adlar
              if n["title"].startswith("Gebouwinzicht")}
     assert shown == {
         "Gebouwinzicht: insulation_performance": "✅ Goed geïsoleerd Je hoeft niets te doen.",
-        "Gebouwinzicht: pre_heating": "Zeer langzaam (~24 uur voor 2°C) Begin ongeveer 24 uur van tevoren met "
-                                      "verwarmen voor 2 °C warmer.",
+        "Gebouwinzicht: pre_heating": "Zeer langzaam (~24 uur voor 2°C) Begin zo lang van tevoren met verwarmen.",
         "Gebouwinzicht: thermal_storage": "🟡 Kleine buffer • Weinig verlies Warmte vooraf opslaan levert weinig op.",
     }
     assert await hass.config_entries.async_unload(entry.entry_id)

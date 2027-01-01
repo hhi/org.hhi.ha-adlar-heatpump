@@ -17,9 +17,7 @@ from typing import Any
 
 from ..constants_data import DEVICE_CONSTANTS
 from ...shared import node_compat
-from ...shared.adaptive.building_insight_texts import (
-    get_building_insight_texts, pre_heat_now_text, start_pre_heating_advice,
-)
+from ...shared.adaptive.building_insight_texts import get_building_insight_texts, pre_heat_now_text
 from ...shared.adaptive.building_model_blocking import should_show_blocked
 from ...shared.adaptive.building_model_learner import BUILDING_PROFILES
 from ...shared.js_compat import js_json_stringify, js_round, js_str, js_to_fixed_str
@@ -247,7 +245,7 @@ class BuildingInsightsService:
         texts = self._texts()
         hours_2 = category["hoursFor2DegC"]
         insight = texts["pre_heat"].get(category["category"]) or texts["pre_heat_other"].format(hours=hours_2)
-        recommendation = start_pre_heating_advice(texts, hours_2)
+        recommendation = texts["advice"]["start_pre_heating"]
 
         # G14: de tijd voor 2 °C bij het huidige weer en het gemeten verwarmingsvermogen. Alleen zolang die niet te
         # berekenen is, blijft de tabel naar gebouwtype staan
@@ -259,7 +257,6 @@ class BuildingInsightsService:
             if hours_now < 48:
                 hours = max(1, js_round(hours_now))
                 insight = pre_heat_now_text(texts, outdoor, hours)
-                recommendation = start_pre_heating_advice(texts, hours, full_power=True)
             else:
                 # Niet binnen 48 uur bij dit weer: een aantal uren zou een valse belofte zijn
                 insight = texts["pre_heat_now_long"].format(outdoor=outdoor)

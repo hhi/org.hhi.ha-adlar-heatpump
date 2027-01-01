@@ -13,6 +13,7 @@ Daarna tests van de twee reparaties uit Homey 3.16.2 en van inzicht en aanbeveli
 from __future__ import annotations
 
 import asyncio
+import re
 from types import SimpleNamespace
 from typing import Any
 
@@ -27,7 +28,7 @@ from custom_components.adlar_heatpump.lib.shared.adaptive.building_model_blockin
 )
 from custom_components.adlar_heatpump.lib.shared.adaptive.building_insight_texts import (
     get_building_insight_texts,
-    start_pre_heating_advice,
+    pre_heat_now_text,
 )
 from custom_components.adlar_heatpump.lib.shared.utils.preheat_calculator import estimate_pre_heat_duration
 from tests.adaptive_helpers import TestDevice, building_device, make_building_model
@@ -395,15 +396,15 @@ OUTCOMES = {
     "isolatie gewoon": ("insulation", {"C": 20, "UA": 0.3}, {}, "✅ Binnen verwachting", "Je hoeft niets te doen."),
     "voorverwarmen, klassen": (
         "pre_heating", {"C": 15, "UA": 0.3}, {"conditions": None},
-        "Zeer langzaam (~24 uur voor 2°C)", "Begin ongeveer 24 uur van tevoren met verwarmen voor 2 °C warmer."),
+        "Zeer langzaam (~24 uur voor 2°C)", "Begin zo lang van tevoren met verwarmen."),
     "voorverwarmen, dit weer": (
         "pre_heating", {"C": 15, "UA": 0.3}, {"conditions": WEATHER},
         "Ongeveer 7 uur voor 2°C, bij 10°C buiten en vol vermogen",
-        "Begin ongeveer 7 uur van tevoren met verwarmen op vol vermogen voor 2 °C warmer."),
+        "Begin zo lang van tevoren met verwarmen."),
     "voorverwarmen, niet binnen 48 uur": (
         "pre_heating", {"C": 15, "UA": 0.3}, {"conditions": {**WEATHER, "outdoorTemp": -10, "maxHeatingPowerKw": 3}},
         "2 dagen of langer voor 2°C, bij -10°C buiten en vol vermogen",
-        "Begin ruim op tijd met verwarmen: 2 °C warmer duurt bij dit weer 2 dagen of langer."),
+        "Begin ruim op tijd met verwarmen."),
     "opslag klein en lek": ("thermal_storage", {"C": 5, "UA": 0.8}, {},
                             "🔴 Kleine buffer • Veel verlies", "Warmte vooraf opslaan heeft weinig zin."),
     "opslag klein": ("thermal_storage", {"C": 9, "UA": 0.1}, {},
@@ -433,6 +434,8 @@ async def test_the_flow_gets_two_different_texts_in_every_language(name: str):
         insight, recommendation = fired["tokens"]["insight"], fired["tokens"]["recommendation"]
         assert insight and recommendation and "{" not in insight + recommendation
         assert insight not in recommendation and recommendation not in insight
+        if category == "pre_heating":
+            assert not re.search(r"\d", recommendation), "de duur staat al in het inzicht"
         if lang == "nl":
             assert (insight, recommendation) == (dutch_insight, dutch_recommendation)
         insights.add(insight)
@@ -453,6 +456,6 @@ def test_profile_insights_have_their_own_recommendation():
 
 
 def test_one_hour_is_singular():
-    for lang, words in (("en", " 1 hour ahead"), ("de", " 1 Stunde vorher"), ("fr", " 1 heure à")):
-        assert words in start_pre_heating_advice(get_building_insight_texts(lang), 1)
+    assert pre_heat_now_text(get_building_insight_texts("en"), 4, 1).startswith("About 1 hour for 2°C")
+    assert pre_heat_now_text(get_building_insight_texts("en"), 4, 2).startswith("About 2 hours for 2°C")
     assert get_building_insight_texts("sv") is get_building_insight_texts("en")
