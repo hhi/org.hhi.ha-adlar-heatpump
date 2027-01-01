@@ -112,5 +112,4 @@ async def test_a_defrost_is_learned_at_a_measured_outdoor_temperature_only(coord
     external["value"] = 2.5
     await defrost(None)
     assert learned == [0, -4, 2.5]
-    if coordinator_class is ServiceCoordinator:
-        assert coordinator._record_defrost24h.call_count == 5  # de teller telt elke ontdooiing
+    assert coordinator._record_defrost24h.call_count == 5  # de teller telt elke ontdooiing

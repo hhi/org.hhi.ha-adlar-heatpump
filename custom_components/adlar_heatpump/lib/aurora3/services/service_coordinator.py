@@ -6,7 +6,7 @@ hoofdrepo (tests/test_aurora3_shared_sources.py):
   - Adaptieve regeling: altijd het verwarmingssetpoint 4-2107; de stooklijn van de warmtepomp is de uitkomst van de
     klimaatcurve (Reg 67); ontdooien en tapwater pauzeren de integrator. Geen DIY-stooklijn.
   - Een 'medium'-momentopname (instellingen, storingen, effectieve modus) werkt capabilities, triggers en dashboard
-    bij, maar telt niet als geslaagde snelle poll; geen 24-uurs ontdooitellers.
+    bij, maar telt niet als geslaagde snelle poll.
   - De zichtbare verbindingsstatus begint als verbroken en wordt alleen bij een wijziging opnieuw gezet.
   - Bediening met `set_feature`, FC04 met `read_input_register`; geen stooklijnen, gebruikersmodus en parameterbanken
     (de verbindingsservice van Aurora III geeft daarvoor een fout).
@@ -129,9 +129,6 @@ class ServiceCoordinator(_ModbusServiceCoordinator):
         self.device.on("capability:health-degraded", update_flow_cards)
         self.device.on("capability:health-recovered", update_flow_cards)
 
-    async def _start_defrost24h(self) -> None:
-        """Aurora III heeft geen 24-uurs ontdooitellers."""
-
     # ── Adaptieve regeling ─────────────────────────────────────────────────────
 
     def _resolve_adaptive_setpoint(self) -> dict:
@@ -236,6 +233,7 @@ class ServiceCoordinator(_ModbusServiceCoordinator):
             outdoor_temp = ambient.value if ambient is not None and ambient.value is not None \
                 else self.device.get_outdoor_temperature_with_fallback()
             self._defrost_started_at = None
+            self._record_defrost24h(duration_sec)
             if outdoor_temp is not None:  # zonder buitentemperatuur valt er niets van deze ontdooiing te leren
                 node_compat.spawn(self.adaptive_control.on_defrost_complete(outdoor_temp, duration_sec),
                                   lambda err: self.logger("ServiceCoordinator: onDefrostComplete failed", err))

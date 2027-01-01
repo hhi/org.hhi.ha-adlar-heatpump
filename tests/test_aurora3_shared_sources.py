@@ -55,7 +55,7 @@ KNOWN = {
         "kopie: _aurora3-kaarten, eigen acties en voorwaarden, strikte drempel, geen schrijfherkomst"),
     "services/service-coordinator.ts": (
         "modbus/services/service-coordinator.ts", ("b66e643bb53f33cc", "711756576b4823ad"),
-        "services van Aurora III, medium-momentopname, setpoint 4-2107, Reg 67, geen DIY en ontdooitellers"),
+        "services van Aurora III, medium-momentopname, setpoint 4-2107, Reg 67, geen DIY"),
 }
 
 pytestmark = pytest.mark.skipif(not LIB.is_dir(), reason="build/hoofdrepo ontbreekt (sh tools/hoofdrepo.sh)")

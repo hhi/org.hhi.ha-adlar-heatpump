@@ -698,6 +698,7 @@ bestanden in `build/hoofdrepo` en vervalt als `HOOFDREPO_VERSIE` op v3.19.0 of n
 `HOOFDREPO_VERSIE` op een versie staat die haar bevat.
 
 - `insight` en `recommendation` hebben elk een eigen tekst (`lib/shared/adaptive/building_insight_texts.py`).
+- De aanbeveling bij voorverwarmen herhaalt het aantal uren niet; dat staat al in `insight` (2027-01-01).
 - Duurt 2 °C opwarmen bij het huidige weer langer dan 48 uur, dan staat dat ook in `insight`.
 
 ## SCOP per uur en de warmteteller van Tuya (2026-12-29)
