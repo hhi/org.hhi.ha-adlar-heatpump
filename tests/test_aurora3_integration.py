@@ -19,7 +19,10 @@ from custom_components.adlar_heatpump.drivers.intelligent_heatpump_aurora3.devic
 from custom_components.adlar_heatpump.drivers.intelligent_heatpump_aurora3.settings_data import CONFIG_ENTITIES
 from custom_components.adlar_heatpump.homey.own_capabilities import OWN_CAPABILITIES, OWN_MODBUS_CAPABILITIES
 from custom_components.adlar_heatpump.lib.aurora3.protocol.adlar3_modbus_registers import SENSOR_REGISTERS
+from custom_components.adlar_heatpump.lib.aurora3.services import service_coordinator as aurora3_coordinator
 from custom_components.adlar_heatpump.lib.modbus.services import modbus_connection_service
+from custom_components.adlar_heatpump.lib.modbus.services import service_coordinator as modbus_coordinator
+from custom_components.adlar_heatpump.lib.shared import defrost_24h_counter, node_compat
 
 from .fake_adlar3 import FakeAdlar3, sim3_input_registers
 from .test_integration import make_entry, start_pairing, wait_for
@@ -113,6 +116,39 @@ async def test_entities_follow_the_aurora3(hass: HomeAssistant, adlar3: FakeAdla
 
     adlar3.set_input(OUTLET_TA, 372)
     await wait_for(hass, "sensor.adlar_heatpump_aurora3_measure_temperature_outlet", "37.2", timeout=12)
+    assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_a_defrost_is_counted_and_kept_over_a_reload(hass: HomeAssistant, adlar3: FakeAdlar3, monkeypatch):
+    """Melding 39: de ontdooitellers bleven op de Aurora III onbekend."""
+    shift = {"ms": 0}
+    for module in (aurora3_coordinator, modbus_coordinator, defrost_24h_counter):
+        monkeypatch.setattr(module, "now_ms", lambda: node_compat.now_ms() + shift["ms"])
+    active, count, minutes = ("binary_sensor.adlar_heatpump_aurora3_adlar_defrosting",
+                              "sensor.adlar_heatpump_aurora3_adlar_defrost_count_24h",
+                              "sensor.adlar_heatpump_aurora3_adlar_defrost_minutes_24h")
+
+    async def defrosting(on: bool) -> None:
+        adlar3.set_input(38, adlar3.input(38) | 2 if on else adlar3.input(38) & ~2)
+        await wait_for(hass, active, "on" if on else "off", timeout=12)
+
+    async def shows(cycles: int, total: float) -> None:
+        await wait_for(hass, count, str(cycles))
+        assert float(hass.states.get(minutes).state) == pytest.approx(total, abs=0.2)
+
+    adlar3.set_input(38, adlar3.input(38) & ~2)
+    entry = await setup_aurora3(hass, adlar3)
+    await shows(0, 0)  # niet onbekend, ook vóór de eerste ontdooiing
+    await defrosting(True)
+    shift["ms"] += 6 * 60_000
+    await defrosting(False)
+    await shows(1, 6)
+
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await shows(1, 6)
+    shift["ms"] += 24 * 3_600_000
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await shows(0, 0)
     assert await hass.config_entries.async_unload(entry.entry_id)
 
 
