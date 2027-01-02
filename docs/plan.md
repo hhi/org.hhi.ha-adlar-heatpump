@@ -313,8 +313,10 @@ Voortgang:
   zwijgende warmtepomp en een verkeerde sleutel. Protocol 3.4 en 3.5 (sessiesleutel) zitten nog niet in het
   nep-apparaat.
 - Verbindingsservice: `lib/tuya/services/tuya_connection_service.py`, met `lib/shared/error_types.py`. Het gedrag van de
-  hoofdrepo (lagen 0–3, opnieuw verbinden met oplopende wachttijd en stroomonderbreker, wekpoging, publieke status,
-  meldingen, dagteller, telemetrie); de omwegen om tuyapi heen vervallen (besluit G). `connection_status` staat nu
+  hoofdrepo (lagen 0–3, opnieuw verbinden met oplopende wachttijd en stroomonderbreker, publieke status,
+  meldingen, dagteller, telemetrie); de omwegen om tuyapi heen vervallen (besluit G). De bewaking en het opnieuw
+  verbinden schrijven niet naar de warmtepomp, en ze lopen ook door als de eerste verbinding na het starten mislukt
+  (2027-01-02). `connection_status` staat nu
   in de gegenereerde teksten. `tests/test_tuya_connection_service.py`: de gedragsdelen van de zombietest van de
   hoofdrepo, en eigen tests tegen de nep-warmtepomp (verbinden, schrijven, verbroken verbinding en herstel met één
   verbinding tegelijk, zwijgende warmtepomp via laag 0, opnieuw verbinden, nieuwe inloggegevens, verkeerde sleutel,

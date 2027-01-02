@@ -7,13 +7,18 @@ TuyaLink (lib/tuya/tuya_link.py): één thread met tinytuya. Wat vervalt:
 - het aanvraagslot `queryInProgress`: de thread voert aanvragen altijd na elkaar uit;
 - het hergebruik van een tuyapi-instantie: elke poging krijgt een nieuwe TuyaLink, dus
   `instancesReusedOnReconnect` in de telemetrie blijft 0;
-- `find()`: met een bekend IP-adres deed tuyapi daar niets mee.
+- `find()`: met een bekend IP-adres deed tuyapi daar niets mee;
+- de wekpoging na herhaald mislukken en bij lange uitval: die verbindt met het bekende adres en vraagt alle waarden op,
+  en dat doet hier elke poging al.
 
 Wat blijft, zoals de hoofdrepo: laag 0 (geen antwoord op de heartbeat binnen 35 s; de heartbeat stuurt de thread
-nu zelf), laag 1 en 2 (elke 5 minuten DPS opvragen en anders DPS 1 met de huidige waarde schrijven; geen antwoord =
-zombie), laag 3 (15 minuten geen gegevens), het opnieuw verbinden met oplopende wachttijd en stroomonderbreker, de
-wekpoging na herhaald mislukken, de DPS-verversing elke 15 minuten, de publieke verbindingsstatus pas bij aanhoudende
-uitval, de meldingen, de dagteller van verbroken verbindingen en de telemetrie.
+nu zelf), laag 1 en 2 (elke 5 minuten DPS opvragen, zonder gegevens nog een keer; weer niets = zombie), laag 3
+(15 minuten geen gegevens), het opnieuw verbinden met oplopende wachttijd en stroomonderbreker, de DPS-verversing elke
+15 minuten, de publieke verbindingsstatus pas bij aanhoudende uitval, de meldingen, de dagteller van verbroken
+verbindingen en de telemetrie.
+
+De bewaking schrijft nooit naar de warmtepomp (3.20.0): de aan/uit-stand die de app onthoudt, kan tijdens een uitval op
+het bedieningspaneel gewijzigd zijn.
 
 Gebeurtenissen van de TuyaLink tellen alleen zolang die de huidige is (zoals `removeAllListeners` in de hoofdrepo).
 Een verbroken verbinding meldt de TuyaLink als één gebeurtenis; die volgt de `disconnected`-afhandeling van de
@@ -122,7 +127,6 @@ class TuyaConnectionService:
         self.circuit_breaker_reset_time = 5 * 60 * 1000
         self.max_backoff_seconds = 300
         self.connection_attempts = 0
-        self.passive_reconnection_attempts = 0
 
         self.outage_start_time = 0
         self.total_outage_duration = 0
@@ -193,6 +197,15 @@ class TuyaConnectionService:
         await self._run_connection_operation(lambda: self._initialize_connection(config))
 
     async def _initialize_connection(self, config: dict[str, Any]) -> None:
+        try:
+            await self._connect_at_start(config)
+        except Exception:
+            # Na een stroomstoring is de app vaak eerder klaar dan de warmtepomp: blijven proberen
+            if not self.public_status_destroyed:
+                self._start_monitoring()
+            raise
+
+    async def _connect_at_start(self, config: dict[str, Any]) -> None:
         self.logger("TuyaConnectionService: Initializing Tuya device connection")
         self.device_config = config
 
@@ -222,9 +235,7 @@ class TuyaConnectionService:
         # Opstartpauze: de vorige instantie moet haar verbinding kunnen loslaten (de warmtepomp neemt er maar één)
         await self._wait_for_connection(self.STARTUP_DELAY_MS)
         await self._establish_connection()
-        self._start_reconnect_interval()
-        self._start_heartbeat()
-        self._start_periodic_dps_refresh()
+        self._start_monitoring()
         self.logger("TuyaConnectionService: Initialization completed successfully")
 
     def reinitialize(self, config: dict[str, Any]) -> asyncio.Future:
@@ -266,13 +277,11 @@ class TuyaConnectionService:
             if config:
                 self.device_config = config
             await self._establish_connection()
-            self._start_reconnect_interval()
-            self._start_heartbeat()
-            self._start_periodic_dps_refresh()
+            self._start_monitoring()
             await self._notify_recovery_and_complete_outage()
         except Exception:
             if not self.public_status_destroyed:
-                self._start_reconnect_interval()
+                self._start_monitoring()
             raise
 
     async def connect_tuya(self) -> None:
@@ -373,32 +382,10 @@ class TuyaConnectionService:
             self.tuya = self._new_link()
 
         self.connection_attempts += 1
-        self.passive_reconnection_attempts += 1
         client = self.tuya
         initial: dict[str, Any] | None = None
 
         try:
-            if self.passive_reconnection_attempts >= DC["WAKE_UP_ATTEMPT_THRESHOLD"]:
-                # Wekpoging: tuyapi verbond bij set() zelf; hier verbinden en DPS 1 met de huidige waarde schrijven
-                current_on_off = self.device.get_capability_value("onoff") or False
-
-                async def wake_up() -> None:
-                    nonlocal initial
-                    initial = await client.connect()
-                    await client.set({1: current_on_off})
-
-                try:
-                    await self._wait_for_connection(DC["WAKE_UP_TIMEOUT_MS"], wake_up)
-                except Exception as err:  # noqa: BLE001
-                    self.logger(f"TuyaConnectionService: Wake-up attempt failed: {err}")
-                if self.tuya is not client:
-                    raise _error(CANCELLED)
-                if not client.connected:
-                    # Een TuyaLink verbindt maar één keer: voor de gewone poging een nieuwe
-                    await client.disconnect()
-                    initial = None
-                    client = self.tuya = self._new_link()
-
             if not client.connected:
                 async def connect() -> None:
                     nonlocal initial
@@ -477,13 +464,12 @@ class TuyaConnectionService:
         except Exception:
             self.is_connected = False
             self.consecutive_failures += 1
-            self._schedule_next_reconnection_attempt()
+            if not self.public_status_destroyed:
+                self._start_monitoring()
             raise
         await self._notify_recovery_and_complete_outage()
         if not self.public_status_destroyed:
-            self._start_reconnect_interval()
-            self._start_heartbeat()
-            self._start_periodic_dps_refresh()
+            self._start_monitoring()
 
     async def send_command(self, dps: dict[int | str, Any]) -> None:
         client = self.tuya
@@ -841,6 +827,15 @@ class TuyaConnectionService:
 
     # ── Timers ──────────────────────────────────────────────────────────────
 
+    def _start_monitoring(self) -> None:
+        """Opnieuw verbinden, hartslag en DPS-verversing starten, ook na een mislukte poging.
+
+        Zonder verbinding doen de hartslag en de verversing niets, en het automatisch opnieuw verbinden start ze niet.
+        """
+        self._start_reconnect_interval()
+        self._start_heartbeat()
+        self._start_periodic_dps_refresh()
+
     def _start_reconnect_interval(self) -> None:
         self._stop_reconnect_interval()
         self._schedule_next_reconnection_attempt()
@@ -930,24 +925,9 @@ class TuyaConnectionService:
 
     async def _perform_heartbeat(self) -> None:
         client = self.tuya
-        if client is None or self.connection_operation is not None or self.reinitialization is not None:
+        if (client is None or not self.is_connected or self.connection_operation is not None
+                or self.reinitialization is not None):
             return
-
-        if not self.is_connected:
-            outage = node_compat.now_ms() - self.outage_start_time if self.outage_start_time > 0 else 0
-            if outage < DC["HEARTBEAT_DISCONNECTED_DELAY_MS"]:
-                return
-            # Wekpoging tijdens lange uitval
-            current_on_off = self.device.get_capability_value("onoff") or False
-            try:
-                await asyncio.wait_for(client.set({1: current_on_off}), DC["WAKE_UP_TIMEOUT_MS"] / 1000)
-                if client is not self.tuya:
-                    return
-                self.last_data_event_time = node_compat.now_ms()
-            except Exception as err:  # noqa: BLE001
-                self.logger(f"TuyaConnectionService: Heartbeat wake-up probe failed: {err}")
-            return
-
         if self.heartbeat_in_progress:
             return
         if node_compat.now_ms() - self.last_data_event_time < DC["CONNECTION_HEARTBEAT_INTERVAL_MS"] * 0.5:
@@ -969,9 +949,8 @@ class TuyaConnectionService:
                 self.last_data_event_time = node_compat.now_ms()
                 return
 
-            current_on_off = self.device.get_capability_value("onoff") or False
             pre_layer2 = self.last_data_event_received
-            layer2_error = await self._request_with_timeout(client.set({1: current_on_off}), "Heartbeat set() timeout")
+            layer2_error = await self._request_with_timeout(client.get(), "Heartbeat get() timeout")
             if client is not self.tuya:
                 return
             layer2_data = await self._wait_for_data_event(DC["HEARTBEAT_DATA_EVENT_TIMEOUT_MS"], pre_layer2)
@@ -1147,7 +1126,6 @@ class TuyaConnectionService:
         self.circuit_breaker_open_time = 0
         self.circuit_breaker_cycles = 0
         self.next_reconnection_time = 0
-        self.passive_reconnection_attempts = 0
 
     async def _notify_recovery_and_complete_outage(self) -> None:
         if self.telemetry_incident_started_at > 0:
