@@ -8,9 +8,9 @@ rekenlogica.
 [Automatiseringen](#automatiseringen) · [Acties](#acties) · [Documentatie](#documentatie) · [Hulp](#hulp) ·
 [Credits](#credits)
 
-> **Status: in test.** Getest op een echte warmtepomp via Tuya: koppelen, uitlezen, bedienen en instellingen (zie
-> [het testplan](docs/testplan-echte-warmtepomp.md)). De Modbus-verbindingen zijn op echte warmtepompen minder
-> uitgebreid getest. Daarnaast draaien ruim 1100 tests tegen nagebootste warmtepompen en gouden tests tegen de
+> **Status: in gebruik op echte warmtepompen**, via alle drie de verbindingen. Nog niet op een echte warmtepomp bevestigd
+> zijn de gemiddelde COP per maand, het tellen van ontdooiingen bij de Aurora III en het opnieuw verbinden via Tuya na
+> een lange storing. Daarnaast draaien ruim 1600 tests tegen nagebootste warmtepompen en gouden tests tegen de
 > TypeScript van de Homey-app. Meld wat je tegenkomt.
 
 Kies bij het koppelen de verbinding die bij je warmtepomp past:
