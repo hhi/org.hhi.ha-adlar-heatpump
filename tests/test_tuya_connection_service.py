@@ -18,7 +18,7 @@ from custom_components.adlar_heatpump.lib.tuya.services import tuya_connection_s
 from custom_components.adlar_heatpump.lib.tuya.services.tuya_connection_service import TuyaConnectionService
 from custom_components.adlar_heatpump.lib.tuya.tuya_link import TuyaLink
 
-from .fake_tuya import DEVICE_ID, LOCAL_KEY, FakeTuyaDevice
+from .fake_tuya import CONTROL, DEVICE_ID, LOCAL_KEY, FakeTuyaDevice
 
 
 class TestDevice:
@@ -430,6 +430,56 @@ async def test_layer0_detects_a_silent_heat_pump_and_reconnects(fake, fast):
     await service.destroy()
 
 
+@pytest.mark.parametrize("is_on", [True, False])
+async def test_reconnecting_after_many_failures_keeps_what_was_chosen_during_the_outage(fake, fast, is_on):
+    fake.dps["1"] = not is_on
+    service, recorder = real_service(fake)
+    service.device.get_capability_value = lambda _capability: not is_on  # wat de app nog weet van vóór de uitval
+    await service.initialize(CONFIG)
+    await service.disconnect()
+    fake.dps["1"] = is_on  # op het bedieningspaneel
+    fake.received.clear()
+    fake.refuse = True
+    for _ in range(6):
+        with pytest.raises(Exception):  # noqa: B017, PT011
+            await service._establish_connection()
+    fake.refuse = False
+    await service._establish_connection()
+    await until(lambda: recorder.data[-1]["dps"].get("1") is is_on)
+    assert fake.dps["1"] is is_on
+    assert CONTROL not in [command for command, _ in fake.received]
+    await service.destroy()
+
+
+@pytest.mark.parametrize("answers_again", [True, False])
+async def test_a_silent_connection_gets_a_second_question_and_no_command(fake, fast, monkeypatch, answers_again):
+    monkeypatch.setitem(module.DC, "HEARTBEAT_DATA_EVENT_TIMEOUT_MS", 150)
+    service, _ = real_service(fake)
+    await service.initialize(CONFIG)
+    reconnects = []
+
+    async def force_reconnect():
+        reconnects.append(1)
+
+    monkeypatch.setattr(service, "force_reconnect", force_reconnect)
+    monkeypatch.setattr(TuyaConnectionService, "NATIVE_HEARTBEAT_TIMEOUT_MS", 60_000)
+    asked = []
+
+    async def get():
+        asked.append("get")
+        if answers_again and len(asked) == 2:
+            service._on_link_data(service.tuya, {"1": True}, False)
+
+    service.tuya.get = get
+    fake.received.clear()
+    service.last_data_event_time -= 3 * 60_000  # langer stil dan de helft van de controletijd
+    await service._perform_heartbeat()
+    assert asked == ["get", "get"]
+    assert reconnects == ([] if answers_again else [1])
+    assert CONTROL not in [command for command, _ in fake.received]
+    await service.destroy()
+
+
 async def test_force_reconnect_replaces_the_connection(fake, fast):
     service, recorder = real_service(fake)
     await service.initialize(CONFIG)
@@ -446,6 +496,53 @@ async def test_reinitialize_with_new_credentials(fake, fast):
     assert await service.reinitialize(dict(CONFIG, version="3.3")) is True
     assert service.is_device_connected() and recorder.connected == 2
     await service.destroy()
+
+
+def assert_monitored(service: TuyaConnectionService) -> None:
+    assert service._heartbeat_interval is not None  # laag 1 en 2
+    assert service._dps_refresh_interval is not None
+    assert service._reconnect_interval is not None  # laag 3
+
+
+async def test_a_failed_start_is_followed_by_new_attempts(fake, fast):
+    service, recorder = real_service(fake)
+    fake.refuse = True
+    with pytest.raises(Exception):  # noqa: B017, PT011
+        await service.initialize(CONFIG)
+    refused = fake.connections
+    await until(lambda: fake.connections > refused)
+    fake.refuse = False
+    await until(lambda: service.is_device_connected() and recorder.connected == 1, 20)
+    assert fake.open_connections == 1
+    assert_monitored(service)
+    await service.destroy()
+
+
+@pytest.mark.parametrize("action", ["reinitialize", "force_reconnect"])
+async def test_the_monitoring_survives_a_failed_manual_connection(fake, fast, action):
+    service, recorder = real_service(fake)
+    await service.initialize(CONFIG)
+    fake.refuse = True
+    with pytest.raises(Exception):  # noqa: B017, PT011
+        await (service.reinitialize(CONFIG) if action == "reinitialize" else service.force_reconnect())
+    fake.refuse = False
+    await until(lambda: service.is_device_connected() and recorder.connected == 2, 20)
+    assert_monitored(service)
+    await service.destroy()
+
+
+async def test_a_start_that_is_stopped_gets_no_new_attempt(fake, fast, monkeypatch):
+    monkeypatch.setattr(TuyaConnectionService, "STARTUP_DELAY_MS", 5000)
+    service, _ = real_service(fake)
+    start = asyncio.ensure_future(service.initialize(CONFIG))
+    await until(lambda: service._cancel_connection_wait is not None)
+    await service.destroy()
+    with pytest.raises(Exception, match="stopped"):
+        await start
+    assert service._reconnect_interval is None
+    assert service._heartbeat_interval is None
+    assert service._dps_refresh_interval is None
+    assert fake.connections == 0
 
 
 async def test_initialize_with_a_wrong_key_fails_as_authentication_error(fake, fast):
